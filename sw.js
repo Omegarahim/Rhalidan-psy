@@ -1,4 +1,4 @@
-const CACHE = "psy-memo-v2";
+const CACHE = "psy-memo-v3";
 const FILES = ["./", "./index.html", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -13,11 +13,11 @@ self.addEventListener("activate", e => {
   self.clients.claim();
 });
 
-/* Réseau d'abord (contenu à jour), cache en secours (hors-ligne) */
+/* Réseau d'abord, sans cache HTTP du navigateur (contenu à jour) ; cache en secours (hors-ligne) */
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })
       .then(r => {
         const copy = r.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Psy Mémo</title>
+<title>Ψ</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Psy Mémo">
+<meta name="apple-mobile-web-app-title" content="Ψ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -159,7 +159,7 @@ ul.pts li::before{
   <a id="back" class="icon-btn" href="#/" aria-label="Retour" hidden>
     <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
   </a>
-  <h1 id="title">Psy Mémo</h1>
+  <h1 id="title">Ψ</h1>
   <button id="theme" class="icon-btn" aria-label="Changer le thème">
     <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
@@ -957,7 +957,7 @@ function bindSearch() {
 /* ---------- Routage ---------- */
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  let html, title = "Psy Mémo", parent = null, after = null;
+  let html, title = "Ψ", parent = null, after = null;
   const [a, b, c, d] = parts;
 
   if (!a) { html = pageHome(); after = bindSearch; }
@@ -1004,7 +1004,15 @@ $("#theme").addEventListener("click", () => {
 route();
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    /* Vérifie une nouvelle version à chaque retour au premier plan */
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update(); });
+  }).catch(() => {});
+  /* Recharge une fois quand une nouvelle version prend le relais */
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloaded) return; reloaded = true; location.reload();
+  });
 }
 </script>
 </body>
