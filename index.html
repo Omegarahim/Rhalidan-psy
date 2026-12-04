@@ -164,6 +164,9 @@ ul.pts li::before{
 
 .retenir{margin:20px 0 0;padding:14px 16px 10px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
 .retenir h2.sec{margin:0 0 4px;font-size:18px}
+.retenir.causes{margin-top:14px}
+.retenir.causes h2.sec+ul.pts+h2.sec{margin-top:14px}
+.synd-card{margin-top:28px}
 
 .mention{margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 
@@ -836,6 +839,285 @@ const MEMOS = {
   }
 };
 
+/* ---------- Données : rappels des syndromes induits par les traitements ---------- */
+/* clés : nom, resume, classes, mols, alertes, clinique, diff, surveillance, ttt, liens (molécules, injectables ou fiches mémo) */
+const SYND_GROUPES = [
+  { nom: "Syndromes extrapyramidaux", ids: ["dystonie", "parkinsonisme", "akathisie", "dyskinesies"] },
+  { nom: "Urgences toxiques", ids: ["smn", "serotoninergique", "anticholinergique", "lithium-intox", "stabilisant"] },
+  { nom: "Syndromes de sevrage", ids: ["discontinuation", "sevrage-bzd"] },
+  { nom: "Cardiaques, métaboliques et endocriniens", ids: ["qt", "metabolique", "prolactine", "hyponatremie"] },
+  { nom: "Hématologiques, cutanés et autres", ids: ["neutropenie", "myocardite", "hypomotilite", "cutane", "hyperammoniemie", "virage"] }
+];
+const SYND_RETENIR = [
+  "Devant tout symptôme nouveau sous psychotrope : **penser à l'effet indésirable** avant l'aggravation de la maladie.",
+  "Toujours reprendre le **calendrier** : introduction, augmentation de dose, nouvelle association, arrêt brutal.",
+  "!!Syndrome malin, syndrome sérotoninergique, syndrome anticholinergique central, intoxication au lithium : urgences médicales!!",
+  "Déclarer les effets indésirables graves ou inattendus au **centre régional de pharmacovigilance**."
+];
+const SYNDS = {
+  /* ---- Extrapyramidaux ---- */
+  dystonie: {
+    nom: "Dystonie aiguë", tag: "Syndrome extrapyramidal",
+    resume: "Contractures musculaires brutales, premiers jours de traitement",
+    classes: ["**Antipsychotiques de 1re génération** (haute puissance) surtout", "Antipsychotiques de 2e génération (moins souvent)", "**Antiémétiques antidopaminergiques**"],
+    mols: ["**Halopéridol** (Haldol®), surtout par voie IM", "**Loxapine** (Loxapac®), zuclopenthixol (Clopixol®)", "Rispéridone (Risperdal®), aripiprazole (Abilify®)", "**Métoclopramide** (Primpéran®)"],
+    alertes: ["!!Spasme laryngé : détresse respiratoire, urgence vitale!!", "!!Très angoissant pour le patient : risque de refus ultérieur de tout traitement!!"],
+    clinique: ["Survenue **dans les premiers jours** (90 % dans les 5 premiers jours), après introduction ou augmentation de dose, parfois dès la 1re injection.", "Contractions musculaires **involontaires et soutenues**, douloureuses : **torticolis**, **crise oculogyre** (yeux révulsés), **trismus**, protrusion de la langue, opisthotonos, dysarthrie, dysphagie.", "Facteurs de risque : **homme jeune**, forte dose, voie IM, antécédent de dystonie, consommation de cocaïne.", "Le diagnostic est clinique ; la réponse rapide au correcteur anticholinergique le confirme."],
+    diff: ["Catatonie, crise convulsive, tétanos, hypocalcémie, crise conversive."],
+    surveillance: ["Examen neurologique les **premiers jours** après chaque introduction ou augmentation.", "Liberté des voies aériennes (déglutition, voix, respiration).", "Récidive à l'arrêt du correcteur."],
+    ttt: ["**Tropatépine** (Lepticur®) **10 mg IM** (1 ampoule), effet en 10 à 30 minutes, à renouveler si besoin.", "Puis relais **per os** (Lepticur® 10 à 20 mg/j) pendant quelques jours, puis arrêt.", "Alternative : benzodiazépine (diazépam).", "Réduire la dose ou passer à un antipsychotique à moindre risque extrapyramidal.", "Correcteur préventif seulement en cas de **haut risque** (homme jeune, halopéridol IM, antécédent), sur une courte durée."],
+    liens: ["haloperidol", "zuclopenthixol", "risperidone", "aripiprazole"]
+  },
+  parkinsonisme: {
+    nom: "Syndrome parkinsonien induit", tag: "Syndrome extrapyramidal",
+    resume: "Akinésie, rigidité, tremblement, quelques semaines après l'introduction",
+    classes: ["**Antipsychotiques de 1re génération**", "Antipsychotiques de 2e génération à dose élevée", "Antiémétiques antidopaminergiques", "Plus rarement : ISRS, lithium, valproate (tremblement)"],
+    mols: ["**Halopéridol** (Haldol®), loxapine (Loxapac®), zuclopenthixol (Clopixol®)", "**Rispéridone** (Risperdal®) au-delà de 6 mg/j, palipéridone (Xeplion®), amisulpride (Solian®) à forte dose", "**Métoclopramide** (Primpéran®)", "Peu fréquent : quétiapine (Xeroquel®), clozapine (Leponex®)"],
+    alertes: ["!!Akinésie : à ne pas confondre avec des symptômes négatifs ou une dépression!!", "!!Troubles de déglutition chez le sujet âgé : fausses routes, pneumopathie!!", "!!Chutes chez le sujet âgé!!"],
+    clinique: ["Survenue en **quelques jours à quelques semaines** (le plus souvent dans les 3 premiers mois), dose-dépendant.", "**Akinésie / bradykinésie** : hypomimie, ralentissement, marche à petits pas, perte du ballant des bras, micrographie.", "**Rigidité** plastique en « roue dentée ».", "**Tremblement** de repos, souvent moins marqué que dans la maladie de Parkinson ; **syndrome du lapin** (tremblement péribuccal).", "Plutôt **bilatéral et symétrique**.", "Facteurs de risque : **sujet âgé**, **femme**, forte dose, antipsychotique de haute puissance.", "Échelle : **Simpson-Angus**."],
+    diff: ["Symptômes négatifs, dépression (ralentissement), catatonie.", "Maladie de Parkinson ou démence à corps de Lewy démasquées (asymétrie, persistance à l'arrêt)."],
+    surveillance: ["Examen neurologique (marche, rigidité, tremblement) à chaque consultation les **3 premiers mois** et après chaque augmentation.", "Déglutition chez le sujet âgé."],
+    ttt: ["**Réduire la dose** de l'antipsychotique si possible.", "**Changer** pour une molécule à faible risque : **quétiapine**, **clozapine**, aripiprazole.", "**Correcteur anticholinergique** si persistance : **tropatépine** (Lepticur®) 10 à 20 mg/j, ou trihexyphénidyle (Artane®, Parkinane® LP), posologie selon le RCP.", "!!Correcteur jamais systématique : troubles cognitifs, confusion, constipation, rétention, mésusage!! Le réévaluer et tenter l'arrêt après quelques semaines.", "**Pas de L-dopa ni d'agoniste dopaminergique** (aggravation de la psychose)."],
+    liens: ["haloperidol", "risperidone", "amisulpride", "quetiapine", "clozapine"]
+  },
+  akathisie: {
+    nom: "Akathisie", tag: "Syndrome extrapyramidal",
+    resume: "Impatience motrice et besoin de bouger, souvent pris pour de l'anxiété",
+    classes: ["**Antipsychotiques** de 1re et de 2e génération", "**ISRS et IRSNa** (en début de traitement)", "Antiémétiques antidopaminergiques"],
+    mols: ["**Aripiprazole** (Abilify®) : fréquente", "**Halopéridol** (Haldol®), rispéridone (Risperdal®), amisulpride (Solian®), loxapine (Loxapac®)", "ISRS : fluoxétine (Prozac®), sertraline (Zoloft®)…", "Métoclopramide (Primpéran®)"],
+    alertes: ["!!Souvent prise pour de l'anxiété ou une agitation psychotique : augmenter l'antipsychotique l'aggrave!!", "!!Risque de passage à l'acte suicidaire ou hétéroagressif, et de rupture de traitement!!"],
+    clinique: ["Survenue en **quelques jours à quelques semaines** après introduction ou augmentation.", "**Subjectif** : sensation de tension intérieure, besoin impérieux de bouger, impossibilité de rester assis ou immobile.", "**Objectif** : piétinement sur place, balancement d'un pied sur l'autre, croisement et décroisement des jambes, déambulation, lever fréquent.", "Prédominance aux **membres inférieurs** ; le patient décrit souvent mieux qu'il ne montre.", "Échelle : **Barnes (BARS)**."],
+    diff: ["Anxiété, agitation psychotique ou maniaque, syndrome des jambes sans repos, sevrage (alcool, benzodiazépines, opiacés)."],
+    surveillance: ["Interroger **spécifiquement** sur l'impatience à chaque augmentation de dose.", "Observation du patient assis puis debout.", "Idées suicidaires, observance."],
+    ttt: ["**Réduire la dose** ou changer pour une molécule moins à risque (quétiapine, olanzapine, clozapine).", "**Propranolol** 10 à 20 mg × 2 à 3/j (20 à 80 mg/j), **hors AMM** : vérifier asthme, bradycardie, BAV, hypotension.", "**Mirtazapine** 15 mg/j le soir (hors AMM).", "**Benzodiazépine** sur une courte durée (diazépam, clonazépam).", "Correcteurs anticholinergiques **peu efficaces**, sauf syndrome parkinsonien associé."],
+    liens: ["aripiprazole", "haloperidol", "risperidone", "mirtazapine"]
+  },
+  dyskinesies: {
+    nom: "Dyskinésies tardives", tag: "Syndrome extrapyramidal",
+    resume: "Mouvements involontaires bucco-linguo-faciaux, après des mois de traitement",
+    classes: ["**Antipsychotiques**, surtout de 1re génération et au long cours", "Antiémétiques antidopaminergiques (métoclopramide prolongé)"],
+    mols: ["**Halopéridol** (Haldol®, Haldol® décanoate), phénothiazines (chlorpromazine, Largactil® ; pipotiazine, Piportil®), zuclopenthixol (Clopixol®)", "Antipsychotiques de 2e génération, risque plus faible : rispéridone (Risperdal®), olanzapine (Zyprexa®), aripiprazole (Abilify®)", "**Métoclopramide** (Primpéran®)", "Risque minimal : clozapine (Leponex®), quétiapine (Xeroquel®)"],
+    alertes: ["!!Souvent irréversibles : la prévention et le dépistage précoce priment!!", "!!Aggravées par les correcteurs anticholinergiques : les arrêter!!", "!!Peuvent apparaître ou s'aggraver à la réduction ou à l'arrêt de l'antipsychotique (dyskinésies de sevrage)!!"],
+    clinique: ["Survenue après **au moins 3 mois** de traitement (**1 mois** après 60 ans).", "Mouvements **involontaires, répétitifs, choréiformes** : mâchonnement, protrusion et roulement de la langue, moues, grimaces, clignements.", "Parfois : tronc (balancement), membres (pianotage), muscles respiratoires (grognements).", "Disparaissent pendant le sommeil, aggravées par le stress, masquées par l'augmentation de l'antipsychotique.", "Facteurs de risque : **âge**, **femme**, durée et dose cumulée, **antipsychotique de 1re génération**, antécédent de symptômes extrapyramidaux précoces, diabète, troubles de l'humeur.", "Échelle : **AIMS**."],
+    diff: ["Mouvements anormaux d'une schizophrénie non traitée, maladie de Huntington, dyskinésies sénile ou dentaire, stéréotypies, chorée d'autre cause (hyperthyroïdie, lupus)."],
+    surveillance: ["**Examen des mouvements anormaux** (AIMS) avant traitement puis **au moins une fois par an** (tous les 6 mois si sujet âgé ou à risque).", "Réévaluer régulièrement l'indication et la dose minimale efficace."],
+    ttt: ["**Arrêter les correcteurs anticholinergiques**.", "Réduire la dose si l'état psychique le permet (aggravation transitoire possible).", "**Changer** pour la **clozapine** (meilleur choix) ou la **quétiapine**.", "**Tétrabénazine** (Xenazine®) sur avis neurologique : !!risque de dépression et d'idées suicidaires, syndrome parkinsonien!!", "Valbénazine et deutétrabénazine (recommandées par l'APA) : non commercialisées en France."],
+    liens: ["haloperidol", "haloperidol_dec", "clozapine", "quetiapine"]
+  },
+
+  /* ---- Urgences toxiques ---- */
+  smn: {
+    nom: "Syndrome malin des neuroleptiques", tag: "Urgence vitale",
+    resume: "Hyperthermie, rigidité, troubles de conscience, dysautonomie, CPK élevées",
+    classes: ["**Tous les antipsychotiques**, surtout de 1re génération et à haute puissance", "Antiémétiques antidopaminergiques", "**Arrêt brutal d'un antiparkinsonien dopaminergique** (L-dopa, agonistes)"],
+    mols: ["**Halopéridol** (Haldol®), **loxapine** (Loxapac®), zuclopenthixol (Clopixol®), cyamémazine (Tercian®), chlorpromazine (Largactil®)", "**Formes injectables** et à action prolongée", "Antipsychotiques de 2e génération aussi : rispéridone, olanzapine, aripiprazole, quétiapine, clozapine (tableau parfois incomplet)", "Métoclopramide (Primpéran®)", "Lithium associé (facteur de risque)"],
+    alertes: ["!!Urgence vitale : arrêt immédiat de l'antipsychotique et transfert en réanimation ou USC!!", "!!Complications : rhabdomyolyse, insuffisance rénale aiguë, CIVD, troubles du rythme, pneumopathie d'inhalation!!", "!!Toute hyperthermie inexpliquée sous antipsychotique : doser les CPK!!"],
+    clinique: ["Survenue le plus souvent dans les **2 premières semaines** après introduction, augmentation rapide ou changement de molécule ; possible à tout moment.", "**Tétrade** : **hyperthermie** (> 38 °C, souvent > 40 °C), **rigidité** généralisée « en tuyau de plomb », **troubles de conscience** (confusion, stupeur, coma), **dysautonomie** (tachycardie, TA instable, sueurs profuses, incontinence).", "Biologie : **CPK très élevées** (> 4 fois la normale), hyperleucocytose, myoglobinurie, insuffisance rénale, cytolyse, hyposidérémie.", "Installation sur **24 à 72 heures** ; souvent précédée de rigidité et de troubles de conscience.", "Facteurs de risque : **déshydratation**, agitation, contention, **voie IM**, titration rapide, forte dose, association au lithium, **catatonie**, antécédent de syndrome malin."],
+    diff: ["**Syndrome sérotoninergique** (installation en heures, clonus, hyperréflexie, mydriase, diarrhée).", "**Catatonie maligne** (souvent impossible à distinguer : même prise en charge).", "Syndrome anticholinergique (peau sèche, pas de rigidité), hyperthermie maligne (anesthésie), méningo-encéphalite, coup de chaleur, sevrage alcool ou benzodiazépines, thyrotoxicose."],
+    surveillance: ["Température, FC, TA, conscience, diurèse.", "**CPK**, créatinine, ionogramme, bilan hépatique, NFS, hémostase, myoglobinurie.", "Ponction lombaire et imagerie si doute sur une cause neurologique."],
+    ttt: ["**Arrêt de tous les antipsychotiques** (et du lithium) ; réintroduire le dopaminergique s'il a été arrêté.", "Réanimation : **hydratation** abondante, **refroidissement** externe, prévention thromboembolique, alcalinisation si rhabdomyolyse.", "**Benzodiazépines** (lorazépam, diazépam) : agitation et composante catatonique.", "Formes sévères : **dantrolène** IV et/ou **bromocriptine**, en réanimation.", "**Sismothérapie** si évolution défavorable ou catatonie associée.", "Reprise d'un antipsychotique **au moins 2 semaines** après la résolution : molécule de 2e génération de faible puissance, **titration lente**, pas de forme injectable, hydratation ; risque de récidive environ 30 %."],
+    liens: ["haloperidol", "zuclopenthixol", "risperidone", "olanzapine", "clozapine", "lithium"]
+  },
+  serotoninergique: {
+    nom: "Syndrome sérotoninergique", tag: "Urgence",
+    resume: "Agitation, sueurs, tremblements, myoclonies, hyperréflexie, diarrhée",
+    classes: ["**ISRS**, **IRSNa**, **IMAO**, **tricycliques** sérotoninergiques, vortioxétine", "**Lithium**", "**Antalgiques opioïdes** : tramadol, fentanyl, péthidine, méthadone", "**Triptans**, ondansétron, linézolide, bleu de méthylène", "Toxiques : **MDMA**, cocaïne, amphétamines ; millepertuis, dextrométhorphane"],
+    mols: ["**Sertraline** (Zoloft®), **escitalopram** (Seroplex®), **paroxétine** (Deroxat®), **fluoxétine** (Prozac®)", "**Venlafaxine** (Effexor®), **duloxétine** (Cymbalta®)", "**Clomipramine** (Anafranil®)", "IMAO : moclobémide (Moclamine®), iproniazide (Marsilid®), sélégiline, rasagiline", "**Tramadol** (Topalgic®, Contramal®), **lithium** (Téralithe®), linézolide (Zyvoxid®)"],
+    alertes: ["!!IMAO + ISRS, IRSNa, clomipramine ou tramadol : association contre-indiquée, formes graves et mortelles!!", "!!Respecter les délais de relais : 2 semaines après un IMAO ; 5 semaines après l'arrêt de la fluoxétine!!", "!!Hyperthermie > 40 °C, rigidité, troubles de conscience : forme grave, réanimation!!"],
+    clinique: ["Installation **rapide** : quelques **heures** (souvent < 6 h, presque toujours < 24 h) après introduction, augmentation de dose ou ajout d'un sérotoninergique.", "**Triade** : **neuropsychique** (agitation, anxiété, confusion), **dysautonomie** (sueurs, tachycardie, HTA, **mydriase**, **diarrhée**, hyperthermie, frissons), **neuromusculaire** (**tremblements**, **myoclonies**, **clonus**, **hyperréflexie**, hypertonie), prédominant aux **membres inférieurs**.", "**Critères de Hunter** (avec un agent sérotoninergique) : clonus spontané ; ou clonus inductible ou oculaire + agitation ou sueurs ; ou tremblement + hyperréflexie ; ou hypertonie + température > 38 °C + clonus oculaire ou inductible.", "Formes légères fréquentes (tremblement, diarrhée, sueurs), à ne pas méconnaître."],
+    diff: ["**Syndrome malin des neuroleptiques** (installation en jours, bradykinésie, rigidité en tuyau de plomb, pas de clonus).", "Syndrome anticholinergique (peau sèche, réflexes normaux, transit ralenti).", "Sevrage (alcool, benzodiazépines), intoxication aux sympathomimétiques, méningo-encéphalite, thyrotoxicose."],
+    surveillance: ["Température, FC, TA, conscience.", "CPK, créatinine, ionogramme, gaz du sang, hémostase (CIVD) dans les formes modérées à sévères.", "Régression habituelle en **24 à 72 heures** après l'arrêt (plus long avec fluoxétine ou IMAO)."],
+    ttt: ["**Arrêt de tous les agents sérotoninergiques**.", "**Benzodiazépines** : agitation, tremblements, myoclonies.", "Hydratation, refroidissement externe ; **antipyrétiques inefficaces** (hyperthermie d'origine musculaire).", "!!Éviter la contention physique (aggrave l'hyperthermie et l'acidose)!!", "**Cyproheptadine** (antagoniste 5-HT2A) par voie orale ou sonde gastrique si persistance, selon disponibilité et avis du centre antipoison.", "Formes graves (> 41 °C) : **réanimation**, sédation, curarisation, ventilation.", "Reprise d'un antidépresseur après résolution : une seule molécule sérotoninergique, à dose progressive."],
+    liens: ["sertraline", "escitalopram", "paroxetine", "fluoxetine", "venlafaxine", "duloxetine", "clomipramine", "lithium"]
+  },
+  anticholinergique: {
+    nom: "Syndrome anticholinergique", tag: "Urgence",
+    resume: "Mydriase, sécheresse, tachycardie, rétention urinaire, confusion",
+    classes: ["**Antidépresseurs tricycliques**", "**Antipsychotiques** sédatifs : phénothiazines, clozapine, olanzapine", "**Correcteurs anticholinergiques**", "**Antihistaminiques H1** sédatifs", "Antispasmodiques urinaires et digestifs, scopolamine, atropine"],
+    mols: ["**Clomipramine** (Anafranil®), amitriptyline (Laroxyl®), imipramine (Tofranil®)", "**Paroxétine** (Deroxat®) : ISRS le plus anticholinergique", "**Cyamémazine** (Tercian®), **lévomépromazine** (Nozinan®), chlorpromazine (Largactil®)", "**Clozapine** (Leponex®), olanzapine (Zyprexa®), quétiapine (Xeroquel®)", "**Tropatépine** (Lepticur®), **trihexyphénidyle** (Artane®, Parkinane®)", "**Hydroxyzine** (Atarax®), **alimémazine** (Théralène®), prométhazine (Phénergan®)", "Oxybutynine (Ditropan®), scopolamine"],
+    alertes: ["!!Sujet âgé : confusion, chutes, rétention aiguë d'urine, fécalome ; cumul des molécules (charge anticholinergique)!!", "!!Clozapine : iléus paralytique potentiellement mortel!!", "!!Glaucome à angle fermé et adénome prostatique : contre-indications!!", "!!Intoxication aux tricycliques : rechercher un élargissement du QRS (voir Syndrome stabilisant de membrane)!!"],
+    clinique: ["**Périphérique** : **mydriase**, vision floue, **sécheresse** buccale et cutanée, **peau chaude, rouge et sèche** (absence de sueurs), **tachycardie**, **rétention urinaire** (globe), **constipation** ou iléus, hyperthermie.", "**Central** : **confusion**, désorientation, agitation, **hallucinations** (souvent visuelles), propos incohérents, mouvements de cueillette, myoclonies, convulsions, coma.", "Survenue lors d'une introduction, d'une association, d'un surdosage ou d'une intoxication volontaire.", "Moyen mnémotechnique : rouge comme une tomate, sec comme un os, chaud comme un lièvre, aveugle comme une chauve-souris, fou comme un chapelier."],
+    diff: ["Syndrome sérotoninergique (sueurs, diarrhée, clonus, hyperréflexie).", "Syndrome malin des neuroleptiques (rigidité, sueurs, CPK).", "Delirium d'autre cause (infection, sevrage alcoolique, métabolique), décompensation psychotique."],
+    surveillance: ["**ECG** (QRS, QT, troubles du rythme), scope si intoxication.", "Température, globe vésical (bladder scan), transit, conscience.", "Glycémie, ionogramme, CPK.", "Évaluer la **charge anticholinergique** de l'ordonnance, surtout chez le sujet âgé."],
+    ttt: ["**Arrêt** des molécules anticholinergiques ; réduire la charge anticholinergique globale.", "Symptomatique : hydratation, refroidissement, **sondage urinaire** si rétention, laxatifs.", "Agitation : **benzodiazépines** ; !!éviter les antipsychotiques anticholinergiques (phénothiazines)!!", "**Physostigmine** (antidote) dans les formes centrales sévères, en réanimation et sur avis du centre antipoison : !!contre-indiquée si troubles de conduction (QRS élargi, intoxication aux tricycliques)!!", "Constipation sous clozapine : voir Hypomotilité intestinale."],
+    liens: ["clomipramine", "paroxetine", "clozapine", "olanzapine", "quetiapine"]
+  },
+  "lithium-intox": {
+    nom: "Intoxication au lithium", tag: "Urgence",
+    resume: "Troubles digestifs, tremblement grossier, ataxie, confusion",
+    classes: ["**Lithium** : marge thérapeutique étroite", "Médicaments qui augmentent la lithémie : **AINS**, **IEC**, **ARA2**, **diurétiques thiazidiques** (et de l'anse), métronidazole"],
+    mols: ["**Lithium** (Téralithe® 250 mg, Téralithe® LP 400 mg)", "AINS : ibuprofène, kétoprofène, diclofénac…", "IEC (ramipril, périndopril…), ARA2 (losartan, valsartan…)", "Hydrochlorothiazide, indapamide"],
+    alertes: ["!!Lithémie > 1,2 mmol/L : surdosage ; > 2 à 2,5 mmol/L : intoxication grave!!", "!!Intoxication chronique : grave même à lithémie modérée (accumulation cérébrale)!!", "!!Facteurs déclenchants : déshydratation (fièvre, vomissements, diarrhée, canicule), régime sans sel, insuffisance rénale, nouvelle interaction!!", "!!Séquelles neurologiques possibles (syndrome cérébelleux persistant)!!"],
+    clinique: ["**Digestif** (souvent premiers signes) : nausées, vomissements, diarrhée.", "**Neurologique** : **tremblement grossier**, **ataxie**, **dysarthrie**, nystagmus, faiblesse, **myoclonies**, hyperréflexie, **confusion**, somnolence, convulsions, coma.", "**Cardiaque** : ondes T aplaties ou inversées, bradycardie sinusale, bloc sino-auriculaire, allongement du QT.", "**Rénal** : insuffisance rénale aiguë (fonctionnelle puis tubulaire), polyurie (diabète insipide néphrogénique).", "Trois formes : **aiguë** (intoxication volontaire chez un patient non traité, plutôt digestive), **aiguë sur chronique**, **chronique** (la plus grave sur le plan neurologique)."],
+    diff: ["Décompensation thymique, syndrome malin des neuroleptiques (lithium + antipsychotique), syndrome sérotoninergique, encéphalopathie d'autre cause."],
+    surveillance: ["**Lithémie en urgence** puis toutes les 6 à 12 heures (redistribution et rebond, surtout avec la forme LP).", "Créatinine, ionogramme (natrémie), calcémie, glycémie, TSH.", "**ECG** et scope.", "Examen neurologique répété, diurèse."],
+    ttt: ["**Arrêt du lithium** et des médicaments en cause.", "**Réhydratation** par NaCl 0,9 % (corriger la déshydratation et la natrémie) ; surveiller la diurèse.", "**Pas de charbon activé** (inefficace sur le lithium) ; irrigation intestinale à discuter si ingestion massive de forme LP.", "**Épuration extrarénale (hémodialyse)** si : lithémie > 4 mmol/L avec insuffisance rénale, **troubles de conscience, convulsions** ou troubles du rythme graves ; à discuter si lithémie > 5 mmol/L ou confusion (recommandations EXTRIP).", "Avis du **centre antipoison** ; réanimation si forme grave.", "Reprise éventuelle à distance : rechercher et corriger la cause, réévaluer la dose et l'éducation (hydratation, AINS, signes d'alerte)."],
+    liens: ["lithium"]
+  },
+  stabilisant: {
+    nom: "Syndrome stabilisant de membrane", tag: "Urgence vitale",
+    resume: "Intoxication aux tricycliques : QRS élargi, convulsions, troubles du rythme",
+    classes: ["**Antidépresseurs tricycliques** (au premier plan)", "Autres psychotropes en surdosage massif : **venlafaxine**, **carbamazépine**, lamotrigine, certaines phénothiazines", "Hors psychiatrie : antiarythmiques de classe I, propranolol, chloroquine, cocaïne"],
+    mols: ["**Clomipramine** (Anafranil®), amitriptyline (Laroxyl®), imipramine (Tofranil®)", "**Venlafaxine** (Effexor®) à forte dose", "**Carbamazépine** (Tégrétol®)", "Lamotrigine (Lamictal®), cyamémazine (Tercian®)"],
+    alertes: ["!!Urgence vitale : aggravation brutale possible dans les premières heures (convulsions, arrêt cardiaque)!!", "!!QRS ≥ 100 ms : risque de convulsions ; ≥ 160 ms : risque d'arythmie ventriculaire!!", "!!Limiter les quantités délivrées en cas de risque suicidaire!!"],
+    clinique: ["Intoxication volontaire le plus souvent ; signes en **1 à 6 heures**.", "**Syndrome anticholinergique** souvent associé (mydriase, tachycardie, confusion, rétention).", "**Neurologique** : somnolence, coma, **convulsions**.", "**Cardiaque** : **élargissement du QRS**, aspect de bloc de branche droit, onde R terminale en aVR, allongement du QT, tachycardie, troubles du rythme ventriculaire, **hypotension**, choc cardiogénique.", "Acidose, hypokaliémie : facteurs aggravants."],
+    diff: ["Intoxication à d'autres cardiotropes, hyperkaliémie, syndrome de Brugada."],
+    surveillance: ["**ECG répétés** et scope : largeur du QRS, QT, rythme.", "Conscience, convulsions, TA.", "Gaz du sang (pH), kaliémie, glycémie, alcoolémie, paracétamolémie."],
+    ttt: ["**Réanimation**, avis du **centre antipoison**.", "**Bicarbonate de sodium molaire 8,4 %** (100 à 250 mL en IV) si QRS ≥ 120 ms, troubles du rythme ou hypotension ; à renouveler selon l'ECG, en surveillant la kaliémie.", "Charbon activé si ingestion récente et voies aériennes protégées.", "Convulsions : **benzodiazépines** ; éviter la phénytoïne.", "Hypotension : remplissage, catécholamines ; ECMO dans les formes réfractaires.", "!!Physostigmine contre-indiquée!!"],
+    liens: ["clomipramine", "venlafaxine", "carbamazepine"]
+  },
+
+  /* ---- Sevrage ---- */
+  discontinuation: {
+    nom: "Syndrome de discontinuation des antidépresseurs", tag: "Sevrage",
+    resume: "Vertiges, décharges électriques, syndrome grippal, irritabilité à l'arrêt",
+    classes: ["**ISRS** et **IRSNa** surtout", "Tricycliques (rebond cholinergique)", "IMAO (tableau parfois sévère)"],
+    mols: ["**Paroxétine** (Deroxat®) : la plus à risque", "**Venlafaxine** (Effexor®), **duloxétine** (Cymbalta®)", "Sertraline (Zoloft®), escitalopram (Seroplex®)", "Clomipramine (Anafranil®)", "Risque faible : **fluoxétine** (Prozac®, demi-vie longue), agomélatine (Valdoxan®)"],
+    alertes: ["!!Ne pas confondre avec une rechute dépressive : délai et symptômes différents!!", "!!Arrêts involontaires fréquents : oublis, rupture d'approvisionnement, vomissements!!"],
+    clinique: ["Survenue **2 à 4 jours** après l'arrêt ou une réduction (24 h pour la paroxétine ou la venlafaxine), durée habituelle **1 à 3 semaines**, parfois plus.", "Moyen mnémotechnique **FINISH** : **F**lu-like (syndrome pseudo-grippal, fatigue, myalgies, sueurs), **I**nsomnie (rêves vifs, cauchemars), **N**ausées, **I**mbalance (**vertiges**, instabilité), **S**ensory (**sensations de décharges électriques**, « brain zaps », paresthésies), **H**yperarousal (anxiété, **irritabilité**, agitation, pleurs).", "Régression rapide (24 à 72 h) à la reprise de l'antidépresseur.", "Facteurs de risque : demi-vie courte, **traitement long**, dose élevée, arrêt brutal, antécédent de discontinuation."],
+    diff: ["**Rechute dépressive** : plus tardive (après 2 à 3 semaines), progressive, sans symptômes somatiques ni décharges, sans amélioration rapide à la reprise.", "Virage maniaque ou mixte (irritabilité, agitation), infection virale."],
+    surveillance: ["Informer le patient **avant** l'arrêt.", "Réévaluer à chaque palier de réduction.", "Distinguer discontinuation et rechute avant de conclure à l'échec de l'arrêt."],
+    ttt: ["Prévention : **arrêt progressif** sur au moins **4 semaines** (plusieurs mois après un traitement long), paliers de plus en plus petits en fin de décroissance.", "Symptômes légers : rassurer, poursuivre la décroissance.", "Symptômes gênants : **reprendre la dernière dose bien tolérée**, puis décroissance **plus lente**.", "Échec avec paroxétine ou venlafaxine : relais par **fluoxétine** (20 mg/j) puis arrêt de la fluoxétine.", "Symptomatique courte durée si besoin (insomnie, nausées)."],
+    liens: ["paroxetine", "venlafaxine", "duloxetine", "fluoxetine"]
+  },
+  "sevrage-bzd": {
+    nom: "Sevrage aux benzodiazépines", tag: "Sevrage",
+    resume: "Anxiété et insomnie rebond, tremblements, jusqu'aux convulsions",
+    classes: ["**Benzodiazépines** anxiolytiques et hypnotiques", "**Apparentés** : zolpidem, zopiclone", "Gabapentinoïdes (prégabaline) : tableau proche"],
+    mols: ["Demi-vie courte (sevrage précoce et intense) : **alprazolam** (Xanax®), **lorazépam** (Temesta®), **oxazépam** (Séresta®), **bromazépam** (Lexomil®), loprazolam (Havlane®), lormétazépam (Noctamide®)", "Demi-vie longue (sevrage retardé) : **diazépam** (Valium®), **clorazépate** (Tranxène®), clonazépam (Rivotril®), prazépam (Lysanxia®)", "**Zolpidem** (Stilnox®), **zopiclone** (Imovane®)", "Prégabaline (Lyrica®)"],
+    alertes: ["!!Convulsions et confusion possibles après arrêt brutal, surtout à forte dose ou après un traitement long!!", "!!Ne jamais arrêter brutalement, y compris à l'hospitalisation (penser aux traitements personnels non signalés)!!", "!!Association alcool, opioïdes : dépression respiratoire lors des reprises!!"],
+    clinique: ["Survenue **1 à 2 jours** après l'arrêt d'une molécule à demi-vie courte, **2 à 10 jours** pour une demi-vie longue.", "**Rebond** des symptômes initiaux : **anxiété**, **insomnie**, irritabilité.", "**Sevrage** : tremblements, sueurs, tachycardie, céphalées, nausées, tension musculaire, **hyperesthésie** sensorielle (bruit, lumière), dépersonnalisation, troubles perceptifs, myoclonies.", "**Formes sévères** : **confusion**, hallucinations, **convulsions**, delirium.", "À distinguer de la **réapparition** du trouble anxieux initial (durable, sans signes de sevrage)."],
+    diff: ["Sevrage alcoolique (souvent associé), sevrage d'autres substances, trouble anxieux sous-jacent, syndrome sérotoninergique."],
+    surveillance: ["Signes de sevrage à chaque palier.", "Consommation d'alcool et d'autres sédatifs.", "Convulsions dans les sevrages de fortes doses."],
+    ttt: ["**Réintroduire** la benzodiazépine à la dernière dose efficace en cas de sevrage marqué ; convulsions : benzodiazépine IV.", "Arrêt **progressif** : en général sur **4 à 10 semaines** (HAS), plus lentement si traitement long ou dose élevée ; paliers de 10 à 25 % de la dose.", "Relais par une molécule à **demi-vie longue** (diazépam) possible si molécule courte et sevrage difficile : voir l'outil **Équivalences benzodiazépines**.", "Accompagnement : information, TCC de l'insomnie et de l'anxiété, traitement du trouble sous-jacent (ISRS si trouble anxieux).", "Sevrage complexe (fortes doses, alcool, échecs répétés) : en milieu spécialisé (addictologie)."],
+    liens: []
+  },
+
+  /* ---- Cardiaques, métaboliques, endocriniens ---- */
+  qt: {
+    nom: "Allongement du QT et torsades de pointes", tag: "Cardiaque",
+    resume: "QTc allongé, risque de torsades de pointes et de mort subite",
+    classes: ["**Antipsychotiques**, surtout de 1re génération et benzamides", "**Citalopram et escitalopram**", "**Antidépresseurs tricycliques**", "**Méthadone**, hydroxyzine", "Hors psychiatrie : macrolides, fluoroquinolones, antiarythmiques, antipaludéens, dompéridone, ondansétron"],
+    mols: ["**Halopéridol** (Haldol®), surtout IV ou forte dose ; **amisulpride** (Solian®), sulpiride (Dogmatil®)", "Cyamémazine (Tercian®), chlorpromazine (Largactil®), lévomépromazine (Nozinan®), pimozide (Orap®)", "Quétiapine (Xeroquel®), rispéridone (Risperdal®) : effet modéré", "**Escitalopram** (Seroplex®), citalopram (Seropram®)", "**Clomipramine** (Anafranil®)", "**Méthadone**, **hydroxyzine** (Atarax®)", "Peu ou pas d'effet : aripiprazole (Abilify®)"],
+    alertes: ["!!QTc > 500 ms ou allongement > 60 ms sous traitement : risque de torsades, arrêter ou changer la molécule!!", "!!Hypokaliémie, hypomagnésémie et bradycardie : facteurs de risque à corriger!!", "!!Éviter d'associer deux médicaments allongeant le QT!!"],
+    clinique: ["Le plus souvent **asymptomatique** : découverte à l'ECG.", "**Torsades de pointes** : palpitations, lipothymie, **syncope**, convulsions, **mort subite** (fibrillation ventriculaire).", "QTc normal : **< 450 ms** chez l'homme, **< 470 ms** chez la femme.", "Correction : **Bazett** (QT / √RR) usuelle, mais surestime le QTc si FC > 90/min ; **Fridericia** (QT / ∛RR) préférable si tachycardie ou bradycardie.", "Facteurs de risque : **femme**, **âge**, cardiopathie, **bradycardie**, **hypokaliémie**, **hypomagnésémie**, hypocalcémie, QT long congénital, **associations**, forte dose ou voie IV, insuffisance hépatique ou rénale, anorexie mentale, alcool."],
+    diff: ["QT long congénital, hypocalcémie, ischémie myocardique, hypothermie, hémorragie méningée."],
+    surveillance: ["**ECG avant** tout traitement à risque, puis après chaque augmentation de dose ou association à risque.", "**Kaliémie, magnésémie**, calcémie.", "Interroger sur syncope, palpitations, antécédent familial de mort subite.", "Vérifier toutes les co-prescriptions (y compris hors psychiatrie)."],
+    ttt: ["QTc limite : corriger kaliémie et magnésémie, réduire la dose, supprimer les associations à risque.", "QTc > 500 ms ou + 60 ms : **arrêt** de la molécule en cause, avis cardiologique, scope.", "Choisir une molécule à faible effet QT : **aripiprazole**, sertraline.", "**Torsades de pointes** : **sulfate de magnésium 2 g IV** en 1 à 2 min (même si magnésémie normale), **kaliémie entre 4,5 et 5 mmol/L**, accélération de la fréquence (isoprénaline, entraînement électrosystolique), **choc électrique externe** si fibrillation ventriculaire ou instabilité."],
+    liens: ["haloperidol", "amisulpride", "escitalopram", "clomipramine", "quetiapine", "aripiprazole"]
+  },
+  metabolique: {
+    nom: "Syndrome métabolique et prise de poids", tag: "Métabolique",
+    resume: "Prise de poids, diabète, dyslipidémie sous antipsychotiques",
+    classes: ["**Antipsychotiques de 2e génération** surtout", "Thymorégulateurs : **valproate**, **lithium**", "Antidépresseurs : **mirtazapine**, **paroxétine**, **tricycliques**"],
+    mols: ["Risque élevé : **clozapine** (Leponex®), **olanzapine** (Zyprexa®)", "Risque intermédiaire : **quétiapine** (Xeroquel®), **rispéridone** (Risperdal®), palipéridone (Xeplion®)", "Risque faible : **aripiprazole** (Abilify®), amisulpride (Solian®), halopéridol (Haldol®)", "**Valproate** (Dépakote®), **lithium** (Téralithe®)", "**Mirtazapine** (Norset®), **paroxétine** (Deroxat®), clomipramine (Anafranil®)"],
+    alertes: ["!!Prise de poids rapide les premières semaines : prédictive de la prise de poids à long terme!!", "!!Acidocétose diabétique inaugurale possible (clozapine, olanzapine) : soif, polyurie, amaigrissement, troubles de conscience!!", "!!Espérance de vie réduite de 10 à 20 ans dans les troubles psychiatriques sévères, surtout par maladies cardiovasculaires!!"],
+    clinique: ["**Prise de poids** (souvent dès les premières semaines), augmentation de l'appétit, adiposité abdominale.", "**Syndrome métabolique** (NCEP-ATP III, **≥ 3 critères**) : **tour de taille** ≥ 94 cm (H) ou ≥ 80 cm (F) selon l'IDF (102 et 88 cm selon NCEP) ; **triglycérides** ≥ 1,50 g/L ; **HDL** < 0,40 g/L (H) ou < 0,50 g/L (F) ; **PA** ≥ 130/85 mmHg ; **glycémie à jeun** ≥ 1,00 g/L.", "**Diabète de type 2**, dyslipidémie, **syndrome d'apnées du sommeil**, stéatose hépatique.", "Facteurs aggravants : tabac, sédentarité, alimentation, antécédents familiaux, jeune âge et premier épisode (plus sensibles)."],
+    diff: ["Hypothyroïdie (lithium), syndrome de Cushing, troubles des conduites alimentaires, effet de l'amélioration clinique."],
+    surveillance: ["Bilan initial : **poids, IMC, tour de taille, TA, glycémie à jeun (ou HbA1c), bilan lipidique**, antécédents personnels et familiaux.", "**Poids** : à 1, 2 et 3 mois puis tous les trimestres.", "**Glycémie et lipides** : à 3 mois puis tous les ans (glycémie plus souvent si facteur de risque).", "TA et tour de taille : à 3 mois puis tous les ans.", "Alerte : prise de poids **≥ 5 à 7 %** du poids initial."],
+    ttt: ["**Mesures hygiéno-diététiques** dès l'introduction : diététique, activité physique, arrêt du tabac.", "**Changer** pour une molécule moins métabolique (aripiprazole, amisulpride) si l'état psychique le permet.", "Ajout d'**aripiprazole** sous clozapine (amélioration du poids et des lipides).", "**Metformine** (hors AMM dans cette indication) : efficacité modeste sur le poids sous antipsychotique.", "Traiter les facteurs de risque : statine, antihypertenseur, antidiabétique, avec le médecin traitant ; analogues du GLP-1 en discussion selon les indications.", "Orientation vers l'endocrinologue ou le diabétologue si besoin."],
+    liens: ["olanzapine", "clozapine", "quetiapine", "risperidone", "aripiprazole", "valproate", "mirtazapine"]
+  },
+  prolactine: {
+    nom: "Hyperprolactinémie", tag: "Endocrinien",
+    resume: "Galactorrhée, aménorrhée, troubles sexuels sous antipsychotiques",
+    classes: ["**Antipsychotiques** bloquant fortement les récepteurs D2 : benzamides, rispéridone, 1re génération", "Antiémétiques : métoclopramide, dompéridone", "Plus rarement : ISRS, tricycliques, opioïdes"],
+    mols: ["Risque élevé : **amisulpride** (Solian®), **sulpiride** (Dogmatil®), **rispéridone** (Risperdal®), **palipéridone** (Xeplion®, Trevicta®), **halopéridol** (Haldol®)", "Phénothiazines, loxapine (Loxapac®), tiapride (Tiapridal®)", "Risque modéré : olanzapine (Zyprexa®)", "Épargnent la prolactine : **aripiprazole** (Abilify®), **quétiapine** (Xeroquel®), **clozapine** (Leponex®)", "Métoclopramide (Primpéran®), dompéridone (Motilium®)"],
+    alertes: ["!!Troubles sexuels : rarement signalés spontanément, à rechercher activement (cause fréquente d'arrêt)!!", "!!Hypogonadisme prolongé : ostéoporose!!", "!!Prolactine très élevée ou céphalées, troubles visuels : éliminer un adénome hypophysaire!!"],
+    clinique: ["**Femme** : **aménorrhée** ou spanioménorrhée, **galactorrhée**, infertilité, baisse de libido, sécheresse vaginale, mastodynie.", "**Homme** : **troubles de l'érection**, **baisse de la libido**, troubles de l'éjaculation, **gynécomastie**, galactorrhée (rare), infertilité.", "Au long cours : **ostéoporose** (hypogonadisme), possible augmentation du risque de cancer du sein discutée.", "Prolactine normale : environ **< 25 ng/mL** chez la femme, **< 20 ng/mL** chez l'homme (selon le laboratoire)."],
+    diff: ["**Grossesse**, hypothyroïdie, insuffisance rénale, **prolactinome**, autre tumeur de la région hypophysaire, stress du prélèvement, macroprolactinémie."],
+    surveillance: ["Interroger sur cycle, galactorrhée, libido, érection **avant** puis sous traitement.", "**Prolactinémie** si symptômes (ou avant traitement selon le contexte), à distance d'un stress, idéalement le matin.", "Toujours un **test de grossesse** devant une aménorrhée.", "TSH, créatinine.", "**IRM hypophysaire** si prolactine très élevée (> 100 à 200 ng/mL) inexpliquée, si élévation sous molécule épargnant la prolactine ou si céphalées, troubles visuels."],
+    ttt: ["Asymptomatique et modérée : surveillance.", "Symptomatique : **réduire la dose** ou **changer** pour une molécule épargnant la prolactine (**aripiprazole**, quétiapine, clozapine).", "**Ajout d'aripiprazole 2,5 à 5 mg/j** si le changement n'est pas souhaitable ; prolactine de contrôle à 1 à 3 mois.", "**Agoniste dopaminergique** (cabergoline) seulement sur avis endocrinologique : !!risque d'aggravation psychotique!!", "Ostéodensitométrie si hypogonadisme prolongé ; contraception à aborder (retour possible de la fertilité après le changement)."],
+    liens: ["amisulpride", "risperidone", "paliperidone_1m", "haloperidol", "aripiprazole"]
+  },
+  hyponatremie: {
+    nom: "Hyponatrémie (SIADH)", tag: "Métabolique",
+    resume: "Sécrétion inappropriée d'ADH, surtout chez le sujet âgé en début de traitement",
+    classes: ["**ISRS** et **IRSNa**", "**Carbamazépine** et oxcarbazépine", "Tricycliques, mirtazapine (plus rare)", "Antipsychotiques (SIADH, potomanie)", "Cofacteurs : **diurétiques thiazidiques**, IPP"],
+    mols: ["**Sertraline** (Zoloft®), **escitalopram** (Seroplex®), **paroxétine** (Deroxat®), **fluoxétine** (Prozac®)", "**Venlafaxine** (Effexor®), **duloxétine** (Cymbalta®)", "**Carbamazépine** (Tégrétol®), oxcarbazépine (Trileptal®)", "Clomipramine (Anafranil®), mirtazapine (Norset®)", "Hydrochlorothiazide, indapamide"],
+    alertes: ["!!Natrémie < 125 mmol/L ou signes neurologiques : urgence (convulsions, coma)!!", "!!Correction trop rapide : myélinolyse centropontine (ne pas dépasser 10 mmol/L par 24 h)!!", "!!Sujet âgé : confusion et chutes souvent attribuées à tort à la dépression ou à une démence!!"],
+    clinique: ["Survenue surtout dans les **2 à 4 premières semaines** de traitement.", "Facteurs de risque : **âge > 65 ans**, **femme**, **diurétiques**, faible poids, natrémie basse avant traitement, insuffisance rénale.", "Signes : souvent **asymptomatique** ; puis nausées, céphalées, asthénie, **troubles de l'attention**, **confusion**, **chutes**, troubles de la marche ; formes sévères : vomissements, somnolence, **convulsions**, coma.", "Biologie du SIADH : hyponatrémie avec **osmolalité plasmatique basse**, **osmolalité urinaire inappropriée** (> 100 mOsm/kg), natriurèse conservée (> 30 mmol/L), euvolémie, TSH et cortisol normaux."],
+    diff: ["**Potomanie** (osmolalité urinaire très basse), déshydratation extracellulaire (diurétiques, vomissements), insuffisance cardiaque, cirrhose, hypothyroïdie, insuffisance surrénalienne, SIADH d'autre cause (pneumopathie, tumeur, atteinte cérébrale)."],
+    surveillance: ["**Natrémie avant** traitement et **à 2 à 4 semaines** chez le sujet âgé ou à risque, puis si symptôme.", "Natrémie devant toute **confusion**, chute ou aggravation inexpliquée sous antidépresseur."],
+    ttt: ["**Arrêt ou réduction** de la molécule en cause, arrêt des diurétiques thiazidiques.", "**Restriction hydrique** (500 à 800 mL/j) dans les formes modérées sans signe neurologique.", "**Formes sévères symptomatiques** : **NaCl hypertonique 3 %** en bolus (150 mL en 20 min, renouvelable), en réanimation ou USC, objectif + 5 mmol/L.", "Vitesse de correction : **≤ 10 mmol/L le 1er jour**, ≤ 8 mmol/L par 24 h ensuite (et moins si alcool, dénutrition, hypokaliémie).", "Reprise d'un antidépresseur : molécule moins à risque (**mirtazapine**, **agomélatine**), surveillance de la natrémie."],
+    liens: ["sertraline", "escitalopram", "venlafaxine", "carbamazepine", "mirtazapine", "agomelatine"]
+  },
+
+  /* ---- Hématologiques, cutanés et autres ---- */
+  neutropenie: {
+    nom: "Neutropénie et agranulocytose", tag: "Hématologique",
+    resume: "Baisse des polynucléaires neutrophiles, risque infectieux grave",
+    classes: ["**Clozapine** (au premier plan)", "**Carbamazépine**", "Phénothiazines, mirtazapine, olanzapine (rare)", "**Valproate** : surtout thrombopénie, parfois neutropénie"],
+    mols: ["**Clozapine** (Leponex®)", "**Carbamazépine** (Tégrétol®)", "Chlorpromazine (Largactil®), cyamémazine (Tercian®)", "Mirtazapine (Norset®), olanzapine (Zyprexa®)", "Valproate (Dépakote®)"],
+    alertes: ["!!Fièvre, angine, ulcérations buccales ou tout signe infectieux sous clozapine ou carbamazépine : NFS en urgence!!", "!!Neutropénie fébrile : urgence, antibiothérapie probabiliste à large spectre!!", "!!Agranulocytose sous clozapine : arrêt définitif, réintroduction contre-indiquée!!"],
+    clinique: ["**Agranulocytose** : PNN < 500/mm³ ; souvent révélée par une **fièvre**, une **angine** ulcéro-nécrotique, des ulcérations buccales, une infection sévère.", "Clozapine : risque maximal pendant les **18 premières semaines** (environ 1 % d'agranulocytose).", "**Neutropénie ethnique bénigne** (sujets d'origine africaine ou du Moyen-Orient) : PNN constitutionnellement bas, sans risque infectieux ; seuils adaptés.", "Clozapine (RCP) : **globules blancs ≥ 3 500/mm³ et PNN ≥ 2 000/mm³** : poursuite ; **GB 3 000 à 3 500 ou PNN 1 500 à 2 000** : **NFS 2 fois par semaine** ; **GB < 3 000 ou PNN < 1 500** : **arrêt immédiat**."],
+    diff: ["Neutropénie ethnique bénigne, variation diurne, infection virale, carence (B12, folates), autre médicament, hémopathie."],
+    surveillance: ["**Clozapine** : NFS avant l'introduction, **chaque semaine pendant 18 semaines**, puis **chaque mois** pendant toute la durée du traitement, et 4 semaines après l'arrêt.", "**Carbamazépine** : NFS avant puis régulièrement les premiers mois.", "Éducation : consulter en urgence en cas de fièvre ou de mal de gorge."],
+    ttt: ["**Arrêt immédiat** de la molécule en cause selon les seuils.", "NFS quotidienne jusqu'à normalisation ; avis **hématologique**.", "Fièvre : hospitalisation, hémocultures, **antibiothérapie probabiliste à large spectre**, isolement protecteur.", "**G-CSF** (facteur de croissance) sur avis hématologique.", "!!Éviter toute autre molécule myélotoxique (carbamazépine, chimiothérapie, cotrimoxazole…)!!", "Clozapine arrêtée pour agranulocytose : **jamais de réintroduction** ; neutropénie modérée : réintroduction éventuelle en centre expert."],
+    liens: ["clozapine", "carbamazepine", "mirtazapine"]
+  },
+  myocardite: {
+    nom: "Myocardite sous clozapine", tag: "Cardiaque",
+    resume: "Fièvre, tachycardie, douleur thoracique les premières semaines",
+    classes: ["**Clozapine**", "Plus rarement : autres antipsychotiques (cas isolés)"],
+    mols: ["**Clozapine** (Leponex®)"],
+    alertes: ["!!Mortelle si méconnue : y penser devant tout syndrome grippal les 2 premiers mois de clozapine!!", "!!Tachycardie persistante, douleur thoracique, dyspnée : troponine et CRP en urgence!!", "!!Titration rapide et association au valproate : facteurs de risque!!"],
+    clinique: ["Survenue surtout dans les **4 à 8 premières semaines** (pic vers la 3e semaine).", "Signes souvent **peu spécifiques** : **fièvre**, syndrome pseudo-grippal, asthénie, **tachycardie** (> 120/min ou + 30/min par rapport à l'état de base), **douleur thoracique**, **dyspnée**, palpitations, hypotension.", "Biologie : **CRP** élevée (> 100 mg/L évocatrice), **troponine** élevée (> 2 fois la normale), éosinophilie possible.", "ECG : anomalies de la repolarisation, tachycardie ; échographie : dysfonction ventriculaire.", "Au long cours : **cardiomyopathie** dilatée (plus rare)."],
+    diff: ["Fièvre bénigne transitoire de la clozapine (sans élévation de la troponine), infection, embolie pulmonaire, péricardite."],
+    surveillance: ["Avant : ECG, troponine, CRP, FC et TA.", "**Troponine et CRP chaque semaine pendant 4 semaines** (protocole de surveillance usuel), FC et température à chaque consultation.", "CRP entre 50 et 100 mg/L ou troponine modérément augmentée : contrôle quotidien, ralentir la titration.", "Échocardiographie si suspicion."],
+    ttt: ["**Arrêt de la clozapine** si CRP > 100 mg/L ou troponine > 2 fois la normale, ou si signes cliniques avec élévation de la troponine.", "Avis **cardiologique** en urgence, échocardiographie, hospitalisation.", "Traitement symptomatique de l'insuffisance cardiaque.", "Réintroduction : exceptionnelle, en centre expert, avec titration très lente et surveillance rapprochée."],
+    liens: ["clozapine"]
+  },
+  hypomotilite: {
+    nom: "Hypomotilité intestinale sous clozapine", tag: "Digestif",
+    resume: "Constipation pouvant aller jusqu'à l'iléus et la nécrose",
+    classes: ["**Clozapine** (au premier plan)", "Autres molécules anticholinergiques : tricycliques, phénothiazines, olanzapine, quétiapine, correcteurs", "Opioïdes, anticalciques"],
+    mols: ["**Clozapine** (Leponex®)", "Olanzapine (Zyprexa®), quétiapine (Xeroquel®)", "Clomipramine (Anafranil®), cyamémazine (Tercian®), lévomépromazine (Nozinan®)", "Tropatépine (Lepticur®), trihexyphénidyle (Artane®)"],
+    alertes: ["!!Iléus paralytique, occlusion, ischémie et perforation intestinales : mortalité supérieure à celle de l'agranulocytose!!", "!!Douleurs abdominales, vomissements, ventre distendu, arrêt des matières et des gaz : urgence chirurgicale!!", "!!Patient souvent peu plaintif : interroger systématiquement sur le transit!!"],
+    clinique: ["**Constipation** très fréquente (jusqu'à 60 % des patients sous clozapine), dose-dépendante, à tout moment du traitement.", "Complications : **fécalome**, diarrhée paradoxale (débâcle), **iléus**, **occlusion**, colite ischémique, perforation, pneumopathie d'inhalation.", "Facteurs de risque : dose et clozapinémie élevées, **associations anticholinergiques**, sédentarité, faible hydratation, antécédent de constipation."],
+    diff: ["Occlusion mécanique, fécalome d'autre cause, hypokaliémie, hypothyroïdie."],
+    surveillance: ["**Transit à chaque consultation** (fréquence et consistance des selles, échelle de Bristol).", "Clozapinémie si constipation sévère ou d'apparition récente.", "Palpation abdominale."],
+    ttt: ["**Prévention dès l'introduction** : hydratation, activité physique, alimentation riche en fibres avec apports hydriques suffisants.", "Laxatif **osmotique** (macrogol) d'emblée ou au moindre ralentissement, ± laxatif **stimulant** (séné, bisacodyl) ; éviter les fibres seules (risque de bouchon).", "**Réduire la charge anticholinergique** (arrêt des correcteurs, des phénothiazines).", "Douleurs, vomissements, arrêt du transit : **urgence**, ASP ou scanner, avis chirurgical, arrêt transitoire de la clozapine."],
+    liens: ["clozapine", "olanzapine", "clomipramine"]
+  },
+  cutane: {
+    nom: "Réactions cutanées graves (Stevens-Johnson, Lyell, DRESS)", tag: "Cutané",
+    resume: "Éruption avec fièvre, atteinte des muqueuses ou décollement cutané",
+    classes: ["**Anticonvulsivants aromatiques** : lamotrigine, carbamazépine, oxcarbazépine, phénytoïne, phénobarbital", "Plus rarement : valproate, modafinil, antipsychotiques"],
+    mols: ["**Lamotrigine** (Lamictal®), surtout associée au **valproate**", "**Carbamazépine** (Tégrétol®), oxcarbazépine (Trileptal®)", "Phénytoïne (Di-Hydan®), phénobarbital (Gardénal®)"],
+    alertes: ["!!Toute éruption sous lamotrigine ou carbamazépine, surtout les 8 premières semaines : arrêt immédiat et avis médical!!", "!!Fièvre, atteinte des muqueuses, bulles, décollement, douleur cutanée : urgence, centre de référence (dermatologie, brûlés)!!", "!!Allergie croisée entre anticonvulsivants aromatiques!!", "!!Jamais de réintroduction de la molécule en cause!!"],
+    clinique: ["Survenue surtout dans les **2 à 8 premières semaines**.", "**Syndrome de Stevens-Johnson** et **nécrolyse épidermique toxique (Lyell)** : fièvre, malaise, puis éruption douloureuse, lésions en cocarde atypiques, **bulles**, **érosions muqueuses** (bouche, yeux, organes génitaux), **décollement** cutané (signe de Nikolsky) : < 10 % de la surface corporelle (SJS), > 30 % (Lyell).", "**DRESS** (2 à 8 semaines) : éruption étendue, **fièvre**, **œdème du visage**, **adénopathies**, **hyperéosinophilie**, lymphocytes atypiques, **atteinte viscérale** (hépatite, néphrite, pneumopathie, myocardite).", "Facteurs de risque (lamotrigine) : **dose initiale élevée**, **titration rapide**, **association au valproate**, enfant.", "Carbamazépine : allèle **HLA-B*1502** (Asie du Sud-Est), HLA-A*3101."],
+    diff: ["Éruption bénigne (sans fièvre, sans atteinte muqueuse ni viscérale, sans décollement), érythème polymorphe post-infectieux, éruption virale, toxidermie d'une autre molécule."],
+    surveillance: ["Informer le patient : consulter devant toute éruption, fièvre, lésion buccale ou oculaire.", "Examen de la peau et des muqueuses les **2 premiers mois**.", "Bilan si éruption : NFS (éosinophiles), bilan hépatique, créatinine."],
+    ttt: ["**Arrêt immédiat et définitif** de la molécule suspecte (sauf éruption manifestement bénigne, sur avis).", "Hospitalisation en **centre spécialisé** si signe de gravité ; prise en charge symptomatique (type brûlé), soins ophtalmologiques.", "DRESS : corticothérapie selon l'atteinte viscérale, sur avis spécialisé.", "**Déclaration de pharmacovigilance** ; carte d'allergie remise au patient.", "Relais thymorégulateur : molécule **non aromatique** (lithium, antipsychotique de 2e génération)."],
+    liens: ["lamotrigine", "carbamazepine", "valproate"]
+  },
+  hyperammoniemie: {
+    nom: "Encéphalopathie hyperammoniémique au valproate", tag: "Neurologique",
+    resume: "Confusion, somnolence, vomissements, parfois avec un bilan hépatique normal",
+    classes: ["**Valproate** et dérivés", "Facteurs aggravants : association au **topiramate**, à la **carbamazépine**, au phénobarbital ; déficit du cycle de l'urée ; carence en carnitine"],
+    mols: ["**Valproate** : divalproate (Dépakote®), valpromide (Dépamide®), valproate de sodium (Dépakine®)", "Topiramate (Épitomax®) associé"],
+    alertes: ["!!Confusion ou somnolence inexpliquée sous valproate : doser l'ammoniémie!!", "!!Possible à valproatémie normale et sans atteinte hépatique!!", "!!Évolution possible vers le coma!!"],
+    clinique: ["Survenue en début de traitement ou après une augmentation de dose, parfois tardive.", "**Troubles de conscience** : somnolence, apathie, **confusion**, ralentissement, jusqu'au coma.", "Vomissements, ataxie, **astérixis**, aggravation de crises épileptiques.", "**Ammoniémie élevée** (prélèvement sur glace, analyse rapide), bilan hépatique souvent normal."],
+    diff: ["Hépatite au valproate, surdosage, épisode thymique ou psychotique, autre encéphalopathie (métabolique, toxique, infectieuse)."],
+    surveillance: ["**Ammoniémie** devant toute confusion, somnolence ou vomissements inexpliqués.", "Valproatémie, bilan hépatique (TP), lipase si douleurs abdominales (pancréatite)."],
+    ttt: ["**Arrêt** (ou réduction) du valproate.", "**L-carnitine** (Lévocarnyl®) selon les protocoles, surtout si encéphalopathie franche.", "Hospitalisation si troubles de conscience ; avis neurologique ou métabolique (recherche d'un déficit du cycle de l'urée).", "Relais thymorégulateur : lithium, antipsychotique de 2e génération, lamotrigine selon la polarité."],
+    liens: ["valproate", "carbamazepine"]
+  },
+  virage: {
+    nom: "Virage maniaque ou hypomaniaque induit", tag: "Thymique",
+    resume: "Manie, hypomanie ou état mixte sous antidépresseur",
+    classes: ["**Antidépresseurs**, surtout tricycliques et IRSNa", "Hors psychiatrie : **corticoïdes**, L-dopa et agonistes dopaminergiques, psychostimulants, isoniazide, interféron", "Toxiques : cannabis, cocaïne, amphétamines"],
+    mols: ["**Clomipramine** (Anafranil®) et autres tricycliques", "**Venlafaxine** (Effexor®), duloxétine (Cymbalta®)", "ISRS : risque plus faible (sertraline, escitalopram…)", "**Prednisone**, prednisolone (Cortancyl®, Solupred®)", "Méthylphénidate"],
+    alertes: ["!!Rechercher un antécédent personnel ou familial de manie ou d'hypomanie avant tout antidépresseur!!", "!!Un virage sous antidépresseur oriente vers un trouble bipolaire!!", "!!État mixte : risque suicidaire élevé!!"],
+    clinique: ["Survenue en général dans les **premières semaines** du traitement ou après une augmentation.", "Signes précoces : **réduction du besoin de sommeil**, accélération, irritabilité, hyperactivité, projets multiples, désinhibition.", "Tableau d'**hypomanie**, de **manie** (parfois avec caractéristiques psychotiques) ou d'**état mixte**.", "Le DSM-5 retient le diagnostic de trouble bipolaire si les symptômes **persistent au-delà de l'effet physiologique** du traitement.", "Facteurs de risque : antécédents de bipolarité, **début précoce**, dépressions récurrentes, dépression avec caractéristiques psychotiques ou mixtes, **antidépresseur en monothérapie** chez un patient bipolaire."],
+    diff: ["Amélioration rapide de l'humeur (soulagement), akathisie ou activation anxieuse sous ISRS, cause toxique, hyperthyroïdie."],
+    surveillance: ["Humeur, **sommeil** et comportement à chaque consultation les premières semaines.", "Information du patient et de l'entourage sur les signes précoces.", "Chez le patient bipolaire : antidépresseur **jamais sans thymorégulateur**."],
+    ttt: ["**Arrêt de l'antidépresseur** (ou de la molécule en cause).", "Traitement de l'épisode : **thymorégulateur** (lithium, valproate hors femme en âge de procréer) ou **antipsychotique de 2e génération** (olanzapine, rispéridone, quétiapine, aripiprazole).", "Benzodiazépine sur une courte durée si agitation ou insomnie ; hospitalisation si manie franche.", "Discuter un **trouble bipolaire** et un traitement de fond (voir la fiche mémo)."],
+    liens: ["bipolaire1", "bipolaire2", "lithium", "quetiapine", "clomipramine", "venlafaxine"]
+  }
+};
+
 /* ---------- Données : équivalences benzodiazépines ---------- */
 /* mg équivalents à 10 mg de diazépam (valeurs indicatives, d'après les tables usuelles) */
 const BZD = [
@@ -1424,6 +1706,7 @@ function listBlock(rows) {
 
 /* Lien vers une fiche : molécule ou injectable */
 function linkRow(id) {
+  if (MEMOS[id]) return rowLink("#/memo/" + id, MEMOS[id].nom, MEMOS[id].tag, "Mémo");
   if (INJ[id]) return rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, INJ[id].nom, INJ[id].marques, "Injectable");
   const m = MOLS[id];
   return rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques);
@@ -1437,6 +1720,7 @@ const ICONS = {
   combo: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
   swap: '<path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/>',
   check: '<path d="M9 3h6v3H9z"/><path d="M8 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2"/><path d="M9 13.5l2 2 4-4"/>',
+  alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
 };
 function homeCard(href, icon, nom, desc, tag) {
@@ -1496,7 +1780,34 @@ function pageHome() {
 function pageTherapeutiques() {
   return '<ul class="list">' + CLASSES.map(c =>
     rowLink("#/therapeutiques/" + c.id, c.nom, c.resume, c.bientot ? "À venir" : "")
-  ).join("") + "</ul>";
+  ).join("") + "</ul>" +
+  '<ul class="cards synd-card">' +
+  homeCard("#/therapeutiques/syndromes", "alert", "Rappels des différents syndromes", "Syndromes induits par les traitements : molécules en cause, diagnostic, surveillance, prise en charge") +
+  "</ul>";
+}
+
+/* Rappels des syndromes */
+const nbSynd = () => Object.keys(SYNDS).length;
+function pageSyndList() {
+  let h = '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts(SYND_RETENIR) + "</div>";
+  SYND_GROUPES.forEach(g => {
+    h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => rowLink("#/therapeutiques/syndromes/" + id, SYNDS[id].nom, SYNDS[id].resume)));
+  });
+  return h + '<p class="mention">' + MENTION + "</p>";
+}
+
+function pageSynd(id) {
+  const p = SYNDS[id];
+  return '<div class="fiche-head"><h2>' + p.nom + '</h2><span class="famille">' + p.tag + "</span></div>" +
+    '<div class="retenir causes"><h2 class="sec">Classes en cause</h2>' + pts(p.classes) +
+    '<h2 class="sec">Principaux traitements concernés</h2>' + pts(p.mols) + "</div>" +
+    '<section class="alertes"><h2 class="sec">À ne pas manquer</h2>' + pts(p.alertes) + "</section>" +
+    section("Signes cliniques et diagnostic", p.clinique) +
+    section("Diagnostics différentiels", p.diff) +
+    section("Surveillance", p.surveillance) +
+    section("Prise en charge et traitements", p.ttt) +
+    (p.liens && p.liens.length ? '<h2 class="sec">Fiches liées</h2>' + listBlock(p.liens.map(linkRow)) : "") +
+    '<p class="mention">' + MENTION + "</p>";
 }
 
 function pageClasse(c) {
@@ -2117,6 +2428,11 @@ function bindSearch() {
       if (norm(m.nom + " " + m.marques + " " + m.famille + " injectable injection lp retard action prolongee").includes(t))
         rows.push(rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, m.nom, m.marques + " · injectable", "Injectable"));
     });
+    Object.keys(SYNDS).forEach(id => {
+      const p = SYNDS[id];
+      if (norm(p.nom + " " + p.tag + " " + p.resume).includes(t))
+        rows.push(rowLink("#/therapeutiques/syndromes/" + id, p.nom, p.resume, "Syndrome"));
+    });
     Object.keys(MEMOS).forEach(id => {
       const p = MEMOS[id];
       if (norm(p.nom + " " + p.tag).includes(t))
@@ -2144,6 +2460,8 @@ function route() {
 
   if (!a) { html = pageHome(); after = bindSearch; }
   else if (a === "therapeutiques" && !b) { html = pageTherapeutiques(); title = "Thérapeutiques"; parent = "#/"; }
+  else if (a === "therapeutiques" && b === "syndromes" && !c) { html = pageSyndList(); title = "Rappels des syndromes"; parent = "#/therapeutiques"; }
+  else if (a === "therapeutiques" && b === "syndromes" && SYNDS[c]) { html = pageSynd(c); title = SYNDS[c].nom; parent = "#/therapeutiques/syndromes"; }
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && !d) { html = pageInjList(); title = "Formes injectables"; parent = "#/therapeutiques/antipsychotiques"; }
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) { html = pageInj(d); title = INJ[d].nom; parent = "#/therapeutiques/antipsychotiques/injectables"; }
   else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques"; }
