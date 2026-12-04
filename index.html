@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Psy Mémo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Psy Mémo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#EEF6F1;
+  --line:#D3E5DA;
+  --g:#1C6B4D;
+  --g2:#2E8B66;
+  --txt:#000000;
+  --red:#B3201E;
+  --redbg:#FDF1F0;
+  --serif:ui-serif,"New York",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0E1713;
+  --surface:#16241D;
+  --line:#27392F;
+  --g:#72D3A6;
+  --g2:#4FB488;
+  --txt:#F2F7F4;
+  --red:#FF8F89;
+  --redbg:#2B1817;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font:16px/1.55 var(--sans);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+
+/* En-tête */
+.bar{
+  position:sticky;top:0;z-index:5;background:var(--bg);
+  border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:48px 1fr 48px;align-items:center;
+  padding:0 8px;min-height:52px;
+}
+.bar h1{
+  margin:0;text-align:center;font:600 17px/1.2 var(--serif);color:var(--g);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.icon-btn{
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  color:var(--g);border-radius:10px;
+}
+.icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn[hidden]{visibility:hidden;display:flex}
+
+main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
+
+/* Accueil */
+.home-title{font:600 32px/1.15 var(--serif);color:var(--g);margin:8px 0 4px}
+.home-sub{margin:0 0 20px}
+.search{
+  width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface);color:var(--txt);font:16px var(--sans);margin-bottom:8px;
+  -webkit-appearance:none;appearance:none;
+}
+.search::placeholder{color:var(--txt);opacity:.55}
+
+/* Lignes de menu */
+.list{margin:0;padding:0;list-style:none}
+.row{
+  display:flex;align-items:center;gap:12px;padding:14px 0;
+  border-bottom:1px solid var(--line);min-height:60px;
+}
+.row .t{flex:1;min-width:0}
+.row .n{display:block;font-weight:600;font-size:17px}
+.row .d{display:block;font-size:14px}
+.row svg{width:18px;height:18px;stroke:var(--g);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tag{
+  font-size:12px;font-weight:600;color:var(--g);border:1px solid var(--g2);
+  border-radius:999px;padding:1px 9px;white-space:nowrap;
+}
+
+/* Contenu */
+h2.sec{font:600 20px/1.25 var(--serif);color:var(--g);margin:28px 0 8px}
+h2.grp{font:600 17px/1.25 var(--serif);color:var(--g);margin:28px 0 0;padding-bottom:6px;border-bottom:2px solid var(--g2)}
+.lead{margin:4px 0 0}
+ul.pts{margin:0;padding:0;list-style:none}
+ul.pts li{position:relative;padding-left:20px;margin:6px 0}
+ul.pts li::before{
+  content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;
+  border-radius:2px;background:var(--g2);
+}
+.k{font-weight:700;color:var(--g)}
+.r{font-weight:700;color:var(--red)}
+
+.fiche-head h2{margin:8px 0 2px;font:600 30px/1.15 var(--serif);color:var(--g)}
+.marques{margin:0 0 10px}
+.famille{
+  display:inline-block;background:var(--surface);color:var(--g);font-weight:600;
+  font-size:14px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);
+}
+
+/* Bloc d'alertes : l'élément mémorable */
+.alertes{
+  margin:22px 0 0;padding:14px 16px 10px;background:var(--redbg);
+  border-left:5px solid var(--red);border-radius:0 10px 10px 0;
+}
+.alertes h2.sec{color:var(--red);margin:0 0 4px;font-size:18px}
+.alertes ul.pts li::before{background:var(--red)}
+
+.retenir{margin:20px 0 0;padding:14px 16px 10px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
+.retenir h2.sec{margin:0 0 4px;font-size:18px}
+
+.mention{margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px}
+
+/* Équivalences BZD */
+.field{display:block;margin:18px 0 0}
+.field span{display:block;font-weight:600;color:var(--g);margin-bottom:6px}
+.field select,.field input[type=text]{
+  width:100%;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--txt);font:17px var(--sans);
+  -webkit-appearance:none;appearance:none;
+}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232E8B66' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
+}
+.check{display:flex;align-items:center;gap:10px;margin:16px 0 0;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--g2)}
+.result{margin:22px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.result .big{font:600 22px/1.3 var(--serif);color:var(--g)}
+.tbl{margin-top:14px}
+.tr{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tr.th{font-weight:600;color:var(--g);font-size:14px;padding-top:0}
+.tr .dose{font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
+.tr .nm small{display:block;font-size:13px}
+.tr .hl{font-size:14px}
+.tr.cur{background:transparent}
+.tr.cur .nm{font-weight:700}
+
+.empty{margin:20px 0}
+@media (prefers-reduced-motion:no-preference){
+  .alertes{animation:in .25s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a id="back" class="icon-btn" href="#/" aria-label="Retour" hidden>
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+  </a>
+  <h1 id="title">Psy Mémo</h1>
+  <button id="theme" class="icon-btn" aria-label="Changer le thème">
+    <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+<main id="app"></main>
+
+<script>
+/* ---------- Mise en forme : **vert gras**  /  !!rouge gras!! ---------- */
+const fmt = s => String(s)
+  .replace(/!!(.+?)!!/g, '<b class="r">$1</b>')
+  .replace(/\*\*(.+?)\*\*/g, '<b class="k">$1</b>');
+
+const MENTION = "Aide-mémoire pédagogique rédigé à partir des RCP et des recommandations usuelles (Collège de psychiatrie, HAS, DSM-5, CANMAT). À recouper avec le RCP et les recommandations en vigueur avant toute décision clinique.";
+
+/* ---------- Données : classes ---------- */
+const CLASSES = [
+  {
+    id: "antidepresseurs", nom: "Antidépresseurs",
+    resume: "ISRS, IRSNa, autres mécanismes, tricycliques",
+    retenir: [
+      "Délai d'action : **2 à 4 semaines**. Évaluer l'efficacité après **4 à 6 semaines** à dose adéquate.",
+      "Durée : poursuivre **au moins 6 mois après la rémission** (plus longtemps si récidives).",
+      "Arrêt **progressif** pour limiter le syndrome de discontinuation.",
+      "!!Début de traitement : surveiller le risque suicidaire, surtout avant 25 ans!!",
+      "!!Rechercher un antécédent d'hypomanie ou de manie avant d'introduire (risque de virage)!!",
+      "!!Syndrome sérotoninergique : prudence avec toute association sérotoninergique ; contre-indication avec les IMAO!!"
+    ],
+    groupes: [
+      { nom: "ISRS", mols: ["sertraline", "escitalopram", "paroxetine", "fluoxetine"] },
+      { nom: "IRSNa", mols: ["venlafaxine", "duloxetine"] },
+      { nom: "Autres mécanismes", mols: ["mirtazapine", "agomelatine", "vortioxetine"] },
+      { nom: "Tricycliques", mols: ["clomipramine"] }
+    ]
+  },
+  {
+    id: "antipsychotiques", nom: "Antipsychotiques",
+    resume: "2e génération, clozapine, 1re génération",
+    retenir: [
+      "Délai d'action : **2 à 6 semaines**. Résistance = échec de **2 antipsychotiques** à dose efficace pendant **6 semaines** chacun, puis **clozapine**.",
+      "Privilégier la **monothérapie** à la dose minimale efficace.",
+      "Bilan initial : **poids, IMC, tour de taille, TA, glycémie à jeun, bilan lipidique, ECG**.",
+      "Surveillance métabolique : poids **chaque mois pendant 3 mois** puis chaque trimestre ; glycémie et lipides **à 3 mois** puis chaque année.",
+      "!!Syndrome malin des neuroleptiques : hyperthermie, rigidité, élévation des CPK, troubles de conscience!!",
+      "!!Allongement du QT : éviter les associations à risque, corriger kaliémie et magnésémie!!",
+      "!!Sujet âgé dément : surmortalité et risque d'AVC!!"
+    ],
+    groupes: [
+      { nom: "2e génération", mols: ["risperidone", "olanzapine", "aripiprazole", "quetiapine", "amisulpride"] },
+      { nom: "Schizophrénie résistante", mols: ["clozapine"] },
+      { nom: "1re génération", mols: ["haloperidol"] }
+    ]
+  },
+  {
+    id: "thymoregulateurs", nom: "Thymorégulateurs", bientot: true,
+    resume: "Lithium, valproate, lamotrigine, carbamazépine",
+    prevu: ["Lithium", "Valproate", "Lamotrigine", "Carbamazépine"]
+  },
+  {
+    id: "anxiolytiques", nom: "Anxiolytiques et hypnotiques", bientot: true,
+    resume: "Benzodiazépines, hydroxyzine, hypnotiques",
+    prevu: ["Benzodiazépines", "Hydroxyzine", "Hypnotiques"]
+  }
+];
+
+/* ---------- Données : molécules ---------- */
+/* clés : nom, marques, famille, classe, indications, intro, posologie, bilan, surveillance, alertes, savoir */
+const MOLS = {
+  sertraline: {
+    nom: "Sertraline", marques: "Zoloft®", famille: "ISRS", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "**Anxiété sociale**", "**État de stress post-traumatique**"],
+    intro: ["**50 mg/j** en 1 prise.", "**25 mg/j** pendant 1 semaine si anxiété ou panique, pour limiter l'aggravation initiale."],
+    posologie: ["**50 à 200 mg/j**.", "Paliers de **50 mg**, à au moins 1 semaine d'intervalle.", "TOC : doses souvent plus élevées (150 à 200 mg/j)."],
+    bilan: ["Pas de bilan systématique.", "Natrémie si **âge > 65 ans**, diurétiques ou autre facteur d'hyponatrémie."],
+    surveillance: ["Efficacité à **4 à 6 semaines**.", "Natrémie chez le sujet âgé.", "Saignements en cas d'association aux AINS, antiagrégants ou anticoagulants.", "Troubles digestifs et sexuels."],
+    alertes: ["!!Contre-indiqué avec les IMAO non sélectifs (délai de 14 jours)!!", "!!Syndrome sérotoninergique : agitation, hyperthermie, myoclonies, diarrhée, tachycardie!!", "!!Hyponatrémie (SIADH) chez le sujet âgé!!", "!!Virage maniaque chez le patient bipolaire!!"],
+    savoir: ["Souvent de **première intention** : bien toléré, peu d'interactions.", "ISRS de référence en **cardiologie** (post-infarctus, insuffisance cardiaque)."]
+  },
+  escitalopram: {
+    nom: "Escitalopram", marques: "Seroplex®", famille: "ISRS", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Anxiété sociale**", "**Trouble panique**", "**TOC**"],
+    intro: ["**10 mg/j** en 1 prise.", "**5 mg/j** au début si trouble panique, sujet âgé ou anxieux."],
+    posologie: ["**10 mg/j**, maximum **20 mg/j**.", "**Maximum 10 mg/j après 65 ans**."],
+    bilan: ["**ECG** si facteur de risque d'allongement du QT (bradycardie, cardiopathie, hypokaliémie, âge).", "Kaliémie et magnésémie si facteur de risque.", "Natrémie chez le sujet âgé."],
+    surveillance: ["QT en cas d'association ou de facteur de risque.", "Natrémie chez le sujet âgé.", "Efficacité à **4 à 6 semaines**."],
+    alertes: ["!!Allongement du QT dose-dépendant : ne pas dépasser 20 mg/j (10 mg/j après 65 ans)!!", "!!Contre-indiqué : QT long congénital ou acquis, association à d'autres médicaments allongeant le QT!!", "!!Contre-indiqué avec les IMAO!!"],
+    savoir: ["Métabolisme par le **CYP2C19** : l'oméprazole augmente les taux.", "Bonne tolérance globale ; ISRS fréquent dans les **troubles anxieux**."]
+  },
+  paroxetine: {
+    nom: "Paroxétine", marques: "Deroxat®", famille: "ISRS", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "**Anxiété sociale**", "**Trouble anxieux généralisé**", "**État de stress post-traumatique**"],
+    intro: ["**20 mg/j** le matin, au cours du repas.", "**10 mg/j** au début si trouble panique."],
+    posologie: ["**20 à 50 mg/j**.", "TOC : jusqu'à **60 mg/j**."],
+    bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
+    surveillance: ["Poids.", "Effets anticholinergiques : sécheresse buccale, constipation, rétention urinaire.", "Symptômes de sevrage à l'arrêt."],
+    alertes: ["!!Syndrome de discontinuation fréquent et marqué : arrêt très progressif!!", "!!Grossesse, 1er trimestre : risque de malformations cardiaques, à éviter!!", "!!Inhibiteur puissant du CYP2D6 : éviter avec le tamoxifène ; interactions avec métoprolol, antipsychotiques, tramadol, codéine!!", "!!Contre-indiquée avec les IMAO!!"],
+    savoir: ["ISRS le plus **anticholinergique**, avec prise de poids plus marquée.", "Rarement de première intention."]
+  },
+  fluoxetine: {
+    nom: "Fluoxétine", marques: "Prozac®", famille: "ISRS", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Boulimie**", "Dépression de l'enfant dès **8 ans**, avec psychothérapie"],
+    intro: ["**20 mg/j** le matin."],
+    posologie: ["**20 à 60 mg/j**.", "Boulimie : **60 mg/j**."],
+    bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
+    surveillance: ["Anxiété ou agitation en début de traitement.", "Insomnie.", "Natrémie chez le sujet âgé."],
+    alertes: ["!!IMAO : respecter un délai de 5 semaines après l'arrêt de la fluoxétine (2 semaines pour les autres ISRS)!!", "!!Inhibiteur puissant du CYP2D6!!", "!!Activation anxieuse possible en début de traitement!!"],
+    savoir: ["**Demi-vie très longue** (norfluoxétine) : syndrome de discontinuation rare, mais effets et interactions prolongés après l'arrêt.", "ISRS de référence chez l'**enfant et l'adolescent**."]
+  },
+  venlafaxine: {
+    nom: "Venlafaxine", marques: "Effexor® LP", famille: "IRSNa", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Anxiété sociale**", "**Trouble panique**"],
+    intro: ["**75 mg/j** en 1 prise (forme LP).", "**37,5 mg/j** pendant 1 semaine si patient fragile ou anxieux."],
+    posologie: ["**75 à 225 mg/j**.", "Maximum **375 mg/j** (forme à libération immédiate, en milieu hospitalier)."],
+    bilan: ["**Tension artérielle** avant l'introduction.", "ECG si cardiopathie ou autre facteur de risque."],
+    surveillance: ["**TA à chaque palier** et régulièrement ensuite.", "Fréquence cardiaque.", "Natrémie chez le sujet âgé."],
+    alertes: ["!!Élévation dose-dépendante de la TA, surtout à partir de 150 mg/j!!", "!!Contre-indiquée en cas d'HTA non contrôlée!!", "!!Toxicité cardiaque en cas de surdosage!!", "!!Syndrome de discontinuation sévère : arrêt très progressif!!", "!!Contre-indiquée avec les IMAO!!"],
+    savoir: ["Effet **noradrénergique** à partir de 150 mg/j : intérêt dans les dépressions sévères ou résistantes.", "À éviter en cas d'HTA."]
+  },
+  duloxetine: {
+    nom: "Duloxétine", marques: "Cymbalta®", famille: "IRSNa", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Douleur neuropathique diabétique**"],
+    intro: ["**30 mg/j** pendant 1 semaine, puis **60 mg/j**."],
+    posologie: ["**60 mg/j** en 1 prise.", "Jusqu'à 120 mg/j possible, sans bénéfice démontré au-delà de 60 mg/j."],
+    bilan: ["**Tension artérielle**.", "Bilan hépatique si antécédent hépatique ou consommation d'alcool."],
+    surveillance: ["TA.", "Transaminases si symptôme ou facteur de risque.", "Nausées en début de traitement."],
+    alertes: ["!!Contre-indiquée : insuffisance hépatique, insuffisance rénale sévère, HTA non contrôlée!!", "!!Hépatotoxicité : éviter la consommation excessive d'alcool!!", "!!Syndrome de discontinuation!!", "!!Contre-indiquée avec les IMAO!!"],
+    savoir: ["Utile en cas de **douleurs physiques associées** à la dépression."]
+  },
+  mirtazapine: {
+    nom: "Mirtazapine", marques: "Norset®", famille: "Autre mécanisme", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé"],
+    intro: ["**15 mg/j** le soir."],
+    posologie: ["**15 à 45 mg/j**, en 1 prise le soir."],
+    bilan: ["Pas de bilan systématique.", "Poids ; glycémie et lipides si facteur de risque métabolique."],
+    surveillance: ["Poids et appétit.", "Sédation.", "NFS en cas de fièvre, angine ou signe infectieux."],
+    alertes: ["!!Agranulocytose (rare) : NFS en urgence si fièvre, angine ou signe infectieux!!", "!!Prise de poids et sédation!!", "!!Contre-indiquée avec les IMAO!!"],
+    savoir: ["**Plus sédatif à faible dose** (effet antihistaminique) : utile si insomnie, anorexie ou anxiété.", "Peu de **dysfonction sexuelle**.", "Souvent bien tolérée chez le sujet âgé."]
+  },
+  agomelatine: {
+    nom: "Agomélatine", marques: "Valdoxan®", famille: "Autre mécanisme", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé"],
+    intro: ["**25 mg/j** le soir, au coucher."],
+    posologie: ["**25 mg/j**.", "Passage à **50 mg/j** si réponse insuffisante après 2 semaines."],
+    bilan: ["**Transaminases (ASAT, ALAT) avant l'introduction**."],
+    surveillance: ["**Transaminases à 3, 6, 12 et 24 semaines**, puis si indiqué cliniquement.", "Même contrôle **après chaque augmentation de dose**."],
+    alertes: ["!!Hépatotoxicité : arrêt si transaminases > 3 fois la normale, ou si ictère, urines foncées, douleur de l'hypochondre droit!!", "!!Contre-indiquée : insuffisance hépatique!!", "!!Contre-indiquée avec les inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine)!!"],
+    savoir: ["Bonne tolérance **sexuelle** et **pondérale**.", "Peu de syndrome de discontinuation.", "Agit sur le **rythme circadien** et le sommeil."]
+  },
+  vortioxetine: {
+    nom: "Vortioxétine", marques: "Brintellix®", famille: "Autre mécanisme", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé"],
+    intro: ["**10 mg/j** en 1 prise.", "**5 mg/j** au début après 65 ans."],
+    posologie: ["**5 à 20 mg/j**."],
+    bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
+    surveillance: ["**Nausées**, effet indésirable le plus fréquent en début de traitement.", "Natrémie chez le sujet âgé.", "Saignements si association aux anticoagulants ou antiagrégants."],
+    alertes: ["!!Contre-indiquée avec les IMAO!!", "!!Syndrome sérotoninergique si association à d'autres sérotoninergiques!!", "!!Inhibiteurs puissants du CYP2D6 (paroxétine, fluoxétine, bupropion) : réduire la dose de moitié!!"],
+    savoir: ["Peu de **dysfonction sexuelle**, neutre sur le poids.", "Intérêt dans la **plainte cognitive** de la dépression."]
+  },
+  clomipramine: {
+    nom: "Clomipramine", marques: "Anafranil®", famille: "Tricyclique", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "Douleur neuropathique"],
+    intro: ["**25 à 75 mg/j** au début, en 1 à 3 prises.", "Augmentation **progressive** selon la tolérance."],
+    posologie: ["Dépression : **75 à 150 mg/j**.", "TOC : jusqu'à **150 à 250 mg/j** selon le RCP."],
+    bilan: ["**ECG** avant l'introduction (conduction, QT), surtout après 50 ans ou si cardiopathie.", "Kaliémie.", "TA couché et debout."],
+    surveillance: ["ECG pendant le traitement.", "Hypotension orthostatique.", "Effets anticholinergiques : constipation, rétention urinaire, confusion.", "Poids."],
+    alertes: ["!!Toxicité cardiaque en cas de surdosage : limiter les quantités délivrées si risque suicidaire!!", "!!Contre-indiquée : glaucome à angle fermé, rétention urinaire, infarctus récent, trouble du rythme ou de la conduction!!", "!!Abaisse le seuil épileptogène!!", "!!Contre-indiquée avec les IMAO!!"],
+    savoir: ["**Référence dans les TOC** résistants.", "Réservée aux formes sévères ou résistantes, après essai d'un ISRS."]
+  },
+
+  /* ---- Antipsychotiques ---- */
+  risperidone: {
+    nom: "Rispéridone", marques: "Risperdal®, Risperdal Consta® (injectable)", famille: "2e génération", classe: "antipsychotiques",
+    indications: ["**Schizophrénie**", "**Manie** bipolaire", "Troubles du comportement chez le sujet dément, de courte durée", "Irritabilité associée à l'autisme"],
+    intro: ["**2 mg/j** au début, puis **4 mg/j** au 2e jour.", "**0,5 mg × 2/j** chez le sujet âgé ou en cas d'insuffisance rénale ou hépatique."],
+    posologie: ["Cible **4 à 6 mg/j**.", "Maximum 16 mg/j, mais effets extrapyramidaux marqués au-delà de 6 mg/j.", "Risperdal Consta : **25 à 50 mg toutes les 2 semaines**, avec couverture orale les 3 premières semaines."],
+    bilan: ["Bilan commun aux antipsychotiques : poids, IMC, tour de taille, TA, glycémie à jeun, lipides, ECG.", "Prolactinémie si symptôme."],
+    surveillance: ["Symptômes extrapyramidaux.", "Prolactine : galactorrhée, aménorrhée, troubles sexuels.", "Hypotension orthostatique à l'introduction.", "Surveillance métabolique."],
+    alertes: ["!!Hyperprolactinémie marquée : galactorrhée, aménorrhée, troubles sexuels, ostéoporose!!", "!!Symptômes extrapyramidaux dose-dépendants dès 6 mg/j!!", "!!Hypotension orthostatique à l'introduction!!", "!!Sujet âgé dément : risque d'AVC et surmortalité!!"],
+    savoir: ["Une des formes **injectables à action prolongée** les plus utilisées.", "Risque métabolique modéré."]
+  },
+  olanzapine: {
+    nom: "Olanzapine", marques: "Zyprexa®, Zypadhera® (injectable)", famille: "2e génération", classe: "antipsychotiques",
+    indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives bipolaires"],
+    intro: ["**10 mg/j** en 1 prise, le soir.", "**5 mg/j** chez le sujet âgé ou fragile."],
+    posologie: ["**5 à 20 mg/j**, maximum 20 mg/j."],
+    bilan: ["Bilan commun aux antipsychotiques, avec **bilan métabolique complet** (glycémie, lipides, poids, tour de taille).", "ECG."],
+    surveillance: ["**Poids mensuel** les 3 premiers mois.", "Glycémie et lipides à 3 mois, puis annuels.", "Sédation.", "Zypadhera : **surveillance de 3 heures** après chaque injection."],
+    alertes: ["!!Prise de poids rapide, syndrome métabolique, diabète!!", "!!Olanzapine IM avec benzodiazépine par voie parentérale : risque d'hypotension et de dépression cardiorespiratoire, à éviter!!", "!!Zypadhera : syndrome post-injection (sédation, confusion), surveillance de 3 heures!!", "!!Arrêt du tabac : augmentation de l'olanzapinémie (CYP1A2)!!"],
+    savoir: ["Très efficace dans la **manie** et la **schizophrénie**.", "Avec la clozapine, l'antipsychotique le plus **métabolique**."]
+  },
+  aripiprazole: {
+    nom: "Aripiprazole", marques: "Abilify®, Abilify Maintena® (injectable)", famille: "2e génération", classe: "antipsychotiques",
+    indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives maniaques"],
+    intro: ["**10 à 15 mg/j** en 1 prise."],
+    posologie: ["**10 à 30 mg/j**.", "Abilify Maintena : **400 mg par mois**, avec couverture orale de 14 jours."],
+    bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG."],
+    surveillance: ["**Akathisie** : agitation motrice, parfois prise pour de l'anxiété.", "Impulsivité (jeu, achats, hypersexualité).", "Surveillance métabolique."],
+    alertes: ["!!Akathisie fréquente!!", "!!Troubles du contrôle des impulsions : jeu pathologique, hypersexualité, achats compulsifs!!", "!!Inhibiteurs puissants du CYP2D6 ou du CYP3A4 (paroxétine, fluoxétine, kétoconazole) : réduire la dose de moitié!!"],
+    savoir: ["**Peu métabolique**, neutre ou favorable sur la prolactine.", "Peu sédatif."]
+  },
+  quetiapine: {
+    nom: "Quétiapine", marques: "Xeroquel®, Xeroquel® LP", famille: "2e génération", classe: "antipsychotiques",
+    indications: ["**Schizophrénie**", "**Manie** bipolaire", "**Dépression bipolaire**", "Traitement additif de l'épisode dépressif caractérisé (forme LP)"],
+    intro: ["Schizophrénie : **J1 50 mg, J2 100 mg, J3 200 mg, J4 300 mg/j**, en 2 prises ou 1 prise le soir (forme LP)."],
+    posologie: ["Schizophrénie : **300 à 450 mg/j**, maximum 750 mg/j.", "Dépression bipolaire : **300 mg/j** le soir.", "Traitement additif de la dépression (LP) : **150 à 300 mg/j**."],
+    bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG.", "Examen du cristallin selon le RCP."],
+    surveillance: ["Sédation.", "Hypotension orthostatique.", "Poids et bilan métabolique.", "NFS en cas de fièvre ou d'infection."],
+    alertes: ["!!Sédation et hypotension orthostatique!!", "!!Syndrome métabolique, prise de poids!!", "!!Allongement du QT, surtout en surdosage ou en association!!", "!!Faibles doses prises pour dormir : hors AMM, bénéfice/risque défavorable!!"],
+    savoir: ["Très **peu d'effets extrapyramidaux** : option en cas de maladie de Parkinson.", "Faible hyperprolactinémie."]
+  },
+  amisulpride: {
+    nom: "Amisulpride", marques: "Solian®", famille: "2e génération", classe: "antipsychotiques",
+    indications: ["**Schizophrénie**"],
+    intro: ["Selon le profil : **400 à 800 mg/j** en phase productive, **50 à 300 mg/j** si symptômes négatifs prédominants."],
+    posologie: ["Phase productive : **400 à 800 mg/j**, maximum 1 200 mg/j.", "Symptômes négatifs : **50 à 300 mg/j** en 1 prise."],
+    bilan: ["**ECG** et kaliémie.", "**Fonction rénale** (créatininémie, DFG).", "Bilan métabolique commun.", "Prolactinémie si symptôme."],
+    surveillance: ["QT.", "Prolactine.", "Fonction rénale.", "Symptômes extrapyramidaux à dose élevée."],
+    alertes: ["!!Élimination rénale : réduire la dose en cas d'insuffisance rénale!!", "!!Hyperprolactinémie importante!!", "!!Allongement du QT : éviter les médicaments à risque de torsades!!", "!!Contre-indiquée : tumeur prolactino-dépendante, phéochromocytome!!"],
+    savoir: ["**Peu métabolique**, peu sédatif.", "À faible dose, intérêt dans les **symptômes négatifs**."]
+  },
+  clozapine: {
+    nom: "Clozapine", marques: "Leponex®", famille: "Schizophrénie résistante", classe: "antipsychotiques",
+    indications: ["**Schizophrénie résistante** (échec d'au moins 2 antipsychotiques)", "Schizophrénie avec intolérance aux autres antipsychotiques", "Troubles psychotiques sévères de la **maladie de Parkinson**"],
+    intro: ["**12,5 mg**, 1 à 2 fois le 1er jour.", "Augmentation de **25 à 50 mg** par jour ou tous les 2 jours selon la tolérance.", "Titration **lente** : hypotension, sédation et convulsions."],
+    posologie: ["**300 à 450 mg/j**, en 2 prises (dose la plus forte le soir).", "Maximum **900 mg/j**.", "Clozapinémie : efficacité à partir d'environ **350 µg/L**."],
+    bilan: ["**NFS avec PNN avant l'introduction** : PNN ≥ 1 500/mm³ (≥ 1 000/mm³ en cas de neutropénie ethnique bénigne).", "ECG, TA, bilan métabolique complet.", "Bilan cardiaque initial selon le protocole du service (CRP, troponine)."],
+    surveillance: ["**NFS toutes les semaines pendant 18 semaines**, puis **tous les mois** tant que dure le traitement.", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
+    alertes: ["!!Agranulocytose : NFS hebdomadaire 18 semaines puis mensuelle ; arrêt selon les seuils de PNN du RCP!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent de neutropénie ou d'agranulocytose toxique, médicaments myélosuppresseurs, épilepsie non contrôlée, insuffisance cardiaque sévère!!"],
+    savoir: ["**Seul antipsychotique** à l'efficacité démontrée dans la schizophrénie résistante.", "Hypersalivation nocturne fréquente ; hypotension orthostatique ; prise de poids et diabète.", "**Prescription initiale hospitalière** selon le RCP."]
+  },
+  haloperidol: {
+    nom: "Halopéridol", marques: "Haldol®, Haldol® décanoate", famille: "1re génération", classe: "antipsychotiques",
+    indications: ["**Schizophrénie**", "**Agitation** et états psychotiques aigus", "Syndrome de Gilles de la Tourette"],
+    intro: ["Voie orale : **1 à 5 mg/j** en 1 à 2 prises.", "IM en urgence : **5 mg**, à répéter si besoin selon le RCP.", "Décanoate : après stabilisation, dose et rythme selon le RCP (habituellement toutes les 4 semaines)."],
+    posologie: ["Voie orale : **2 à 10 mg/j**, maximum usuel 20 mg/j."],
+    bilan: ["**ECG** et kaliémie, magnésémie.", "Bilan métabolique commun."],
+    surveillance: ["Symptômes extrapyramidaux, dystonie aiguë, akathisie.", "ECG si association ou dose élevée.", "Prolactine.", "Dyskinésies tardives au long cours."],
+    alertes: ["!!Allongement du QT et torsades de pointes : voie IV non recommandée!!", "!!Symptômes extrapyramidaux fréquents, dystonie aiguë!!", "!!Syndrome malin des neuroleptiques!!", "!!Contre-indiqué : maladie de Parkinson, démence à corps de Lewy, QT long, coma!!"],
+    savoir: ["**Référence dans l'agitation aiguë**, éventuellement associé à une benzodiazépine.", "Antiparkinsoniens anticholinergiques seulement en cas de symptômes extrapyramidaux, pas systématiquement."]
+  }
+};
+
+/* ---------- Données : équivalences benzodiazépines ---------- */
+/* mg équivalents à 10 mg de diazépam (valeurs indicatives, d'après les tables usuelles) */
+const BZD = [
+  { id: "diazepam",    nom: "Diazépam",    marque: "Valium®",     eq: 10,  t: "20 à 50 h (métabolite actif jusqu'à 100 h)" },
+  { id: "alprazolam",  nom: "Alprazolam",  marque: "Xanax®",      eq: 0.5, t: "≈ 12 h" },
+  { id: "bromazepam",  nom: "Bromazépam",  marque: "Lexomil®",    eq: 6,   t: "10 à 20 h" },
+  { id: "clobazam",    nom: "Clobazam",    marque: "Urbanyl®",    eq: 20,  t: "≈ 20 h (métabolite ≈ 40 h)" },
+  { id: "clonazepam",  nom: "Clonazépam",  marque: "Rivotril®",   eq: 0.5, t: "30 à 40 h" },
+  { id: "clorazepate", nom: "Clorazépate", marque: "Tranxène®",   eq: 15,  t: "50 à 100 h (via nordazépam)" },
+  { id: "lorazepam",   nom: "Lorazépam",   marque: "Temesta®",    eq: 1,   t: "10 à 20 h" },
+  { id: "nordazepam",  nom: "Nordazépam",  marque: "Nordaz®",     eq: 15,  t: "50 à 100 h" },
+  { id: "oxazepam",    nom: "Oxazépam",    marque: "Séresta®",    eq: 20,  t: "5 à 15 h" },
+  { id: "lormetazepam",nom: "Lormétazépam",marque: "Noctamide®",  eq: 1,   t: "≈ 10 h" },
+  { id: "loprazolam",  nom: "Loprazolam",  marque: "Havlane®",    eq: 1,   t: "6 à 12 h" }
+];
+
+/* ---------- Pages « en préparation » ---------- */
+const PREVUES = {
+  associations: {
+    titre: "Associations thérapeutiques",
+    texte: "Bithérapies et trithérapies courantes, classées par situation clinique.",
+    items: ["Dépression résistante", "Dépression à caractéristiques psychotiques", "Schizophrénie et dépression", "Autres situations fréquentes"]
+  },
+  switch: {
+    titre: "Switch thérapeutique",
+    texte: "Relais d'un traitement vers un autre, avec les règles par paire de molécules (relais croisé, arrêt, délai).",
+    items: ["Sertraline → venlafaxine", "ISRS → ISRS", "Antidépresseur → IMAO (délais)", "Antipsychotique → antipsychotique"]
+  },
+  memo: {
+    titre: "Fiches mémo",
+    texte: "Grandes pathologies : description, diagnostic, thérapeutiques, comorbidités, évolution.",
+    items: ["Troubles de l'humeur", "Schizophrénie et troubles psychotiques", "Troubles anxieux et TOC", "Addictologie", "Urgences psychiatriques"]
+  }
+};
+
+/* ---------- Outils de rendu ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const CHEV = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const pts = arr => '<ul class="pts">' + arr.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ul>";
+const classe = id => CLASSES.find(c => c.id === id);
+
+function rowLink(href, nom, desc, tag) {
+  return '<li><a class="row" href="' + href + '"><span class="t"><span class="n">' + nom + '</span>' +
+    (desc ? '<span class="d">' + desc + '</span>' : "") + "</span>" +
+    (tag ? '<span class="tag">' + tag + "</span>" : "") + CHEV + "</a></li>";
+}
+
+function section(titre, arr) {
+  return arr && arr.length ? '<h2 class="sec">' + titre + "</h2>" + pts(arr) : "";
+}
+
+/* ---------- Pages ---------- */
+function pageHome() {
+  return '<h2 class="home-title">Psychiatrie</h2>' +
+    '<p class="home-sub">Aide-mémoire pour l\'internat.</p>' +
+    '<input id="q" class="search" type="search" placeholder="Rechercher une molécule" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule">' +
+    '<div id="results"></div>' +
+    '<ul id="menu" class="list">' +
+    rowLink("#/therapeutiques", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
+    rowLink("#/associations", "Associations thérapeutiques", "Bithérapies et trithérapies par situation", "À venir") +
+    rowLink("#/switch", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
+    rowLink("#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
+    rowLink("#/memo", "Fiches mémo", "Grandes pathologies", "À venir") +
+    "</ul>" +
+    '<p class="mention">' + MENTION + "</p>";
+}
+
+function pageTherapeutiques() {
+  return '<ul class="list">' + CLASSES.map(c =>
+    rowLink("#/therapeutiques/" + c.id, c.nom, c.resume, c.bientot ? "À venir" : "")
+  ).join("") + "</ul>";
+}
+
+function pageClasse(c) {
+  if (c.bientot) {
+    return '<h2 class="sec" style="margin-top:8px">' + c.nom + "</h2>" +
+      '<p class="lead">Cette classe est en préparation. Fiches prévues :</p>' + pts(c.prevu);
+  }
+  let h = '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts(c.retenir) + "</div>";
+  c.groupes.forEach(g => {
+    h += '<h2 class="grp">' + g.nom + "</h2><ul class=\"list\">" +
+      g.mols.map(id => {
+        const m = MOLS[id];
+        return rowLink("#/therapeutiques/" + c.id + "/" + id, m.nom, m.marques);
+      }).join("") + "</ul>";
+  });
+  return h;
+}
+
+function pageFiche(id) {
+  const m = MOLS[id];
+  return '<div class="fiche-head"><h2>' + m.nom + '</h2><p class="marques">' + m.marques +
+    '</p><span class="famille">' + m.famille + "</span></div>" +
+    '<section class="alertes"><h2 class="sec">À surveiller</h2>' + pts(m.alertes) + "</section>" +
+    section("Indications", m.indications) +
+    section("Introduction", m.intro) +
+    section("Posologie", m.posologie) +
+    section("Bilan pré-thérapeutique", m.bilan) +
+    section("Surveillance", m.surveillance) +
+    section("À savoir", m.savoir) +
+    '<p class="mention">' + MENTION + "</p>";
+}
+
+function pagePrevue(key) {
+  const p = PREVUES[key];
+  return '<p class="lead">' + p.texte + "</p>" +
+    '<h2 class="sec">Au programme</h2>' + pts(p.items) +
+    '<p class="mention">Cette section est en préparation.</p>';
+}
+
+/* ---------- Équivalences BZD ---------- */
+function pageBzd() {
+  return '<p class="lead">Convertit une dose en équivalent <b class="k">diazépam</b> et dans les autres benzodiazépines.</p>' +
+    '<label class="field"><span>Benzodiazépine actuelle</span><select id="bz-src">' +
+    BZD.map(b => '<option value="' + b.id + '">' + b.nom + " (" + b.marque + ")</option>").join("") +
+    "</select></label>" +
+    '<label class="field"><span>Dose quotidienne (mg)</span><input id="bz-dose" type="text" inputmode="decimal" placeholder="Ex. 30" autocomplete="off"></label>' +
+    '<label class="check"><input id="bz-red" type="checkbox"><span>Appliquer une réduction de <b class="k">25 %</b> (patient âgé ou fragile)</span></label>' +
+    '<div id="bz-out"></div>' +
+    '<p class="mention">' + fmt("!!Équivalences indicatives!! : la tolérance croisée est incomplète et les tables varient selon les sources (clonazépam notamment). L'état clinique prime. Les médicaments apparentés (zolpidem, zopiclone) ne sont pas inclus. Demi-vies : ordres de grandeur, voir le RCP.") + "</p>";
+}
+
+function fmtMg(x) {
+  const r = Math.round(x * 100) / 100;
+  return String(r).replace(".", ",") + " mg";
+}
+
+function bzdUpdate() {
+  const out = $("#bz-out");
+  const src = BZD.find(b => b.id === $("#bz-src").value);
+  const dose = parseFloat($("#bz-dose").value.replace(",", "."));
+  if (!(dose > 0)) { out.innerHTML = '<p class="empty">Saisir une dose pour afficher les équivalences.</p>'; return; }
+  const k = $("#bz-red").checked ? 0.75 : 1;
+  const dz = dose / src.eq * 10;
+  let h = '<div class="result"><div class="big">' + fmtMg(dose) + " de " + src.nom.toLowerCase() +
+    " = " + fmtMg(dz) + " de diazépam</div>" +
+    ($("#bz-red").checked ? '<div>Doses ci-dessous réduites de <b class="k">25 %</b>.</div>' : "") + "</div>";
+  h += '<div class="tbl"><div class="tr th"><span>Molécule</span><span>Dose</span><span>Demi-vie</span></div>';
+  BZD.forEach(b => {
+    const cur = b.id === src.id;
+    const v = dz * b.eq / 10 * (cur ? 1 : k);
+    h += '<div class="tr' + (cur ? " cur" : "") + '"><span class="nm">' + b.nom + "<small>" + b.marque + "</small></span>" +
+      '<span class="dose">' + fmtMg(v) + '</span><span class="hl">' + b.t + "</span></div>";
+  });
+  out.innerHTML = h + "</div>";
+}
+
+/* ---------- Recherche ---------- */
+function bindSearch() {
+  const q = $("#q"), res = $("#results"), menu = $("#menu");
+  q.addEventListener("input", () => {
+    const t = norm(q.value.trim());
+    if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
+    menu.hidden = true;
+    const hits = Object.keys(MOLS).filter(id => {
+      const m = MOLS[id];
+      return norm(m.nom + " " + m.marques + " " + m.famille).includes(t);
+    });
+    res.innerHTML = hits.length
+      ? '<ul class="list">' + hits.map(id => {
+          const m = MOLS[id];
+          return rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille);
+        }).join("") + "</ul>"
+      : '<p class="empty">Aucune molécule trouvée.</p>';
+  });
+}
+
+/* ---------- Routage ---------- */
+function route() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  let html, title = "Psy Mémo", parent = null, after = null;
+  const [a, b, c] = parts;
+
+  if (!a) { html = pageHome(); after = bindSearch; }
+  else if (a === "therapeutiques" && !b) { html = pageTherapeutiques(); title = "Thérapeutiques"; parent = "#/"; }
+  else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques"; }
+  else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
+  else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
+  else if (a === "equivalences") {
+    html = pageBzd(); title = "Équivalences BZD"; parent = "#/";
+    after = () => ["#bz-src", "#bz-dose", "#bz-red"].forEach(s => { $(s).addEventListener("input", bzdUpdate); $(s).addEventListener("change", bzdUpdate); }) || bzdUpdate();
+  }
+  else { location.replace("#/"); return; }
+
+  app.innerHTML = html;
+  $("#title").textContent = title;
+  const back = $("#back");
+  if (parent) { back.href = parent; back.hidden = false; } else { back.hidden = true; }
+  window.scrollTo(0, 0);
+  if (after) { after(); }
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- Thème ---------- */
+const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("#theme svg").innerHTML = t === "dark" ? SUN : MOON;
+  document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0E1713" : "#ffffff";
+}
+let theme = "light";
+try { theme = localStorage.getItem("psy-theme") || "light"; } catch (e) {}
+applyTheme(theme);
+$("#theme").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("psy-theme", theme); } catch (e) {}
+  applyTheme(theme);
+});
+
+route();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
