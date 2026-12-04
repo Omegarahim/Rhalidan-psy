@@ -20,6 +20,7 @@
   --txt:#000000;
   --red:#B3201E;
   --redbg:#FDF1F0;
+  --muted:#5E6E66;
   --serif:ui-serif,"New York",Georgia,"Times New Roman",serif;
   --sans:-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
 }
@@ -32,6 +33,7 @@
   --txt:#F2F7F4;
   --red:#FF8F89;
   --redbg:#2B1817;
+  --muted:#BCCBC3;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -91,6 +93,28 @@ main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
   border-radius:999px;padding:1px 9px;white-space:nowrap;
 }
 
+/* Cartes de l'accueil */
+.cards{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.card{
+  display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px;min-height:78px;
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+  transition:transform .12s ease,background .12s ease;
+}
+.card:active{transform:scale(.985)}
+.card .ic{
+  width:48px;height:48px;flex:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);border:1px solid var(--line);
+}
+.card .ic svg{width:25px;height:25px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card .t{flex:1;min-width:0}
+.card .n{display:block;font-weight:650;font-size:17px;line-height:1.3;color:var(--g)}
+.card .d{display:block;font-size:14px;line-height:1.35;margin-top:2px;color:var(--muted)}
+.card .tag{display:inline-block;margin-top:6px;font-size:11.5px}
+.card.soon .ic{opacity:.7}
+.card .chev{width:18px;height:18px;flex:none;stroke:var(--g2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
 /* Contenu */
 h2.sec{font:600 20px/1.25 var(--serif);color:var(--g);margin:28px 0 8px}
 h2.grp{font:600 17px/1.25 var(--serif);color:var(--g);margin:28px 0 0;padding-bottom:6px;border-bottom:2px solid var(--g2)}
@@ -122,7 +146,7 @@ ul.pts li::before{
 .retenir{margin:20px 0 0;padding:14px 16px 10px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
 .retenir h2.sec{margin:0 0 4px;font-size:18px}
 
-.mention{margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px}
+.mention{margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 
 /* Équivalences BZD */
 .field{display:block;margin:18px 0 0}
@@ -1098,19 +1122,36 @@ function linkRow(id) {
   return rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques);
 }
 
+/* ---------- Accueil : cartes avec pictogramme ---------- */
+const ICONS = {
+  pill: '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>',
+  book: '<path d="M2.5 5.5c3-1.2 6.2-1 9.5 1 3.3-2 6.5-2.2 9.5-1v13c-3-1.2-6.2-1-9.5 1-3.3-2-6.5-2.2-9.5-1z"/><path d="M12 6.5v13"/>',
+  dict: '<path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2z"/><path d="M5 17.5h14"/><path d="M9.5 13.5 12 6.5l2.5 7M10.4 11.2h3.2"/>',
+  combo: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+  swap: '<path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/>',
+  scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
+};
+function homeCard(href, icon, nom, desc, tag) {
+  return '<li><a class="card' + (tag ? " soon" : "") + '" href="' + href + '">' +
+    '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICONS[icon] + "</svg></span>" +
+    '<span class="t"><span class="n">' + nom + '</span><span class="d">' + desc + "</span>" +
+    (tag ? '<span class="tag">' + tag + "</span>" : "") + "</span>" +
+    '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a></li>';
+}
+
 /* ---------- Pages ---------- */
 function pageHome() {
   return '<h2 class="home-title">Psychiatrie</h2>' +
     '<p class="home-sub">Aide-mémoire pour l\'internat.</p>' +
     '<input id="q" class="search" type="search" placeholder="Rechercher une molécule, une pathologie, un signe" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
-    '<ul id="menu" class="list">' +
-    rowLink("#/therapeutiques", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
-    rowLink("#/memo", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
-    rowLink("#/semio", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
-    rowLink("#/associations", "Associations thérapeutiques", "Bithérapies et trithérapies par situation", "À venir") +
-    rowLink("#/switch", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
-    rowLink("#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
+    '<ul id="menu" class="cards">' +
+    homeCard("#/therapeutiques", "pill", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
+    homeCard("#/memo", "book", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
+    homeCard("#/semio", "dict", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
+    homeCard("#/associations", "combo", "Associations thérapeutiques", "Bithérapies et trithérapies par situation", "À venir") +
+    homeCard("#/switch", "swap", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
+    homeCard("#/equivalences", "scale", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
     "</ul>" +
     '<p class="mention">' + MENTION + "</p>";
 }
