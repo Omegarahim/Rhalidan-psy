@@ -156,6 +156,26 @@ ul.pts li::before{
 .terme dd{margin:3px 0 0}
 .terme dd small{display:block;font-size:13px;margin-top:4px;color:var(--g2);font-weight:600}
 .terme.hit{background:var(--surface);border-radius:8px;padding-left:10px;padding-right:10px;transition:background 1.2s}
+.terme{scroll-margin-top:110px}
+.cadre{scroll-margin-top:52px}
+.cadre h2.grp{position:sticky;top:52px;z-index:2;background:var(--bg);padding-top:10px;margin-top:22px}
+.cadre .cdesc{font-size:14.5px;margin:8px 0 0}
+.toc-btn{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;
+  display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:999px;
+  background:var(--g);color:var(--bg);font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.toc-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.toc{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.35);display:flex;align-items:flex-end}
+.toc[hidden]{display:none}
+.toc-sheet{
+  width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:16px 16px 0 0;
+  max-height:80vh;overflow-y:auto;padding:8px 20px calc(16px + env(safe-area-inset-bottom));
+}
+.toc-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:8px 0}
+.toc-head h2{margin:0;font:600 20px/1.2 var(--serif);color:var(--g)}
+.toc-sheet button.row{width:100%;text-align:left}
+#sdict{padding-bottom:72px}
 @media (prefers-reduced-motion:no-preference){
   .alertes{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -1177,25 +1197,39 @@ const collator = new Intl.Collator("fr", { sensitivity: "base" });
 const slug = t => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const semioCadre = id => SEMIO.find(c => c.id === id);
 const triTermes = c => c.termes.slice().sort((a, b) => collator.compare(a[0], b[0]));
-function termeHtml(t, cadre) {
-  return '<div class="terme" id="t-' + slug(t[0]) + '"><dt>' + t[0] + "</dt><dd>" + fmt(t[1]) +
+function termeHtml(t, cadre, id) {
+  return '<div class="terme"' + (id ? ' id="' + id + '"' : "") + '><dt>' + t[0] + "</dt><dd>" + fmt(t[1]) +
     (cadre ? '<small>' + cadre.nom + "</small>" : "") + "</dd></div>";
 }
 
-function pageSemioList() {
-  return '<p class="lead">Signes cliniques classés par <b class="k">grand cadre nosographique</b>, termes par ordre alphabétique.</p>' +
+const termeId = (c, t) => "t-" + c.id + "-" + slug(t);
+const LIST_ICON = '<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>';
+
+function pageSemio() {
+  let h = '<p class="lead">Dictionnaire des signes cliniques, classés par <b class="k">grand cadre nosographique</b> puis par ordre alphabétique.</p>' +
     '<input id="sq" class="search" style="margin-top:16px" type="search" placeholder="Rechercher un signe (ex. barrage)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher un signe clinique">' +
-    '<div id="sres"></div>' +
-    '<ul id="smenu" class="list">' + SEMIO.map(c => rowLink("#/semio/" + c.id, c.nom, c.termes.length + " termes")).join("") + "</ul>" +
-    '<p class="mention">' + MENTION + "</p>";
+    '<div id="sres"></div><div id="sdict">';
+  SEMIO.forEach(c => {
+    h += '<section class="cadre" id="c-' + c.id + '"><h2 class="grp">' + c.nom + '</h2>' +
+      '<p class="cdesc">' + fmt(c.desc) + '</p><dl class="semio">' +
+      triTermes(c).map(t => termeHtml(t, null, termeId(c, t[0]))).join("") + "</dl></section>";
+  });
+  h += '<p class="mention">' + MENTION + "</p></div>";
+  h += '<button id="toc-btn" class="toc-btn" aria-haspopup="dialog">' + LIST_ICON + "Sommaire</button>";
+  h += '<div id="toc" class="toc" hidden role="dialog" aria-label="Sommaire"><div class="toc-sheet">' +
+    '<div class="toc-head"><h2>Sommaire</h2><button id="toc-close" class="icon-btn" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<ul class="list">' + SEMIO.map(c =>
+      '<li><button class="row" data-c="' + c.id + '"><span class="t"><span class="n">' + c.nom + '</span><span class="d">' + c.termes.length + " termes</span></span>" + CHEV + "</button></li>"
+    ).join("") + "</ul></div></div>";
+  return h;
 }
 
-function bindSemioSearch() {
-  const q = $("#sq"), res = $("#sres"), menu = $("#smenu");
+function bindSemio(cadreId, termeSlug) {
+  const q = $("#sq"), res = $("#sres"), dict = $("#sdict"), toc = $("#toc");
   q.addEventListener("input", () => {
     const t = norm(q.value.trim());
-    if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
-    menu.hidden = true;
+    if (!t) { res.innerHTML = ""; dict.hidden = false; return; }
+    dict.hidden = true;
     const hits = [];
     SEMIO.forEach(c => c.termes.forEach(x => { if (norm(x[0]).includes(t)) hits.push([x, c]); }));
     if (hits.length < 5) {
@@ -1205,12 +1239,19 @@ function bindSemioSearch() {
       ? '<dl class="semio">' + hits.map(h => termeHtml(h[0], h[1])).join("") + "</dl>"
       : '<p class="empty">Aucun résultat.</p>';
   });
-}
-
-function pageSemioCadre(c) {
-  return '<p class="lead">' + fmt(c.desc) + "</p>" +
-    '<dl class="semio" style="margin-top:12px">' + triTermes(c).map(t => termeHtml(t)).join("") + "</dl>" +
-    '<p class="mention">' + MENTION + "</p>";
+  const close = () => { toc.hidden = true; };
+  $("#toc-btn").addEventListener("click", () => { toc.hidden = false; });
+  $("#toc-close").addEventListener("click", close);
+  toc.addEventListener("click", e => { if (e.target === toc) close(); });
+  toc.querySelectorAll("button[data-c]").forEach(b => b.addEventListener("click", () => {
+    close();
+    if (q.value) { q.value = ""; res.innerHTML = ""; dict.hidden = false; }
+    document.getElementById("c-" + b.dataset.c).scrollIntoView();
+  }));
+  if (cadreId) {
+    const el = document.getElementById(termeSlug ? "t-" + cadreId + "-" + termeSlug : "c-" + cadreId);
+    if (el) { el.scrollIntoView(); if (termeSlug) el.classList.add("hit"); }
+  }
 }
 
 function pagePrevue(key) {
@@ -1302,10 +1343,8 @@ function route() {
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
   else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
   else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
-  else if (a === "semio" && !b) { html = pageSemioList(); title = "Sémiologie Ψ"; parent = "#/"; after = bindSemioSearch; }
-  else if (a === "semio" && semioCadre(b)) {
-    const sc = semioCadre(b); html = pageSemioCadre(sc); title = sc.nom; parent = "#/semio";
-    if (c) after = () => { const el = document.getElementById("t-" + c); if (el) { el.scrollIntoView(); el.classList.add("hit"); } };
+  else if (a === "semio" && (!b || semioCadre(b))) {
+    html = pageSemio(); title = "Sémiologie Ψ"; parent = "#/"; after = () => bindSemio(b, c);
   }
   else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
   else if (a === "equivalences") {
