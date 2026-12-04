@@ -78,6 +78,24 @@ main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 }
 .search::placeholder{color:var(--txt);opacity:.55}
 
+/* Actualités (encart jaune de l'accueil) */
+:root{--y:#8A6100;--ybg:#FFF6D6;--yline:#F0D78A}
+[data-theme="dark"]{--y:#F5CF5B;--ybg:#2A2412;--yline:#5A4A1C}
+.news{
+  display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;
+  background:var(--ybg);border:1px solid var(--yline);border-left:5px solid var(--y);border-radius:0 14px 14px 0;
+}
+.news:active{transform:scale(.985)}
+.news .ni{width:22px;height:22px;flex:none;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.news .t{flex:1;min-width:0}
+.news .nl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--y)}
+.news .nt{display:block;font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news .chev{width:18px;height:18px;flex:none;stroke:var(--y);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.actu{margin:0 0 14px;padding:14px 16px;background:var(--ybg);border:1px solid var(--yline);border-left:5px solid var(--y);border-radius:0 12px 12px 0}
+.actu .ad{display:block;font-size:13px;font-weight:700;color:var(--y)}
+.actu h2{margin:2px 0 6px;font:600 19px/1.3 var(--serif)}
+.actu p{margin:6px 0 0}
+
 /* Lignes de menu */
 .list{margin:0;padding:0;list-style:none}
 .row{
@@ -1429,10 +1447,30 @@ function homeCard(href, icon, nom, desc, tag) {
     '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a></li>';
 }
 
+/* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
+/* { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe 1", "paragraphe 2"] } — **gras vert** et !!gras rouge!! acceptés */
+const ACTUS = [
+];
+
 /* ---------- Pages ---------- */
+const NEWS_IC = '<svg class="ni" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>';
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+function newsCard() {
+  const a = ACTUS[0];
+  return '<a class="news" href="#/actualites">' + NEWS_IC + '<span class="t"><span class="nl">Actualités</span>' +
+    '<span class="nt">' + (a ? a.titre : "Les nouveautés de l'appli arrivent bientôt") + "</span></span>" +
+    '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>';
+}
+function pageActus() {
+  if (!ACTUS.length) return '<p class="empty">Aucune actualité pour le moment. Les nouveautés et mises à jour de l\'appli apparaîtront ici.</p>';
+  return ACTUS.map(a => '<article class="actu"><span class="ad">' + fmtDate(a.date) + "</span><h2>" + a.titre + "</h2>" +
+    a.texte.map(p => "<p>" + fmt(p) + "</p>").join("") + "</article>").join("");
+}
+
 function pageHome() {
   return '<h2 class="home-title">Memo Ψ</h2>' +
     '<p class="home-sub">Le guide de survie de l\'interne de psychiatrie</p>' +
+    newsCard() +
     '<input id="q" class="search" type="search" placeholder="Rechercher une molécule, une pathologie, un signe" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
     '<ul id="menu" class="cards">' +
@@ -2101,6 +2139,7 @@ function route() {
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) { html = pageInj(d); title = INJ[d].nom; parent = "#/therapeutiques/antipsychotiques/injectables"; }
   else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques"; }
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
+  else if (a === "actualites") { html = pageActus(); title = "Actualités"; parent = "#/"; }
   else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
   else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
   else if (a === "semio" && (!b || semioCadre(b))) {
