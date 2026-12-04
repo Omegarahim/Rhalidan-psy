@@ -251,6 +251,12 @@ h3.rang{display:inline-block;margin:18px 0 2px;padding:3px 12px;border-radius:99
 .v3{--c:var(--red);--b:var(--redbg)}
 .v4{--c:var(--red);--b:var(--redbg)}
 .verdict.v4{border-left-width:10px}
+/* Calcul QTc */
+.seg{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.seg button{flex:1;height:40px;border-radius:9px;font-weight:600;color:var(--g)}
+.seg button[aria-pressed="true"]{background:var(--g);color:var(--bg)}
+.qtc-tbl .tr{grid-template-columns:1.1fr .9fr 1.9fr}
+.qtc-tbl .tr.cur .nm{color:var(--g)}
 .pair{margin:14px 0 0;padding:12px 14px 6px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px}
 .pair.cumul{--c:var(--g2)}
 .phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
@@ -1720,6 +1726,7 @@ const ICONS = {
   combo: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
   swap: '<path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/>',
   check: '<path d="M9 3h6v3H9z"/><path d="M8 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2"/><path d="M9 13.5l2 2 4-4"/>',
+  ecg: '<path d="M2 12.5h4.5l2-4 3 9 3-13 2.5 8h5"/>',
   alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
 };
@@ -1734,6 +1741,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
+  { date: "2026-12-05", titre: "Calcul QT corrigé : Mise à jour", texte: ["Ajout d'un calculateur du QT corrigé (Bazett, Fridericia, Framingham, Hodges) à partir du QT et de la fréquence cardiaque ou de l'intervalle RR."] },
   { date: "2026-12-05", titre: "Thérapeutiques : Mise à jour", texte: ["Ajout de rappels concernant les différents syndromes que peuvent causer les traitements."] },
   { date: "2026-12-04", titre: "Ça part de là", texte: ["Bonjour/bonsoir à vous !", "Si vous êtes là c’est que je vous ai logiquement envoyé le lien pour partager le site/la pseudo app avec vous", "J’en avais marre de toujours oublier mon livre de prescription/ordonnance en psy et d’à chaque fois devoir aller rechercher les infos partout, ou juste de me poser des questions sur des traitements/relais en forme injectable ou encore m’interroger sur des associations therapeutiques", "(Ma derniere garde j’ai eu un appel de la clinique du nouveau monde pour une akathisie chez quelqu’un traité par tegretol/teralithe : je vous cache pas j’etais bien perdu sur cette association, je savais meme pas que le nom commercial de la carbamazepine c’etait tegretol mdrrr..)", "Et j’utilise regulièrement aussi des outils genre medicalc pour le calcul du qtc (pas encore ajouté ici mais en projet) ou psychopharma pour les equivalences bzd/switch antidep, donc à chaque fois je dois repartir sur les sites jongler entre les differents supports etc..", "Alors je me suis dit pourquoi pas moi même centraliser tout ça", "Et en le faisant je me suis dit autant partager, en plus en le faisant si ya des choses à corriger/rajouter, des erreurs, ou juste des conseils en plus, c’est aussi benef pour ce support !", "Et donc voilà : ça part de là", "Pour le moment tout n’est pas dispo et tout n’est pas mentionné, je fais les ajouts un peu au fur et à mesure ou alors des gros blocs d’un coup entre deux periodes de temps", "Au moment où j’écris ce message il y a :", ["Quelques fiches traitements antidep/antipsychotiques/thymoreg", "Des fiches memo surtout axées troubles de l’humeur et troubles psychotiques (pour l’instant)", "Un petit dico de semiologie organisé par cadre nosographique", "Un outil d’equivalence benzo où à partir d’une benzo d’origine et d’une dose ça donne un tableau d’equivalences avec les autres principales benzo, et aussi à chaque fois leur demie vie estimee pour pouvoir comparer"], "Et enfin il y a une page associations therapeutiques avec 2 menus", ["Un menu propose les associations courantes de bi/tritherapie qpour des pathologies resistantes ou avec symptomes supplementaires", "L’autre permet de verifier l’association de traitements (2 à 3) avec le niveau d’alerte (conseillée (si oui avec quelles modalités); possible, deconseillee, CI relative, CI absolue)"], "Pour le moment il n’y a pas beaucoup de medoc dispo, en fait les seuls disponibles sont ceux déjà présents dans les fiches therapeutiques mais j’essayerai d’elargir la base de données", "Les sources principales d’informations sont", ["le college national des universitaires de psy", "Les recos HAS", "Le DSM V", "Les recos canadiennes CANMAT"], "Voilà un peu tout ce que j’avais à dire pour aujourd’hui", "Pour les vaillants encore là je pense que vous allez potentiellement checker le reste de l’appli/du site et peut etre l’utiliser", "Si c’est le cas, svp, si vous voyez des erreurs, des trucs aberrants ou encore des trucs importants à faire/surveiller qui manquent : dites le moi !", "Pareil si vous avez des suggestions d’ajout ou des demandes sur des sujets precis hesitez pas", "En tout cas voilà, merci à vous d’avoir lu jusqu’ici !", "J’espère que ça sera vraiment utile et pas juste un gadget sympa a regarder une fois et qui au final n’a aucune utilité !", "Enfin bref,", "Bonne soirée à vous !"] }
 ];
@@ -1774,6 +1782,7 @@ function pageHome() {
     homeCard("#/associations", "combo", "Associations médicamenteuses", "Associations thérapeutiques et contrôle d'association") +
     homeCard("#/switch", "swap", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
     homeCard("#/equivalences", "scale", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
+    homeCard("#/qtc", "ecg", "Calcul QT corrigé", "QTc à partir du QT et de la fréquence cardiaque ou de l'intervalle RR") +
     "</ul>" +
     '<p class="mention">' + MENTION + "</p>";
 }
@@ -1998,6 +2007,98 @@ function bzdUpdate() {
       '<span class="dose">' + fmtMg(v) + '</span><span class="hl">' + b.t + "</span></div>";
   });
   out.innerHTML = h + "</div>";
+}
+
+/* ---------- Calcul du QT corrigé ---------- */
+const QTC = { mode: "fc", sexe: "h" };
+const QTC_F = [
+  { id: "bazett", nom: "Bazett", f: "QT / √RR", calc: (qt, rr, fc) => qt / Math.sqrt(rr) },
+  { id: "fridericia", nom: "Fridericia", f: "QT / ∛RR", calc: (qt, rr, fc) => qt / Math.cbrt(rr) },
+  { id: "framingham", nom: "Framingham", f: "QT + 154 × (1 − RR)", calc: (qt, rr, fc) => qt + 154 * (1 - rr) },
+  { id: "hodges", nom: "Hodges", f: "QT + 1,75 × (FC − 60)", calc: (qt, rr, fc) => qt + 1.75 * (fc - 60) }
+];
+const seg = (id, opts, cur) => '<div class="seg" id="' + id + '">' + opts.map(o =>
+  '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + "</button>").join("") + "</div>";
+
+function pageQtc() {
+  return '<p class="lead">Saisir le <b class="k">QT mesuré</b> sur l\'ECG, puis la <b class="k">fréquence cardiaque</b> ou l\'<b class="k">intervalle RR</b>.</p>' +
+    '<div class="field"><span>Sexe (seuils d\'interprétation)</span>' + seg("qt-sexe", [["h", "Homme"], ["f", "Femme"]], QTC.sexe) + "</div>" +
+    '<label class="field"><span>QT mesuré (ms)</span><input id="qt-qt" type="text" inputmode="decimal" placeholder="Ex. 420" autocomplete="off"></label>' +
+    '<div class="field"><span>Mesure de la fréquence</span>' + seg("qt-mode", [["fc", "FC (bpm)"], ["rr", "RR (ms)"]], QTC.mode) + "</div>" +
+    '<label class="field"><span id="qt-lab"></span><input id="qt-v" type="text" inputmode="decimal" autocomplete="off"></label>' +
+    '<div id="qt-out"></div>' +
+    '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts([
+      "Mesurer le QT du **début du QRS à la fin de l'onde T** (méthode de la tangente), en **D2 ou V5**, sur **3 à 5 cycles** (moyenne).",
+      "Seuils : QTc **allongé ≥ 450 ms chez l'homme**, **≥ 460 ms chez la femme** (AHA/ACCF/HRS 2009).",
+      "!!QTc ≥ 500 ms, ou augmentation ≥ 60 ms par rapport à l'ECG de référence : risque élevé de torsades de pointes!!",
+      "**Bazett** : formule de référence en pratique, mais elle **surestime** le QTc en tachycardie et le sous-estime en bradycardie. En dehors de **60 à 100 bpm**, préférer **Fridericia**.",
+      "**QRS large (> 120 ms**, bloc de branche) : le QTc est surestimé ; avis cardiologique.",
+      "!!QTc allongé : contrôler kaliémie, magnésémie et calcémie, revoir les médicaments allongeant le QT!!"
+    ]) + "</div>" +
+    '<p class="mention">' + fmt("!!Calcul indicatif!! : ne remplace pas la lecture de l'ECG. En cas de QTc allongé, de symptôme (syncope, palpitations) ou de doute : avis cardiologique.") + "</p>";
+}
+
+/* Accepte les ms ou les secondes (ex. 0,42) */
+function qtNum(id) {
+  let v = parseFloat($(id).value.replace(",", "."));
+  if (v > 0 && v < 3) v *= 1000;
+  return v;
+}
+
+function qtcInterp(q) {
+  const f = QTC.sexe === "f";
+  const lim = f ? 460 : 450;
+  q = Math.round(q);
+  if (q >= 500) return [4, "QTc très allongé", "!!Risque élevé de torsades de pointes!! : ECG de contrôle, kaliémie, magnésémie, calcémie, arrêt ou réduction des médicaments allongeant le QT, avis cardiologique."];
+  if (q >= lim) return [2, "QTc allongé", "Seuil dépassé (" + (f ? "femme ≥ 460 ms" : "homme ≥ 450 ms") + ") : **ECG de contrôle**, ionogramme (K, Mg, Ca), revoir les médicaments allongeant le QT et éviter de les associer."];
+  if (q < 340) return [2, "QTc court", "QTc < 340 ms : à interpréter (hypercalcémie, digitaliques, QT court congénital)."];
+  return [0, "QTc normal", "Inférieur à " + lim + " ms (" + (f ? "femme" : "homme") + ")."];
+}
+
+function qtcUpdate() {
+  const out = $("#qt-out");
+  const qt = qtNum("#qt-qt"), v = qtNum("#qt-v");
+  let fc, rr;
+  if (QTC.mode === "fc") { fc = parseFloat($("#qt-v").value.replace(",", ".")); rr = 60 / fc; }
+  else { rr = v / 1000; fc = 60 / rr; }
+  if (!(qt > 0) || !(fc > 0) || !isFinite(rr)) { out.innerHTML = '<p class="empty">Saisir le QT et la ' + (QTC.mode === "fc" ? "fréquence cardiaque" : "durée de l'intervalle RR") + " pour calculer le QTc.</p>"; return; }
+  const warn = [];
+  if (qt < 200 || qt > 700) warn.push("QT inhabituel : vérifier la valeur (en **ms**).");
+  if (fc < 25 || fc > 250) warn.push("Fréquence inhabituelle : vérifier la valeur" + (QTC.mode === "rr" ? " de RR (en **ms**)." : "."));
+  const res = QTC_F.map(x => Object.assign({ v: x.calc(qt, rr, fc) }, x));
+  const horsBazett = fc < 60 || fc > 100;
+  const ref = res.find(x => x.id === (horsBazett ? "fridericia" : "bazett"));
+  const it = qtcInterp(ref.v);
+  const r0 = n => Math.round(n);
+  let h = '<div class="verdict v' + it[0] + '"><span class="vlab">QTc ' + ref.nom + "</span>" +
+    '<div class="vbig">' + r0(ref.v) + " ms · " + it[1] + "</div>" +
+    '<div class="vsub">' + fmt(it[2]) + "</div>" +
+    '<div class="vmols">QT ' + r0(qt) + " ms · FC " + r0(fc) + " bpm · RR " + r0(rr * 1000) + " ms</div></div>";
+  if (horsBazett) warn.unshift("FC " + (fc < 60 ? "< 60" : "> 100") + " bpm : Bazett est peu fiable, l'interprétation repose sur **Fridericia**.");
+  if (warn.length) h += '<div class="result">' + pts(warn) + "</div>";
+  h += '<div class="tbl qtc-tbl"><div class="tr th"><span>Formule</span><span>QTc</span><span>Calcul</span></div>' +
+    res.map(x => '<div class="tr' + (x.id === ref.id ? " cur" : "") + '"><span class="nm">' + x.nom + "</span>" +
+      '<span class="dose">' + r0(x.v) + ' ms</span><span class="hl">' + x.f + "</span></div>").join("") + "</div>";
+  out.innerHTML = h;
+}
+
+function bindQtc() {
+  const setLab = () => {
+    const fc = QTC.mode === "fc";
+    $("#qt-lab").textContent = fc ? "Fréquence cardiaque (bpm)" : "Intervalle RR (ms)";
+    $("#qt-v").placeholder = fc ? "Ex. 75" : "Ex. 800";
+  };
+  [["#qt-mode", "mode"], ["#qt-sexe", "sexe"]].forEach(([sel, k]) => {
+    $(sel).querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      if (QTC[k] === b.dataset.v) return;
+      QTC[k] = b.dataset.v;
+      $(sel).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      if (k === "mode") { $("#qt-v").value = ""; setLab(); }
+      qtcUpdate();
+    }));
+  });
+  ["#qt-qt", "#qt-v"].forEach(s => $(s).addEventListener("input", qtcUpdate));
+  setLab(); qtcUpdate();
 }
 
 /* ---------- Contrôle d'association : règles par paire ---------- */
@@ -2419,6 +2520,7 @@ function bindSearch() {
     if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
     menu.hidden = true;
     const rows = [];
+    if (norm("calcul qt corrige qtc ecg bazett fridericia").includes(t) || /^qt/.test(t)) rows.push(rowLink("#/qtc", "Calcul QT corrigé", "QTc : Bazett, Fridericia, Framingham, Hodges", "Outil"));
     Object.keys(MOLS).forEach(id => {
       const m = MOLS[id];
       if (norm(m.nom + " " + m.marques + " " + m.famille).includes(t))
@@ -2482,6 +2584,7 @@ function route() {
     html = pageControle(); title = "Contrôle d'association"; parent = "#/associations"; after = () => bindControle(c);
   }
   else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
+  else if (a === "qtc") { html = pageQtc(); title = "Calcul QT corrigé"; parent = "#/"; after = bindQtc; }
   else if (a === "equivalences") {
     html = pageBzd(); title = "Équivalences BZD"; parent = "#/";
     after = () => ["#bz-src", "#bz-dose", "#bz-red"].forEach(s => { $(s).addEventListener("input", bzdUpdate); $(s).addEventListener("change", bzdUpdate); }) || bzdUpdate();
