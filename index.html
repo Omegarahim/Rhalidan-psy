@@ -183,6 +183,7 @@ const CLASSES = [
       "Délai d'action : **2 à 4 semaines**. Évaluer l'efficacité après **4 à 6 semaines** à dose adéquate.",
       "Durée : poursuivre **au moins 6 mois après la rémission** (plus longtemps si récidives).",
       "Arrêt **progressif** pour limiter le syndrome de discontinuation.",
+      "**Troubles sexuels très fréquents** (libido, érection, éjaculation, orgasme) : les chercher activement, ils sont une cause fréquente d'arrêt.",
       "!!Début de traitement : surveiller le risque suicidaire, surtout avant 25 ans!!",
       "!!Rechercher un antécédent d'hypomanie ou de manie avant d'introduire (risque de virage)!!",
       "!!Syndrome sérotoninergique : prudence avec toute association sérotoninergique ; contre-indication avec les IMAO!!"
@@ -196,12 +197,14 @@ const CLASSES = [
   },
   {
     id: "antipsychotiques", nom: "Antipsychotiques",
-    resume: "2e génération, clozapine, 1re génération",
+    resume: "2e génération, clozapine, 1re génération, formes injectables",
+    injectables: true,
     retenir: [
       "Délai d'action : **2 à 6 semaines**. Résistance = échec de **2 antipsychotiques** à dose efficace pendant **6 semaines** chacun, puis **clozapine**.",
       "Privilégier la **monothérapie** à la dose minimale efficace.",
       "Bilan initial : **poids, IMC, tour de taille, TA, glycémie à jeun, bilan lipidique, ECG**.",
       "Surveillance métabolique : poids **chaque mois pendant 3 mois** puis chaque trimestre ; glycémie et lipides **à 3 mois** puis chaque année.",
+      "**Hyperprolactinémie** (galactorrhée, aménorrhée, troubles de l'érection, baisse de libido) : fréquente avec rispéridone, amisulpride, halopéridol.",
       "!!Syndrome malin des neuroleptiques : hyperthermie, rigidité, élévation des CPK, troubles de conscience!!",
       "!!Allongement du QT : éviter les associations à risque, corriger kaliémie et magnésémie!!",
       "!!Sujet âgé dément : surmortalité et risque d'AVC!!"
@@ -213,9 +216,22 @@ const CLASSES = [
     ]
   },
   {
-    id: "thymoregulateurs", nom: "Thymorégulateurs", bientot: true,
+    id: "thymoregulateurs", nom: "Thymorégulateurs",
     resume: "Lithium, valproate, lamotrigine, carbamazépine",
-    prevu: ["Lithium", "Valproate", "Lamotrigine", "Carbamazépine"]
+    retenir: [
+      "Indication centrale : **trouble bipolaire** (traitement des épisodes et **prévention des récidives**).",
+      "Délai : effet **antimaniaque en 1 à 2 semaines** (lithium, valproate) ; effet **prophylactique** jugé sur plusieurs mois.",
+      "Les **antipsychotiques de 2e génération** (quétiapine, olanzapine, aripiprazole, rispéridone) sont aussi thymorégulateurs.",
+      "Arrêt **progressif** (rebond maniaque après arrêt brutal du lithium).",
+      "!!Lithium : marge thérapeutique étroite, lithémie 12 h après la dernière prise, fonction rénale et thyroïde!!",
+      "!!Valproate : tératogène, contre-indiqué chez la femme en âge de procréer sans programme de prévention de grossesse!!",
+      "!!Lamotrigine : titration lente, arrêt immédiat à la moindre éruption cutanée!!",
+      "!!Carbamazépine : inducteur enzymatique puissant, réduit l'efficacité de la contraception orale!!"
+    ],
+    groupes: [
+      { nom: "Thymorégulateurs de référence", mols: ["lithium", "valproate"] },
+      { nom: "Anticonvulsivants", mols: ["lamotrigine", "carbamazepine"] }
+    ]
   },
   {
     id: "anxiolytiques", nom: "Anxiolytiques et hypnotiques", bientot: true,
@@ -225,13 +241,14 @@ const CLASSES = [
 ];
 
 /* ---------- Données : molécules ---------- */
-/* clés : nom, marques, famille, classe, indications, intro, posologie, bilan, surveillance, alertes, savoir */
+/* clés : nom, marques, famille, classe, indications, intro, posologie, ei, bilan, surveillance, alertes, savoir, inj */
 const MOLS = {
   sertraline: {
     nom: "Sertraline", marques: "Zoloft®", famille: "ISRS", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "**Anxiété sociale**", "**État de stress post-traumatique**"],
     intro: ["**50 mg/j** en 1 prise.", "**25 mg/j** pendant 1 semaine si anxiété ou panique, pour limiter l'aggravation initiale."],
     posologie: ["**50 à 200 mg/j**.", "Paliers de **50 mg**, à au moins 1 semaine d'intervalle.", "TOC : doses souvent plus élevées (150 à 200 mg/j)."],
+    ei: ["**Troubles sexuels très fréquents** : baisse de la **libido**, retard d'éjaculation ou anéjaculation, **troubles de l'érection** chez l'homme, anorgasmie chez la femme.", "**Nausées, diarrhée** en début de traitement, le plus souvent transitoires.", "Céphalées, insomnie ou somnolence, **sueurs**, tremblements, sécheresse buccale.", "Activation anxieuse initiale possible."],
     bilan: ["Pas de bilan systématique.", "Natrémie si **âge > 65 ans**, diurétiques ou autre facteur d'hyponatrémie."],
     surveillance: ["Efficacité à **4 à 6 semaines**.", "Natrémie chez le sujet âgé.", "Saignements en cas d'association aux AINS, antiagrégants ou anticoagulants.", "Troubles digestifs et sexuels."],
     alertes: ["!!Contre-indiqué avec les IMAO non sélectifs (délai de 14 jours)!!", "!!Syndrome sérotoninergique : agitation, hyperthermie, myoclonies, diarrhée, tachycardie!!", "!!Hyponatrémie (SIADH) chez le sujet âgé!!", "!!Virage maniaque chez le patient bipolaire!!"],
@@ -242,6 +259,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Anxiété sociale**", "**Trouble panique**", "**TOC**"],
     intro: ["**10 mg/j** en 1 prise.", "**5 mg/j** au début si trouble panique, sujet âgé ou anxieux."],
     posologie: ["**10 mg/j**, maximum **20 mg/j**.", "**Maximum 10 mg/j après 65 ans**."],
+    ei: ["**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie.", "**Nausées** en début de traitement.", "Insomnie ou somnolence, **sueurs**, céphalées, sécheresse buccale, fatigue.", "Prise de poids modérée au long cours."],
     bilan: ["**ECG** si facteur de risque d'allongement du QT (bradycardie, cardiopathie, hypokaliémie, âge).", "Kaliémie et magnésémie si facteur de risque.", "Natrémie chez le sujet âgé."],
     surveillance: ["QT en cas d'association ou de facteur de risque.", "Natrémie chez le sujet âgé.", "Efficacité à **4 à 6 semaines**."],
     alertes: ["!!Allongement du QT dose-dépendant : ne pas dépasser 20 mg/j (10 mg/j après 65 ans)!!", "!!Contre-indiqué : QT long congénital ou acquis, association à d'autres médicaments allongeant le QT!!", "!!Contre-indiqué avec les IMAO!!"],
@@ -252,6 +270,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "**Anxiété sociale**", "**Trouble anxieux généralisé**", "**État de stress post-traumatique**"],
     intro: ["**20 mg/j** le matin, au cours du repas.", "**10 mg/j** au début si trouble panique."],
     posologie: ["**20 à 50 mg/j**.", "TOC : jusqu'à **60 mg/j**."],
+    ei: ["**Troubles sexuels très fréquents** : **troubles de l'érection** chez l'homme, baisse de la **libido**, retard d'éjaculation, anorgasmie.", "**Prise de poids**, plus marquée qu'avec les autres ISRS.", "**Sédation**, somnolence, vertiges, tremblements.", "**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire.", "Sueurs, nausées.", "Syndrome de discontinuation fréquent à l'arrêt."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["Poids.", "Effets anticholinergiques : sécheresse buccale, constipation, rétention urinaire.", "Symptômes de sevrage à l'arrêt."],
     alertes: ["!!Syndrome de discontinuation fréquent et marqué : arrêt très progressif!!", "!!Grossesse, 1er trimestre : risque de malformations cardiaques, à éviter!!", "!!Inhibiteur puissant du CYP2D6 : éviter avec le tamoxifène ; interactions avec métoprolol, antipsychotiques, tramadol, codéine!!", "!!Contre-indiquée avec les IMAO!!"],
@@ -262,6 +281,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé", "**TOC**", "**Boulimie**", "Dépression de l'enfant dès **8 ans**, avec psychothérapie"],
     intro: ["**20 mg/j** le matin."],
     posologie: ["**20 à 60 mg/j**.", "Boulimie : **60 mg/j**."],
+    ei: ["**Nausées**, diarrhée, perte d'appétit en début de traitement.", "**Anxiété, agitation, insomnie** initiales (effet activateur).", "**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie.", "Céphalées, tremblements, sueurs."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["Anxiété ou agitation en début de traitement.", "Insomnie.", "Natrémie chez le sujet âgé."],
     alertes: ["!!IMAO : respecter un délai de 5 semaines après l'arrêt de la fluoxétine (2 semaines pour les autres ISRS)!!", "!!Inhibiteur puissant du CYP2D6!!", "!!Activation anxieuse possible en début de traitement!!"],
@@ -272,6 +292,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Anxiété sociale**", "**Trouble panique**"],
     intro: ["**75 mg/j** en 1 prise (forme LP).", "**37,5 mg/j** pendant 1 semaine si patient fragile ou anxieux."],
     posologie: ["**75 à 225 mg/j**.", "Maximum **375 mg/j** (forme à libération immédiate, en milieu hospitalier)."],
+    ei: ["**Nausées**, vomissements, diarrhée ou constipation, perte d'appétit.", "**Sueurs** abondantes.", "**Élévation de la TA** et tachycardie (dose-dépendantes).", "Céphalées, vertiges, insomnie, tremblements, sécheresse buccale.", "**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie."],
     bilan: ["**Tension artérielle** avant l'introduction.", "ECG si cardiopathie ou autre facteur de risque."],
     surveillance: ["**TA à chaque palier** et régulièrement ensuite.", "Fréquence cardiaque.", "Natrémie chez le sujet âgé."],
     alertes: ["!!Élévation dose-dépendante de la TA, surtout à partir de 150 mg/j!!", "!!Contre-indiquée en cas d'HTA non contrôlée!!", "!!Toxicité cardiaque en cas de surdosage!!", "!!Syndrome de discontinuation sévère : arrêt très progressif!!", "!!Contre-indiquée avec les IMAO!!"],
@@ -282,6 +303,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Douleur neuropathique diabétique**"],
     intro: ["**30 mg/j** pendant 1 semaine, puis **60 mg/j**."],
     posologie: ["**60 mg/j** en 1 prise.", "Jusqu'à 120 mg/j possible, sans bénéfice démontré au-delà de 60 mg/j."],
+    ei: ["**Nausées**, sécheresse buccale, constipation, perte d'appétit.", "Céphalées, vertiges, somnolence ou insomnie, fatigue, **sueurs**.", "**Troubles sexuels fréquents** : baisse de la **libido**, **troubles de l'érection**, retard d'éjaculation, anorgasmie.", "Élévation modérée de la TA."],
     bilan: ["**Tension artérielle**.", "Bilan hépatique si antécédent hépatique ou consommation d'alcool."],
     surveillance: ["TA.", "Transaminases si symptôme ou facteur de risque.", "Nausées en début de traitement."],
     alertes: ["!!Contre-indiquée : insuffisance hépatique, insuffisance rénale sévère, HTA non contrôlée!!", "!!Hépatotoxicité : éviter la consommation excessive d'alcool!!", "!!Syndrome de discontinuation!!", "!!Contre-indiquée avec les IMAO!!"],
@@ -292,6 +314,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé"],
     intro: ["**15 mg/j** le soir."],
     posologie: ["**15 à 45 mg/j**, en 1 prise le soir."],
+    ei: ["**Somnolence, sédation**, surtout à faible dose.", "**Prise de poids** et augmentation de l'appétit.", "Sécheresse buccale, constipation, vertiges, céphalées.", "Œdèmes des membres inférieurs.", "Troubles sexuels peu fréquents."],
     bilan: ["Pas de bilan systématique.", "Poids ; glycémie et lipides si facteur de risque métabolique."],
     surveillance: ["Poids et appétit.", "Sédation.", "NFS en cas de fièvre, angine ou signe infectieux."],
     alertes: ["!!Agranulocytose (rare) : NFS en urgence si fièvre, angine ou signe infectieux!!", "!!Prise de poids et sédation!!", "!!Contre-indiquée avec les IMAO!!"],
@@ -302,6 +325,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé"],
     intro: ["**25 mg/j** le soir, au coucher."],
     posologie: ["**25 mg/j**.", "Passage à **50 mg/j** si réponse insuffisante après 2 semaines."],
+    ei: ["Nausées, diarrhée ou constipation, douleurs abdominales.", "Céphalées, vertiges, somnolence ou insomnie, anxiété.", "Sueurs, lombalgies.", "**Élévation des transaminases**.", "Troubles sexuels et prise de poids peu fréquents."],
     bilan: ["**Transaminases (ASAT, ALAT) avant l'introduction**."],
     surveillance: ["**Transaminases à 3, 6, 12 et 24 semaines**, puis si indiqué cliniquement.", "Même contrôle **après chaque augmentation de dose**."],
     alertes: ["!!Hépatotoxicité : arrêt si transaminases > 3 fois la normale, ou si ictère, urines foncées, douleur de l'hypochondre droit!!", "!!Contre-indiquée : insuffisance hépatique!!", "!!Contre-indiquée avec les inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine)!!"],
@@ -312,6 +336,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé"],
     intro: ["**10 mg/j** en 1 prise.", "**5 mg/j** au début après 65 ans."],
     posologie: ["**5 à 20 mg/j**."],
+    ei: ["**Nausées**, très fréquentes en début de traitement, dose-dépendantes.", "Diarrhée, constipation, vertiges.", "Rêves anormaux, prurit.", "Troubles sexuels possibles, moins fréquents qu'avec les ISRS."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["**Nausées**, effet indésirable le plus fréquent en début de traitement.", "Natrémie chez le sujet âgé.", "Saignements si association aux anticoagulants ou antiagrégants."],
     alertes: ["!!Contre-indiquée avec les IMAO!!", "!!Syndrome sérotoninergique si association à d'autres sérotoninergiques!!", "!!Inhibiteurs puissants du CYP2D6 (paroxétine, fluoxétine, bupropion) : réduire la dose de moitié!!"],
@@ -322,6 +347,7 @@ const MOLS = {
     indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "Douleur neuropathique"],
     intro: ["**25 à 75 mg/j** au début, en 1 à 3 prises.", "Augmentation **progressive** selon la tolérance."],
     posologie: ["Dépression : **75 à 150 mg/j**.", "TOC : jusqu'à **150 à 250 mg/j** selon le RCP."],
+    ei: ["**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire, vision floue.", "**Somnolence**, vertiges, **hypotension orthostatique**, tachycardie.", "**Sueurs**, tremblements, prise de poids.", "**Troubles sexuels très fréquents** : baisse de la **libido**, **troubles de l'érection**, retard d'éjaculation, anorgasmie."],
     bilan: ["**ECG** avant l'introduction (conduction, QT), surtout après 50 ans ou si cardiopathie.", "Kaliémie.", "TA couché et debout."],
     surveillance: ["ECG pendant le traitement.", "Hypotension orthostatique.", "Effets anticholinergiques : constipation, rétention urinaire, confusion.", "Poids."],
     alertes: ["!!Toxicité cardiaque en cas de surdosage : limiter les quantités délivrées si risque suicidaire!!", "!!Contre-indiquée : glaucome à angle fermé, rétention urinaire, infarctus récent, trouble du rythme ou de la conduction!!", "!!Abaisse le seuil épileptogène!!", "!!Contre-indiquée avec les IMAO!!"],
@@ -331,29 +357,35 @@ const MOLS = {
   /* ---- Antipsychotiques ---- */
   risperidone: {
     nom: "Rispéridone", marques: "Risperdal®, Risperdal Consta® (injectable)", famille: "2e génération", classe: "antipsychotiques",
+    inj: ["risperidone_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Troubles du comportement chez le sujet dément, de courte durée", "Irritabilité associée à l'autisme"],
     intro: ["**2 mg/j** au début, puis **4 mg/j** au 2e jour.", "**0,5 mg × 2/j** chez le sujet âgé ou en cas d'insuffisance rénale ou hépatique."],
-    posologie: ["Cible **4 à 6 mg/j**.", "Maximum 16 mg/j, mais effets extrapyramidaux marqués au-delà de 6 mg/j.", "Risperdal Consta : **25 à 50 mg toutes les 2 semaines**, avec couverture orale les 3 premières semaines."],
+    posologie: ["Cible **4 à 6 mg/j**.", "Maximum 16 mg/j, mais effets extrapyramidaux marqués au-delà de 6 mg/j."],
+    ei: ["**Hyperprolactinémie** : galactorrhée, aménorrhée, gynécomastie, **troubles de l'érection**, baisse de la **libido**.", "**Prise de poids**.", "**Symptômes extrapyramidaux** (parkinsonisme, akathisie), dose-dépendants.", "Somnolence, insomnie, céphalées.", "Hypotension orthostatique, tachycardie, constipation."],
     bilan: ["Bilan commun aux antipsychotiques : poids, IMC, tour de taille, TA, glycémie à jeun, lipides, ECG.", "Prolactinémie si symptôme."],
     surveillance: ["Symptômes extrapyramidaux.", "Prolactine : galactorrhée, aménorrhée, troubles sexuels.", "Hypotension orthostatique à l'introduction.", "Surveillance métabolique."],
     alertes: ["!!Hyperprolactinémie marquée : galactorrhée, aménorrhée, troubles sexuels, ostéoporose!!", "!!Symptômes extrapyramidaux dose-dépendants dès 6 mg/j!!", "!!Hypotension orthostatique à l'introduction!!", "!!Sujet âgé dément : risque d'AVC et surmortalité!!"],
-    savoir: ["Une des formes **injectables à action prolongée** les plus utilisées.", "Risque métabolique modéré."]
+    savoir: ["Une des formes **injectables à action prolongée** les plus utilisées (voir le sous-menu Formes injectables).", "Risque métabolique modéré."]
   },
   olanzapine: {
     nom: "Olanzapine", marques: "Zyprexa®, Zypadhera® (injectable)", famille: "2e génération", classe: "antipsychotiques",
+    inj: ["olanzapine_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives bipolaires"],
     intro: ["**10 mg/j** en 1 prise, le soir.", "**5 mg/j** chez le sujet âgé ou fragile."],
     posologie: ["**5 à 20 mg/j**, maximum 20 mg/j."],
+    ei: ["**Prise de poids rapide et importante**, augmentation de l'appétit.", "**Sédation**, somnolence.", "Dyslipidémie, hyperglycémie, risque de diabète.", "Sécheresse buccale, constipation, hypotension orthostatique.", "Hyperprolactinémie modérée (libido, cycle).", "Élévation transitoire des transaminases."],
     bilan: ["Bilan commun aux antipsychotiques, avec **bilan métabolique complet** (glycémie, lipides, poids, tour de taille).", "ECG."],
-    surveillance: ["**Poids mensuel** les 3 premiers mois.", "Glycémie et lipides à 3 mois, puis annuels.", "Sédation.", "Zypadhera : **surveillance de 3 heures** après chaque injection."],
-    alertes: ["!!Prise de poids rapide, syndrome métabolique, diabète!!", "!!Olanzapine IM avec benzodiazépine par voie parentérale : risque d'hypotension et de dépression cardiorespiratoire, à éviter!!", "!!Zypadhera : syndrome post-injection (sédation, confusion), surveillance de 3 heures!!", "!!Arrêt du tabac : augmentation de l'olanzapinémie (CYP1A2)!!"],
+    surveillance: ["**Poids mensuel** les 3 premiers mois.", "Glycémie et lipides à 3 mois, puis annuels.", "Sédation."],
+    alertes: ["!!Prise de poids rapide, syndrome métabolique, diabète!!", "!!Olanzapine IM avec benzodiazépine par voie parentérale : risque d'hypotension et de dépression cardiorespiratoire, à éviter!!", "!!Forme injectable LP : syndrome post-injection (sédation, confusion), surveillance de 3 heures!!", "!!Arrêt du tabac : augmentation de l'olanzapinémie (CYP1A2)!!"],
     savoir: ["Très efficace dans la **manie** et la **schizophrénie**.", "Avec la clozapine, l'antipsychotique le plus **métabolique**."]
   },
   aripiprazole: {
     nom: "Aripiprazole", marques: "Abilify®, Abilify Maintena® (injectable)", famille: "2e génération", classe: "antipsychotiques",
+    inj: ["aripiprazole_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives maniaques"],
     intro: ["**10 à 15 mg/j** en 1 prise."],
-    posologie: ["**10 à 30 mg/j**.", "Abilify Maintena : **400 mg par mois**, avec couverture orale de 14 jours."],
+    posologie: ["**10 à 30 mg/j**."],
+    ei: ["**Akathisie** (agitation motrice), souvent prise pour de l'anxiété.", "Insomnie, agitation, anxiété.", "Nausées, céphalées, somnolence, tremblements.", "Prise de poids modérée.", "Peu d'effets sexuels et pas d'hyperprolactinémie."],
     bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG."],
     surveillance: ["**Akathisie** : agitation motrice, parfois prise pour de l'anxiété.", "Impulsivité (jeu, achats, hypersexualité).", "Surveillance métabolique."],
     alertes: ["!!Akathisie fréquente!!", "!!Troubles du contrôle des impulsions : jeu pathologique, hypersexualité, achats compulsifs!!", "!!Inhibiteurs puissants du CYP2D6 ou du CYP3A4 (paroxétine, fluoxétine, kétoconazole) : réduire la dose de moitié!!"],
@@ -364,6 +396,7 @@ const MOLS = {
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "**Dépression bipolaire**", "Traitement additif de l'épisode dépressif caractérisé (forme LP)"],
     intro: ["Schizophrénie : **J1 50 mg, J2 100 mg, J3 200 mg, J4 300 mg/j**, en 2 prises ou 1 prise le soir (forme LP)."],
     posologie: ["Schizophrénie : **300 à 450 mg/j**, maximum 750 mg/j.", "Dépression bipolaire : **300 mg/j** le soir.", "Traitement additif de la dépression (LP) : **150 à 300 mg/j**."],
+    ei: ["**Sédation**, somnolence, vertiges.", "**Hypotension orthostatique**, tachycardie.", "**Prise de poids**, dyslipidémie, hyperglycémie.", "Sécheresse buccale, constipation, céphalées."],
     bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG.", "Examen du cristallin selon le RCP."],
     surveillance: ["Sédation.", "Hypotension orthostatique.", "Poids et bilan métabolique.", "NFS en cas de fièvre ou d'infection."],
     alertes: ["!!Sédation et hypotension orthostatique!!", "!!Syndrome métabolique, prise de poids!!", "!!Allongement du QT, surtout en surdosage ou en association!!", "!!Faibles doses prises pour dormir : hors AMM, bénéfice/risque défavorable!!"],
@@ -374,6 +407,7 @@ const MOLS = {
     indications: ["**Schizophrénie**"],
     intro: ["Selon le profil : **400 à 800 mg/j** en phase productive, **50 à 300 mg/j** si symptômes négatifs prédominants."],
     posologie: ["Phase productive : **400 à 800 mg/j**, maximum 1 200 mg/j.", "Symptômes négatifs : **50 à 300 mg/j** en 1 prise."],
+    ei: ["**Hyperprolactinémie importante** : galactorrhée, aménorrhée, gynécomastie, **troubles de l'érection**, baisse de la **libido**.", "Insomnie, anxiété, agitation.", "Symptômes extrapyramidaux à dose élevée.", "Prise de poids modérée, somnolence, constipation."],
     bilan: ["**ECG** et kaliémie.", "**Fonction rénale** (créatininémie, DFG).", "Bilan métabolique commun.", "Prolactinémie si symptôme."],
     surveillance: ["QT.", "Prolactine.", "Fonction rénale.", "Symptômes extrapyramidaux à dose élevée."],
     alertes: ["!!Élimination rénale : réduire la dose en cas d'insuffisance rénale!!", "!!Hyperprolactinémie importante!!", "!!Allongement du QT : éviter les médicaments à risque de torsades!!", "!!Contre-indiquée : tumeur prolactino-dépendante, phéochromocytome!!"],
@@ -384,20 +418,304 @@ const MOLS = {
     indications: ["**Schizophrénie résistante** (échec d'au moins 2 antipsychotiques)", "Schizophrénie avec intolérance aux autres antipsychotiques", "Troubles psychotiques sévères de la **maladie de Parkinson**"],
     intro: ["**12,5 mg**, 1 à 2 fois le 1er jour.", "Augmentation de **25 à 50 mg** par jour ou tous les 2 jours selon la tolérance.", "Titration **lente** : hypotension, sédation et convulsions."],
     posologie: ["**300 à 450 mg/j**, en 2 prises (dose la plus forte le soir).", "Maximum **900 mg/j**.", "Clozapinémie : efficacité à partir d'environ **350 µg/L**."],
+    ei: ["**Hypersalivation**, surtout nocturne.", "**Sédation**, vertiges, **hypotension orthostatique**, tachycardie.", "**Constipation** (parfois sévère).", "**Prise de poids**, dyslipidémie, diabète.", "Hyperthermie transitoire, énurésie nocturne."],
     bilan: ["**NFS avec PNN avant l'introduction** : PNN ≥ 1 500/mm³ (≥ 1 000/mm³ en cas de neutropénie ethnique bénigne).", "ECG, TA, bilan métabolique complet.", "Bilan cardiaque initial selon le protocole du service (CRP, troponine)."],
     surveillance: ["**NFS toutes les semaines pendant 18 semaines**, puis **tous les mois** tant que dure le traitement.", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
     alertes: ["!!Agranulocytose : NFS hebdomadaire 18 semaines puis mensuelle ; arrêt selon les seuils de PNN du RCP!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent de neutropénie ou d'agranulocytose toxique, médicaments myélosuppresseurs, épilepsie non contrôlée, insuffisance cardiaque sévère!!"],
     savoir: ["**Seul antipsychotique** à l'efficacité démontrée dans la schizophrénie résistante.", "Hypersalivation nocturne fréquente ; hypotension orthostatique ; prise de poids et diabète.", "**Prescription initiale hospitalière** selon le RCP."]
   },
   haloperidol: {
-    nom: "Halopéridol", marques: "Haldol®, Haldol® décanoate", famille: "1re génération", classe: "antipsychotiques",
+    nom: "Halopéridol", marques: "Haldol®, Haldol® décanoate (injectable)", famille: "1re génération", classe: "antipsychotiques",
+    inj: ["haloperidol_dec"],
     indications: ["**Schizophrénie**", "**Agitation** et états psychotiques aigus", "Syndrome de Gilles de la Tourette"],
-    intro: ["Voie orale : **1 à 5 mg/j** en 1 à 2 prises.", "IM en urgence : **5 mg**, à répéter si besoin selon le RCP.", "Décanoate : après stabilisation, dose et rythme selon le RCP (habituellement toutes les 4 semaines)."],
+    intro: ["Voie orale : **1 à 5 mg/j** en 1 à 2 prises.", "IM en urgence : **5 mg**, à répéter si besoin selon le RCP."],
     posologie: ["Voie orale : **2 à 10 mg/j**, maximum usuel 20 mg/j."],
+    ei: ["**Symptômes extrapyramidaux** fréquents : parkinsonisme, akathisie, dystonie aiguë.", "**Hyperprolactinémie** : galactorrhée, aménorrhée, **troubles de l'érection**, baisse de la **libido**.", "Somnolence ou insomnie, agitation.", "Sécheresse buccale, constipation, hypotension orthostatique.", "Prise de poids."],
     bilan: ["**ECG** et kaliémie, magnésémie.", "Bilan métabolique commun."],
     surveillance: ["Symptômes extrapyramidaux, dystonie aiguë, akathisie.", "ECG si association ou dose élevée.", "Prolactine.", "Dyskinésies tardives au long cours."],
     alertes: ["!!Allongement du QT et torsades de pointes : voie IV non recommandée!!", "!!Symptômes extrapyramidaux fréquents, dystonie aiguë!!", "!!Syndrome malin des neuroleptiques!!", "!!Contre-indiqué : maladie de Parkinson, démence à corps de Lewy, QT long, coma!!"],
     savoir: ["**Référence dans l'agitation aiguë**, éventuellement associé à une benzodiazépine.", "Antiparkinsoniens anticholinergiques seulement en cas de symptômes extrapyramidaux, pas systématiquement."]
+  },
+
+  /* ---- Thymorégulateurs ---- */
+  lithium: {
+    nom: "Lithium", marques: "Téralithe® LP 400 mg, Téralithe® 250 mg", famille: "Thymorégulateur", classe: "thymoregulateurs",
+    indications: ["**Manie** et hypomanie", "**Prévention des récidives** du trouble bipolaire (traitement de référence)", "**Potentialisation** des antidépresseurs dans la dépression résistante", "Trouble schizo-affectif de type bipolaire"],
+    intro: ["**400 mg/j** en 1 prise le soir (forme LP), ou 250 mg × 1 à 2/j.", "Augmentation **progressive** selon la lithémie et la tolérance.", "**Lithémie à J5** (état d'équilibre), **12 h après la dernière prise**."],
+    posologie: ["Habituellement **400 à 1 200 mg/j**, ajustés sur la lithémie.", "Lithémie cible en entretien : **0,6 à 0,8 mmol/L**.", "Phase aiguë maniaque : **0,8 à 1,2 mmol/L**.", "Sujet âgé : **0,4 à 0,6 mmol/L**."],
+    ei: ["**Tremblement fin des extrémités**.", "**Polyuro-polydipsie** (diabète insipide néphrogénique).", "**Prise de poids**.", "Nausées, diarrhée en début de traitement.", "Ralentissement, troubles de mémoire, émoussement affectif.", "**Hypothyroïdie** (fréquente, surtout chez la femme).", "Acné, aggravation d'un psoriasis, goût métallique."],
+    bilan: ["**Créatininémie et DFG**, ionogramme sanguin (natrémie, kaliémie), **calcémie**.", "**TSH**.", "**ECG** (après 45 ans ou si cardiopathie).", "NFS, poids, glycémie.", "**Test de grossesse** chez la femme en âge de procréer."],
+    surveillance: ["**Lithémie 5 jours après chaque changement de dose**, puis tous les 3 à 6 mois.", "**Créatinine et DFG** tous les 6 mois.", "**TSH** tous les 6 mois.", "**Calcémie** annuelle.", "Poids, tremblement, polyurie à chaque consultation.", "Contraception et projet de grossesse."],
+    alertes: ["!!Marge thérapeutique étroite : intoxication dès 1,5 mmol/L!!", "!!Intoxication : vomissements, diarrhée, tremblement grossier, ataxie, dysarthrie, confusion, convulsions : lithémie en urgence, arrêt!!", "!!Interactions : AINS, IEC et ARA2, diurétiques (thiazidiques), régime sans sel : augmentent la lithémie!!", "!!Déshydratation (fièvre, vomissements, canicule) : suspendre et contrôler la lithémie!!", "!!Contre-indiqué : insuffisance rénale sévère, insuffisance cardiaque non contrôlée, maladie d'Addison!!", "!!Tératogène (malformation cardiaque d'Ebstein) : contraception, discuter en cas de grossesse!!", "!!Ne jamais arrêter brutalement : rebond maniaque et risque suicidaire!!"],
+    savoir: ["**Seul thymorégulateur** avec effet **anti-suicide** démontré.", "Meilleure réponse dans les formes classiques (manie euphorique, épisodes bien délimités).", "Éducation du patient : hydratation, pas d'AINS, signes d'intoxication, régularité des prises.", "Atteinte rénale chronique et hyperparathyroïdie possibles au long cours."]
+  },
+  valproate: {
+    nom: "Valproate", marques: "Dépakote® (divalproate), Dépamide® (valpromide)", famille: "Thymorégulateur", classe: "thymoregulateurs",
+    indications: ["**Manie** bipolaire, surtout **états mixtes** et **cycles rapides**", "Prévention des récidives bipolaires en 2e intention", "Épilepsie"],
+    intro: ["Dépakote® : **750 mg/j** en 2 à 3 prises, puis augmentation rapide selon la tolérance.", "Après bilan hépatique et **exclusion d'une grossesse**."],
+    posologie: ["**1 000 à 2 000 mg/j** (≈ 20 mg/kg/j), maximum 60 mg/kg/j.", "Valproatémie cible : **50 à 100 mg/L**, jusqu'à 125 mg/L en phase maniaque."],
+    ei: ["**Prise de poids**.", "**Tremblement**.", "**Nausées**, troubles digestifs.", "**Chute de cheveux**.", "Somnolence.", "**Thrombopénie**, élévation des transaminases.", "Troubles du cycle et syndrome des ovaires polykystiques chez la femme."],
+    bilan: ["**Bilan hépatique** (transaminases, TP).", "**NFS et plaquettes**.", "**Test de grossesse** et contraception efficace chez la femme en âge de procréer.", "Poids."],
+    surveillance: ["**Bilan hépatique mensuel** pendant les 6 premiers mois, puis régulièrement.", "NFS, plaquettes.", "Poids.", "Valproatémie : efficacité, observance, interactions.", "Ammoniémie si confusion ou somnolence inexpliquée."],
+    alertes: ["!!Tératogène : malformations (≈ 10 %) et troubles neurodéveloppementaux (≈ 30 à 40 %)!!", "!!Contre-indiqué pendant la grossesse dans le trouble bipolaire, et chez la femme en âge de procréer sans programme de prévention de grossesse (contraception efficace, test de grossesse, accord de soins)!!", "!!Précautions également recommandées chez l'homme : à vérifier dans le RCP en vigueur!!", "!!Hépatotoxicité (hépatite fulminante) et pancréatite aiguë!!", "!!Hyperammoniémie, thrombopénie!!", "!!Lamotrigine : le valproate double sa concentration, donc réduire la dose de moitié et titrer plus lentement!!", "!!Carbapénèmes : contre-indiqués, chute de la valproatémie!!"],
+    savoir: ["Efficace dans la **manie**, les **états mixtes** et les **cycles rapides**.", "Peu efficace sur la prévention des épisodes dépressifs.", "En pratique, à éviter chez toute femme en âge de procréer."]
+  },
+  lamotrigine: {
+    nom: "Lamotrigine", marques: "Lamictal®", famille: "Anticonvulsivant", classe: "thymoregulateurs",
+    indications: ["**Prévention des épisodes dépressifs** du trouble bipolaire (indication principale)", "Dépression bipolaire", "Épilepsie"],
+    intro: ["**Titration lente et obligatoire** (risque d'éruption cutanée grave).", "Seule : **25 mg/j** semaines 1-2, **50 mg/j** semaines 3-4, **100 mg/j** semaine 5, **200 mg/j** semaine 6.", "Avec **valproate** : **25 mg un jour sur deux** semaines 1-2, 25 mg/j semaines 3-4, 50 mg/j semaine 5, **100 mg/j** semaine 6.", "Avec **carbamazépine** : doses initiales plus élevées, selon le RCP."],
+    posologie: ["**100 à 200 mg/j** en entretien, maximum **400 mg/j**.", "Avec valproate : cible **100 mg/j**.", "!!Interruption de plus de 5 demi-vies (environ 5 jours) : reprendre la titration depuis le début!!"],
+    ei: ["Céphalées, nausées, vertiges.", "Somnolence ou insomnie.", "**Éruption cutanée bénigne** (fréquente).", "Diplopie, vision floue, tremblement, fatigue.", "Neutre sur le poids, peu de troubles sexuels."],
+    bilan: ["Pas de bilan systématique.", "Contraception et projet de grossesse."],
+    surveillance: ["**Peau** : éruption, en particulier pendant les **8 premières semaines**.", "Interactions (valproate, contraceptifs œstroprogestatifs).", "Efficacité : prévention des épisodes dépressifs, sur plusieurs mois."],
+    alertes: ["!!Éruption cutanée grave (Stevens-Johnson, Lyell, DRESS) : arrêt immédiat devant toute éruption, surtout les 8 premières semaines!!", "!!Facteurs de risque : dose initiale trop élevée, titration trop rapide, association au valproate!!", "!!Contraceptifs œstroprogestatifs : baissent la lamotriginémie (environ de moitié) ; elle remonte à leur arrêt!!", "!!Grossesse : la lamotriginémie baisse, adapter la dose!!"],
+    savoir: ["**Pas d'effet antimaniaque**.", "Très bien tolérée sur le plan **cognitif** et **métabolique**.", "Option de choix chez la **femme en âge de procréer**."]
+  },
+  carbamazepine: {
+    nom: "Carbamazépine", marques: "Tégrétol® LP", famille: "Anticonvulsivant", classe: "thymoregulateurs",
+    indications: ["**Manie** bipolaire", "Prévention des récidives bipolaires en cas d'échec ou d'intolérance au lithium", "Épilepsie, névralgie du trijumeau"],
+    intro: ["**200 à 400 mg/j** en 2 prises (forme LP), puis augmentation progressive.", "**Auto-induction** : réévaluer la dose après 3 à 4 semaines."],
+    posologie: ["**400 à 1 200 mg/j** en 2 prises.", "Carbamazépinémie : **4 à 12 mg/L**."],
+    ei: ["**Somnolence**, vertiges, **ataxie**.", "**Diplopie**, vision trouble.", "Nausées.", "Éruption cutanée.", "**Hyponatrémie**.", "Prise de poids."],
+    bilan: ["**NFS et plaquettes**.", "**Natrémie**.", "**Bilan hépatique**.", "**ECG** (blocs de conduction).", "Test de grossesse.", "**HLA-B*1502** si origine d'Asie du Sud-Est (risque de Stevens-Johnson)."],
+    surveillance: ["NFS, natrémie et bilan hépatique : réguliers, surtout les premiers mois.", "Carbamazépinémie.", "Peau.", "Interactions médicamenteuses à chaque nouvelle prescription."],
+    alertes: ["!!Inducteur enzymatique puissant : baisse de la contraception orale, des AVK, des antipsychotiques, des antidépresseurs et de la lamotrigine!!", "!!Agranulocytose, aplasie médullaire : NFS en urgence si fièvre ou infection!!", "!!Hyponatrémie (SIADH)!!", "!!Éruptions graves (Stevens-Johnson, Lyell) : arrêt immédiat!!", "!!Tératogène (spina bifida)!!", "!!Association déconseillée avec la clozapine (toxicité hématologique) ; contre-indiquée : bloc auriculo-ventriculaire, porphyrie, IMAO!!"],
+    savoir: ["Réservée aux **2e ou 3e lignes**, en raison des interactions.", "Contraception efficace non œstroprogestative nécessaire."]
+  }
+};
+
+/* ---------- Données : formes injectables des antipsychotiques ---------- */
+/* clés : nom, marques, famille, oral, alertes, indications, intro, surveillance, rythme, posologie, dosages, savoir */
+const INJ_GROUPES = [
+  { nom: "2e génération", ids: ["risperidone_lp", "paliperidone_1m", "paliperidone_3m", "aripiprazole_lp", "olanzapine_lp"] },
+  { nom: "1re génération", ids: ["haloperidol_dec", "zuclopenthixol", "pipotiazine"] }
+];
+const INJ_RETENIR = [
+  "Intérêt : **observance** et prévention des rechutes dans la schizophrénie **stabilisée**.",
+  "**Tester la forme orale** avant (tolérance), sauf indication contraire du RCP.",
+  "Les **équivalences** orale vers injectable sont **indicatives** : l'état clinique prime.",
+  "Injection IM profonde, **rotation des sites** ; ne pas masser.",
+  "!!Effets indésirables prolongés après l'arrêt (plusieurs semaines à plusieurs mois selon la forme)!!",
+  "!!Surveillance identique à la forme orale : extrapyramidale, prolactine, métabolique, ECG!!"
+];
+const INJ = {
+  risperidone_lp: {
+    nom: "Rispéridone LP", marques: "Risperdal Consta®", famille: "2e génération", oral: "risperidone",
+    alertes: ["!!Libération retardée : couverture orale de 3 semaines après la 1re injection!!", "!!Hyperprolactinémie, symptômes extrapyramidaux dose-dépendants!!", "!!Sujet âgé dément : risque d'AVC et surmortalité!!"],
+    indications: ["**Entretien de la schizophrénie** chez le patient stabilisé", "**Trouble bipolaire de type I** : entretien, en monothérapie ou en association"],
+    intro: ["**Tester la rispéridone orale** avant.", "**Couverture orale pendant 3 semaines** après la 1re injection.", "Produit à conserver au froid (2 à 8 °C), reconstitution extemporanée."],
+    surveillance: ["Symptômes extrapyramidaux, prolactine.", "Poids, glycémie, lipides.", "Hypotension orthostatique.", "Point d'injection."],
+    rythme: ["**Toutes les 2 semaines**."],
+    posologie: ["Rispéridone orale **≤ 4 mg/j** : **25 mg** toutes les 2 semaines.", "Rispéridone orale **> 4 mg/j** : **37,5 mg** toutes les 2 semaines (voire 50 mg).", "Maximum : **50 mg toutes les 2 semaines**.", "Ajustement de dose pas plus d'une fois toutes les 4 semaines."],
+    dosages: ["Flacons de **25, 37,5 et 50 mg**.", "IM profonde, fessier ou deltoïde."],
+    savoir: ["Existe en forme mensuelle et à plus longue durée d'action chez le même principe actif (palipéridone)."]
+  },
+  paliperidone_1m: {
+    nom: "Palipéridone palmitate (mensuel)", marques: "Xeplion®", famille: "2e génération", oral: "",
+    alertes: ["!!Initiation obligatoire J1 puis J8, dans le deltoïde!!", "!!Insuffisance rénale : adapter la dose!!", "!!Hyperprolactinémie, symptômes extrapyramidaux!!"],
+    indications: ["**Entretien de la schizophrénie** chez l'adulte stabilisé par palipéridone ou rispéridone orales"],
+    intro: ["**J1 : 150 mg** en **deltoïde**.", "**J8 : 100 mg** en **deltoïde** (± 4 jours).", "Pas de couverture orale nécessaire.", "**Tester** palipéridone ou rispéridone orales avant."],
+    surveillance: ["Symptômes extrapyramidaux, prolactine.", "Poids, glycémie, lipides.", "Fonction rénale.", "Point d'injection."],
+    rythme: ["**Tous les mois**, 1 mois après la 2e injection d'initiation (± 7 jours)."],
+    posologie: ["Entretien : **75 mg par mois** par défaut, ajusté de **25 à 150 mg** selon l'efficacité et la tolérance.", "Pas de table d'équivalence orale stricte : initiation fixe puis ajustement.", "Relais depuis la **rispéridone LP** : Xeplion à la date de la prochaine injection prévue."],
+    dosages: ["Seringues de **25, 50, 75, 100 et 150 mg**.", "Entretien : deltoïde ou fessier."],
+    savoir: ["Forme de départ pour la palipéridone à 3 mois."]
+  },
+  paliperidone_3m: {
+    nom: "Palipéridone palmitate (3 mois)", marques: "Trevicta®", famille: "2e génération", oral: "",
+    alertes: ["!!Uniquement après au moins 4 mois de palipéridone mensuelle stabilisée!!", "!!Effets prolongés plusieurs mois après l'arrêt!!"],
+    indications: ["**Entretien de la schizophrénie** chez le patient stabilisé sous palipéridone mensuelle (≥ 4 mois, avec les 2 dernières injections à la même dose)"],
+    intro: ["Remplace l'injection mensuelle suivante, à la **même date** (± 7 jours)."],
+    surveillance: ["Symptômes extrapyramidaux, prolactine.", "Poids, glycémie, lipides.", "Fonction rénale.", "Point d'injection."],
+    rythme: ["**Tous les 3 mois** (± 2 semaines)."],
+    posologie: ["Dose = **3,5 × la dose mensuelle** de palipéridone :", "**50 mg** → **175 mg**", "**75 mg** → **263 mg**", "**100 mg** → **350 mg**", "**150 mg** → **525 mg**"],
+    dosages: ["Seringues de **175, 263, 350 et 525 mg**.", "Deltoïde ou fessier."],
+    savoir: ["Intéressante en cas de bonne stabilité et de bonne tolérance sur plusieurs mois."]
+  },
+  aripiprazole_lp: {
+    nom: "Aripiprazole LP", marques: "Abilify Maintena®", famille: "2e génération", oral: "aripiprazole",
+    alertes: ["!!Couverture orale de 14 jours après la 1re injection!!", "!!Akathisie, troubles du contrôle des impulsions!!", "!!Mauvais métaboliseurs du CYP2D6 ou inhibiteurs puissants : réduire la dose!!"],
+    indications: ["**Entretien de la schizophrénie** chez l'adulte stabilisé par aripiprazole oral"],
+    intro: ["**Tester l'aripiprazole oral** avant.", "1re injection de **400 mg**, avec **aripiprazole oral 10 à 20 mg/j pendant 14 jours consécutifs**.", "Alternative : **2 injections de 400 mg** en 2 sites différents le jour 1, avec 1 dose orale de 20 mg."],
+    surveillance: ["Akathisie, impulsivité (jeu, achats, hypersexualité).", "Poids, glycémie, lipides.", "Point d'injection."],
+    rythme: ["**Tous les mois**, intervalle d'au moins **26 jours**."],
+    posologie: ["Dose standard : **400 mg par mois**.", "En cas d'effet indésirable : **300 mg par mois**.", "Mauvais métaboliseurs du CYP2D6 ou inhibiteurs puissants : **300 mg**, voire 200 mg, selon le RCP.", "Pas de table d'équivalence orale : patient stabilisé sous aripiprazole oral (au moins 10 mg/j)."],
+    dosages: ["Flacons ou seringues de **300 et 400 mg**.", "Deltoïde ou fessier."],
+    savoir: ["Peu métabolique et peu sédatif.", "Il existe une forme tous les 2 mois (960 mg) : voir le RCP."]
+  },
+  olanzapine_lp: {
+    nom: "Olanzapine pamoate", marques: "Zypadhera®", famille: "2e génération", oral: "olanzapine",
+    alertes: ["!!Syndrome post-injection (sédation pouvant aller jusqu'au coma, confusion, délire) : surveillance de 3 heures après chaque injection!!", "!!Injection fessière profonde uniquement!!", "!!Syndrome métabolique, prise de poids!!"],
+    indications: ["**Entretien de la schizophrénie** chez l'adulte stabilisé par olanzapine orale"],
+    intro: ["**Tester l'olanzapine orale** avant.", "Pas de couverture orale systématique.", "**Surveillance de 3 heures** en structure après chaque injection ; **ne pas conduire** le reste de la journée."],
+    surveillance: ["Observation de 3 heures après chaque injection (sédation, confusion).", "Poids, glycémie, lipides.", "Point d'injection."],
+    rythme: ["**Toutes les 2 semaines** ou **toutes les 4 semaines**."],
+    posologie: ["Olanzapine orale **10 mg/j** : **210 mg/2 sem** ou **405 mg/4 sem** pendant 8 semaines, puis **150 mg/2 sem** ou **300 mg/4 sem**.", "Olanzapine orale **15 mg/j** : **300 mg/2 sem** pendant 8 semaines, puis **210 mg/2 sem** ou **405 mg/4 sem**.", "Olanzapine orale **20 mg/j** : **300 mg/2 sem**, en entretien également.", "Maximum : **300 mg/2 sem** ou **405 mg/4 sem**."],
+    dosages: ["Flacons de **210, 300 et 405 mg**."],
+    savoir: ["Efficace, mais très **métabolique**.", "Nécessite une organisation de la surveillance post-injection."]
+  },
+  haloperidol_dec: {
+    nom: "Halopéridol décanoate", marques: "Haldol® décanoate", famille: "1re génération", oral: "haloperidol",
+    alertes: ["!!Allongement du QT : ECG, éviter les associations à risque!!", "!!Symptômes extrapyramidaux, dystonie aiguë, akathisie!!", "!!Syndrome malin des neuroleptiques!!", "!!Effets indésirables persistant plusieurs semaines après l'arrêt!!"],
+    indications: ["**Entretien de la schizophrénie** et des psychoses chroniques, après stabilisation par halopéridol oral"],
+    intro: ["**Tester l'halopéridol oral** avant.", "1re injection : **≤ 100 mg**, complément 3 à 7 jours plus tard si nécessaire (selon le RCP).", "Poursuivre l'oral transitoirement au début, selon la clinique."],
+    surveillance: ["Symptômes extrapyramidaux, dyskinésies tardives.", "ECG, kaliémie.", "Prolactine, bilan métabolique.", "Point d'injection."],
+    rythme: ["**Toutes les 4 semaines**."],
+    posologie: ["Dose du décanoate (mg/4 semaines) ≈ **10 à 15 × la dose orale quotidienne** (mg/j).", "Exemple : **10 mg/j** par voie orale → **100 à 150 mg toutes les 4 semaines**.", "Plafond usuel : environ **300 mg par mois**, selon le RCP."],
+    dosages: ["Ampoule à **50 mg/mL**.", "IM profonde, fessier ; volume limité par site (fractionner au-delà de 3 mL)."],
+    savoir: ["Forme la plus ancienne et la moins chère ; effets extrapyramidaux plus fréquents que les 2e générations."]
+  },
+  zuclopenthixol: {
+    nom: "Zuclopenthixol", marques: "Clopixol® Action prolongée, Clopixol® Action semi-prolongée", famille: "1re génération", oral: "",
+    alertes: ["!!Symptômes extrapyramidaux fréquents, sédation!!", "!!Action semi-prolongée : cure courte, pic à 24 à 48 h!!", "!!ECG : allongement du QT possible!!"],
+    indications: ["**Action prolongée (décanoate)** : entretien de la schizophrénie et des psychoses chroniques, surtout avec agitation ou agressivité", "**Action semi-prolongée (acétate)** : états psychotiques aigus et agitation, en début de traitement"],
+    intro: ["Action prolongée : **dose test de 100 mg**, puis 200 à 400 mg selon le RCP.", "Action semi-prolongée : effet de **2 à 3 jours**, relais par une forme orale ou par l'action prolongée."],
+    surveillance: ["Symptômes extrapyramidaux, sédation.", "ECG, prolactine.", "Poids, bilan métabolique.", "Point d'injection."],
+    rythme: ["Action prolongée : **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **toutes les 2 à 3 jours**, en cure courte."],
+    posologie: ["Action prolongée : **200 à 400 mg** par injection, **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **50 à 150 mg** par injection, cure courte.", "Pas d'équivalence orale simple et fiable : adapter sur la clinique (RCP)."],
+    dosages: ["Action prolongée : **200 mg/mL**.", "Action semi-prolongée : **50 mg/mL**."],
+    savoir: ["Intérêt dans les **psychoses avec agitation** ; sédation plus marquée que l'halopéridol."]
+  },
+  pipotiazine: {
+    nom: "Pipotiazine palmitate", marques: "Piportil® L4", famille: "1re génération", oral: "",
+    alertes: ["!!Hypotension orthostatique, sédation!!", "!!Symptômes extrapyramidaux!!", "!!Allongement du QT!!"],
+    indications: ["**Entretien de la schizophrénie** et des psychoses chroniques"],
+    intro: ["**Dose test** puis ajustement progressif selon le RCP."],
+    surveillance: ["Symptômes extrapyramidaux.", "Pression artérielle.", "ECG.", "Point d'injection."],
+    rythme: ["**Toutes les 4 semaines**."],
+    posologie: ["Environ **25 à 200 mg toutes les 4 semaines**.", "Pas d'équivalence orale simple et fiable : adapter sur la clinique."],
+    dosages: ["Ampoule de **100 mg/4 mL** (25 mg/mL)."],
+    savoir: ["Phénothiazine à longue durée d'action, moins utilisée aujourd'hui."]
+  }
+};
+
+/* ---------- Données : fiches mémo (humeur et psychose) ---------- */
+/* clés : nom, tag, desc, diag, ttt, comorb, evol, alertes, liens (molécules ou injectables) */
+const MEMO_GROUPES = [
+  { nom: "Troubles de l'humeur", ids: ["unipolaire", "bipolaire1", "bipolaire2", "dysthymie", "cyclothymie"] },
+  { nom: "Troubles psychotiques", ids: ["bda", "schizophrenie", "schizophreniforme", "schizoaffectif", "delirant"] },
+  { nom: "Spectre schizophrénique (personnalités)", ids: ["schizoide", "schizotypique"] }
+];
+const MEMOS = {
+  unipolaire: {
+    nom: "Trouble dépressif caractérisé (unipolaire)", tag: "Trouble de l'humeur",
+    desc: ["Épisode(s) dépressif(s) caractérisé(s) **sans antécédent de manie ni d'hypomanie**.", "Prévalence vie entière : **15 à 20 %**. Sex-ratio : 2 femmes pour 1 homme.", "Spécifications : mélancolique, **à caractéristiques psychotiques**, anxieux, mixtes, saisonnier, catatonique, péripartum."],
+    diag: ["**≥ 5 symptômes sur 9 pendant ≥ 2 semaines**, dont **humeur dépressive** ou **perte d'intérêt ou de plaisir**.", "Autres symptômes : modification du poids ou de l'appétit, insomnie ou hypersomnie, ralentissement ou agitation psychomoteur, fatigue, dévalorisation ou culpabilité, baisse de concentration, pensées de mort ou idées suicidaires.", "Retentissement fonctionnel ; absence de cause organique ou toxique.", "Sévérité : MADRS, HDRS, PHQ-9.", "Bilan : TSH, NFS, ionogramme, glycémie, toxiques si besoin."],
+    ttt: ["**Léger à modéré** : psychothérapie (TCC) et/ou antidépresseur.", "**Modéré à sévère** : antidépresseur (**ISRS** en 1re intention) + psychothérapie.", "**Mélancolique ou psychotique** : antidépresseur + **antipsychotique**, ou **ECT**.", "**ECT** : risque vital, refus alimentaire, catatonie, forme psychotique, échec des traitements.", "Évaluation à **4 à 6 semaines** ; sans réponse : vérifier observance et dose, puis **changer** de molécule.", "**Résistance** (échec de 2 antidépresseurs bien conduits) : potentialisation (**lithium**, **quétiapine**, aripiprazole), association (mirtazapine), ECT, eskétamine selon disponibilité.", "Durée : **≥ 6 mois après la rémission**, plus longue en cas de récidives."],
+    comorb: ["**Troubles anxieux** (TAG, panique, phobie sociale).", "**Addictions** (alcool surtout).", "Troubles des conduites alimentaires, TOC, état de stress post-traumatique.", "Troubles de la personnalité.", "Maladies somatiques : cardiovasculaires, diabète, douleur chronique, post-AVC."],
+    evol: ["Récidive : **≈ 50 % après le 1er épisode**, risque croissant avec le nombre d'épisodes.", "**10 à 15 %** évoluent vers un trouble bipolaire.", "Chronicisation dans environ 20 % des cas.", "Mortalité par **suicide** (10 à 15 % des formes sévères hospitalisées)."],
+    alertes: ["!!Risque suicidaire : toujours l'évaluer (risque, urgence, dangerosité)!!", "!!Rechercher une hypomanie ou manie passée avant tout antidépresseur (virage)!!", "!!Cause organique ou toxique à éliminer!!", "!!Forme mélancolique ou psychotique : urgence thérapeutique!!"],
+    liens: ["sertraline", "escitalopram", "venlafaxine", "mirtazapine", "lithium", "quetiapine"]
+  },
+  bipolaire1: {
+    nom: "Trouble bipolaire de type 1", tag: "Trouble de l'humeur",
+    desc: ["Au moins **1 épisode maniaque** dans la vie ; les épisodes dépressifs sont fréquents mais non requis.", "Prévalence : environ **1 %**. Sex-ratio : 1.", "Début typique : **fin d'adolescence, début de l'âge adulte**.", "Délai diagnostique moyen : **plusieurs années**."],
+    diag: ["**Épisode maniaque** : humeur élevée, expansive ou irritable **≥ 1 semaine** (ou toute durée si hospitalisation), avec augmentation de l'énergie ou de l'activité.", "**≥ 3 symptômes** (4 si humeur seulement irritable) : estime de soi exagérée, **besoin de sommeil diminué**, logorrhée, fuite des idées, distractibilité, agitation ou activité augmentée, **conduites à risque**.", "Altération marquée, **hospitalisation** ou **caractéristiques psychotiques**.", "**Hypomanie** : ≥ 4 jours, sans altération marquée ni caractéristiques psychotiques.", "**Épisode mixte** : symptômes maniaques et dépressifs associés.", "Éliminer cause organique et toxique (cannabis, amphétamines, corticoïdes)."],
+    ttt: ["**Manie aiguë** : arrêt des antidépresseurs ; **lithium** ou **valproate** (hors femme en âge de procréer) ou **antipsychotique de 2e génération** (olanzapine, rispéridone, quétiapine, aripiprazole) ; association si forme sévère ; **benzodiazépine** si agitation ; ECT si résistance.", "**Dépression bipolaire** : **quétiapine** (300 mg/j), lamotrigine, lithium ; antidépresseur seulement associé à un thymorégulateur, avec surveillance du virage.", "**Entretien** : **lithium** (référence), valproate, lamotrigine, quétiapine, olanzapine, aripiprazole ; traitement au long cours après le 2e épisode.", "**Psychoéducation**, hygiène de vie (rythme du sommeil), éviter les toxiques.", "Forme injectable possible si mauvaise observance."],
+    comorb: ["**Addictions** (alcool, cannabis).", "Troubles anxieux, TDAH, TCA.", "**Syndrome métabolique**.", "Trouble de la personnalité borderline (diagnostic différentiel)."],
+    evol: ["Évolution **récurrente** : nombreux épisodes sans traitement d'entretien.", "**Cycles rapides** : ≥ 4 épisodes par an.", "Mortalité par **suicide** : 10 à 15 % sur la vie entière.", "Altération cognitive et fonctionnelle possible entre les épisodes."],
+    alertes: ["!!Manie : conduites à risque, dépenses, violence ; hospitalisation (SPDT ou SPDRE) si déni et danger!!", "!!Suicide dans les états mixtes et les dépressions!!", "!!Antidépresseur en monothérapie : risque de virage et de cycles rapides!!", "!!Valproate : tératogène. Lithium : lithémie, rein, thyroïde!!"],
+    liens: ["lithium", "valproate", "lamotrigine", "quetiapine", "olanzapine", "aripiprazole", "risperidone_lp"]
+  },
+  bipolaire2: {
+    nom: "Trouble bipolaire de type 2", tag: "Trouble de l'humeur",
+    desc: ["Au moins **1 épisode hypomaniaque** et **1 épisode dépressif caractérisé**, **jamais d'épisode maniaque**.", "Prévalence : environ **1 à 2 %**, plutôt féminin.", "**Dépression dominante** : souvent pris pour une dépression unipolaire.", "Retentissement important du fait de l'alternance et de la chronicité."],
+    diag: ["**Hypomanie** : humeur élevée ou irritable avec augmentation d'énergie **≥ 4 jours consécutifs**, changement net et observable par l'entourage, **sans altération marquée, sans hospitalisation, sans caractéristiques psychotiques**.", "Épisode dépressif caractérisé (mêmes critères que l'unipolaire).", "Rechercher l'hypomanie à l'interrogatoire, avec l'entourage (auto-questionnaire : MDQ, HCL-32).", "Indices de bipolarité : début précoce, dépressions récurrentes, hypersomnie, antécédents familiaux, virage sous antidépresseur."],
+    ttt: ["**Dépression** : **quétiapine**, lithium, lamotrigine ; antidépresseur prudent et toujours associé à un thymorégulateur.", "**Entretien** : **lamotrigine**, lithium, quétiapine.", "Psychothérapie (TCC, thérapie interpersonnelle et des rythmes sociaux), psychoéducation.", "Hygiène de vie : régularité du sommeil, éviter les toxiques."],
+    comorb: ["**Troubles anxieux**.", "**Addictions**.", "TCA, TDAH.", "Troubles de la personnalité (borderline)."],
+    evol: ["**Risque suicidaire élevé**, au moins aussi important que dans le type 1.", "Environ **5 à 15 %** évoluent vers un type 1.", "Chronicité et récidives dépressives fréquentes."],
+    alertes: ["!!Risque suicidaire élevé!!", "!!Antidépresseur seul : risque de virage et de cycles rapides!!", "!!Diagnostic souvent manqué : toujours chercher une hypomanie passée!!"],
+    liens: ["lamotrigine", "lithium", "quetiapine"]
+  },
+  dysthymie: {
+    nom: "Trouble dépressif persistant (dysthymie)", tag: "Trouble de l'humeur",
+    desc: ["Humeur dépressive **chronique**, d'intensité plus modérée qu'un épisode caractérisé.", "Début souvent précoce, parfois depuis l'adolescence.", "Peut se compliquer d'épisodes dépressifs caractérisés (**double dépression**)."],
+    diag: ["Humeur dépressive la plupart de la journée, plus de jours sans que avec, **≥ 2 ans** (1 an chez l'enfant et l'adolescent).", "**≥ 2 symptômes** parmi : appétit modifié, troubles du sommeil, fatigue, baisse d'estime de soi, difficultés de concentration, sentiment de désespoir.", "Jamais plus de **2 mois** de rémission sur la période.", "Éliminer cause organique, toxique et trouble bipolaire."],
+    ttt: ["**Psychothérapie** (TCC, thérapie interpersonnelle).", "**Antidépresseur** (ISRS ou IRSNa), avec une durée plus longue.", "Traitement des comorbidités."],
+    comorb: ["Épisodes dépressifs caractérisés.", "Troubles anxieux.", "Addictions.", "Troubles de la personnalité."],
+    evol: ["**Chronique**, avec réponse thérapeutique plus lente.", "Risque de récidive élevé et retentissement fonctionnel important."],
+    alertes: ["!!Risque suicidaire à évaluer, notamment en cas d'épisode surajouté!!", "!!Rechercher une bipolarité sous-jacente!!"],
+    liens: ["sertraline", "escitalopram", "venlafaxine"]
+  },
+  cyclothymie: {
+    nom: "Trouble cyclothymique", tag: "Trouble de l'humeur",
+    desc: ["Alternance chronique de périodes **hypomaniaques légères** et **dépressives légères**.", "Intensité insuffisante pour un épisode hypomaniaque ou dépressif caractérisé.", "Début souvent précoce ; fait partie du **spectre bipolaire**."],
+    diag: ["**≥ 2 ans** (1 an chez l'enfant et l'adolescent) de nombreuses périodes de symptômes hypomaniaques et dépressifs ne remplissant pas les critères d'un épisode.", "Symptômes présents au moins la moitié du temps, jamais plus de **2 mois** sans symptôme.", "Aucun critère d'épisode maniaque, hypomaniaque ou dépressif caractérisé n'a jamais été rempli.", "Éliminer cause organique et toxique."],
+    ttt: ["**Psychothérapie**, psychoéducation, régularité des rythmes.", "**Thymorégulateur** (lithium, lamotrigine) si retentissement.", "Éviter l'antidépresseur en monothérapie."],
+    comorb: ["Addictions.", "Troubles anxieux.", "Trouble de la personnalité borderline (diagnostic différentiel)."],
+    evol: ["**15 à 50 %** évoluent vers un trouble bipolaire de type 1 ou 2.", "Chronique, retentissement relationnel et professionnel."],
+    alertes: ["!!Antidépresseur seul : risque de virage et d'instabilité!!"],
+    liens: ["lamotrigine", "lithium"]
+  },
+  bda: {
+    nom: "Bouffée délirante aiguë", tag: "Trouble psychotique",
+    desc: ["Équivalent du **trouble psychotique bref** (DSM-5).", "Début **brusque**, parfois après un **facteur déclenchant** (stress, post-partum, toxiques).", "Adulte jeune le plus souvent."],
+    diag: ["Délire **polymorphe** (persécution, mystique, filiation, mégalomanie), mécanismes multiples : **hallucinations, intuitions, interprétations, imagination**.", "**Adhésion totale** au délire, **labilité émotionnelle**, instabilité thymique, angoisse.", "Durée **≥ 1 jour et < 1 mois**, avec **retour complet** à l'état antérieur.", "Au-delà de 1 mois et moins de 6 mois : schizophréniforme ; ≥ 6 mois : schizophrénie.", "**Bilan** : NFS, ionogramme, glycémie, bilan hépatique, TSH, toxiques urinaires, sérologies selon contexte, **imagerie cérébrale** au 1er épisode, EEG si doute."],
+    ttt: ["**Hospitalisation** fréquente, en soins sans consentement si déni et danger.", "**Antipsychotique de 2e génération** en monothérapie (rispéridone, olanzapine, aripiprazole, amisulpride).", "**Benzodiazépine** de courte durée si anxiété ou agitation.", "Poursuite **plusieurs mois (≈ 6 à 12) après rémission**, puis arrêt progressif et surveillance.", "Arrêt des toxiques (cannabis)."],
+    comorb: ["**Cannabis** et autres toxiques.", "Troubles de l'humeur.", "Troubles de la personnalité."],
+    evol: ["Environ **1/3** guérissent sans récidive.", "Environ **1/3** récidivent par épisodes.", "Environ **1/3** évoluent vers une **schizophrénie** ou un **trouble de l'humeur**.", "Facteurs de bon pronostic : début aigu, facteur déclenchant, bon fonctionnement antérieur."],
+    alertes: ["!!Éliminer en priorité cause organique et toxique!!", "!!Risque suicidaire et passage à l'acte hétéroagressif!!", "!!Surveiller l'évolution vers un trouble bipolaire ou une schizophrénie!!"],
+    liens: ["risperidone", "olanzapine", "aripiprazole", "amisulpride"]
+  },
+  schizophrenie: {
+    nom: "Trouble schizophrénique", tag: "Trouble psychotique",
+    desc: ["Prévalence : **0,7 à 1 %**. Début : **15 à 25 ans** chez l'homme, **20 à 30 ans** chez la femme.", "Trois dimensions : **positive** (délire, hallucinations), **négative** (apragmatisme, retrait, émoussement), **désorganisation** (dissociation).", "Facteurs de risque : génétique, troubles neurodéveloppementaux, **cannabis**, milieu urbain, migration, traumatismes de l'enfance."],
+    diag: ["**≥ 2 symptômes** pendant **1 mois** (dont au moins 1 parmi : **délire, hallucinations, discours désorganisé**) ; autres : comportement désorganisé ou catatonique, **symptômes négatifs**.", "**Retentissement** sur le fonctionnement et **signes persistants ≥ 6 mois**.", "Absence de trouble schizo-affectif ou de l'humeur avec caractéristiques psychotiques ; absence de cause organique ou toxique.", "**Bilan** : NFS, ionogramme, glycémie, bilan hépatique, TSH, toxiques, imagerie cérébrale au 1er épisode, bilan métabolique et ECG avant traitement."],
+    ttt: ["**Antipsychotique** en monothérapie à dose minimale efficace ; 2e génération en 1re intention.", "**Résistance** : échec de 2 antipsychotiques pendant 6 semaines chacun → **clozapine**.", "**Forme injectable à action prolongée** si mauvaise observance ou préférence du patient.", "Traitement **au long cours** : rechute fréquente à l'arrêt (≈ 80 %) ; durée minimale après un 1er épisode de 2 ans environ, très souvent plus longue.", "**Réhabilitation psychosociale** : psychoéducation, remédiation cognitive, TCC, thérapie familiale, réinsertion.", "**Suivi somatique** : métabolique, cardiovasculaire, tabac ; espérance de vie réduite de 10 à 20 ans."],
+    comorb: ["**Cannabis, tabac, alcool**.", "**Dépression** et risque suicidaire.", "Troubles anxieux, TOC.", "**Syndrome métabolique** et maladies cardiovasculaires."],
+    evol: ["Évolution variable : environ **1/4 de bonne évolution**, la majorité avec rechutes et handicap résiduel.", "**Suicide** : 5 à 10 % de décès, avec de nombreuses tentatives.", "**Bon pronostic** : début tardif et aigu, facteur déclenchant, bon fonctionnement antérieur, symptômes thymiques.", "**Mauvais pronostic** : début précoce et insidieux, symptômes négatifs, cannabis, longue durée de psychose non traitée."],
+    alertes: ["!!Suicide : risque élevé, surtout au début et après la sortie d'hospitalisation!!", "!!Catatonie, syndrome malin des neuroleptiques : urgences!!", "!!Surveillance métabolique et ECG systématiques!!", "!!Rechute à l'arrêt du traitement : arrêt toujours progressif et discuté!!"],
+    liens: ["risperidone", "olanzapine", "aripiprazole", "amisulpride", "clozapine", "haloperidol", "risperidone_lp", "paliperidone_1m", "aripiprazole_lp"]
+  },
+  schizophreniforme: {
+    nom: "Trouble schizophréniforme", tag: "Trouble psychotique",
+    desc: ["Tableau de **schizophrénie** de durée **intermédiaire**.", "Diagnostic provisoire, en attendant l'évolution."],
+    diag: ["Mêmes critères A, D et E que la schizophrénie.", "Durée totale **≥ 1 mois et < 6 mois**.", "Altération du fonctionnement non indispensable.", "Spécifier : avec ou sans **bon pronostic** (début aigu, confusion, bon fonctionnement antérieur, affect préservé)."],
+    ttt: ["**Antipsychotique de 2e génération** en monothérapie.", "Poursuite plusieurs mois après rémission, puis réévaluation.", "Psychoéducation, prise en charge psychosociale, arrêt du cannabis."],
+    comorb: ["Cannabis et autres toxiques.", "Dépression."],
+    evol: ["Environ **2/3** évoluent vers une **schizophrénie** ou un **trouble schizo-affectif**.", "Environ **1/3** guérissent."],
+    alertes: ["!!Éliminer cause organique et toxique!!", "!!Ne pas arrêter trop tôt : risque de récidive!!"],
+    liens: ["risperidone", "olanzapine", "aripiprazole", "amisulpride"]
+  },
+  schizoaffectif: {
+    nom: "Trouble schizo-affectif", tag: "Trouble psychotique",
+    desc: ["Association de symptômes **schizophréniques** et d'**épisodes thymiques majeurs** (dépressif ou maniaque).", "Deux types : **bipolaire** (épisodes maniaques) et **dépressif**.", "Frontière imprécise avec la schizophrénie et le trouble bipolaire avec caractéristiques psychotiques."],
+    diag: ["Période de maladie avec **épisode thymique majeur** concomitant à un critère A de schizophrénie.", "**Délires ou hallucinations ≥ 2 semaines** en l'**absence** d'épisode thymique majeur.", "Les symptômes thymiques sont présents pendant la **majorité** de la durée totale de la maladie.", "Absence de cause organique ou toxique."],
+    ttt: ["**Antipsychotique** en base (rispéridone, olanzapine, aripiprazole, palipéridone).", "**Type bipolaire** : association à un **thymorégulateur** (lithium, valproate).", "**Type dépressif** : association à un **antidépresseur**.", "**Clozapine** en cas de résistance.", "**Forme injectable** si mauvaise observance.", "Psychoéducation, réhabilitation psychosociale."],
+    comorb: ["Addictions.", "Troubles anxieux.", "Syndrome métabolique."],
+    evol: ["Pronostic **intermédiaire** entre schizophrénie et trouble de l'humeur.", "Risque suicidaire élevé.", "Récurrence des épisodes thymiques et psychotiques."],
+    alertes: ["!!Suicide : risque élevé!!", "!!Antidépresseur seul ou antipsychotique seul : insuffisant selon le type!!", "!!Lithium : lithémie, rein, thyroïde. Valproate : tératogène!!"],
+    liens: ["risperidone", "olanzapine", "aripiprazole", "lithium", "valproate", "clozapine", "paliperidone_1m"]
+  },
+  delirant: {
+    nom: "Trouble délirant persistant", tag: "Trouble psychotique",
+    desc: ["Délire **systématisé**, bien construit, sans dissociation ni détérioration marquée.", "Fonctionnement souvent préservé en dehors du thème délirant.", "En classification française : **paranoïa**, **psychose hallucinatoire chronique**, **paraphrénie**."],
+    diag: ["**≥ 1 délire pendant ≥ 1 mois**.", "Critère A de la schizophrénie jamais rempli ; hallucinations non prépondérantes.", "Types : **érotomaniaque**, **mégalomaniaque**, **de jalousie**, **de persécution**, **somatique**, mixte.", "Épisodes thymiques brefs par rapport à la durée du délire.", "Éliminer cause organique, toxique et trouble de l'humeur avec caractéristiques psychotiques."],
+    ttt: ["**Alliance thérapeutique** : abord prudent, non confrontant.", "**Antipsychotique** de 2e génération (rispéridone, amisulpride, aripiprazole), réponse souvent partielle.", "**Soins sans consentement** si dangerosité (jalousie, persécution, érotomanie).", "Prise en charge psychosociale."],
+    comorb: ["Dépression et risque suicidaire.", "Addictions.", "Isolement social."],
+    evol: ["**Chronique**, bonne adaptation sociale parfois conservée.", "Risque de passage à l'acte hétéroagressif selon le thème."],
+    alertes: ["!!Évaluer la dangerosité (jalousie, persécution, érotomanie)!!", "!!Mauvaise adhésion aux soins : déni fréquent!!"],
+    liens: ["risperidone", "amisulpride", "aripiprazole"]
+  },
+  schizoide: {
+    nom: "Trouble de la personnalité schizoïde", tag: "Personnalité (cluster A)",
+    desc: ["**Détachement** des relations sociales et **restriction de l'expression émotionnelle**.", "Mode de fonctionnement stable depuis le début de l'âge adulte.", "Rarement demandeur de soins : consultation pour dépression ou à la demande de l'entourage."],
+    diag: ["**≥ 4 critères sur 7** : ne recherche ni n'apprécie les relations proches ; choisit presque toujours des activités solitaires ; peu d'intérêt pour les relations sexuelles ; peu d'activités procurant du plaisir ; pas d'amis proches ; indifférence aux éloges et critiques ; froideur émotionnelle.", "Pas de survenue exclusive au cours d'une schizophrénie, d'un trouble de l'humeur avec caractéristiques psychotiques ou d'un **trouble du spectre de l'autisme**.", "**Diagnostics différentiels** : schizophrénie (prodrome), TSA, trouble schizotypique, personnalité évitante (désir de relation mais peur)."],
+    ttt: ["**Pas de traitement médicamenteux spécifique**.", "**Psychothérapie** de soutien, relation de confiance, rythme adapté ; thérapie de groupe possible.", "Traitement des **comorbidités** (dépression, anxiété).", "Antipsychotique seulement en cas de décompensation psychotique."],
+    comorb: ["**Dépression**.", "Troubles anxieux.", "Addictions."],
+    evol: ["**Stable** dans le temps.", "Risque de dépression ; décompensation psychotique rare."],
+    alertes: ["!!Ne pas confondre avec les symptômes négatifs d'une schizophrénie débutante!!"],
+    liens: []
+  },
+  schizotypique: {
+    nom: "Trouble de la personnalité schizotypique", tag: "Personnalité (cluster A)",
+    desc: ["**Inconfort** dans les relations proches, **distorsions cognitives et perceptuelles** et **excentricité**.", "Appartient au **spectre schizophrénique**."],
+    diag: ["**≥ 5 critères sur 9** : idées de référence ; croyances bizarres, pensée magique ; expériences perceptuelles inhabituelles ; pensée et langage bizarres ; idées persécutoires, méfiance ; affect inapproprié ou restreint ; comportement ou aspect excentrique ; pas d'amis proches ; anxiété sociale persistante liée à la méfiance.", "Pas de survenue exclusive au cours d'une schizophrénie, d'un trouble de l'humeur avec caractéristiques psychotiques ou d'un TSA."],
+    ttt: ["**Psychothérapie** (soutien, TCC).", "**Antipsychotique à faible dose** en cas de symptômes psychotiques transitoires.", "Antidépresseur en cas de dépression ou d'anxiété associée."],
+    comorb: ["Dépression.", "Troubles anxieux.", "Addictions."],
+    evol: ["Stable, avec **risque accru** d'évolution vers une **schizophrénie**.", "Épisodes psychotiques brefs possibles sous stress."],
+    alertes: ["!!Surveiller l'évolution vers un épisode psychotique!!"],
+    liens: ["risperidone", "aripiprazole"]
   }
 };
 
@@ -428,11 +746,6 @@ const PREVUES = {
     titre: "Switch thérapeutique",
     texte: "Relais d'un traitement vers un autre, avec les règles par paire de molécules (relais croisé, arrêt, délai).",
     items: ["Sertraline → venlafaxine", "ISRS → ISRS", "Antidépresseur → IMAO (délais)", "Antipsychotique → antipsychotique"]
-  },
-  memo: {
-    titre: "Fiches mémo",
-    texte: "Grandes pathologies : description, diagnostic, thérapeutiques, comorbidités, évolution.",
-    items: ["Troubles de l'humeur", "Schizophrénie et troubles psychotiques", "Troubles anxieux et TOC", "Addictologie", "Urgences psychiatriques"]
   }
 };
 
@@ -440,7 +753,7 @@ const PREVUES = {
 const $ = s => document.querySelector(s);
 const app = $("#app");
 const CHEV = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
-const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const pts = arr => '<ul class="pts">' + arr.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ul>";
 const classe = id => CLASSES.find(c => c.id === id);
 
@@ -454,18 +767,29 @@ function section(titre, arr) {
   return arr && arr.length ? '<h2 class="sec">' + titre + "</h2>" + pts(arr) : "";
 }
 
+function listBlock(rows) {
+  return rows.length ? '<ul class="list">' + rows.join("") + "</ul>" : "";
+}
+
+/* Lien vers une fiche : molécule ou injectable */
+function linkRow(id) {
+  if (INJ[id]) return rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, INJ[id].nom, INJ[id].marques, "Injectable");
+  const m = MOLS[id];
+  return rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques);
+}
+
 /* ---------- Pages ---------- */
 function pageHome() {
   return '<h2 class="home-title">Psychiatrie</h2>' +
     '<p class="home-sub">Aide-mémoire pour l\'internat.</p>' +
-    '<input id="q" class="search" type="search" placeholder="Rechercher une molécule" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule">' +
+    '<input id="q" class="search" type="search" placeholder="Rechercher une molécule ou une pathologie" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
     '<ul id="menu" class="list">' +
     rowLink("#/therapeutiques", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
+    rowLink("#/memo", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
     rowLink("#/associations", "Associations thérapeutiques", "Bithérapies et trithérapies par situation", "À venir") +
     rowLink("#/switch", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
     rowLink("#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
-    rowLink("#/memo", "Fiches mémo", "Grandes pathologies", "À venir") +
     "</ul>" +
     '<p class="mention">' + MENTION + "</p>";
 }
@@ -483,12 +807,16 @@ function pageClasse(c) {
   }
   let h = '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts(c.retenir) + "</div>";
   c.groupes.forEach(g => {
-    h += '<h2 class="grp">' + g.nom + "</h2><ul class=\"list\">" +
-      g.mols.map(id => {
-        const m = MOLS[id];
-        return rowLink("#/therapeutiques/" + c.id + "/" + id, m.nom, m.marques);
-      }).join("") + "</ul>";
+    h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.mols.map(id => {
+      const m = MOLS[id];
+      return rowLink("#/therapeutiques/" + c.id + "/" + id, m.nom, m.marques);
+    }));
   });
+  if (c.injectables) {
+    h += '<h2 class="grp">Formes injectables</h2>' + listBlock([
+      rowLink("#/therapeutiques/" + c.id + "/injectables", "Formes injectables", "Action prolongée : indication, introduction, rythme, posologie, dosages", "Sous-menu")
+    ]);
+  }
   return h;
 }
 
@@ -500,9 +828,58 @@ function pageFiche(id) {
     section("Indications", m.indications) +
     section("Introduction", m.intro) +
     section("Posologie", m.posologie) +
+    section("Effets indésirables fréquents", m.ei) +
     section("Bilan pré-thérapeutique", m.bilan) +
     section("Surveillance", m.surveillance) +
     section("À savoir", m.savoir) +
+    (m.inj ? '<h2 class="sec">Forme injectable</h2>' + listBlock(m.inj.map(linkRow)) : "") +
+    '<p class="mention">' + MENTION + "</p>";
+}
+
+/* Formes injectables */
+function pageInjList() {
+  let h = '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts(INJ_RETENIR) + "</div>";
+  INJ_GROUPES.forEach(g => {
+    h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, INJ[id].nom, INJ[id].marques)));
+  });
+  return h + '<p class="mention">' + MENTION + "</p>";
+}
+
+function pageInj(id) {
+  const m = INJ[id];
+  return '<div class="fiche-head"><h2>' + m.nom + '</h2><p class="marques">' + m.marques +
+    '</p><span class="famille">' + m.famille + " · forme injectable</span></div>" +
+    '<section class="alertes"><h2 class="sec">À surveiller</h2>' + pts(m.alertes) + "</section>" +
+    section("Indication", m.indications) +
+    section("Introduction", m.intro) +
+    section("Surveillance", m.surveillance) +
+    section("Rythme", m.rythme) +
+    section("Posologie", m.posologie) +
+    section("Dosages", m.dosages) +
+    section("À savoir", m.savoir) +
+    (m.oral ? '<h2 class="sec">Forme orale</h2>' + listBlock([linkRow(m.oral)]) : "") +
+    '<p class="mention">' + fmt("!!Équivalences indicatives!! : la conversion dépend du patient, de la molécule et de la tolérance. Se référer au RCP du produit.") + " " + MENTION + "</p>";
+}
+
+/* Fiches mémo */
+function pageMemoList() {
+  let h = '<p class="lead">Description, diagnostic, thérapeutiques, comorbidités, évolution.</p>';
+  MEMO_GROUPES.forEach(g => {
+    h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => rowLink("#/memo/" + id, MEMOS[id].nom, MEMOS[id].tag)));
+  });
+  return h + '<p class="mention">' + MENTION + "</p>";
+}
+
+function pageMemo(id) {
+  const p = MEMOS[id];
+  return '<div class="fiche-head"><h2>' + p.nom + '</h2><span class="famille">' + p.tag + "</span></div>" +
+    '<section class="alertes"><h2 class="sec">Pièges et urgences</h2>' + pts(p.alertes) + "</section>" +
+    section("Description", p.desc) +
+    section("Diagnostic", p.diag) +
+    section("Thérapeutiques", p.ttt) +
+    section("Comorbidités", p.comorb) +
+    section("Évolution", p.evol) +
+    (p.liens && p.liens.length ? '<h2 class="sec">Fiches thérapeutiques liées</h2>' + listBlock(p.liens.map(linkRow)) : "") +
     '<p class="mention">' + MENTION + "</p>";
 }
 
@@ -557,16 +934,23 @@ function bindSearch() {
     const t = norm(q.value.trim());
     if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
     menu.hidden = true;
-    const hits = Object.keys(MOLS).filter(id => {
+    const rows = [];
+    Object.keys(MOLS).forEach(id => {
       const m = MOLS[id];
-      return norm(m.nom + " " + m.marques + " " + m.famille).includes(t);
+      if (norm(m.nom + " " + m.marques + " " + m.famille).includes(t))
+        rows.push(rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille));
     });
-    res.innerHTML = hits.length
-      ? '<ul class="list">' + hits.map(id => {
-          const m = MOLS[id];
-          return rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille);
-        }).join("") + "</ul>"
-      : '<p class="empty">Aucune molécule trouvée.</p>';
+    Object.keys(INJ).forEach(id => {
+      const m = INJ[id];
+      if (norm(m.nom + " " + m.marques + " " + m.famille + " injectable injection lp retard action prolongee").includes(t))
+        rows.push(rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, m.nom, m.marques + " · injectable", "Injectable"));
+    });
+    Object.keys(MEMOS).forEach(id => {
+      const p = MEMOS[id];
+      if (norm(p.nom + " " + p.tag).includes(t))
+        rows.push(rowLink("#/memo/" + id, p.nom, p.tag, "Mémo"));
+    });
+    res.innerHTML = rows.length ? '<ul class="list">' + rows.join("") + "</ul>" : '<p class="empty">Aucun résultat.</p>';
   });
 }
 
@@ -574,12 +958,16 @@ function bindSearch() {
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   let html, title = "Psy Mémo", parent = null, after = null;
-  const [a, b, c] = parts;
+  const [a, b, c, d] = parts;
 
   if (!a) { html = pageHome(); after = bindSearch; }
   else if (a === "therapeutiques" && !b) { html = pageTherapeutiques(); title = "Thérapeutiques"; parent = "#/"; }
+  else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && !d) { html = pageInjList(); title = "Formes injectables"; parent = "#/therapeutiques/antipsychotiques"; }
+  else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) { html = pageInj(d); title = INJ[d].nom; parent = "#/therapeutiques/antipsychotiques/injectables"; }
   else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques"; }
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
+  else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
+  else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
   else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
   else if (a === "equivalences") {
     html = pageBzd(); title = "Équivalences BZD"; parent = "#/";
