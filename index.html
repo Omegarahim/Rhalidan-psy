@@ -148,6 +148,14 @@ ul.pts li::before{
 .tr.cur .nm{font-weight:700}
 
 .empty{margin:20px 0}
+
+/* Sémiologie */
+.semio{margin:0;padding:0}
+.terme{padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.terme dt{font:600 17px/1.3 var(--serif);color:var(--g)}
+.terme dd{margin:3px 0 0}
+.terme dd small{display:block;font-size:13px;margin-top:4px;color:var(--g2);font-weight:600}
+.terme.hit{background:var(--surface);border-radius:8px;padding-left:10px;padding-right:10px;transition:background 1.2s}
 @media (prefers-reduced-motion:no-preference){
   .alertes{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -749,6 +757,286 @@ const PREVUES = {
   }
 };
 
+/* ---------- Données : sémiologie, par grand cadre nosographique ---------- */
+/* Chaque cadre : id, nom, desc, termes [terme, définition]. Les termes sont triés par ordre alphabétique à l'affichage. */
+const SEMIO = [
+  {
+    id: "delirant", nom: "Syndrome délirant",
+    desc: "Dimension positive des troubles psychotiques. Un délire s'analyse selon son **thème**, ses **mécanismes**, sa **systématisation**, l'**adhésion** et le **retentissement**.",
+    termes: [
+      ["Adhésion au délire", "Degré de conviction du patient dans ses idées délirantes : **totale** (aucune critique possible), **partielle** (doute, critique fluctuante) ou nulle. S'évalue avec la participation affective et le retentissement comportemental pour estimer la dangerosité."],
+      ["Automatisme mental", "Ensemble de phénomènes vécus comme **imposés de l'extérieur**, échappant à la volonté du sujet (de Clérambault). **Petit automatisme mental** : écho de la pensée, énonciation ou commentaire des actes, vol ou devinement de la pensée, pensée imposée. **Triple automatisme** : idéo-verbal, sensoriel et moteur."],
+      ["Délire", "Croyance **fausse**, fondée sur une déduction incorrecte concernant la réalité, **maintenue fermement** malgré les preuves contraires et **non partagée** par le groupe socioculturel du sujet."],
+      ["Délire de filiation", "Conviction d'avoir une ascendance différente de la réelle, souvent prestigieuse (enfant caché d'un roi, d'une célébrité)."],
+      ["Délire de grandeur (mégalomaniaque)", "Conviction d'avoir des capacités, un statut, une richesse, une mission ou une identité **exceptionnels**. Fréquent dans la **manie** et la **schizophrénie**."],
+      ["Délire de jalousie", "Conviction délirante de l'**infidélité du conjoint**, avec recherche incessante de preuves et interprétations multiples. Souvent associé à l'alcool. !!Risque de passage à l'acte hétéroagressif!!"],
+      ["Délire de persécution", "Conviction d'être victime d'un **préjudice**, d'une malveillance, d'un complot, d'être surveillé, espionné ou empoisonné. Thème délirant le plus fréquent."],
+      ["Délire de référence (idées de référence)", "Conviction que des événements, des propos ou des gestes anodins **concernent personnellement** le sujet ou lui sont adressés (télévision, conversations de passants)."],
+      ["Délire hypocondriaque", "Conviction délirante d'être atteint d'une **maladie grave**, d'une transformation ou d'une destruction d'organe, malgré des examens rassurants."],
+      ["Délire mystique", "Conviction délirante d'une relation particulière avec le divin, d'une **mission** religieuse, d'être prophète ou possédé. À distinguer des croyances **partagées** par le groupe culturel ou religieux du patient."],
+      ["Délire non systématisé (paranoïde)", "Délire **flou, incohérent, polymorphe** dans ses thèmes et ses mécanismes, sans organisation logique, souvent associé à une **désorganisation**. Typique de la **schizophrénie** et de la **bouffée délirante aiguë**."],
+      ["Délire systématisé", "Délire **cohérent**, organisé logiquement à partir d'un postulat de départ erroné, souvent crédible. **En secteur** : limité à un domaine de la vie (érotomanie, jalousie). **En réseau** : envahit progressivement toute la vie relationnelle (persécution). Typique des **troubles délirants persistants** (paranoïa)."],
+      ["Érotomanie", "Illusion délirante d'**être aimé** par une personne, souvent de rang social plus élevé, qui aurait fait les premiers pas (de Clérambault). Évolution en trois phases : **espoir**, **dépit**, **rancune**. !!Risque hétéroagressif en phase de rancune!!"],
+      ["Imagination délirante", "Mécanisme délirant fondé sur la **fabulation** : le sujet crée des récits imaginaires, souvent riches et fantastiques, auxquels il adhère. Typique de la **paraphrénie**."],
+      ["Insight", "**Conscience du trouble** : capacité du patient à reconnaître ses symptômes comme pathologiques, à les attribuer à une maladie et à accepter la nécessité d'un traitement. Souvent altéré dans les troubles psychotiques, facteur de mauvaise observance."],
+      ["Interprétation délirante", "Mécanisme délirant : raisonnement faux à partir d'un **fait réel**, correctement perçu, auquel le sujet attribue une signification personnelle erronée. Mécanisme principal de la **paranoïa**."],
+      ["Intuition délirante", "Mécanisme délirant : idée qui s'impose **d'emblée**, comme une évidence, sans raisonnement ni support perceptif."],
+      ["Syndrome de Capgras", "Illusion des **sosies** : conviction qu'un proche a été remplacé par un imposteur qui lui ressemble parfaitement."],
+      ["Syndrome de Frégoli", "Conviction qu'une personne connue, souvent un persécuteur, prend l'**apparence de différentes personnes** rencontrées."],
+      ["Syndrome d'influence", "Conviction d'être **contrôlé, dirigé ou manipulé** à distance par une force extérieure qui impose pensées, sentiments, actes ou sensations. Proche de l'automatisme mental."]
+    ]
+  },
+  {
+    id: "hallucinations", nom: "Hallucinations et troubles perceptifs",
+    desc: "Mécanisme délirant le plus fréquent dans la schizophrénie. Des hallucinations **visuelles**, olfactives ou une hallucinose doivent faire rechercher une **cause organique ou toxique**.",
+    termes: [
+      ["Comportement d'écoute", "Attitude d'un patient qui semble **écouter des voix** : temps d'arrêt, regards latéraux, réponses à un interlocuteur invisible. Signe indirect d'hallucinations auditives."],
+      ["Hallucination", "**Perception sans objet** à percevoir, vécue avec une **conviction de réalité**. Peut toucher toutes les modalités sensorielles."],
+      ["Hallucination acoustico-verbale", "Perception de **voix** localisées dans l'**espace extérieur**, avec des caractères sensoriels (timbre, sexe, intensité) : injures, commentaires, ordres. Les plus fréquentes dans la **schizophrénie**. !!Hallucinations impératives : risque de passage à l'acte!!"],
+      ["Hallucination cénesthésique", "Perception anormale de **sensations corporelles** : déformation, transformation ou destruction d'organes, décharges électriques, attouchements, sensations sexuelles imposées."],
+      ["Hallucination olfactive ou gustative", "Perception d'odeurs ou de goûts sans stimulus, souvent désagréables (pourriture, poison). Évoquer aussi une **épilepsie temporale**."],
+      ["Hallucination psychique (pseudo-hallucination)", "Voix ou pensées perçues **dans la tête**, sans caractère sensoriel, vécues comme étrangères et imposées : transmission de pensée, pensées parlées. Composante de l'**automatisme mental**."],
+      ["Hallucination tactile", "Sensation de contact sur ou sous la peau. **Formication** (insectes sous la peau) : évocatrice de la **cocaïne** ou du **sevrage alcoolique**."],
+      ["Hallucination visuelle", "Perception visuelle sans objet, élémentaire (lueurs, taches) ou complexe (scènes, personnages, animaux). !!Rechercher une cause organique ou toxique!! : confusion, sevrage, démence à corps de Lewy, épilepsie."],
+      ["Hallucinations hypnagogiques et hypnopompiques", "Hallucinations survenant à l'**endormissement** (hypnagogiques) ou au **réveil** (hypnopompiques). Souvent non pathologiques ; fréquentes dans la **narcolepsie**."],
+      ["Hallucinose", "Perception sans objet **critiquée** par le sujet, qui en reconnaît le caractère anormal. Évoque une origine **organique** ou toxique (hallucinose alcoolique, lésion des voies sensorielles)."],
+      ["Illusion", "Perception **déformée** d'un objet réel (une ombre prise pour une personne). Fréquente dans la confusion et l'anxiété."],
+      ["Soliloquie", "Le patient **parle seul**, souvent en réponse à des hallucinations."]
+    ]
+  },
+  {
+    id: "desorganisation", nom: "Syndrome de désorganisation (dissociatif)",
+    desc: "Perte de l'unité psychique dans la **schizophrénie** : rupture de cohérence entre pensée, affects et comportement (Bleuler). À ne pas confondre avec la dissociation **psychotraumatique**.",
+    termes: [
+      ["Ambivalence", "Coexistence **simultanée** de sentiments, de désirs ou de pensées contradictoires envers un même objet (aimer et haïr), sans possibilité de choisir (Bleuler)."],
+      ["Barrage", "**Interruption brutale** du discours au milieu d'une phrase, avec arrêt de la pensée ; le discours reprend ensuite, sur le même thème ou un autre. Le patient ne peut l'expliquer."],
+      ["Bizarrerie", "Caractère **étrange**, inattendu et incompréhensible du comportement, de la présentation, du discours ou du raisonnement."],
+      ["Comportement désorganisé", "Comportement **imprévisible**, inadapté, sans but apparent : tenue incongrue, actes absurdes, agitation sans motif."],
+      ["Coq-à-l'âne", "Passage **brutal** d'un thème à un autre, sans lien logique apparent."],
+      ["Diffluence", "Discours qui **s'éloigne progressivement** du thème initial et se dilue en digressions sans jamais atteindre son but."],
+      ["Discordance idéo-affective", "**Inadéquation** entre l'affect exprimé et le contenu du discours ou la situation (sourire en évoquant un deuil, indifférence face à un événement grave). Signe caractéristique de la dissociation schizophrénique."],
+      ["Fading", "**Ralentissement progressif** du discours jusqu'à son extinction : forme atténuée du barrage."],
+      ["Glossolalie", "Création d'un **langage nouveau**, personnel, incompréhensible pour l'interlocuteur."],
+      ["Hermétisme", "Discours ou raisonnement **incompréhensible** pour autrui, dont le sens reste fermé à l'interlocuteur."],
+      ["Impénétrabilité", "Impression d'**étrangeté** et d'incompréhension ressentie par l'interlocuteur face au patient, dont la logique et le vécu restent inaccessibles."],
+      ["Incohérence (schizophasie)", "Désorganisation majeure du discours, avec perte des liens syntaxiques et logiques (« salade de mots »), le rendant **incompréhensible**."],
+      ["Maniérisme", "Affectation et recherche excessives dans les **gestes**, la mimique, la présentation ou le langage, donnant une impression d'artifice."],
+      ["Néologisme", "**Mot inventé** par le patient. Un mot existant détourné vers un sens personnel est un **paralogisme**."],
+      ["Pensée tangentielle", "Réponses **à côté** ou obliques par rapport à la question posée, le discours restant en marge du sujet."],
+      ["Rationalisme morbide", "Raisonnement d'apparence logique mais **abstrait et froid**, détaché de la réalité, fondé sur des prémisses absurdes."],
+      ["Relâchement des associations", "Perte des **liens logiques** entre les idées successives, qui s'enchaînent sans rapport compréhensible."],
+      ["Rire immotivé", "Rire ou sourire **sans raison apparente**, inadapté à la situation."]
+    ]
+  },
+  {
+    id: "negatif", nom: "Syndrome négatif (déficitaire)",
+    desc: "Appauvrissement de la vie psychique, affective et relationnelle dans la **schizophrénie**. Distinguer les symptômes négatifs **secondaires** : dépression, effets des antipsychotiques (akinésie), sous-stimulation.",
+    termes: [
+      ["Alogie", "**Pauvreté du discours** : réponses brèves, laconiques, discours spontané rare (pauvreté de la quantité), ou discours abondant mais vide (pauvreté du contenu)."],
+      ["Anhédonie", "Incapacité à éprouver du **plaisir** dans les activités habituellement agréables (anhédonie de consommation) et à l'anticiper (anhédonie d'anticipation)."],
+      ["Apragmatisme", "Incapacité à **entreprendre et mener à terme** des actions, notamment de la vie quotidienne (hygiène, tâches domestiques, études, travail), en l'absence de déficit moteur. Le patient peut rester inactif des heures."],
+      ["Asocialité (retrait social)", "**Désintérêt** pour les relations sociales et affectives, isolement, raréfaction des contacts."],
+      ["Athymhormie", "Perte de l'**élan vital** associant indifférence affective et perte de l'initiative et de la motivation. Évoque une schizophrénie ou une atteinte frontale."],
+      ["Avolition", "Réduction de la **motivation** à initier et à poursuivre des activités orientées vers un but (DSM-5)."],
+      ["Clinophilie", "Tendance à rester **allongé** dans la journée, sans dormir et sans motif somatique."],
+      ["Émoussement affectif", "Diminution de l'**expression des émotions** : visage figé (hypomimie), regard peu expressif, voix monotone, gestes rares. On parle d'**abrasion** ou d'aplatissement affectif dans les formes marquées."],
+      ["Incurie", "Négligence de l'**hygiène**, de l'apparence et de l'entretien du lieu de vie."],
+      ["Repli autistique", "Repli sur le **monde intérieur**, avec perte de contact avec la réalité extérieure et désinvestissement des relations (autisme au sens de Bleuler, distinct des troubles du spectre de l'autisme)."]
+    ]
+  },
+  {
+    id: "catatonie", nom: "Syndrome catatonique",
+    desc: "Syndrome psychomoteur compliquant troubles de l'humeur, schizophrénie ou affections médicales. DSM-5 : **≥ 3 signes sur 12**. Échelle de **Bush-Francis**, **test au lorazépam**. !!Urgence : risque de catatonie maligne!!",
+    termes: [
+      ["Agitation catatonique", "Agitation motrice **sans but**, non influencée par les stimuli extérieurs, pouvant alterner brutalement avec la stupeur."],
+      ["Catalepsie", "Maintien **passif** et prolongé d'une posture imposée par l'examinateur."],
+      ["Catatonie maligne", "Forme grave associant signes catatoniques, **hyperthermie** et **dysautonomie** (instabilité tensionnelle, tachycardie, sueurs). !!Urgence vitale, proche du syndrome malin des neuroleptiques : arrêter les antipsychotiques!!"],
+      ["Échokinésie (échopraxie)", "Imitation automatique des **gestes** de l'interlocuteur."],
+      ["Écholalie", "Répétition automatique des **paroles** de l'interlocuteur."],
+      ["Flexibilité cireuse", "Résistance **légère et uniforme** à la mobilisation passive d'un membre, comme de la cire molle ; le membre conserve ensuite la position donnée."],
+      ["Grimaces", "Contractions faciales anormales, souvent figées, **sans signification** émotionnelle."],
+      ["Maintien de posture", "Posture maintenue **activement** et longtemps contre la gravité. Signe de l'**oreiller psychique** : tête maintenue au-dessus de l'oreiller."],
+      ["Mutisme", "Absence ou quasi-absence de **réponse verbale**, en l'absence d'aphasie."],
+      ["Négativisme", "Opposition ou absence de réponse aux sollicitations : **passif** (ne fait pas ce qui est demandé) ou **actif** (fait l'inverse)."],
+      ["Obéissance automatique", "Exécution **automatique** de consignes, même absurdes ou contraires à l'intérêt du patient."],
+      ["Opposition (Gegenhalten)", "Résistance à la mobilisation passive, **proportionnelle** à la force exercée par l'examinateur."],
+      ["Stéréotypie", "Répétition fréquente de mouvements, de gestes, de paroles ou d'attitudes, **sans but** apparent."],
+      ["Stupeur", "Absence d'**activité psychomotrice** : immobilité, absence de réaction à l'environnement, sans altération de la conscience."]
+    ]
+  },
+  {
+    id: "depressif", nom: "Syndrome dépressif et mélancolique",
+    desc: "Épisode dépressif caractérisé : **≥ 5 symptômes sur 9** pendant **≥ 2 semaines**. !!Toujours évaluer le risque suicidaire!!",
+    termes: [
+      ["Aboulie", "Diminution ou perte de la **volonté** : difficulté à décider, à initier ou à poursuivre une action, malgré le désir de le faire."],
+      ["Anesthésie affective", "Incapacité à ressentir des émotions, **vécue douloureusement** par le patient (« je n'arrive plus à aimer mes proches »), contrairement à l'émoussement affectif de la schizophrénie."],
+      ["Anhédonie", "Incapacité à éprouver du **plaisir** dans les activités habituellement agréables et à l'anticiper."],
+      ["Asthénie", "Fatigue **physique et psychique**, non améliorée par le repos, souvent **maximale le matin** dans la dépression."],
+      ["Bradypsychie", "**Ralentissement du cours de la pensée** : idéation lente et pauvre, difficultés de concentration et d'attention, plainte mnésique."],
+      ["Caractéristiques psychotiques congruentes à l'humeur", "Délire dont les thèmes sont cohérents avec l'humeur : **ruine, culpabilité, punition, maladie, damnation** (dépression), grandeur ou mission (manie). Un délire **non congruent** oriente vers un trouble schizo-affectif ou une schizophrénie."],
+      ["Douleur morale", "**Souffrance psychique** intense, tristesse profonde et envahissante, non réactive à l'environnement ; maximale dans la mélancolie."],
+      ["Hypomimie", "Diminution de l'**expression faciale** (amimie si elle est absente) ; s'intègre au ralentissement psychomoteur."],
+      ["Idées de culpabilité", "Sentiment excessif ou inapproprié de **faute**, d'auto-accusation, d'indignité ; peut devenir **délirant** dans la mélancolie (faute impardonnable, damnation)."],
+      ["Idées de mort et idées suicidaires", "Pensées récurrentes de mort, idées suicidaires **passives** (souhait de ne plus se réveiller) ou **actives** (projet, scénario). !!Évaluer systématiquement le risque, l'urgence et la dangerosité (RUD)!!"],
+      ["Incurabilité", "Conviction que l'état ne pourra **jamais s'améliorer**, associée au désespoir. Facteur de risque suicidaire."],
+      ["Mélancolie", "Forme **sévère** d'épisode dépressif : douleur morale intense, anhédonie totale, ralentissement majeur ou agitation, culpabilité, aggravation matinale, réveil précoce, amaigrissement ; parfois **délirante**. !!Risque suicidaire majeur, urgence thérapeutique!!"],
+      ["Ralentissement psychomoteur", "Lenteur des **mouvements**, de la marche et de la parole (latence des réponses, voix monocorde), hypomimie ; peut aller jusqu'à la stupeur."],
+      ["Raptus suicidaire", "Passage à l'acte suicidaire **brutal et imprévisible**, sans élaboration préalable apparente, notamment dans la **mélancolie anxieuse**."],
+      ["Réveil précoce", "Réveil en fin de nuit, **au moins 2 heures** avant l'heure habituelle, sans possibilité de se rendormir. Évocateur d'une forme **mélancolique**."],
+      ["Syndrome de Cotard", "Délire de **négation** (d'organes, du corps, de l'existence, du monde), d'**immortalité** (condamnation à souffrir éternellement) et d'**énormité**, dans la **mélancolie délirante**, surtout chez le sujet âgé."],
+      ["Tristesse de l'humeur", "Humeur dépressive : tristesse **pathologique**, durable, envahissante, peu réactive aux événements positifs."],
+      ["Troubles de l'appétit", "**Anorexie** avec amaigrissement le plus souvent ; **hyperphagie** avec prise de poids dans les formes atypiques."],
+      ["Variations nycthémérales", "Fluctuation des symptômes dans la journée, typiquement avec **aggravation matinale** et amélioration en soirée dans la mélancolie."]
+    ]
+  },
+  {
+    id: "maniaque", nom: "Syndrome maniaque",
+    desc: "Épisode maniaque : **≥ 1 semaine** (≥ 4 jours pour l'hypomanie). Rechercher un facteur déclenchant : antidépresseur, toxiques, corticoïdes, privation de sommeil.",
+    termes: [
+      ["Désinhibition", "Perte du contrôle des conduites : familiarité excessive, **conduites sexuelles** inhabituelles, **dépenses inconsidérées**, conduites à risque."],
+      ["Distractibilité", "Attention facilement détournée par des stimuli extérieurs **sans importance**, empêchant de mener une tâche ou une conversation."],
+      ["État mixte", "Coexistence, au cours d'un même épisode, de symptômes **maniaques et dépressifs** (humeur triste avec tachypsychie et agitation, par exemple). !!Risque suicidaire élevé!!"],
+      ["Euphorie", "Élévation pathologique de l'**humeur** : gaieté excessive, optimisme démesuré, sentiment de bien-être, souvent contagieuse."],
+      ["Expansivité", "Tendance à **envahir** l'entourage : contact facile et envahissant, projets multiples, besoin d'être au centre de l'attention."],
+      ["Fuite des idées", "Succession **rapide** d'idées, chacune déclenchée par la précédente par des associations superficielles (**assonances**, jeux de mots, éléments de l'environnement), sans atteindre de but."],
+      ["Graphorrhée", "Besoin d'**écrire** de manière abondante et incessante."],
+      ["Hyperactivité", "Augmentation de l'activité, **désordonnée** et inefficace : multiplication des projets, des démarches, des appels, sans les mener à terme."],
+      ["Hypersyntonie", "**Contact** excessivement facile et chaleureux, syntonie exagérée avec l'environnement."],
+      ["Hypomanie", "Forme **atténuée** de la manie : **≥ 4 jours**, changement observable par l'entourage, sans altération marquée du fonctionnement, sans hospitalisation ni caractéristiques psychotiques."],
+      ["Idées de grandeur", "Surestimation de soi, de ses capacités, de son importance ; peuvent devenir délirantes (**mégalomanie** : mission, pouvoirs, identité exceptionnelle)."],
+      ["Irritabilité", "Intolérance à la frustration, colères, **hostilité** ; parfois au premier plan à la place de l'euphorie (manie dysphorique)."],
+      ["Labilité de l'humeur", "Variations **rapides et brutales** de l'humeur, passage soudain du rire aux larmes ou à la colère."],
+      ["Logorrhée", "Discours **abondant et rapide**, difficile à interrompre (pression de la parole)."],
+      ["Ludisme", "Tendance au **jeu**, aux plaisanteries, aux calembours et aux jeux de mots."],
+      ["Réduction du besoin de sommeil", "Le patient dort peu (parfois 2 à 3 heures) **sans ressentir de fatigue**, contrairement à l'insomnie. Signe précoce de rechute."],
+      ["Tachypsychie", "**Accélération du cours de la pensée**, ressentie par le patient (pensées qui se bousculent)."]
+    ]
+  },
+  {
+    id: "anxieux", nom: "Syndrome anxieux et phobique",
+    desc: "Trouble panique, agoraphobie, phobies spécifiques, anxiété sociale, anxiété généralisée. Éliminer une **cause somatique ou toxique** (hyperthyroïdie, caféine, sevrage).",
+    termes: [
+      ["Agoraphobie", "Peur et **évitement** de situations dont il serait difficile de s'échapper ou d'obtenir du secours en cas de malaise : transports, foule, espaces ouverts ou clos, files d'attente, sortir seul."],
+      ["Angoisse", "Anxiété accompagnée de **manifestations physiques** : oppression thoracique, gorge serrée, boule épigastrique, sensation de mort imminente."],
+      ["Anxiété", "État émotionnel de **tension et d'appréhension** face à un danger vague ou indéterminé, accompagné de signes physiques."],
+      ["Anxiété anticipatoire", "Appréhension d'une situation **à venir**, ou crainte d'une nouvelle attaque de panique, conduisant à l'évitement."],
+      ["Attaque de panique", "Montée **brutale** d'une peur intense avec **pic en quelques minutes**, associant au moins 4 symptômes : palpitations, sueurs, tremblements, dyspnée, étouffement, douleur thoracique, nausées, vertiges, paresthésies, frissons, déréalisation, peur de perdre le contrôle ou de **mourir**."],
+      ["Conduite contraphobique", "Moyen utilisé pour affronter une situation redoutée : présence d'un accompagnant ou **objet contraphobique** rassurant (téléphone, médicament dans la poche)."],
+      ["Conduite d'évitement", "Comportement visant à **éviter** les situations anxiogènes ; soulage à court terme mais **entretient** l'anxiété et restreint la vie du patient."],
+      ["Conduite de réassurance", "Recherche **répétée** de garanties rassurantes (questions à l'entourage, consultations, examens médicaux)."],
+      ["Éreutophobie", "Peur de **rougir** en public ; forme d'anxiété sociale."],
+      ["Inquiétude (soucis)", "Préoccupations **excessives et difficiles à contrôler** portant sur de multiples domaines de la vie (santé, travail, famille). Caractéristique du **trouble anxieux généralisé**."],
+      ["Phobie", "Peur **intense et irrationnelle** déclenchée par un objet ou une situation spécifique, peu ou pas dangereux, reconnue comme excessive, entraînant un **évitement**."],
+      ["Phobie sociale (anxiété sociale)", "Peur marquée des situations d'exposition au **regard d'autrui** (parler en public, manger devant les autres), crainte d'être jugé ou humilié."],
+      ["Signes neurovégétatifs", "Manifestations physiques de l'anxiété : **tachycardie**, sueurs, tremblements, bouche sèche, pollakiurie, troubles digestifs."]
+    ]
+  },
+  {
+    id: "toc", nom: "Syndrome obsessionnel-compulsif",
+    desc: "TOC et troubles apparentés. Préciser le niveau d'**insight**. Échelle : **Y-BOCS**.",
+    termes: [
+      ["Compulsion", "Comportement répétitif (lavage, vérification, rangement) ou **acte mental** (compter, prier, répéter des mots) que le sujet se sent **contraint** d'accomplir en réponse à une obsession ou selon des règles rigides, pour réduire l'anxiété."],
+      ["Dermatillomanie", "**Triturage** répété de la peau, entraînant des lésions cutanées, malgré les tentatives d'arrêt."],
+      ["Doute obsessionnel", "Incertitude permanente sur la réalisation correcte d'une action (porte fermée, gaz éteint), à l'origine de **vérifications** répétées."],
+      ["Dysmorphophobie (obsession d'une dysmorphie corporelle)", "Préoccupation excessive pour un ou plusieurs **défauts physiques** imaginaires ou minimes, avec vérifications au miroir, camouflage, recours à la chirurgie esthétique."],
+      ["Égodystonie", "Caractère d'une pensée ou d'un comportement vécu comme **étranger à soi**, contraire à ses valeurs ou à sa volonté. Caractéristique des obsessions."],
+      ["Lutte anxieuse", "Efforts du sujet pour **résister** à ses obsessions ou à ses compulsions, source d'une anxiété importante."],
+      ["Obsession", "Pensée, image ou impulsion **récurrente et intrusive**, vécue comme absurde ou inappropriée, reconnue comme venant de **son propre esprit** (contrairement à la pensée imposée de l'automatisme mental), que le sujet tente d'ignorer ou de neutraliser."],
+      ["Phobie d'impulsion", "Obsession de commettre un acte **agressif, sacrilège ou inconvenant** contre sa volonté (blesser son enfant, crier une insulte). Le passage à l'acte est **exceptionnel**."],
+      ["Rituel", "Séquence de compulsions accomplie selon un **ordre précis et immuable** ; toute interruption impose de recommencer."],
+      ["Rumination obsessionnelle", "Ressassement mental **interminable** d'idées, de questions ou de doutes, sans aboutir à une conclusion."],
+      ["Syllogomanie (accumulation compulsive)", "Difficulté persistante à **jeter** des objets, quelle que soit leur valeur, entraînant un encombrement du lieu de vie."],
+      ["Trichotillomanie", "Arrachage répété de ses propres **cheveux** ou poils, avec perte pilaire, malgré les tentatives d'arrêt."]
+    ]
+  },
+  {
+    id: "psychotrauma", nom: "Troubles psychotraumatiques et dissociatifs",
+    desc: "Trouble de stress aigu (**< 1 mois**) et trouble de stress post-traumatique (**≥ 1 mois**) après exposition à un événement traumatique.",
+    termes: [
+      ["Amnésie dissociative", "Incapacité à se rappeler des **informations autobiographiques** importantes, souvent liées au traumatisme, non expliquée par un oubli ordinaire."],
+      ["Cauchemars traumatiques", "Rêves **répétitifs** dont le contenu ou l'affect est lié à l'événement traumatique."],
+      ["Dépersonnalisation", "Sentiment de **détachement de soi**, d'être l'observateur extérieur de ses pensées, de son corps ou de ses actes, avec **conscience préservée** du caractère anormal du vécu."],
+      ["Déréalisation", "Sentiment d'**irréalité** ou d'étrangeté du monde extérieur, perçu comme lointain, flou, comme dans un rêve ou un film."],
+      ["Dissociation péritraumatique", "Altération de la conscience **pendant ou juste après** l'événement : déréalisation, dépersonnalisation, distorsion du temps, amnésie. **Facteur prédictif** de TSPT."],
+      ["Évitement post-traumatique", "Efforts pour éviter les souvenirs, pensées, lieux, personnes ou situations **rappelant le traumatisme**."],
+      ["Flashback", "Reviviscence **dissociative** : le sujet a l'impression de **revivre** l'événement comme s'il se reproduisait, avec perte partielle du contact avec l'environnement."],
+      ["Hypervigilance", "État d'**alerte permanent**, scrutation de l'environnement à la recherche d'un danger."],
+      ["Réaction de sursaut exagérée", "Réponse de **sursaut** excessive à des stimuli inattendus (bruit, contact)."],
+      ["Reviviscence (syndrome de répétition)", "Retour **involontaire et répété** du traumatisme : souvenirs intrusifs, cauchemars, flashbacks, détresse et réactions physiologiques à l'exposition aux indices évocateurs."],
+      ["Sidération", "État de **stupeur** psychique et motrice immédiat face à l'événement : incapacité à penser, à agir ou à fuir. Forme de réaction de stress dépassé."]
+    ]
+  },
+  {
+    id: "somatique", nom: "Troubles somatoformes et de conversion",
+    desc: "Troubles à symptomatologie somatique et apparentés, troubles neurologiques fonctionnels. Le diagnostic repose sur des **signes positifs**, pas uniquement sur l'exclusion.",
+    termes: [
+      ["Astasie-abasie", "Impossibilité de se tenir **debout** (astasie) et de **marcher** (abasie) sans lésion neurologique, alors que les mouvements des membres inférieurs sont normaux en position allongée."],
+      ["Belle indifférence", "Indifférence **apparente** du patient à l'égard d'un symptôme pourtant invalidant. Classique dans la conversion mais **peu spécifique**."],
+      ["Bénéfices primaires et secondaires", "**Primaires** : soulagement d'un conflit psychique par le symptôme. **Secondaires** : avantages extérieurs obtenus du fait de la maladie (attention, arrêt de travail, évitement d'une situation)."],
+      ["Conversion (symptôme neurologique fonctionnel)", "Symptôme **moteur ou sensoriel** (paralysie, anesthésie, cécité, aphonie) **incompatible** avec une affection neurologique connue, sans lésion, non produit volontairement."],
+      ["Crise non épileptique psychogène", "Crise ressemblant à une crise d'épilepsie, **sans décharge EEG** : yeux fermés, mouvements asynchrones, durée prolongée, souvenir partiel fréquent."],
+      ["Hypocondrie (crainte d'avoir une maladie)", "**Préoccupation** persistante d'avoir ou de développer une maladie grave, avec anxiété importante pour la santé, vérifications ou évitement des soins, peu ou pas de symptômes somatiques. Pas de conviction délirante."],
+      ["Nosophobie", "Peur **phobique** d'une maladie précise (cancer, infection), avec évitement des situations associées."],
+      ["Simulation", "Production **intentionnelle** de symptômes motivée par un **bénéfice extérieur** (indemnisation, éviter une obligation). Ce n'est pas un trouble mental."],
+      ["Somatisation", "Expression d'une détresse psychique sous forme de **symptômes physiques** (douleurs, troubles digestifs, fatigue) sans explication somatique suffisante, avec préoccupations excessives."],
+      ["Trouble factice (syndrome de Münchhausen)", "Production ou falsification **intentionnelle** de symptômes, **sans bénéfice extérieur** évident, pour être reconnu malade. **Par procuration** : imposé à un tiers, souvent un enfant."]
+    ]
+  },
+  {
+    id: "confusion", nom: "Syndrome confusionnel et troubles cognitifs",
+    desc: "!!Syndrome confusionnel : urgence médicale, rechercher une cause organique, toxique ou médicamenteuse!!",
+    termes: [
+      ["Agnosie", "Trouble de la **reconnaissance** (visuelle, auditive, tactile) en l'absence de déficit sensoriel élémentaire. **Prosopagnosie** : reconnaissance des visages."],
+      ["Amnésie antérograde", "Incapacité à **mémoriser** de nouvelles informations à partir de l'événement causal (syndrome de Korsakoff, maladie d'Alzheimer)."],
+      ["Amnésie rétrograde", "Perte des souvenirs **antérieurs** à l'événement causal, touchant d'abord les souvenirs récents (loi de Ribot)."],
+      ["Anosognosie", "Absence de **conscience** d'un déficit ou d'une maladie, d'origine neurologique (lésion hémisphérique droite, démence)."],
+      ["Aphasie", "Trouble acquis du **langage** (expression et/ou compréhension), lié à une lésion cérébrale, sans atteinte motrice de la parole."],
+      ["Apraxie", "Incapacité à réaliser des **gestes volontaires** (idéomoteurs, idéatoires, habillage, construction) sans déficit moteur ou sensitif."],
+      ["Confusion mentale (delirium)", "Altération **aiguë et fluctuante** de la conscience et de l'attention, avec désorientation temporo-spatiale, troubles mnésiques, perplexité, onirisme, inversion du cycle veille-sommeil, aggravation vespérale. !!Origine organique : urgence diagnostique!!"],
+      ["Désorientation temporo-spatiale", "Perte des repères dans le **temps** (date, saison) et dans l'**espace** (lieu)."],
+      ["Fabulation", "Production de **faux souvenirs**, souvent plausibles, comblant les lacunes de la mémoire, sans intention de tromper (syndrome de Korsakoff)."],
+      ["Fausses reconnaissances", "Identification erronée de personnes ou de lieux **inconnus** comme familiers."],
+      ["Obnubilation", "Ralentissement et engourdissement de la **vigilance** : réponses lentes, compréhension difficile."],
+      ["Onirisme", "Activité **délirante et hallucinatoire** vécue comme un rêve, surtout **visuelle** (zoopsies, scènes animées), souvent terrifiante, à laquelle le patient participe activement. Caractéristique de la confusion (delirium tremens)."],
+      ["Perplexité anxieuse", "Attitude **interrogative** et inquiète du patient confus, qui perçoit confusément ses troubles."],
+      ["Persévération", "Répétition **inappropriée** d'un mot, d'une idée ou d'un geste malgré le changement de consigne. Évocatrice d'une atteinte **frontale**."],
+      ["Syndrome dysexécutif", "Altération des **fonctions exécutives** : planification, flexibilité mentale, inhibition, abstraction. Atteinte frontale ou sous-corticale."],
+      ["Zoopsies", "Hallucinations visuelles d'**animaux**, souvent menaçants (insectes, rats, serpents). Évocatrices du **delirium tremens**."]
+    ]
+  },
+  {
+    id: "addictions", nom: "Troubles addictifs",
+    desc: "Trouble de l'usage d'une substance (DSM-5) : **≥ 2 critères sur 11** sur 12 mois ; sévérité selon le nombre de critères.",
+    termes: [
+      ["Alcoolisation ponctuelle importante (binge drinking)", "Consommation d'une **grande quantité** d'alcool en peu de temps, dans le but d'atteindre rapidement l'ivresse."],
+      ["Craving", "Envie **intense et irrépressible** de consommer la substance. Facteur majeur de rechute."],
+      ["Delirium tremens", "Forme grave du **sevrage alcoolique** : confusion, onirisme (zoopsies), agitation, tremblements, sueurs, fièvre, déshydratation. !!Urgence vitale!!"],
+      ["Encéphalopathie de Gayet-Wernicke", "Complication de la **carence en thiamine (B1)** : confusion, troubles oculomoteurs, ataxie (triade inconstante). !!Urgence : vitamine B1 avant tout apport glucosé!!"],
+      ["Perte de contrôle", "Consommation en quantité plus importante ou plus longtemps que prévu, **échec** des tentatives de réduction ou d'arrêt."],
+      ["Sevrage", "Ensemble de symptômes survenant à l'**arrêt ou à la réduction** de la consommation, spécifiques de la substance, soulagés par la reprise."],
+      ["Syndrome de Korsakoff", "Séquelle de la carence en B1 : **amnésie antérograde** massive, **fabulations**, fausses reconnaissances, désorientation, anosognosie."],
+      ["Tolérance", "Nécessité d'**augmenter les doses** pour obtenir le même effet, ou diminution de l'effet à dose constante."]
+    ]
+  },
+  {
+    id: "tca", nom: "Troubles des conduites alimentaires",
+    desc: "Anorexie mentale, boulimie, hyperphagie boulimique. !!Rechercher les complications somatiques : hypokaliémie, dénutrition, troubles du rythme!!",
+    termes: [
+      ["Comportements compensatoires", "Conduites visant à éviter la prise de poids : **vomissements provoqués**, laxatifs, diurétiques, jeûne, **hyperactivité physique**. !!Risque d'hypokaliémie!!"],
+      ["Crise de boulimie (binge eating)", "Ingestion, sur une **courte période**, d'une quantité de nourriture **largement supérieure** à la normale, avec **sentiment de perte de contrôle**."],
+      ["Déni de la maigreur", "Absence de reconnaissance de la **gravité** de la maigreur et de ses conséquences."],
+      ["Distorsion de l'image du corps", "Perception **erronée** de son poids ou de sa silhouette (se voir gros malgré la maigreur) ; l'estime de soi dépend excessivement du poids."],
+      ["Hyperactivité physique", "Activité physique **excessive et compulsive**, destinée à contrôler le poids, maintenue malgré la fatigue ou la dénutrition."],
+      ["Mérycisme", "**Régurgitation** répétée des aliments, qui sont remâchés, ravalés ou recrachés."],
+      ["Peur de prendre du poids", "Crainte **intense** de grossir, persistante malgré un poids insuffisant."],
+      ["Pica", "Ingestion répétée de substances **non nutritives** (terre, craie, papier)."],
+      ["Potomanie", "Besoin d'absorber de **grandes quantités d'eau**. !!Risque d'hyponatrémie!!"],
+      ["Restriction alimentaire", "Limitation **volontaire** des apports (quantités, catégories d'aliments), associée à la peur de prendre du poids."]
+    ]
+  }
+];
+
+
 /* ---------- Outils de rendu ---------- */
 const $ = s => document.querySelector(s);
 const app = $("#app");
@@ -782,11 +1070,12 @@ function linkRow(id) {
 function pageHome() {
   return '<h2 class="home-title">Psychiatrie</h2>' +
     '<p class="home-sub">Aide-mémoire pour l\'internat.</p>' +
-    '<input id="q" class="search" type="search" placeholder="Rechercher une molécule ou une pathologie" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
+    '<input id="q" class="search" type="search" placeholder="Rechercher une molécule, une pathologie, un signe" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
     '<ul id="menu" class="list">' +
     rowLink("#/therapeutiques", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
     rowLink("#/memo", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
+    rowLink("#/semio", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
     rowLink("#/associations", "Associations thérapeutiques", "Bithérapies et trithérapies par situation", "À venir") +
     rowLink("#/switch", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
     rowLink("#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
@@ -883,6 +1172,47 @@ function pageMemo(id) {
     '<p class="mention">' + MENTION + "</p>";
 }
 
+/* Sémiologie */
+const collator = new Intl.Collator("fr", { sensitivity: "base" });
+const slug = t => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const semioCadre = id => SEMIO.find(c => c.id === id);
+const triTermes = c => c.termes.slice().sort((a, b) => collator.compare(a[0], b[0]));
+function termeHtml(t, cadre) {
+  return '<div class="terme" id="t-' + slug(t[0]) + '"><dt>' + t[0] + "</dt><dd>" + fmt(t[1]) +
+    (cadre ? '<small>' + cadre.nom + "</small>" : "") + "</dd></div>";
+}
+
+function pageSemioList() {
+  return '<p class="lead">Signes cliniques classés par <b class="k">grand cadre nosographique</b>, termes par ordre alphabétique.</p>' +
+    '<input id="sq" class="search" style="margin-top:16px" type="search" placeholder="Rechercher un signe (ex. barrage)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher un signe clinique">' +
+    '<div id="sres"></div>' +
+    '<ul id="smenu" class="list">' + SEMIO.map(c => rowLink("#/semio/" + c.id, c.nom, c.termes.length + " termes")).join("") + "</ul>" +
+    '<p class="mention">' + MENTION + "</p>";
+}
+
+function bindSemioSearch() {
+  const q = $("#sq"), res = $("#sres"), menu = $("#smenu");
+  q.addEventListener("input", () => {
+    const t = norm(q.value.trim());
+    if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
+    menu.hidden = true;
+    const hits = [];
+    SEMIO.forEach(c => c.termes.forEach(x => { if (norm(x[0]).includes(t)) hits.push([x, c]); }));
+    if (hits.length < 5) {
+      SEMIO.forEach(c => c.termes.forEach(x => { if (!norm(x[0]).includes(t) && norm(x[1]).includes(t)) hits.push([x, c]); }));
+    }
+    res.innerHTML = hits.length
+      ? '<dl class="semio">' + hits.map(h => termeHtml(h[0], h[1])).join("") + "</dl>"
+      : '<p class="empty">Aucun résultat.</p>';
+  });
+}
+
+function pageSemioCadre(c) {
+  return '<p class="lead">' + fmt(c.desc) + "</p>" +
+    '<dl class="semio" style="margin-top:12px">' + triTermes(c).map(t => termeHtml(t)).join("") + "</dl>" +
+    '<p class="mention">' + MENTION + "</p>";
+}
+
 function pagePrevue(key) {
   const p = PREVUES[key];
   return '<p class="lead">' + p.texte + "</p>" +
@@ -950,6 +1280,10 @@ function bindSearch() {
       if (norm(p.nom + " " + p.tag).includes(t))
         rows.push(rowLink("#/memo/" + id, p.nom, p.tag, "Mémo"));
     });
+    SEMIO.forEach(c => c.termes.forEach(x => {
+      if (norm(x[0]).includes(t))
+        rows.push(rowLink("#/semio/" + c.id + "/" + slug(x[0]), x[0], c.nom, "Sémio"));
+    }));
     res.innerHTML = rows.length ? '<ul class="list">' + rows.join("") + "</ul>" : '<p class="empty">Aucun résultat.</p>';
   });
 }
@@ -968,6 +1302,11 @@ function route() {
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
   else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
   else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
+  else if (a === "semio" && !b) { html = pageSemioList(); title = "Sémiologie Ψ"; parent = "#/"; after = bindSemioSearch; }
+  else if (a === "semio" && semioCadre(b)) {
+    const sc = semioCadre(b); html = pageSemioCadre(sc); title = sc.nom; parent = "#/semio";
+    if (c) after = () => { const el = document.getElementById("t-" + c); if (el) { el.scrollIntoView(); el.classList.add("hit"); } };
+  }
   else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
   else if (a === "equivalences") {
     html = pageBzd(); title = "Équivalences BZD"; parent = "#/";
