@@ -1448,24 +1448,32 @@ function homeCard(href, icon, nom, desc, tag) {
 }
 
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
-/* { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe 1", "paragraphe 2"] } — **gras vert** et !!gras rouge!! acceptés */
+/* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe 1", "paragraphe 2"] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
 ];
 
 /* ---------- Pages ---------- */
 const NEWS_IC = '<svg class="ni" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>';
-const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const fmtDate = d => { const [y, m, j] = d.split("-"); return +j + "/" + +m + "/" + y.slice(2); };
+const actusTri = () => ACTUS.map((a, i) => Object.assign({ id: String(ACTUS.length - i) }, a))
+  .sort((x, y) => y.date.localeCompare(x.date));
 function newsCard() {
-  const a = ACTUS[0];
+  const a = actusTri()[0];
   return '<a class="news" href="#/actualites">' + NEWS_IC + '<span class="t"><span class="nl">Actualités</span>' +
-    '<span class="nt">' + (a ? a.titre : "Les nouveautés de l'appli arrivent bientôt") + "</span></span>" +
+    '<span class="nt">' + (a ? fmtDate(a.date) + " : " + a.titre : "Les nouveautés de l'appli arrivent bientôt") + "</span></span>" +
     '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>';
 }
 function pageActus() {
-  if (!ACTUS.length) return '<p class="empty">Aucune actualité pour le moment. Les nouveautés et mises à jour de l\'appli apparaîtront ici.</p>';
-  return ACTUS.map(a => '<article class="actu"><span class="ad">' + fmtDate(a.date) + "</span><h2>" + a.titre + "</h2>" +
-    a.texte.map(p => "<p>" + fmt(p) + "</p>").join("") + "</article>").join("");
+  const l = actusTri();
+  if (!l.length) return '<p class="empty">Aucun message pour le moment. Les nouveautés et mises à jour de l\'appli apparaîtront ici.</p>';
+  return '<p class="lead">Nouveautés et mises à jour de l\'appli, les plus récentes en haut.</p>' +
+    listBlock(l.map(a => rowLink("#/actualites/" + a.id, fmtDate(a.date) + " : " + a.titre, "")));
 }
+function pageActu(a) {
+  return '<article class="actu"><span class="ad">' + fmtDate(a.date) + "</span><h2>" + a.titre + "</h2>" +
+    a.texte.map(p => "<p>" + fmt(p) + "</p>").join("") + "</article>";
+}
+const actu = id => actusTri().find(a => a.id === id);
 
 function pageHome() {
   return '<h2 class="home-title">Memo Ψ</h2>' +
@@ -2139,7 +2147,8 @@ function route() {
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) { html = pageInj(d); title = INJ[d].nom; parent = "#/therapeutiques/antipsychotiques/injectables"; }
   else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques"; }
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
-  else if (a === "actualites") { html = pageActus(); title = "Actualités"; parent = "#/"; }
+  else if (a === "actualites" && !b) { html = pageActus(); title = "Actualités"; parent = "#/"; }
+  else if (a === "actualites" && actu(b)) { html = pageActu(actu(b)); title = "Actualités"; parent = "#/actualites"; }
   else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
   else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
   else if (a === "semio" && (!b || semioCadre(b))) {
