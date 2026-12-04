@@ -206,6 +206,40 @@ ul.pts li::before{
 .toc-head h2{margin:0;font:600 20px/1.2 var(--serif);color:var(--g)}
 .toc-sheet button.row{width:100%;text-align:left}
 #sdict{padding-bottom:72px}
+
+/* Associations */
+:root{--orange:#A34E00;--orangebg:#FFF3E3;--teal:#24707A}
+[data-theme="dark"]{--orange:#F4AE5A;--orangebg:#2A2014;--teal:#7FD0DA}
+h3.rang{display:inline-block;margin:18px 0 2px;padding:3px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--g2);color:var(--g);font:700 13px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.4px}
+.asso dt{font-size:18px}
+.asso .ind{margin:6px 0 4px}
+.ctl-link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;min-height:36px;font-size:14px;font-weight:600;color:var(--g2)}
+.ctl-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btns{display:flex;gap:10px;margin:22px 0 0}
+.btn{height:48px;padding:0 24px;border-radius:999px;background:var(--g);color:var(--bg);font-weight:650;font-size:17px}
+.btn.ghost{background:none;color:var(--g);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.verdict{margin:24px 0 0;padding:14px 16px;border-radius:12px;border-left:6px solid var(--c);background:var(--b);scroll-margin-top:64px}
+.verdict .vlab{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.verdict .vbig{font:700 24px/1.25 var(--serif);color:var(--c);margin:2px 0}
+.verdict .vsub{font-size:15px}
+.verdict .vmols{margin-top:6px;font-weight:600;font-size:14px}
+.v0{--c:var(--g);--b:var(--surface)}
+.v1{--c:var(--teal);--b:var(--surface)}
+.v2{--c:var(--orange);--b:var(--orangebg)}
+.v3{--c:var(--red);--b:var(--redbg)}
+.v4{--c:var(--red);--b:var(--redbg)}
+.verdict.v4{border-left-width:10px}
+.pair{margin:14px 0 0;padding:12px 14px 6px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px}
+.pair.cumul{--c:var(--g2)}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.pn{font:700 18px/1.3 var(--serif);color:var(--g)}
+[data-theme="dark"] .pn{color:#fff}
+.badge{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;border:1.5px solid var(--c);color:var(--c);white-space:nowrap}
+.badge.v4{background:var(--red);color:var(--bg)}
+h3.ph{margin:12px 0 2px;font:700 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.4px;color:var(--c)}
+.who{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.field select optgroup{font-weight:600}
 @media (prefers-reduced-motion:no-preference){
   .alertes{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -802,17 +836,271 @@ const BZD = [
 
 /* ---------- Pages « en préparation » ---------- */
 const PREVUES = {
-  associations: {
-    titre: "Associations thérapeutiques",
-    texte: "Bithérapies et trithérapies courantes, classées par situation clinique.",
-    items: ["Dépression résistante", "Dépression à caractéristiques psychotiques", "Schizophrénie et dépression", "Autres situations fréquentes"]
-  },
   switch: {
     titre: "Switch thérapeutique",
     texte: "Relais d'un traitement vers un autre, avec les règles par paire de molécules (relais croisé, arrêt, délai).",
     items: ["Sertraline → venlafaxine", "ISRS → ISRS", "Antidépresseur → IMAO (délais)", "Antipsychotique → antipsychotique"]
   }
 };
+
+/* ---------- Données : associations thérapeutiques, par situation clinique ---------- */
+/* Chaque cadre : id, nom, desc, groupes [{ nom, items [{ t, ind, pts, ex (molécules pour le contrôle) }] }] */
+const ASSO = [
+  {
+    id: "edc", nom: "Épisode dépressif : début de traitement",
+    desc: "**Monothérapie antidépressive** en 1re intention (HAS 2017). Une association n'est justifiée en début de traitement que de façon **transitoire**.",
+    groupes: [
+      { nom: "Association transitoire", items: [
+        { t: "Antidépresseur + benzodiazépine", ind: "**Anxiété** ou **insomnie** sévères en début de traitement, en attendant l'effet de l'antidépresseur.",
+          pts: ["Durée **la plus courte possible** : **12 semaines** maximum pour un anxiolytique, **4 semaines** pour un hypnotique, sevrage compris (RCP).", "Réévaluer à 2 à 4 semaines ; arrêt **progressif**.", "!!Dépendance ; chutes et confusion chez le sujet âgé ; dépression respiratoire avec alcool ou opioïdes!!"] }
+      ] }
+    ]
+  },
+  {
+    id: "dep-resistante", nom: "Dépression résistante",
+    desc: "**Résistance** : échec d'au moins **2 antidépresseurs** bien conduits (dose efficace, **4 à 6 semaines**, observance vérifiée). Revoir d'abord le diagnostic (**trouble bipolaire**, addiction, cause somatique). **Réponse partielle** → potentialisation ; **absence de réponse** → plutôt changer d'antidépresseur. La **sismothérapie** et la **rTMS** restent des alternatives majeures.",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "ISRS ou IRSNa + aripiprazole", ind: "Réponse partielle à un ISRS/IRSNa à dose efficace : **1re intention de potentialisation** (CANMAT 2023).",
+          pts: ["Aripiprazole **2 à 5 mg/j** au début, jusqu'à **10 mg/j**.", "Réponse attendue en **2 à 4 semaines**.", "!!Akathisie fréquente : débuter bas, augmenter lentement!!", "Avec **fluoxétine** ou **paroxétine** (inhibiteurs du CYP2D6) : **diviser la dose d'aripiprazole par 2** (RCP)."],
+          ex: ["sertraline", "aripiprazole"] },
+        { t: "ISRS ou IRSNa + quétiapine LP", ind: "Réponse insuffisante à un antidépresseur en monothérapie : **AMM en France** de la quétiapine LP en adjuvant.",
+          pts: ["**50 mg** J1–J2, **150 mg** J3–J4, puis **150 à 300 mg/j** le soir.", "Intéressante si **insomnie** ou **anxiété** marquées.", "Surveillance **métabolique** (poids, glycémie, lipides), sédation, hypotension orthostatique.", "!!Avec l'escitalopram : allongement du QT cumulé, association à éviter!!"],
+          ex: ["venlafaxine", "quetiapine"] },
+        { t: "Antidépresseur + lithium", ind: "Potentialisation de référence, notamment en cas de **risque suicidaire** (option d'égale valeur pour le NICE, 2e intention pour le CANMAT).",
+          pts: ["Lithémie cible **0,5 à 0,8 mmol/L**, 12 h après la dernière prise.", "Efficacité jugée en **2 à 4 semaines** ; si réponse, poursuivre au moins 6 mois.", "Bilan préalable : **créatinine et DFG, TSH, calcémie, ECG**, βHCG.", "!!Signes de syndrome sérotoninergique et de surdosage lithié!!"],
+          ex: ["sertraline", "lithium"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "ISRS ou IRSNa + mirtazapine", ind: "Réponse partielle ; dépression avec **insomnie**, **anxiété** ou perte d'appétit.",
+          pts: ["Mirtazapine **15 à 45 mg** le soir.", "Seule association de deux antidépresseurs **rationnelle** : mécanismes différents.", "Sédation, **prise de poids**."],
+          ex: ["venlafaxine", "mirtazapine"] },
+        { t: "ISRS ou IRSNa + rispéridone", ind: "Réponse partielle : potentialisation de **2e intention** (CANMAT 2023).",
+          pts: ["**0,5 à 3 mg/j**.", "!!Hyperprolactinémie : troubles sexuels qui s'ajoutent à ceux de l'ISRS!!", "Avec fluoxétine ou paroxétine : fraction active augmentée, réduire la dose."],
+          ex: ["sertraline", "risperidone"] },
+        { t: "Antidépresseur + hormone thyroïdienne (T3)", ind: "Potentialisation de 2e intention, y compris chez le patient **euthyroïdien**.",
+          pts: ["Liothyronine **25 à 50 µg/j**.", "TSH, fréquence cardiaque.", "!!Prudence si cardiopathie ou ostéoporose!!"] },
+        { t: "ISRS ou IRSNa + eskétamine intranasale (Spravato®)", ind: "**Dépression résistante** (échec d'au moins 2 antidépresseurs) modérée à sévère de l'adulte.",
+          pts: ["Administration **en établissement de santé**, surveillance d'au moins **2 heures** après chaque séance.", "Surveiller : **pression artérielle**, dissociation, sédation.", "!!Contre-indiquée si élévation tensionnelle dangereuse : anévrisme, malformation artérioveineuse, antécédent d'hémorragie intracérébrale, infarctus récent!!", "Pas de conduite avant le lendemain."] }
+      ] }
+    ]
+  },
+  {
+    id: "dep-psychotique", nom: "Dépression à caractéristiques psychotiques",
+    desc: "EDC avec **idées délirantes** ou **hallucinations**, souvent congruentes à l'humeur (culpabilité, ruine, incurabilité). !!Risque suicidaire élevé!!. L'association **antidépresseur + antipsychotique** est plus efficace que chaque molécule seule. **Sismothérapie** en 1re intention si urgence vitale (refus alimentaire, catatonie, risque suicidaire majeur).",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "ISRS ou IRSNa + antipsychotique de 2e génération", ind: "**Traitement de référence** de l'EDC à caractéristiques psychotiques.",
+          pts: ["Exemples : **sertraline + olanzapine** (association la mieux étudiée), ISRS + quétiapine, rispéridone ou aripiprazole.", "Antipsychotique à **dose antipsychotique** (ex. olanzapine 10 à 20 mg/j).", "Poursuivre l'antipsychotique **plusieurs mois après la rémission** : l'arrêt précoce augmente les rechutes.", "!!Rechercher un trouble bipolaire!! (les caractéristiques psychotiques en sont un facteur de risque)."],
+          ex: ["sertraline", "olanzapine"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "Antidépresseur + amisulpride ou halopéridol", ind: "Si les antipsychotiques de 2e génération sont contre-indiqués ou mal tolérés.",
+          pts: ["Moins documentés ; effets extrapyramidaux (halopéridol), hyperprolactinémie.", "!!Torsadogènes : ECG ; contre-indiqués avec l'escitalopram!!"],
+          ex: ["sertraline", "amisulpride"] },
+        { t: "Clomipramine + antipsychotique", ind: "Formes sévères, en milieu spécialisé.",
+          pts: ["Efficacité historique des tricycliques dans les formes sévères.", "!!Toxicité cardiaque et anticholinergique cumulée : ECG, dosages plasmatiques!!"],
+          ex: ["clomipramine", "olanzapine"] }
+      ] }
+    ]
+  },
+  {
+    id: "manie", nom: "Trouble bipolaire : épisode maniaque",
+    desc: "Monothérapie possible : **lithium**, **valproate**, **quétiapine**, **aripiprazole**, **rispéridone**. L'**association** est indiquée si manie **sévère** ou réponse insuffisante (CANMAT/ISBD 2018). !!Arrêter tout antidépresseur!!.",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "Lithium ou valproate + quétiapine, aripiprazole ou rispéridone", ind: "Manie **sévère**, ou réponse insuffisante à une monothérapie (1re intention CANMAT/ISBD 2018).",
+          pts: ["Plus efficace que la monothérapie, au prix de plus d'effets indésirables.", "Lithémie **0,8 à 1,2 mmol/L** en phase aiguë.", "!!Valproate : contre-indiqué chez la femme en âge de procréer sans programme de prévention de grossesse!!", "Surveillance : lithémie ou valproatémie, poids et bilan métabolique, !!signes de neurotoxicité!!."],
+          ex: ["lithium", "quetiapine"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "Lithium ou valproate + olanzapine", ind: "**2e intention** (profil métabolique défavorable).",
+          pts: ["Efficace, rapide et sédatif.", "!!Prise de poids et syndrome métabolique!!", "Valproate + olanzapine : neutropénies décrites, NFS."],
+          ex: ["valproate", "olanzapine"] },
+        { t: "Lithium + valproate", ind: "**2e intention**, manie résistante.",
+          pts: ["Pas d'interaction pharmacocinétique.", "Tremblements et prise de poids cumulés."],
+          ex: ["lithium", "valproate"] },
+        { t: "Thymorégulateur + benzodiazépine", ind: "**Agitation**, insomnie en phase aiguë, sur une **courte durée**.",
+          pts: ["Ex. lorazépam, diazépam ; réduire dès l'amélioration.", "!!Dépression respiratoire si autres sédatifs ou alcool!!"] },
+        { t: "Thymorégulateur + halopéridol", ind: "Agitation sévère, association **brève**.",
+          pts: ["Effets extrapyramidaux ; risque de **virage dépressif** plus marqué avec les antipsychotiques de 1re génération.", "!!Lithium + halopéridol : neurotoxicité décrite!!"],
+          ex: ["lithium", "haloperidol"] }
+      ] }
+    ]
+  },
+  {
+    id: "dep-bipolaire", nom: "Trouble bipolaire : épisode dépressif",
+    desc: "Monothérapies de 1re intention : **quétiapine**, **lithium**, **lamotrigine** (CANMAT/ISBD 2018 ; la lurasidone n'est pas commercialisée en France). !!Jamais d'antidépresseur en monothérapie!! (virage, accélération des cycles).",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "Lithium ou valproate + lamotrigine", ind: "Réponse insuffisante au thymorégulateur : lamotrigine **en adjuvant** (1re intention CANMAT/ISBD 2018).",
+          pts: ["Titration lente : **25 mg/j** 2 semaines, **50 mg/j** 2 semaines, puis **100 à 200 mg/j**.", "!!Avec le valproate : titration divisée par 2 (25 mg un jour sur deux), risque cutané grave majoré!!", "Effet antidépresseur **lent**, sur plusieurs semaines."],
+          ex: ["lithium", "lamotrigine"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "Lithium ou valproate + quétiapine", ind: "Patient déjà sous thymorégulateur, en réponse insuffisante.",
+          pts: ["Quétiapine **300 mg/j** le soir.", "Sédation, prise de poids, hypotension orthostatique."],
+          ex: ["lithium", "quetiapine"] },
+        { t: "Thymorégulateur ou AP2G + ISRS", ind: "**2e intention** (CANMAT/ISBD), après échec des options de 1re intention.",
+          pts: ["Préférer un **ISRS** ; !!éviter IRSNa et tricycliques (virage plus fréquent)!!.", "**Jamais** sans thymorégulateur ; à éviter si épisode mixte ou cycles rapides.", "Discuter l'arrêt de l'antidépresseur après la rémission."],
+          ex: ["lithium", "sertraline"] },
+        { t: "Olanzapine + fluoxétine", ind: "**2e intention** (CANMAT/ISBD).",
+          pts: ["Olanzapine **5 à 12,5 mg** + fluoxétine **20 à 50 mg**.", "!!Prise de poids importante!!"],
+          ex: ["olanzapine", "fluoxetine"] }
+      ] }
+    ]
+  },
+  {
+    id: "bip-entretien", nom: "Trouble bipolaire : traitement d'entretien",
+    desc: "Objectif : **prévention des rechutes**. Le **lithium** reste la référence (efficacité préventive et **anti-suicide**). Une association est indiquée si rechutes sous monothérapie ; on poursuit en général le traitement efficace en phase aiguë.",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "Lithium ou valproate + quétiapine", ind: "Prévention des épisodes **maniaques et dépressifs** (1re intention CANMAT/ISBD 2018).",
+          pts: ["Lithémie d'entretien **0,6 à 0,8 mmol/L**.", "Bilan métabolique régulier."],
+          ex: ["valproate", "quetiapine"] },
+        { t: "Lithium ou valproate + aripiprazole", ind: "Prévention surtout des épisodes **maniaques** (1re intention CANMAT/ISBD 2018).",
+          pts: ["Forme orale ou **injectable à action prolongée** (Abilify Maintena®) si observance difficile.", "Profil métabolique favorable ; akathisie."],
+          ex: ["lithium", "aripiprazole"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "Lithium + lamotrigine", ind: "Polarité **dépressive** prédominante.",
+          pts: ["Lamotrigine efficace surtout sur les rechutes dépressives, peu sur les rechutes maniaques.", "Titration lente, surveillance cutanée."],
+          ex: ["lithium", "lamotrigine"] },
+        { t: "Lithium + valproate", ind: "**2e intention**, rechutes sous monothérapie.",
+          pts: ["Lithémie et valproatémie.", "Tremblements, poids, transaminases."],
+          ex: ["lithium", "valproate"] },
+        { t: "Thymorégulateur + olanzapine ou rispéridone", ind: "**2e intention**.",
+          pts: ["Rispéridone : forme injectable possible.", "Olanzapine : métabolique ; rispéridone : prolactine."],
+          ex: ["lithium", "risperidone"] }
+      ] }
+    ]
+  },
+  {
+    id: "schizo-resistante", nom: "Schizophrénie résistante",
+    desc: "**Résistance** : échec d'au moins **2 antipsychotiques** différents à dose efficace, **6 semaines** chacun, observance vérifiée. Référence : **clozapine en monothérapie**, clozapinémie ≥ **350 ng/mL**. Les associations ci-dessous concernent la **réponse insuffisante à la clozapine** (ultra-résistance).",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "Clozapine + amisulpride", ind: "Réponse insuffisante malgré une clozapinémie ≥ 350 ng/mL.",
+          pts: ["Amisulpride **400 à 800 mg/j**.", "Pas d'interaction pharmacocinétique ; peut réduire l'**hypersialorrhée**.", "!!QT (amisulpride torsadogène) : ECG!!, prolactine."],
+          ex: ["clozapine", "amisulpride"] },
+        { t: "Clozapine + aripiprazole", ind: "Réponse insuffisante à la clozapine ; **prise de poids** ou troubles métaboliques sous clozapine.",
+          pts: ["Aripiprazole **5 à 15 mg/j**.", "Améliore poids et lipides ; moins de réhospitalisations dans les grandes cohortes.", "Akathisie."],
+          ex: ["clozapine", "aripiprazole"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "Clozapine + sismothérapie", ind: "Ultra-résistance, catatonie.",
+          pts: ["Réponse chez une partie des patients ; séances d'entretien souvent nécessaires."] },
+        { t: "Clozapine + valproate", ind: "Prévention des **crises convulsives** (doses élevées, myoclonies, anomalies EEG) ; composante thymique.",
+          pts: ["NFS, transaminases, sédation, poids.", "Vigilance myocardite si association pendant la titration de clozapine."],
+          ex: ["clozapine", "valproate"] },
+        { t: "Clozapine + autre antipsychotique", ind: "Après échec des stratégies précédentes.",
+          pts: ["Données faibles ; cumul des effets indésirables."],
+          ex: ["clozapine", "risperidone"] }
+      ] }
+    ]
+  },
+  {
+    id: "schizo-associes", nom: "Schizophrénie : symptômes associés et effets indésirables",
+    desc: "D'abord : **monothérapie** à dose minimale efficace, observance, recherche d'un **effet indésirable** (akinésie, akathisie) qui mime des symptômes négatifs ou dépressifs.",
+    groupes: [
+      { nom: "Symptômes associés", items: [
+        { t: "Antipsychotique + ISRS", ind: "**Épisode dépressif caractérisé** chez un patient stabilisé, dont dépression post-psychotique.",
+          pts: ["Préférer la **sertraline** (peu d'interactions, pas d'effet QT notable).", "Éliminer akinésie, symptômes négatifs, démoralisation.", "!!Risque suicidaire élevé dans la schizophrénie!!"],
+          ex: ["aripiprazole", "sertraline"] },
+        { t: "Antipsychotique + mirtazapine ou ISRS", ind: "**Symptômes négatifs** prédominants et persistants.",
+          pts: ["Bénéfice **modeste**.", "Mirtazapine : sédation, poids."],
+          ex: ["risperidone", "mirtazapine"] },
+        { t: "Antipsychotique + benzodiazépine", ind: "Agitation, anxiété ; **catatonie** (lorazépam).",
+          pts: ["Courte durée, sauf catatonie.", "!!Clozapine + benzodiazépine, surtout injectable : risque de collapsus et de dépression respiratoire!!"] }
+      ] },
+      { nom: "Correction d'effets indésirables", items: [
+        { t: "Antipsychotique + aripiprazole faible dose", ind: "**Hyperprolactinémie symptomatique** (galactorrhée, aménorrhée, troubles sexuels) sous rispéridone, amisulpride ou halopéridol.",
+          pts: ["Aripiprazole **2,5 à 5 mg/j**.", "Alternative : changer pour un antipsychotique épargnant la prolactine.", "Prolactine de contrôle à 1 à 3 mois."],
+          ex: ["risperidone", "aripiprazole"] },
+        { t: "Antipsychotique + metformine", ind: "**Prise de poids** sous antipsychotique (olanzapine, clozapine), en plus des mesures hygiéno-diététiques.",
+          pts: ["**Hors AMM** dans cette indication.", "Fonction rénale, troubles digestifs."] },
+        { t: "Antipsychotique + correcteur anticholinergique", ind: "**Syndrome parkinsonien** ou dystonie **avérés** (tropatépine, trihexyphénidyle).",
+          pts: ["!!Jamais systématique : troubles cognitifs, constipation, confusion, mésusage!!", "D'abord réduire la dose ou changer d'antipsychotique.", "Peu efficace sur l'akathisie (préférer réduction de dose, propranolol)."] }
+      ] }
+    ]
+  },
+  {
+    id: "schizoaffectif", nom: "Trouble schizoaffectif",
+    desc: "Traiter les **deux dimensions**, psychotique et thymique. Peu d'essais spécifiques : on s'appuie sur les recommandations de la schizophrénie et des troubles de l'humeur.",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "AP2G + lithium ou valproate", ind: "**Type bipolaire** : épisodes maniaques, instabilité thymique.",
+          pts: ["Ex. aripiprazole, rispéridone ou quétiapine + lithium ou valproate.", "Surveillance combinée antipsychotique et thymorégulateur."],
+          ex: ["valproate", "aripiprazole"] },
+        { t: "Antipsychotique + ISRS", ind: "**Type dépressif** : épisode dépressif caractérisé.",
+          pts: ["Préférer la sertraline.", "Surveiller un virage de l'humeur."],
+          ex: ["olanzapine", "sertraline"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "Clozapine ± lithium", ind: "Formes résistantes, **risque suicidaire** élevé.",
+          pts: ["Clozapine efficace sur le risque suicidaire.", "!!Lithium + clozapine : neurotoxicité, surveillance rapprochée!!"],
+          ex: ["clozapine", "lithium"] }
+      ] }
+    ]
+  },
+  {
+    id: "toc", nom: "TOC résistant",
+    desc: "1re intention : **ISRS à dose élevée** (souvent plus haute que dans la dépression) pendant **8 à 12 semaines**, avec **TCC** (exposition avec prévention de la réponse).",
+    groupes: [
+      { nom: "1re intention", items: [
+        { t: "ISRS + rispéridone ou aripiprazole faible dose", ind: "Réponse partielle à un ISRS à dose maximale tolérée pendant 8 à 12 semaines.",
+          pts: ["Rispéridone **0,5 à 2 mg/j** ; aripiprazole **5 à 10 mg/j**.", "Réévaluer à 4 à 6 semaines ; arrêter si inefficace.", "Particulièrement si **tics** associés."],
+          ex: ["sertraline", "risperidone"] }
+      ] },
+      { nom: "Autres options", items: [
+        { t: "ISRS + clomipramine", ind: "Résistance aux ISRS, sur avis spécialisé.",
+          pts: ["Clomipramine à faible dose.", "!!Fluoxétine ou paroxétine : clomipraminémie augmentée ; escitalopram : contre-indiqué (QT)!!", "ECG, dosages plasmatiques, signes de syndrome sérotoninergique."],
+          ex: ["sertraline", "clomipramine"] }
+      ] }
+    ]
+  }
+];
+const assoCadre = id => ASSO.find(c => c.id === id);
+const nbAsso = c => c.groupes.reduce((n, g) => n + g.items.length, 0);
+
+/* ---------- Contrôle d'association : profil d'interaction de chaque molécule ---------- */
+/* t : type ; qt : 2 torsadogène (liste ANSM), 1 effet QT documenté, 0.5 faible ;
+   sero, sed, ach, poids, hyponat, conv, hep, prl, hta, hema : effets cumulables */
+const IA = {
+  sertraline:   { t: "isrs", sero: 1, hyponat: 1 },
+  escitalopram: { t: "isrs", sero: 1, hyponat: 1, qt: 2 },
+  paroxetine:   { t: "isrs", sero: 1, hyponat: 1, ach: 1, sed: 1 },
+  fluoxetine:   { t: "isrs", sero: 1, hyponat: 1 },
+  venlafaxine:  { t: "irsna", sero: 1, hyponat: 1, qt: 1 },
+  duloxetine:   { t: "irsna", sero: 1, hyponat: 1, hep: 1 },
+  mirtazapine:  { t: "mirta", sed: 1, poids: 1 },
+  agomelatine:  { t: "agom", hep: 1 },
+  vortioxetine: { t: "vortio", sero: 1, hyponat: 1 },
+  clomipramine: { t: "tca", sero: 1, qt: 1, ach: 1, sed: 1, conv: 1, hyponat: 1, poids: 1, hta: 1 },
+  risperidone:  { t: "ap", qt: 1, prl: 1, poids: 1, hta: 1 },
+  olanzapine:   { t: "ap", qt: 0.5, sed: 1, poids: 1, ach: 1 },
+  aripiprazole: { t: "ap" },
+  quetiapine:   { t: "ap", qt: 1, sed: 1, poids: 1, hta: 1 },
+  amisulpride:  { t: "ap", qt: 2, prl: 1 },
+  haloperidol:  { t: "ap", qt: 2, prl: 1 },
+  clozapine:    { t: "clz", qt: 1, sed: 1, poids: 1, ach: 1, conv: 1, hta: 1, hema: 1 },
+  lithium:      { t: "li", poids: 1 },
+  valproate:    { t: "vpa", sed: 1, poids: 1, hep: 1, hema: 1 },
+  lamotrigine:  { t: "ltg" },
+  carbamazepine:{ t: "cbz", sed: 1, hyponat: 1, hema: 1 }
+};
+
+const NIV = [
+  { lab: "Association conseillée", sub: "Association validée par les recommandations, dans le cadre précisé." },
+  { lab: "Association possible", sub: "Pas d'interaction majeure attendue : surveillance habituelle." },
+  { lab: "Association à risque", sub: "Possible avec précautions d'emploi et surveillance renforcée." },
+  { lab: "Contre-indication relative", sub: "Association déconseillée : à éviter, sauf nécessité et surveillance étroite." },
+  { lab: "Contre-indication absolue", sub: "Association contre-indiquée." }
+];
+
+const ADT = ["isrs", "irsna", "vortio", "mirta", "agom", "tca"];
+const SEROT = ["isrs", "irsna", "vortio"];
+const nomM = id => MOLS[id].nom;
 
 /* ---------- Données : sémiologie, par grand cadre nosographique ---------- */
 /* Chaque cadre : id, nom, desc, termes [terme, définition]. Les termes sont triés par ordre alphabétique à l'affichage. */
@@ -1130,6 +1418,7 @@ const ICONS = {
   dict: '<path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2z"/><path d="M5 17.5h14"/><path d="M9.5 13.5 12 6.5l2.5 7M10.4 11.2h3.2"/>',
   combo: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
   swap: '<path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/>',
+  check: '<path d="M9 3h6v3H9z"/><path d="M8 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2"/><path d="M9 13.5l2 2 4-4"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
 };
 function homeCard(href, icon, nom, desc, tag) {
@@ -1150,7 +1439,7 @@ function pageHome() {
     homeCard("#/therapeutiques", "pill", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
     homeCard("#/memo", "book", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
     homeCard("#/semio", "dict", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
-    homeCard("#/associations", "combo", "Associations thérapeutiques", "Bithérapies et trithérapies par situation", "À venir") +
+    homeCard("#/associations", "combo", "Associations médicamenteuses", "Associations thérapeutiques et contrôle d'association") +
     homeCard("#/switch", "swap", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
     homeCard("#/equivalences", "scale", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
     "</ul>" +
@@ -1352,6 +1641,417 @@ function bzdUpdate() {
   out.innerHTML = h + "</div>";
 }
 
+/* ---------- Contrôle d'association : règles par paire ---------- */
+function R(n, why, surv, cadre) { return { n: n, why: why || [], surv: surv || [], cadre: cadre || [] }; }
+
+function regleBase(a, b) {
+  const ta = IA[a].t, tb = IA[b].t;
+  /* renvoie [molécule qui vérifie le test, l'autre] ou null */
+  const one = f => f(a) ? [a, b] : f(b) ? [b, a] : null;
+  const typ = (...ts) => id => ts.includes(IA[id].t);
+  const both = (f, g) => (f(a) && g(b)) ? [a, b] : (f(b) && g(a)) ? [b, a] : null;
+  const AD = typ(...ADT), SER = typ(...SEROT), ISRN = typ("isrs", "irsna");
+  const AP = typ("ap"), CLZ = typ("clz"), LI = typ("li"), VPA = typ("vpa"), LTG = typ("ltg");
+  let p;
+
+  /* ----- Carbamazépine : inducteur enzymatique puissant ----- */
+  if ((p = one(typ("cbz")))) {
+    const o = p[1], to = IA[o].t;
+    if (to === "li") return R(2,
+      ["!!Neurotoxicité!! : confusion, somnolence, ataxie, tremblements, parfois à lithémie normale."],
+      ["Examen neurologique, lithémie, NFS, natrémie."],
+      ["Trouble bipolaire résistant, en 2e ou 3e intention."]);
+    if (to === "vpa") return R(2,
+      ["Le valproate augmente le **métabolite époxyde** de la carbamazépine (toxicité).", "La carbamazépine **diminue la valproatémie**."],
+      ["Dosages plasmatiques des deux molécules ; signes de surdosage (diplopie, ataxie, vertiges)."],
+      ["Trouble bipolaire résistant, sur avis spécialisé."]);
+    if (to === "ltg") return R(2,
+      ["Induction de la glucuronidation : concentrations de lamotrigine **diminuées de moitié environ** (titration adaptée selon le RCP).", "Cumul d'effets neurologiques (vertiges, diplopie, ataxie)."],
+      ["Efficacité, signes neurologiques, éruption cutanée."]);
+    if (to === "clz") return R(3,
+      ["!!Cumul du risque hématologique (agranulocytose)!! : association à éviter (RCP clozapine).", "Induction enzymatique : **baisse de la clozapinémie**."],
+      ["Si indispensable, sur avis spécialisé : NFS rapprochée, clozapinémie."]);
+    if (o === "amisulpride") return R(1,
+      ["Pas d'interaction pharmacocinétique : l'amisulpride est éliminé par le rein."],
+      ["NFS, natrémie."]);
+    if (o === "quetiapine") return R(3,
+      ["Induction enzymatique : **baisse majeure de l'exposition à la quétiapine** (RCP), efficacité compromise."],
+      ["Préférer un autre antipsychotique ou un autre thymorégulateur."]);
+    if (to === "ap") return R(2,
+      ["Induction enzymatique : **baisse des concentrations** de l'antipsychotique, !!risque de rechute!!."],
+      [o === "aripiprazole" ? "Aripiprazole : **doubler la dose** (RCP), réajuster à l'arrêt de la carbamazépine." : "Efficacité clinique, adaptation de dose ; réajuster à l'arrêt de la carbamazépine.", "NFS, natrémie."]);
+    /* antidépresseurs */
+    const w = ["Induction enzymatique (CYP3A4, 1A2, 2C19) : **baisse des concentrations de l'antidépresseur**, perte d'efficacité possible."];
+    if (o === "mirtazapine") w.push("Mirtazapine : concentrations divisées par 2 à 3 environ (RCP).");
+    if (o === "fluoxetine") w.push("Fluoxétine : peut **augmenter** la carbamazépinémie.");
+    return R(2, w,
+      ["Efficacité de l'antidépresseur ; natrémie (hyponatrémie cumulée)."],
+      ["Si l'association est indispensable : adapter la posologie ; sinon préférer un autre thymorégulateur."]);
+  }
+
+  /* ----- Antidépresseur + antidépresseur ----- */
+  if (AD(a) && AD(b)) {
+    if (SER(a) && SER(b)) return R(3,
+      ["Deux antidépresseurs à action sérotoninergique : **aucun bénéfice démontré** à les associer.", "!!Risque de syndrome sérotoninergique!!"],
+      ["Seulement lors d'un **relais croisé** court : agitation, sueurs, tremblements, myoclonies, diarrhée, hyperthermie."]);
+    if ((p = both(ISRN, typ("mirta")))) return R(0,
+      ["Mécanismes **complémentaires** (mirtazapine : antagoniste α2, 5-HT2 et 5-HT3) ; peu d'interaction pharmacocinétique."],
+      ["Sédation, appétit, **prise de poids**.", "Syndrome sérotoninergique (rare)."],
+      ["**Dépression résistante** ou réponse partielle à un ISRS/IRSNa à dose efficace : ajout de mirtazapine **15 à 45 mg** le soir.", "Utile si **insomnie** ou **anxiété** marquées."]);
+    if ((p = both(SER, typ("tca")))) return R(2,
+      ["Double action sérotoninergique : !!risque de syndrome sérotoninergique!!", "Cumul des effets cardiaques et anticholinergiques."],
+      ["ECG, **dosage plasmatique** de la clomipramine, signes de syndrome sérotoninergique."],
+      ["**TOC résistant**, sur avis spécialisé : ISRS + clomipramine à faible dose."]);
+    const r = R(1, ["Pas d'interaction pharmacocinétique majeure ; association **peu documentée**."]);
+    if (one(typ("agom"))) r.surv.push("!!Transaminases!! (agomélatine) : à l'instauration, puis vers 3, 6, 12 et 24 semaines.");
+    if (one(typ("vortio")) && one(typ("mirta"))) r.cadre.push("Peu de données ; même logique que l'association ISRS/IRSNa + mirtazapine.");
+    return r;
+  }
+
+  /* ----- Antidépresseur + antipsychotique (hors clozapine) ----- */
+  if ((p = both(AD, AP))) {
+    const ad = p[0], ap = p[1], fort = ISRN(ad);
+    if (ap === "aripiprazole") return R(fort ? 0 : 1,
+      ["Agoniste partiel D2 et 5-HT1A : **potentialise** l'antidépresseur ; peu sédatif, profil métabolique favorable." + (fort ? "" : " Données moins solides qu'avec un ISRS/IRSNa.")],
+      ["!!Akathisie!! (fréquente, dose-dépendante), agitation, insomnie.", "Poids, impulsivité (jeu pathologique, achats)."],
+      ["**Dépression résistante** : aripiprazole **2 à 10 mg/j** en potentialisation (1re intention CANMAT 2023).", "**EDC à caractéristiques psychotiques** (doses antipsychotiques)."]);
+    if (ap === "quetiapine") return R(fort ? 0 : 1,
+      ["Quétiapine : effet antidépresseur propre (norquétiapine), **sédatif** et anxiolytique."],
+      ["Sédation, **hypotension orthostatique**.", "Poids, glycémie, lipides.", "ECG si facteur de risque de QT long."],
+      ["**Dépression résistante** : quétiapine LP **150 à 300 mg** le soir en adjuvant (**AMM en France**).", "Dépression avec **insomnie** ou **anxiété** ; EDC à caractéristiques psychotiques."]);
+    if (ap === "risperidone") return R(fort ? 0 : 1,
+      ["Antagoniste D2/5-HT2A : potentialisation à faible dose, effet antipsychotique à dose pleine."],
+      ["!!Hyperprolactinémie!! : troubles sexuels qui **s'ajoutent** à ceux de l'antidépresseur.", "Syndrome extrapyramidal, poids."],
+      ["**Dépression résistante** : **0,5 à 3 mg/j** (2e intention CANMAT 2023).", "**EDC à caractéristiques psychotiques**.", "**TOC résistant** : 0,5 à 2 mg/j."]);
+    if (ap === "olanzapine") return R(fort ? 0 : 1,
+      ["Antidépresseur + antipsychotique : **traitement de référence de l'EDC à caractéristiques psychotiques**."],
+      ["!!Prise de poids importante, syndrome métabolique!! : poids, tour de taille, glycémie, lipides.", "Sédation."],
+      ["**EDC à caractéristiques psychotiques** (ex. sertraline + olanzapine).", "**Dépression bipolaire** : fluoxétine + olanzapine (2e intention CANMAT/ISBD)."]);
+    if (ap === "amisulpride") return R(1,
+      ["Pas d'interaction pharmacocinétique (élimination rénale de l'amisulpride)."],
+      ["!!QT!! : ECG (amisulpride torsadogène).", "Hyperprolactinémie."],
+      ["**EDC à caractéristiques psychotiques**, en alternative aux AP2G mieux documentés."]);
+    /* halopéridol */
+    const r = R(1,
+      ["Halopéridol : effets **extrapyramidaux** et QT ; préférer un antipsychotique de 2e génération."],
+      ["ECG, syndrome extrapyramidal."],
+      ["Agitation ou symptômes psychotiques aigus, sur une **courte durée**."]);
+    if (ad === "venlafaxine") { r.n = 2; r.why.push("Venlafaxine : **augmentation des concentrations d'halopéridol** (RCP)."); }
+    return r;
+  }
+
+  /* ----- Antidépresseur + clozapine ----- */
+  if ((p = both(AD, CLZ))) {
+    const ad = p[0];
+    if (IA[ad].t === "tca") return R(3,
+      ["Cumul des effets **anticholinergiques** (!!iléus!!), sédatifs, hypotenseurs et **pro-convulsivants**."],
+      ["Si indispensable : ECG, transit, clozapinémie, dosage de clomipramine."]);
+    return R(1,
+      ["Antidépresseur possible sous clozapine, en choisissant une molécule **peu inhibitrice** du métabolisme."],
+      ["Clozapinémie si signes de surdosage (sédation, hypersialorrhée, myoclonies, tachycardie)."],
+      ["**Épisode dépressif** chez un patient sous clozapine ; symptômes négatifs persistants (mirtazapine : bénéfice modeste).", "Privilégier **sertraline** ou **mirtazapine**."]);
+  }
+
+  /* ----- Antidépresseur + lithium ----- */
+  if ((p = both(AD, LI))) {
+    const ad = p[0], fort = ISRN(ad) || IA[ad].t === "tca";
+    return R(fort ? 0 : 1,
+      ["Potentialisation de l'effet antidépresseur ; **effet anti-suicide** propre du lithium."],
+      [SER(ad) || IA[ad].t === "tca" ? "!!Syndrome sérotoninergique!! (Thésaurus ANSM : à prendre en compte)." : "Tolérance clinique.", "**Lithémie**, créatinine, TSH, calcémie ; tremblements."],
+      [fort ? "**Dépression résistante** : potentialisation par lithium, lithémie **0,5 à 0,8 mmol/L**, efficacité jugée en 2 à 4 semaines ; notamment si **risque suicidaire**." : "Peu de données en potentialisation avec cet antidépresseur.",
+       "**Dépression bipolaire** : l'antidépresseur n'est jamais prescrit sans thymorégulateur."]);
+  }
+
+  /* ----- Antidépresseur + valproate ou lamotrigine ----- */
+  if ((p = both(AD, typ("vpa", "ltg")))) {
+    const ad = p[0], r = R(1,
+      ["Pas d'interaction pharmacocinétique cliniquement majeure."],
+      ["!!Virage maniaque ou hypomaniaque!!, accélération des cycles."],
+      ["**Dépression bipolaire** (2e intention) : antidépresseur, de préférence un **ISRS**, **toujours associé** à un thymorégulateur."]);
+    if (["irsna", "tca"].includes(IA[ad].t)) r.why.push("IRSNa et tricycliques : **risque de virage plus élevé** en contexte bipolaire, préférer un ISRS.");
+    return r;
+  }
+
+  /* ----- Antipsychotique + antipsychotique ----- */
+  if (AP(a) && AP(b)) {
+    if ((p = both(id => id === "aripiprazole", id => ["risperidone", "amisulpride", "haloperidol"].includes(id)))) return R(0,
+      ["Agoniste partiel D2 : **réduit la prolactinémie** induite par l'autre antipsychotique."],
+      ["Prolactine à 1 à 3 mois, akathisie, stabilité psychotique."],
+      ["**Hyperprolactinémie symptomatique** (galactorrhée, aménorrhée, troubles sexuels) quand le changement d'antipsychotique n'est pas souhaitable : aripiprazole **2,5 à 5 mg/j** en ajout."]);
+    if ((p = both(id => id === "aripiprazole", id => ["olanzapine", "quetiapine"].includes(id)))) return R(1,
+      ["Association d'antipsychotiques ; l'aripiprazole peut **atténuer** la prise de poids (bénéfice modeste)."],
+      ["Akathisie, poids, stabilité clinique."],
+      ["Prise de poids sous olanzapine ou quétiapine, quand le changement n'est pas possible (hors recommandation formelle)."]);
+    return R(2,
+      ["Bithérapie antipsychotique **non recommandée en routine** (HAS, CANMAT : monothérapie à dose efficace, puis clozapine si résistance).", "Cumul des effets indésirables (métaboliques, extrapyramidaux, QT, sédation)."],
+      ["Réévaluer la nécessité ; bilan métabolique, ECG."],
+      ["Transitoire lors d'un **relais** entre deux antipsychotiques."]);
+  }
+
+  /* ----- Clozapine + antipsychotique ----- */
+  if ((p = both(CLZ, AP))) {
+    const ap = p[1];
+    if (ap === "aripiprazole") return R(0,
+      ["Combinaison parmi les mieux documentées ; **améliore le profil métabolique** (poids, lipides) sous clozapine."],
+      ["Akathisie, stabilité clinique."],
+      ["**Schizophrénie ultra-résistante** : réponse insuffisante malgré une clozapinémie ≥ **350 ng/mL**.", "Prise de poids sous clozapine."]);
+    if (ap === "amisulpride") return R(0,
+      ["Potentialisation par un antagoniste D2/D3 sélectif, **sans interaction pharmacocinétique** ; peut réduire l'hypersialorrhée."],
+      ["!!QT!! : ECG.", "Prolactine."],
+      ["**Schizophrénie ultra-résistante** (clozapinémie ≥ 350 ng/mL) : amisulpride **400 à 800 mg/j**."]);
+    const r = R(2,
+      ["Données faibles ; cumul des effets indésirables."], ["ECG, bilan métabolique."],
+      ["Schizophrénie ultra-résistante, après échec des stratégies mieux documentées (amisulpride, aripiprazole, sismothérapie)."]);
+    if (ap === "olanzapine" || ap === "quetiapine") r.why.push("Cumul **sédatif, anticholinergique et métabolique** marqué.");
+    return r;
+  }
+
+  /* ----- Antipsychotique + lithium ----- */
+  if ((p = both(AP, LI))) {
+    const ap = p[0];
+    if (["quetiapine", "aripiprazole", "risperidone"].includes(ap)) {
+      const c = ["**Manie aiguë** sévère ou réponse insuffisante à une monothérapie (1re intention CANMAT/ISBD 2018)."];
+      if (ap !== "risperidone") c.push("**Traitement d'entretien** du trouble bipolaire (1re intention).");
+      if (ap === "quetiapine") c.push("**Dépression bipolaire**.");
+      return R(0,
+        ["Thymorégulateur + AP2G : **plus efficace que la monothérapie** dans la manie sévère et en prévention des rechutes."],
+        ["**Lithémie**, fonction rénale, TSH.", "!!Signes de neurotoxicité!! (confusion, tremblements grossiers, ataxie) ou de syndrome malin (rare).", "Poids et bilan métabolique."], c);
+    }
+    if (ap === "olanzapine") return R(1,
+      ["Association efficace ; **2e intention** en raison du profil métabolique."],
+      ["Lithémie, poids, glycémie, lipides."],
+      ["**Manie aiguë** ou entretien, en 2e intention (CANMAT/ISBD 2018)."]);
+    if (ap === "haloperidol") return R(2,
+      ["Cas de **neurotoxicité** (encéphalopathie) et de syndrome malin décrits avec lithium + neuroleptique, surtout à forte dose."],
+      ["Examen neurologique, lithémie, température, CPK si doute."],
+      ["Agitation maniaque, sur une **courte durée**."]);
+    return R(1, ["Pas d'interaction pharmacocinétique ; **peu de données** en trouble bipolaire."], ["Lithémie, ECG (amisulpride)."]);
+  }
+
+  /* ----- Clozapine + lithium ----- */
+  if (both(CLZ, LI)) return R(2,
+    ["Risque de **neurotoxicité**, de syndrome malin et de convulsions.", "Le lithium **augmente les polynucléaires neutrophiles**."],
+    ["Lithémie, examen neurologique, NFS, ECG."],
+    ["Trouble schizoaffectif ou bipolaire résistant ; neutropénie modérée sous clozapine, sur avis spécialisé."]);
+
+  /* ----- Antipsychotique + valproate ----- */
+  if ((p = both(AP, VPA))) {
+    const ap = p[0];
+    if (["quetiapine", "aripiprazole", "risperidone"].includes(ap)) {
+      const c = ["**Manie aiguë** sévère ou réponse insuffisante à une monothérapie (1re intention CANMAT/ISBD 2018)."];
+      if (ap !== "risperidone") c.push("**Traitement d'entretien** du trouble bipolaire (1re intention).");
+      return R(0,
+        ["Thymorégulateur + AP2G : **plus efficace que la monothérapie** dans la manie sévère et en prévention des rechutes."],
+        ["Valproatémie, transaminases, NFS, poids.", "!!Femme en âge de procréer : programme de prévention de grossesse obligatoire!!"], c);
+    }
+    const r = R(1, ["Pas d'interaction pharmacocinétique majeure."], ["Valproatémie, NFS, poids."]);
+    if (ap === "olanzapine") { r.why.push("**Neutropénies** décrites avec l'association (RCP olanzapine)."); r.cadre.push("**Manie aiguë** ou entretien, en 2e intention (CANMAT/ISBD 2018)."); }
+    if (ap === "haloperidol") r.cadre.push("Agitation maniaque, sur une courte durée.");
+    return r;
+  }
+
+  /* ----- Clozapine + valproate ----- */
+  if (both(CLZ, VPA)) return R(1,
+    ["Le valproate est l'**anticonvulsivant de choix** sous clozapine."],
+    ["NFS (neutropénie), transaminases, sédation, poids.", "Myocardite : vigilance si association pendant la titration de clozapine."],
+    ["**Prévention des crises convulsives** sous clozapine (doses élevées, myoclonies, anomalies EEG).", "Trouble schizoaffectif."]);
+
+  /* ----- Antipsychotique ou clozapine + lamotrigine ----- */
+  if ((p = both(typ("ap", "clz"), LTG))) return R(1,
+    ["Pas d'interaction pharmacocinétique notable."],
+    ["!!Éruption cutanée!! : titration lente de la lamotrigine."],
+    [IA[p[0]].t === "clz" ? "Schizophrénie résistante à la clozapine : potentialisation par lamotrigine (données discordantes)." : "Trouble bipolaire : prévention des **épisodes dépressifs** (lamotrigine) avec un AP2G (ex. quétiapine)."]);
+
+  /* ----- Thymorégulateurs entre eux ----- */
+  if (both(LI, VPA)) return R(1,
+    ["Pas d'interaction pharmacocinétique ; mécanismes complémentaires."],
+    ["Lithémie et valproatémie, tremblements cumulés, poids, transaminases."],
+    ["**Trouble bipolaire** : manie ou entretien en **2e intention**, après échec d'une monothérapie (CANMAT/ISBD 2018)."]);
+  if (both(LI, LTG)) return R(0,
+    ["Pas d'interaction ; lamotrigine efficace sur le **pôle dépressif**."],
+    ["!!Éruption cutanée!! : titration lente (25 mg/j 2 semaines, 50 mg/j 2 semaines…).", "Lithémie."],
+    ["**Dépression bipolaire** : lamotrigine en adjuvant (1re intention CANMAT/ISBD 2018).", "Prévention des **rechutes dépressives**."]);
+  if (both(VPA, LTG)) return R(2,
+    ["Le valproate **double** les concentrations de lamotrigine (inhibition de la glucuronidation).", "!!Risque majoré de réactions cutanées graves (Stevens-Johnson, Lyell)!!"],
+    ["Titration de lamotrigine **divisée par 2** : 25 mg **un jour sur deux** au début (RCP).", "Arrêt immédiat à la moindre éruption."],
+    ["Trouble bipolaire résistant, pôle dépressif."]);
+
+  return R(1, ["Pas d'interaction notable connue."], []);
+}
+
+/* Modulateurs : QT et inhibition du CYP2D6 */
+function ajuste(a, b, r) {
+  const up = n => { if (n > r.n) r.n = n; };
+  const qa = IA[a].qt || 0, qb = IA[b].qt || 0;
+  const esc = a === "escitalopram" ? b : b === "escitalopram" ? a : null;
+  if (esc) {
+    const q = IA[esc].qt || 0;
+    if (q === 2 || esc === "clomipramine") {
+      up(4); r.why.unshift("!!Contre-indication : escitalopram + médicament torsadogène ou tricyclique!! (RCP escitalopram ; Thésaurus ANSM : citalopram et escitalopram restent contre-indiqués avec tous les torsadogènes).");
+    } else if (q === 1) {
+      up(3); r.why.unshift("!!Allongement du QT!! : le RCP de l'escitalopram contre-indique l'association aux médicaments allongeant le QT. À éviter ; si indispensable : ECG avant et après, escitalopram ≤ 10 mg/j, kaliémie et magnésémie.");
+    } else if (q === 0.5) {
+      up(2); r.why.push("Olanzapine : effet QT faible, mais RCP de l'escitalopram restrictif : **ECG**.");
+    } else if (esc === "aripiprazole") {
+      r.why.push("Aripiprazole sans effet QT notable : antipsychotique le plus sûr à associer à l'escitalopram.");
+    }
+  } else if (qa === 2 && qb === 2) {
+    up(3); r.why.unshift("!!Deux médicaments torsadogènes!! : association déconseillée (Thésaurus ANSM : neuroleptiques torsadogènes déconseillés entre eux).");
+  } else if ((qa === 2 && qb >= 0.5) || (qb === 2 && qa >= 0.5)) {
+    up(2); r.why.push("Risque cumulé d'**allongement du QT** (médicament torsadogène associé).");
+  }
+
+  const D6 = {
+    aripiprazole: "**diviser la dose d'aripiprazole par 2** (RCP).",
+    risperidone: "augmentation de la **fraction active** de la rispéridone : effets extrapyramidaux, prolactine ; réduire la dose si besoin.",
+    haloperidol: "augmentation des concentrations d'halopéridol : effets extrapyramidaux, QT.",
+    clomipramine: "!!forte augmentation de la clomipraminémie!! (toxicité cardiaque, anticholinergique, convulsions) : dosage plasmatique.",
+    vortioxetine: "envisager de réduire la dose de vortioxétine (RCP).",
+    venlafaxine: "augmentation des concentrations de venlafaxine.",
+    clozapine: "augmentation de la **clozapinémie** (RCP clozapine) : dosage, signes de surdosage."
+  };
+  ["fluoxetine", "paroxetine"].forEach(inh => {
+    const o = a === inh ? b : b === inh ? a : null;
+    if (o && D6[o]) { up(2); r.why.push("**" + nomM(inh) + "**, inhibiteur puissant du CYP2D6 : " + D6[o]); }
+  });
+  const dul = a === "duloxetine" ? b : b === "duloxetine" ? a : null;
+  if (dul && D6[dul] && dul !== "clozapine") r.why.push("Duloxétine, inhibiteur **modéré** du CYP2D6 : possible augmentation des concentrations de " + nomM(dul).toLowerCase() + ".");
+  const ser = a === "sertraline" ? b : b === "sertraline" ? a : null;
+  if (ser === "clozapine") r.why.push("Sertraline : augmentation **modérée** possible de la clozapinémie.");
+  return r;
+}
+
+function controlePaire(a, b) { return ajuste(a, b, regleBase(a, b)); }
+
+/* Effets cumulés sur l'ensemble des molécules */
+const CUMUL = [
+  ["sero", "!!Syndrome sérotoninergique!! : agitation, confusion, sueurs, tremblements, myoclonies, hyperréflexie, diarrhée, hyperthermie."],
+  ["qt", "**Allongement du QT** : ECG avant et sous traitement, kaliémie et magnésémie ; éviter tout autre médicament allongeant le QT."],
+  ["sed", "**Sédation** cumulée : vigilance, conduite automobile, chutes chez le sujet âgé."],
+  ["ach", "**Effets anticholinergiques** cumulés : constipation (!!iléus sous clozapine!!), rétention urinaire, confusion."],
+  ["poids", "**Prise de poids et risque métabolique** : poids, tour de taille, glycémie, bilan lipidique."],
+  ["hyponat", "**Hyponatrémie** : natrémie, surtout après 65 ans."],
+  ["conv", "**Abaissement du seuil épileptogène** cumulé."],
+  ["hep", "**Hépatotoxicité** : bilan hépatique."],
+  ["prl", "**Hyperprolactinémie** : prolactine si troubles sexuels, galactorrhée, aménorrhée."],
+  ["hta", "**Hypotension orthostatique** : pression artérielle couché puis debout."],
+  ["hema", "!!Toxicité hématologique cumulée!! : NFS."]
+];
+function effetsCumules(ids) {
+  const out = [];
+  CUMUL.forEach(([k, txt]) => {
+    const who = ids.filter(id => IA[id][k]);
+    if (k === "qt" && who.reduce((x, id) => x + IA[id].qt, 0) < 2) return;
+    if (who.length >= 2) out.push(txt + ' <span class="who">' + who.map(nomM).join(", ") + "</span>");
+  });
+  const aps = ids.filter(id => ["ap", "clz"].includes(IA[id].t));
+  if (aps.length >= 2) out.push("**Plusieurs antipsychotiques** : justifier l'association et la réévaluer régulièrement.");
+  if (ids.length === 3) out.push("**Trithérapie** : vérifier l'indication de chaque molécule et chercher à simplifier dès que possible.");
+  return out;
+}
+
+/* ---------- Pages : associations ---------- */
+function pageAssoMenu() {
+  return '<p class="lead">Associations recommandées par situation clinique, et contrôle d\'une association de 2 ou 3 traitements.</p>' +
+    '<ul class="cards">' +
+    homeCard("#/associations/therapeutiques", "combo", "Associations thérapeutiques", "Bithérapies et trithérapies par pathologie, 1re intention puis autres options") +
+    homeCard("#/associations/controle", "check", "Contrôle d'association", "Analyse de 2 ou 3 traitements : niveau de risque, pourquoi, surveillance") +
+    "</ul>" + '<p class="mention">' + MENTION + "</p>";
+}
+
+const exHref = ex => "#/associations/controle/" + ex.join("+");
+function assoItem(it) {
+  return '<div class="terme asso"><dt>' + it.t + "</dt><dd>" +
+    '<p class="ind"><b class="k">Indication</b> · ' + fmt(it.ind) + "</p>" + pts(it.pts) +
+    (it.ex ? '<a class="ctl-link" href="' + exHref(it.ex) + '">Contrôler : ' + it.ex.map(nomM).join(" + ") + CHEV + "</a>" : "") +
+    "</dd></div>";
+}
+
+function pageAsso() {
+  let h = '<p class="lead">Associations classées par <b class="k">situation clinique</b> : <b class="k">1re intention</b> puis autres options, avec leur indication.</p><div id="sdict">';
+  ASSO.forEach(c => {
+    h += '<section class="cadre" id="c-' + c.id + '"><h2 class="grp">' + c.nom + "</h2>" +
+      '<p class="cdesc">' + fmt(c.desc) + "</p>";
+    c.groupes.forEach(g => {
+      h += '<h3 class="rang">' + g.nom + '</h3><dl class="semio">' + g.items.map(assoItem).join("") + "</dl>";
+    });
+    h += "</section>";
+  });
+  h += '<p class="mention">' + MENTION + " Sources principales : HAS, CANMAT 2023 (dépression), CANMAT/ISBD 2018 (trouble bipolaire), RCP.</p></div>";
+  h += '<button id="toc-btn" class="toc-btn" aria-haspopup="dialog">' + LIST_ICON + "Sommaire</button>";
+  h += '<div id="toc" class="toc" hidden role="dialog" aria-label="Sommaire"><div class="toc-sheet">' +
+    '<div class="toc-head"><h2>Sommaire</h2><button id="toc-close" class="icon-btn" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<ul class="list">' + ASSO.map(c =>
+      '<li><button class="row" data-c="' + c.id + '"><span class="t"><span class="n">' + c.nom + '</span><span class="d">' + nbAsso(c) + " association" + (nbAsso(c) > 1 ? "s" : "") + "</span></span>" + CHEV + "</button></li>"
+    ).join("") + "</ul></div></div>";
+  return h;
+}
+
+function bindAsso(cadreId) {
+  const toc = $("#toc");
+  const close = () => { toc.hidden = true; };
+  $("#toc-btn").addEventListener("click", () => { toc.hidden = false; });
+  $("#toc-close").addEventListener("click", close);
+  toc.addEventListener("click", e => { if (e.target === toc) close(); });
+  toc.querySelectorAll("button[data-c]").forEach(b => b.addEventListener("click", () => {
+    close(); document.getElementById("c-" + b.dataset.c).scrollIntoView();
+  }));
+  if (cadreId) { const el = document.getElementById("c-" + cadreId); if (el) el.scrollIntoView(); }
+}
+
+/* ---------- Page : contrôle d'association ---------- */
+function optionsMols() {
+  let h = '<option value="">— Choisir —</option>';
+  CLASSES.filter(c => !c.bientot).forEach(c => c.groupes.forEach(g => {
+    h += '<optgroup label="' + c.nom + " · " + g.nom + '">' +
+      g.mols.map(id => '<option value="' + id + '">' + MOLS[id].nom + " (" + MOLS[id].marques.split(",")[0] + ")</option>").join("") + "</optgroup>";
+  }));
+  return h;
+}
+
+function pageControle() {
+  const opts = optionsMols();
+  const sel = (i, lab) => '<label class="field"><span>' + lab + '</span><select id="cm' + i + '">' + opts.replace("— Choisir —", i === 3 ? "— Aucun —" : "— Choisir —") + "</select></label>";
+  return '<p class="lead">Choisir <b class="k">2 ou 3 traitements</b>, puis lancer le contrôle.</p>' +
+    sel(1, "Traitement 1") + sel(2, "Traitement 2") + sel(3, "Traitement 3 (facultatif)") +
+    '<div class="btns"><button id="cm-go" class="btn">Contrôler</button><button id="cm-reset" class="btn ghost">Effacer</button></div>' +
+    '<div id="cm-out"></div>' +
+    '<p class="mention">' + fmt("!!Analyse indicative!!, limitée aux interactions et associations les plus pertinentes en psychiatrie, d'après les RCP, le Thésaurus ANSM des interactions médicamenteuses (dernière version 2023, informations reprises dans les RCP) et les recommandations HAS, CANMAT et CANMAT/ISBD. Ne tient compte ni des autres traitements du patient, ni de la dose, de l'âge, des fonctions rénale et hépatique. À vérifier dans le Vidal ou une base agréée.") + "</p>";
+}
+
+function blocListe(titre, arr) { return arr.length ? '<h3 class="ph">' + titre + "</h3>" + pts(arr) : ""; }
+
+function controleRun() {
+  const out = $("#cm-out");
+  const ids = [1, 2, 3].map(i => $("#cm" + i).value).filter(Boolean);
+  if (ids.length < 2) { out.innerHTML = '<p class="empty">Choisir au moins <b class="k">2 traitements</b>.</p>'; return; }
+  if (new Set(ids).size !== ids.length) { out.innerHTML = '<p class="empty">La même molécule est sélectionnée deux fois.</p>'; return; }
+  const paires = [];
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) paires.push([ids[i], ids[j], controlePaire(ids[i], ids[j])]);
+  paires.sort((x, y) => y[2].n - x[2].n);
+  const n = paires[0][2].n, v = NIV[n];
+  let h = '<div class="verdict v' + n + '"><span class="vlab">Résultat d\'analyse</span><div class="vbig">' + v.lab + '</div><div class="vsub">' + v.sub + "</div>" +
+    '<div class="vmols">' + ids.map(nomM).join(" + ") + "</div></div>";
+  paires.forEach(([a, b, r]) => {
+    h += '<div class="pair v' + r.n + '"><div class="phead"><span class="pn">' + nomM(a) + " + " + nomM(b) + '</span><span class="badge v' + r.n + '">' + NIV[r.n].lab + "</span></div>" +
+      blocListe("Pourquoi", r.why) +
+      blocListe("Surveillance", r.surv) +
+      blocListe(r.n <= 1 ? "Dans quel cadre" : "Si l'association est retenue", r.cadre) + "</div>";
+  });
+  const cum = effetsCumules(ids);
+  if (cum.length) h += '<div class="pair cumul"><div class="phead"><span class="pn">Effets cumulés de l\'association</span></div>' + pts(cum) + "</div>";
+  h += '<h2 class="sec">Fiches</h2>' + listBlock(ids.map(linkRow));
+  out.innerHTML = h;
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function bindControle(pre) {
+  if (pre) pre.split("+").filter(id => MOLS[id]).slice(0, 3).forEach((id, i) => { $("#cm" + (i + 1)).value = id; });
+  $("#cm-go").addEventListener("click", controleRun);
+  $("#cm-reset").addEventListener("click", () => { [1, 2, 3].forEach(i => { $("#cm" + i).value = ""; }); $("#cm-out").innerHTML = ""; });
+  if (pre) controleRun();
+}
+
 /* ---------- Recherche ---------- */
 function bindSearch() {
   const q = $("#q"), res = $("#results"), menu = $("#menu");
@@ -1379,6 +2079,12 @@ function bindSearch() {
       if (norm(x[0]).includes(t))
         rows.push(rowLink("#/semio/" + c.id + "/" + slug(x[0]), x[0], c.nom, "Sémio"));
     }));
+    ASSO.forEach(c => {
+      if (norm(c.nom).includes(t)) rows.push(rowLink("#/associations/therapeutiques/" + c.id, c.nom, "Associations thérapeutiques", "Asso"));
+      else c.groupes.forEach(g => g.items.forEach(it => {
+        if (norm(it.t).includes(t)) rows.push(rowLink("#/associations/therapeutiques/" + c.id, it.t, c.nom, "Asso"));
+      }));
+    });
     res.innerHTML = rows.length ? '<ul class="list">' + rows.join("") + "</ul>" : '<p class="empty">Aucun résultat.</p>';
   });
 }
@@ -1399,6 +2105,13 @@ function route() {
   else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
   else if (a === "semio" && (!b || semioCadre(b))) {
     html = pageSemio(); title = "Sémiologie Ψ"; parent = "#/"; after = () => bindSemio(b, c);
+  }
+  else if (a === "associations" && !b) { html = pageAssoMenu(); title = "Associations"; parent = "#/"; }
+  else if (a === "associations" && b === "therapeutiques" && (!c || assoCadre(c))) {
+    html = pageAsso(); title = "Associations thérapeutiques"; parent = "#/associations"; after = () => bindAsso(c);
+  }
+  else if (a === "associations" && b === "controle") {
+    html = pageControle(); title = "Contrôle d'association"; parent = "#/associations"; after = () => bindControle(c);
   }
   else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
   else if (a === "equivalences") {
