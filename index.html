@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bar{
   position:sticky;top:0;z-index:5;background:var(--bg);
   border-bottom:1px solid var(--line);
-  display:grid;grid-template-columns:48px 1fr 48px;align-items:center;
+  display:grid;grid-template-columns:92px 1fr 92px;align-items:center;
   padding:0 8px;min-height:52px;
 }
 .bar h1{
@@ -61,6 +61,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn[hidden]{visibility:hidden;display:flex}
+.bar .grp-l,.bar .grp-r{display:flex;align-items:center;gap:4px}
+.bar .grp-r{justify-content:flex-end}
 
 main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 
@@ -187,13 +189,20 @@ ul.pts li::before{
 </head>
 <body>
 <header class="bar">
-  <a id="back" class="icon-btn" href="#/" aria-label="Retour" hidden>
-    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-  </a>
+  <div class="grp-l">
+    <a id="back" class="icon-btn" href="#/" aria-label="Retour" hidden>
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <a id="home" class="icon-btn" href="#/" aria-label="Accueil" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+    </a>
+  </div>
   <h1 id="title">Ψ</h1>
-  <button id="theme" class="icon-btn" aria-label="Changer le thème">
-    <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-  </button>
+  <div class="grp-r">
+    <button id="theme" class="icon-btn" aria-label="Changer le thème">
+      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
 </header>
 <main id="app"></main>
 
@@ -1360,6 +1369,7 @@ function route() {
   $("#title").textContent = title;
   const back = $("#back");
   if (parent) { back.href = parent; back.hidden = false; } else { back.hidden = true; }
+  $("#home").hidden = !a;
   window.scrollTo(0, 0);
   if (after) { after(); }
 }
