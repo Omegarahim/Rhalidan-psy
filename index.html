@@ -185,6 +185,10 @@ ol.usteps li::before{content:counter(ust);position:absolute;left:0;top:0;width:2
 .poso .um{display:block;font-weight:650}
 .poso .ud{display:block;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums;margin-top:2px}
 .poso .un{display:block;font-size:14px;margin-top:3px;color:var(--muted)}
+.schema{margin:18px 0 6px;padding:14px 16px 8px;border:2px solid var(--g);border-radius:12px;background:var(--surface)}
+.schema-t{margin:0;font:700 15px/1.3 var(--sans);color:var(--g);text-transform:uppercase;letter-spacing:.5px}
+.schema-s{margin:12px 0 0;font:700 16px/1.3 var(--sans)}
+.schema ul.pts{margin-top:4px}
 h3.psub{font:600 16px/1.3 var(--sans);color:var(--g2);margin:18px 0 0;text-transform:uppercase;letter-spacing:.4px;font-size:13px}
 .legal{margin:24px 0 0;padding:14px 16px 10px;background:var(--surface);border-radius:10px;border-left:5px solid var(--g2)}
 .legal h2.sec{margin:0 0 4px;font-size:18px}
@@ -1570,25 +1574,50 @@ const URGS = {
     gravite: [
       "!!Facteurs de risque de sevrage compliqué : antécédent de delirium tremens ou de convulsions de sevrage, consommation élevée, comorbidité somatique, âge, hypokaliémie, thrombopénie!!"
     ],
-    cat: [
-      "**Évaluer** : heure du dernier verre, quantités, antécédents de sevrage compliqué, autres substances (benzodiazépines) ; alcoolémie, glycémie capillaire.",
-      "**Bilan** : ionogramme, **kaliémie**, **magnésémie**, **phosphorémie**, créatinine, glycémie, NFS-plaquettes, bilan hépatique, TP, CPK ; ECG ; scanner cérébral si traumatisme, signe focal ou crise atypique.",
-      "**Thiamine (B1)** systématique, avant tout apport glucosé.",
-      "**Hydratation** per os ou IV selon l'état, correction de la kaliémie, de la magnésémie et de la phosphorémie.",
-      "**Benzodiazépine** adaptée à l'intensité du sevrage, de préférence **selon les symptômes** (scores répétés), sinon schéma fixe dégressif ; **durée de 7 jours au plus**.",
-      "**Delirium tremens** : USC ou réanimation, diazépam IV titré jusqu'à un patient calme et réveillable, scope.",
-      "Après le sevrage : projet addictologique (maintien de l'abstinence ou réduction), consultation spécialisée."
-    ],
-    poso: [
-      { g: "Benzodiazépines" },
-      { m: "Diazépam (Valium®) selon les symptômes", d: "10 à 20 mg PO si score élevé", n: "Réévaluation toutes les 1 à 2 h (CIWA-Ar ≥ 10 ou Cushman élevé) ; pas de prise si le patient est somnolent." },
-      { m: "Diazépam (Valium®) schéma fixe", d: "10 mg × 4/j pendant 1 à 3 jours", n: "Puis décroissance et arrêt en 7 jours au plus." },
-      { m: "Oxazépam (Séresta®)", d: "Jusqu'à 50 mg toutes les 4 à 6 h", n: "Insuffisance hépatique, sujet âgé, insuffisance respiratoire : demi-vie courte, pas de métabolite actif." },
-      { m: "Diazépam IV (delirium tremens)", d: "10 mg IV lente, toutes les 5 à 10 min", n: "Jusqu'à un patient calme et réveillable, en milieu surveillé avec matériel de ventilation." },
-      { m: "Convulsions", d: "Diazépam 10 mg IV ou clonazépam 1 mg IV", n: "Pas de phénytoïne." },
-      { g: "Vitamine B1" },
-      { m: "Thiamine : prévention", d: "500 mg/j pendant 5 jours", n: "Puis 250 mg/j pendant 2 semaines (SFA, en l'absence de dénutrition)." },
-      { m: "Thiamine : Gayet-Wernicke suspecté", d: "500 mg × 3/j IV", n: "Pendant 3 à 5 jours, puis relais per os." }
+    pec: [
+      {
+        titre: "Prise en charge standard",
+        cat: [
+          "**Évaluer** : heure du dernier verre, quantités, antécédents de sevrage compliqué (**crise convulsive**, **delirium tremens**), autres substances (benzodiazépines) ; alcoolémie, glycémie capillaire.",
+          "**Bilan** : ionogramme, **kaliémie**, **magnésémie**, **phosphorémie**, créatinine, glycémie, NFS-plaquettes, bilan hépatique, TP, CPK ; ECG.",
+          "**Thiamine (B1)** systématique, avant tout apport glucosé.",
+          "**Hydratation** per os ou IV selon l'état, correction de la kaliémie, de la magnésémie et de la phosphorémie.",
+          "**Benzodiazépine** : schéma principal ci-dessous, ajusté au **score de Cushman** ; pas de prise si le patient est somnolent.",
+          "Après le sevrage : projet addictologique (maintien de l'abstinence ou réduction), consultation spécialisée."
+        ],
+        schema: {
+          titre: "Schéma principal proposé",
+          blocs: [
+            { t: "Protocole intra-hospitalier de Fontan 2", items: [
+              "**Diazépam (Valium®)** : **1 mg/kg/jour** en moyenne, en pratique **10 mg 5 à 6 fois par jour**, + **si besoin** en fonction du **Cushman**.",
+              "**Décroissance** : si **aucun antécédent** de crise convulsive ou de delirium tremens et **bonne tolérance** du sevrage : **10 mg / 48 h** (une prise en moins tous les 2 jours).",
+              "!!Si antécédent de crise convulsive ou de delirium tremens, ou mauvaise tolérance : décroissance de 10 mg / 72 h!!"
+            ] },
+            { t: "Vitamine B1", items: [
+              "**Thiamine (B1) per os** : **250 mg matin et soir** pendant **5 à 7 jours**, puis **250 mg/j** pendant **2 semaines**."
+            ] }
+          ]
+        },
+        posoTitre: "Autres schémas possibles",
+        poso: [
+          { m: "Diazépam (Valium®) selon les symptômes", d: "10 à 20 mg PO si score élevé", n: "Réévaluation toutes les 1 à 2 h (CIWA-Ar ≥ 10 ou Cushman élevé) ; pas de prise si le patient est somnolent." },
+          { m: "Diazépam (Valium®) schéma fixe court", d: "10 mg × 4/j pendant 1 à 3 jours", n: "Puis décroissance et arrêt en 7 jours au plus (ANAES-SFA 1999)." },
+          { m: "Oxazépam (Séresta®)", d: "Jusqu'à 50 mg toutes les 4 à 6 h", n: "Insuffisance hépatique, sujet âgé, insuffisance respiratoire : demi-vie courte, pas de métabolite actif." }
+        ]
+      },
+      {
+        titre: "Prise en charge en urgence : convulsions, delirium tremens, Gayet-Wernicke",
+        cat: [
+          "**Crise convulsive** : PLS, glycémie capillaire, **benzodiazépine IV** ; !!imagerie cérébrale si crise focale, prolongée ou avec traumatisme!! ; pas de phénytoïne.",
+          "**Delirium tremens** : !!USC ou réanimation!!, scope, **diazépam IV titré** jusqu'à un patient calme et réveillable, réhydratation IV, correction de K, Mg et P, **thiamine IV**.",
+          "**Gayet-Wernicke suspecté** (confusion, ataxie, troubles oculomoteurs, triade souvent incomplète) : **thiamine IV à forte dose** avant tout soluté glucosé, puis relais per os ; IRM cérébrale si doute."
+        ],
+        poso: [
+          { m: "Convulsions", d: "Diazépam 10 mg IV ou clonazépam 1 mg IV", n: "Pas de phénytoïne." },
+          { m: "Diazépam IV (delirium tremens)", d: "10 mg IV lente, toutes les 5 à 10 min", n: "Jusqu'à un patient calme et réveillable, en milieu surveillé avec matériel de ventilation." },
+          { m: "Thiamine : Gayet-Wernicke suspecté", d: "500 mg × 3/j IV", n: "Pendant 3 à 5 jours, puis relais per os." }
+        ]
+      }
     ],
     surveillance: [
       "**Score de sevrage** toutes les 1 à 4 h selon l'intensité.",
@@ -2308,6 +2337,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Sevrage alcoolique : prise en charge séparée entre standard et urgence, avec un schéma principal (protocole de Fontan 2 et vitamine B1 per os)."] },
   { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Le calcul du QT corrigé est retiré de la boîte à outils et reste accessible depuis le menu principal."] },
   { date: "2026-12-05", titre: "Accueil : Correctif", texte: ["Les libellés des raccourcis de l'accueil ne se chevauchent plus lorsque la taille du texte est augmentée."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Le texte d'avertissement de l'accueil est remplacé par la liste des sources utilisées."] },
@@ -2346,6 +2376,7 @@ const MAJ = {
   "#/switch": "2026-12-05",
   "#/qtc": "2026-12-05",
   "#/urgences": "2026-12-05",
+  "#/urgences/sevrage-alcool": "2026-12-05",
   "#/outils": "2026-12-05"
 };
 const recentMaj = d => (Date.now() - new Date(d + "T00:00:00")) / 864e5 < NOUVEAU_J;
@@ -2640,14 +2671,22 @@ function posoHtml(arr) {
   });
   return open ? h + "</ul>" : h;
 }
+/* Prise en charge découpée en blocs (ex. standard / urgence), avec schéma principal encadré */
+function pecHtml(b) {
+  return '<h2 class="sec">' + b.titre + '</h2><ol class="usteps">' + b.cat.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>" +
+    (b.schema ? '<div class="schema"><h3 class="schema-t">' + b.schema.titre + " :</h3>" +
+      b.schema.blocs.map(x => '<h4 class="schema-s">' + x.t + " :</h4>" + pts(x.items)).join("") + "</div>" : "") +
+    (b.poso ? '<h3 class="psub">' + (b.posoTitre || "Molécules et posologies") + "</h3>" + posoHtml(b.poso) : "");
+}
 function pageUrg(id) {
   const p = URGS[id];
   return '<div class="fiche-head"><h2>' + p.nom + '</h2><span class="famille">' + p.tag + "</span></div>" +
     '<section class="alertes"><h2 class="sec">À ne pas manquer</h2>' + pts(p.alertes) + "</section>" +
     section("Reconnaître", p.reco) +
     (p.gravite ? '<section class="alertes"><h2 class="sec">Signes de gravité</h2>' + pts(p.gravite) + "</section>" : "") +
-    '<h2 class="sec">Conduite à tenir</h2><ol class="usteps">' + p.cat.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>" +
-    (p.poso ? '<h2 class="sec">Molécules et posologies</h2>' + posoHtml(p.poso) : "") +
+    (p.pec ? p.pec.map(pecHtml).join("") :
+      '<h2 class="sec">Conduite à tenir</h2><ol class="usteps">' + p.cat.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>" +
+      (p.poso ? '<h2 class="sec">Molécules et posologies</h2>' + posoHtml(p.poso) : "")) +
     (p.extra ? '<section class="legal"><h2 class="sec">' + p.extra.titre + "</h2>" + pts(p.extra.items) + "</section>" : "") +
     section("Surveillance", p.surveillance) +
     section("Après l'épisode aigu", p.apres) +
