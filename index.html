@@ -335,12 +335,12 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 .home-ep.searching .mention{display:none}
 .home-online{display:flex;justify-content:center}
 .home-online .online{margin:-8px 0 16px}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:380px;margin:22px auto 0;padding:0;list-style:none}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:min(380px,100%);margin:22px auto 0;padding:0;list-style:none}
 .quick[hidden]{display:none}
 .quick a{display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .12s ease}
 .quick a:active{transform:scale(.94)}
 .quick .qi{position:relative;width:100%;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
-.quick .ql{font-size:11.5px;line-height:1.25;white-space:nowrap;letter-spacing:-.1px;font-weight:600;color:var(--g);text-align:center}
+.quick .ql{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1.25;white-space:nowrap;letter-spacing:-.1px;font-weight:600;color:var(--g);text-align:center}
 [data-theme="dark"] .quick .ql{color:var(--txt)}
 .quick svg{width:28px;height:28px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quick .qn{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--y)}
@@ -407,6 +407,9 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 /* Lot 3 : taille du texte (4 crans, toute l'appli) */
 #app,#drawer-body{zoom:var(--z,1)}
 .cadre h2.grp{top:calc(52px / var(--z,1))}
+/* Grands crans : raccourcis de l'accueil en 2 × 2 pour que les libellés ne se chevauchent pas */
+html[data-ts="2"] .quick,html[data-ts="3"] .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+html[data-ts="2"] .quick .qi,html[data-ts="3"] .quick .qi{aspect-ratio:auto;height:76px}
 html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:max(1em,17.8px)}
 .ts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .ts button{min-width:52px;height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--g);font:700 16px/1 var(--serif)}
@@ -2305,6 +2308,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Accueil : Correctif", texte: ["Les libellés des raccourcis de l'accueil ne se chevauchent plus lorsque la taille du texte est augmentée."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Le texte d'avertissement de l'accueil est remplacé par la liste des sources utilisées."] },
   { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout de sections repliables, d'un bouton de partage, de notes personnelles en bas de chaque fiche et d'un réglage de la taille du texte (menu)."] },
   { date: "2026-12-05", titre: "Actualités : Mise à jour", texte: ["Les mises à jour sont désormais regroupées dans le sous-menu Mise à jour ; le fil Actualités est réservé aux messages."] },
