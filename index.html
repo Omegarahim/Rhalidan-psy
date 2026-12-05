@@ -467,6 +467,7 @@ const fmt = s => String(s)
   .replace(/\*\*(.+?)\*\*/g, '<b class="k">$1</b>');
 
 const MENTION = "Aide-mémoire pédagogique rédigé à partir des RCP et des recommandations usuelles (Collège de psychiatrie, HAS, DSM-5, CANMAT). À recouper avec le RCP et les recommandations en vigueur avant toute décision clinique.";
+const SOURCES_ACCUEIL = "Sources : Collège national des universitaires de psychiatrie (CNUP), HAS, RCP des produits (Vidal), Thésaurus des interactions de l'ANSM, DSM-5, CANMAT et CANMAT/ISBD, NICE, SPS (NHS), Psychopharmacology Institute, SFMU.";
 
 /* ---------- Données : classes ---------- */
 const CLASSES = [
@@ -2304,6 +2305,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Le texte d'avertissement de l'accueil est remplacé par la liste des sources utilisées."] },
   { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout de sections repliables, d'un bouton de partage, de notes personnelles en bas de chaque fiche et d'un réglage de la taille du texte (menu)."] },
   { date: "2026-12-05", titre: "Actualités : Mise à jour", texte: ["Les mises à jour sont désormais regroupées dans le sous-menu Mise à jour ; le fil Actualités est réservé aux messages."] },
   { date: "2026-12-05", titre: "Accueil : Nouvelle présentation", texte: ["Accueil épuré : une barre de recherche et 4 raccourcis (Urgences psy, Thérapeutiques, Boîte à outils, Associations médicamenteuses).", "Toutes les rubriques, les actualités, les favoris et les fiches consultées récemment sont dans le **menu** (bouton en haut à gauche)."] },
@@ -2480,7 +2482,7 @@ function pageHome() {
     '<div id="results"></div>' +
     quickIcons() +
     '<div id="garde-wrap" class="garde-wrap"><button id="garde-on" class="btn garde-btn"><svg viewBox="0 0 24 24">' + ICONS.urg + "</svg>Mode Garde</button></div>" +
-    '<p class="mention">' + MENTION + "</p></div>";
+    '<p class="mention">' + SOURCES_ACCUEIL + "</p></div>";
 }
 
 /* ---------- Menu latéral ---------- */
