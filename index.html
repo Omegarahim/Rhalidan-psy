@@ -299,6 +299,29 @@ ol.steps li{position:relative;padding-left:34px;margin:10px 0;counter-increment:
 ol.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--bg);font:700 13px/24px var(--sans);text-align:center}
 details.princ{margin-top:22px}
 details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--g);padding:2px 0 8px;list-style-position:inside}
+/* Boîte à outils : scores */
+.item{margin:14px 0 0;padding:12px 14px 14px;border:1px solid var(--line);border-radius:14px;scroll-margin-top:64px}
+.item.miss{border-color:var(--orange);background:var(--orangebg)}
+.item h3{display:flex;align-items:baseline;gap:10px;margin:0;font:650 16.5px/1.35 var(--sans)}
+.item .inum{flex:none;min-width:24px;height:24px;border-radius:50%;background:var(--g);color:var(--bg);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
+.hint{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{flex:1;min-width:110px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;line-height:1.35}
+.opt .pt{flex:none;min-width:26px;height:26px;padding:0 4px;border-radius:13px;background:var(--surface);border:1px solid var(--line);color:var(--g);font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.opt[aria-pressed="true"]{border-color:var(--g);background:var(--surface);font-weight:600}
+.opt[aria-pressed="true"] .pt{background:var(--g);border-color:var(--g);color:var(--bg)}
+.numrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.numin{flex:1;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:17px var(--sans);-webkit-appearance:none;appearance:none}
+.unit{font-weight:600;color:var(--g);min-width:48px}
+.num-out{margin:6px 0 0;font-weight:700;color:var(--g);min-height:0}
+.num-out:empty{display:none}
+.page-score{padding-bottom:76px}
+.calc-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:0 auto;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.calc-bar span{font-size:14px;font-weight:600;color:var(--muted)}
+.calc-bar .btn{height:44px}
+#sc-out{scroll-margin-top:64px}
 @media (prefers-reduced-motion:no-preference){
   .alertes{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -2153,6 +2176,7 @@ const ICONS = {
   ecg: '<path d="M2 12.5h4.5l2-4 3 9 3-13 2.5 8h5"/>',
   alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
   urg: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2.5 12h2M19.5 12h2"/>',
+  tools: '<path d="M3.5 7.5h17v12h-17z"/><path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3"/><path d="M3.5 12.5h17"/><path d="M10.5 12.5v2h3v-2"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
 };
 function homeCard(href, icon, nom, desc, tag) {
@@ -2166,6 +2190,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
+  { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Ajout d'une boîte à outils avec cotation automatique des scores MADRS, EPDS, AUDIT, Cushman, COWS, Fagerström, Bush-Francis et CAM."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Ajout d'un menu Urgences psy : agitation et sédation, syndrome malin des neuroleptiques, syndrome sérotoninergique, catatonie, sevrage alcoolique et delirium tremens, intoxications au lithium et aux tricycliques."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un compteur du nombre de personnes connectées en direct."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Correctif", texte: ["Benzodiazépines : le switch direct à posologie équivalente devient la stratégie proposée par défaut."] },
@@ -2210,6 +2235,7 @@ function pageHome() {
     homeCard("#/urgences", "urg", "Urgences psy", "Agitation, syndromes graves, catatonie, sevrage, intoxications") +
     homeCard("#/memo", "book", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
     homeCard("#/semio", "dict", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
+    homeCard("#/outils", "tools", "Boîte à outils", "Scores avec cotation automatique : humeur, addictologie, catatonie, confusion") +
     homeCard("#/associations", "combo", "Associations médicamenteuses", "Associations thérapeutiques et contrôle d'association") +
     homeCard("#/switch", "swap", "Switch thérapeutique", "Relais entre deux molécules d'une même classe") +
     homeCard("#/equivalences", "scale", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
@@ -3400,6 +3426,11 @@ function bindSearch() {
     menu.hidden = true;
     const rows = [];
     if (norm("calcul qt corrige qtc ecg bazett fridericia").includes(t) || /^qt/.test(t)) rows.push(rowLink("#/qtc", "Calcul QT corrigé", "QTc : Bazett, Fridericia, Framingham, Hodges", "Outil"));
+    if (norm("boite a outils scores echelles calculateur").includes(t)) rows.push(rowLink("#/outils", "Boîte à outils", "Scores avec cotation automatique", "Outil"));
+    Object.keys(SCORES).forEach(id => {
+      const p = SCORES[id];
+      if (norm(p.nom + " " + p.long + " " + p.resume + " " + p.court).includes(t)) rows.push(rowLink("#/outils/" + id, p.nom, p.resume, "Score"));
+    });
     if (norm("switch therapeutique relais changement de traitement").includes(t) || /^swi/.test(t)) rows.push(rowLink("#/switch", "Switch thérapeutique", "Relais entre deux molécules d'une même classe", "Outil"));
     Object.keys(MOLS).forEach(id => {
       const m = MOLS[id];
@@ -3441,6 +3472,471 @@ function bindSearch() {
   });
 }
 
+/* ---------- Boîte à outils : scores avec cotation automatique ---------- */
+/* Item : { t: titre, h: aide, o: [[points, libellé], …] } ou { t, num: { u: unité, ph, f: (valeur, ctx) => points | null, need } } */
+const OUT_GROUPES = [
+  { nom: "Humeur", ids: ["madrs", "epds"] },
+  { nom: "Addictologie", ids: ["audit", "cushman", "cows", "fagerstrom"] },
+  { nom: "Effets des traitements", ids: ["bfcrs"] },
+  { nom: "Confusion", ids: ["cam"] }
+];
+const ON = [[0, "Non"], [1, "Oui"]];
+const ABS3 = [[0, "Absent"], [3, "Présent"]];
+const FREQ3 = [[0, "Absent"], [1, "Occasionnel"], [2, "Fréquent"], [3, "Constant"]];
+const AUD_F = [[0, "Jamais"], [1, "Moins d'une fois par mois"], [2, "Une fois par mois"], [3, "Une fois par semaine"], [4, "Tous les jours ou presque"]];
+const AUD_910 = [[0, "Non"], [2, "Oui, mais pas au cours de l'année écoulée"], [4, "Oui, au cours de l'année écoulée"]];
+/* MADRS : ancres 0, 2, 4, 6 ; les cotes impaires sont intermédiaires */
+const madrs = (t, a0, a2, a4, a6) => ({ t: t, o: [[0, a0], [1, "Intermédiaire entre 0 et 2"], [2, a2], [3, "Intermédiaire entre 2 et 4"], [4, a4], [5, "Intermédiaire entre 4 et 6"], [6, a6]] });
+const palier = (v, seuils) => { let p = 0; seuils.forEach((s, i) => { if (v > s) p = i + 1; }); return p; };
+
+const SCORES = {
+  madrs: {
+    nom: "MADRS", long: "Montgomery-Åsberg Depression Rating Scale", resume: "Sévérité d'un épisode dépressif, suivi sous traitement", court: "Dépression",
+    lead: "Hétéro-évaluation de l'**intensité de la dépression** sur la **dernière semaine**, à partir de l'entretien. 10 items cotés de 0 à 6 (les cotes impaires sont intermédiaires).",
+    comp: { lab: "MADRS précédente (facultatif)", ph: "Ex. 32", aide: "Pour calculer l'évolution sous traitement." },
+    items: [
+      madrs("Tristesse apparente", "Pas de tristesse", "Semble découragé, mais peut se dérider sans difficulté", "Paraît triste et malheureux la plupart du temps", "Semble malheureux tout le temps, extrêmement découragé"),
+      madrs("Tristesse exprimée", "Tristesse occasionnelle, en rapport avec les circonstances", "Triste ou cafardeux, mais se déride sans difficulté", "Tristesse envahissante, encore influencée par les circonstances extérieures", "Tristesse, désespoir ou découragement permanents, sans fluctuation"),
+      madrs("Tension intérieure", "Calme, tension seulement passagère", "Irritabilité et malaise mal défini, occasionnels", "Tension continuelle ou panique intermittente, maîtrisée avec difficulté", "Effroi ou angoisse sans relâche, panique envahissante"),
+      madrs("Réduction du sommeil", "Dort comme d'habitude", "Légère difficulté d'endormissement, sommeil un peu réduit ou agité", "Sommeil réduit ou interrompu d'au moins 2 heures", "Moins de 2 à 3 heures de sommeil"),
+      madrs("Réduction de l'appétit", "Appétit normal ou augmenté", "Appétit légèrement réduit", "Pas d'appétit, nourriture sans goût", "Ne mange que si on l'y pousse"),
+      madrs("Difficultés de concentration", "Pas de difficulté", "Difficultés occasionnelles à rassembler ses pensées", "Difficultés gênant la lecture ou une conversation", "Incapable de lire ou de converser sans grande difficulté"),
+      madrs("Lassitude", "Pas de difficulté à se mettre en route, pas de lenteur", "Difficultés à commencer des activités", "Difficultés à commencer les activités routinières, poursuivies avec effort", "Grande lassitude, incapable de faire quoi que ce soit sans aide"),
+      madrs("Incapacité à ressentir", "Intérêt normal pour l'entourage et les activités", "Capacité réduite à prendre plaisir à ses intérêts habituels", "Perte d'intérêt pour l'entourage, perte de sentiments pour les proches", "Paralysie émotionnelle : ne ressent plus ni colère, ni chagrin, ni plaisir"),
+      madrs("Pensées pessimistes", "Pas de pensées pessimistes", "Idées intermittentes d'échec, d'auto-accusation, de dévalorisation", "Auto-accusations persistantes, culpabilité précise mais rationnelle, pessimisme sur l'avenir", "Idées délirantes de ruine, de culpabilité ou de péché, inébranlables"),
+      madrs("Idées de suicide", "Profite de la vie ou la prend comme elle vient", "Fatigué de la vie, idées de suicide passagères", "Il vaudrait mieux être mort ; idées de suicide fréquentes, sans projet précis", "Projet de suicide explicite, préparatifs")
+    ],
+    calc(r) {
+      const s = r.total, a = r.ans;
+      let niv, lab, sub;
+      if (s <= 6) { niv = 0; lab = "Pas de dépression"; sub = "Score 0 à 6 : absence de symptomatologie dépressive significative."; }
+      else if (s <= 19) { niv = 1; lab = "Dépression légère"; sub = "Score 7 à 19."; }
+      else if (s <= 34) { niv = 2; lab = "Dépression modérée"; sub = "Score 20 à 34."; }
+      else { niv = 3; lab = "Dépression sévère"; sub = "Score ≥ 35."; }
+      const al = [];
+      if (a[9] >= 4) al.push("!!Idées de suicide fréquentes ou projet (item 10 ≥ 4) : évaluation immédiate du risque suicidaire (RUD), mise en sécurité, discuter l'hospitalisation!!");
+      else if (a[9] >= 2) al.push("Idées de suicide présentes (item 10 = " + a[9] + ") : **évaluer le risque suicidaire** (risque, urgence, dangerosité).");
+      if (a[8] >= 5) al.push("!!Idées délirantes congruentes à l'humeur (item 9) : dépression à caractéristiques psychotiques, associer un antipsychotique, discuter la sismothérapie!!");
+      const cat = [];
+      if (niv === 0) cat.push("Pas de traitement antidépresseur sur ce score seul ; confronter à la clinique.");
+      if (niv === 1) cat.push("**Psychothérapie** (TCC, thérapie interpersonnelle) et psychoéducation en 1re intention ; antidépresseur si persistance, antécédents ou retentissement important.", "Réévaluation à **2 à 4 semaines**.");
+      if (niv === 2) cat.push("**Antidépresseur** en 1re intention (**ISRS**, IRSNa, mirtazapine…) associé à une **psychothérapie**.", "Réévaluation clinique et MADRS à **4 semaines** : pas d'amélioration d'au moins 20 à 25 % à 4 semaines, optimiser la dose ou changer de molécule.");
+      if (niv === 3) cat.push("**Antidépresseur** et psychothérapie ; **hospitalisation à discuter** (risque suicidaire, refus alimentaire, isolement, caractéristiques psychotiques ou mélancoliques).", "**Sismothérapie** à discuter : risque vital, caractéristiques psychotiques, catatonie, résistance.");
+      cat.push("Toujours rechercher un **trouble bipolaire** (antécédents maniaques ou hypomaniaques, familiaux) avant un antidépresseur.", "Objectifs : **réponse** = baisse ≥ 50 % ; **rémission** = MADRS ≤ 10. Poursuivre le traitement **6 mois à 1 an après la rémission**.");
+      return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
+    },
+    compare(s, p) {
+      const d = Math.round((p - s) / p * 100);
+      let t = "Évolution : " + p + " → " + s + " (" + (d >= 0 ? "baisse de " + d : "hausse de " + -d) + " %). ";
+      if (s <= 10) t += "**Rémission** (MADRS ≤ 10).";
+      else if (d >= 50) t += "**Réponse** (baisse ≥ 50 %) sans rémission : poursuivre et optimiser.";
+      else if (d >= 25) t += "**Réponse partielle** (25 à 49 %).";
+      else t += "!!Pas de réponse (baisse < 25 %)!! : vérifier l'observance et la dose, réévaluer le diagnostic, changer ou potentialiser.";
+      return t;
+    },
+    liens: ["unipolaire", "bipolaire1"],
+    retenir: ["Coter sur la **semaine écoulée**, à partir de l'entretien et de l'observation.", "Seuils usuels : **0 à 6** normal ; **7 à 19** légère ; **20 à 34** modérée ; **≥ 35** sévère.", "Échelle **sensible au changement** : intérêt surtout pour le suivi sous traitement."],
+    sources: ["Montgomery SA, Åsberg M. Br J Psychiatry 1979 ; version française Lemperière, Pellet.", "HAS 2017 : épisode dépressif caractérisé de l'adulte, prise en charge en premier recours.", "CANMAT 2023 : troubles dépressifs majeurs."]
+  },
+
+  epds: {
+    nom: "EPDS", long: "Edinburgh Postnatal Depression Scale", resume: "Dépistage de la dépression du post-partum", court: "Post-partum",
+    lead: "Auto-questionnaire de **dépistage de la dépression périnatale**, à remplir avec la patiente. Questions portant sur les **7 derniers jours**. Utilisable aussi pendant la grossesse.",
+    items: [
+      { t: "J'ai pu rire et prendre les choses du bon côté", o: [[0, "Aussi souvent que d'habitude"], [1, "Pas tout à fait autant"], [2, "Vraiment beaucoup moins souvent"], [3, "Absolument pas"]] },
+      { t: "Je me suis sentie confiante et joyeuse en pensant à l'avenir", o: [[0, "Autant que d'habitude"], [1, "Plutôt moins que d'habitude"], [2, "Vraiment moins que d'habitude"], [3, "Pratiquement pas"]] },
+      { t: "Je me suis reproché, sans raison, d'être responsable quand les choses allaient mal", o: [[3, "Oui, la plupart du temps"], [2, "Oui, parfois"], [1, "Pas très souvent"], [0, "Non, jamais"]] },
+      { t: "Je me suis sentie inquiète ou soucieuse sans motif", o: [[0, "Non, pas du tout"], [1, "Presque jamais"], [2, "Oui, parfois"], [3, "Oui, très souvent"]] },
+      { t: "Je me suis sentie effrayée ou paniquée sans vraiment de raison", o: [[3, "Oui, vraiment souvent"], [2, "Oui, parfois"], [1, "Non, pas très souvent"], [0, "Non, pas du tout"]] },
+      { t: "J'ai eu tendance à me sentir dépassée par les évènements", o: [[3, "Oui, la plupart du temps je ne suis pas arrivée à faire face"], [2, "Oui, parfois je ne suis pas arrivée à faire face aussi bien que d'habitude"], [1, "Non, la plupart du temps j'ai pu faire face"], [0, "Non, j'ai pu faire face aussi bien que d'habitude"]] },
+      { t: "Je me suis sentie si malheureuse que j'ai eu des problèmes de sommeil", o: [[3, "Oui, la plupart du temps"], [2, "Oui, parfois"], [1, "Pas très souvent"], [0, "Non, pas du tout"]] },
+      { t: "Je me suis sentie triste ou peu heureuse", o: [[3, "Oui, la plupart du temps"], [2, "Oui, très souvent"], [1, "Pas très souvent"], [0, "Non, pas du tout"]] },
+      { t: "Je me suis sentie si malheureuse que j'en ai pleuré", o: [[3, "Oui, la plupart du temps"], [2, "Oui, très souvent"], [1, "Seulement de temps en temps"], [0, "Non, jamais"]] },
+      { t: "Il m'est arrivé de penser à me faire du mal", o: [[3, "Oui, très souvent"], [2, "Parfois"], [1, "Presque jamais"], [0, "Jamais"]] }
+    ],
+    calc(r) {
+      const s = r.total, a = r.ans;
+      let niv, lab, sub;
+      if (s <= 9) { niv = 0; lab = "Dépistage négatif"; sub = "Score < 10 : faible probabilité de dépression."; }
+      else if (s <= 12) { niv = 2; lab = "Dépression possible"; sub = "Score 10 à 12 : zone intermédiaire (seuil de la validation française : 11/12)."; }
+      else { niv = 3; lab = "Dépression probable"; sub = "Score ≥ 13 : forte probabilité de dépression périnatale."; }
+      const al = [];
+      if (a[9] >= 2) al.push("!!Idées d'auto-agression (item 10 = " + a[9] + ") : évaluation immédiate du risque suicidaire et du risque pour l'enfant, quel que soit le score total!!");
+      else if (a[9] === 1) al.push("Item 10 coté : **évaluer le risque suicidaire**, quel que soit le score total.");
+      const cat = [];
+      if (niv === 0) cat.push("Pas d'argument pour une dépression ; redépister si plainte ou facteurs de risque (antécédents, isolement, précarité, grossesse compliquée).");
+      if (niv === 2) cat.push("**Entretien clinique** à la recherche d'un épisode dépressif caractérisé ; **réévaluer à 2 à 4 semaines**.", "Soutien, lien avec la sage-femme, la PMI et le médecin traitant.");
+      if (niv === 3) cat.push("**Évaluation psychiatrique** : confirmer l'épisode dépressif caractérisé (critères DSM-5).", "Légère à modérée : **psychothérapie** (TCC, thérapie interpersonnelle) en 1re intention.", "Modérée à sévère : **antidépresseur** ; **sertraline** (ou paroxétine) en 1re intention en cas d'allaitement. Vérifier sur le **CRAT** (lecrat.fr).", "Penser aux **unités mère-bébé** et à l'hospitalisation conjointe si nécessaire.");
+      cat.push("!!Confusion, idées délirantes, hallucinations, troubles du comportement en post-partum : psychose puerpérale, urgence psychiatrique!!", "Distinguer du **post-partum blues** (J3 à J10, régressif en moins de 2 semaines) et rechercher un **trouble bipolaire**.");
+      return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
+    },
+    liens: ["unipolaire", "bipolaire1"],
+    retenir: ["**Outil de dépistage, pas de diagnostic** : un score élevé impose un entretien clinique.", "Seuils : **≥ 10** dépression possible ; **≥ 13** dépression probable (seuil français 11/12).", "!!L'item 10 (auto-agression) s'analyse isolément, quel que soit le total!!"],
+    sources: ["Cox JL, Holden JM, Sagovsky R. Br J Psychiatry 1987.", "Guedeney N, Fermanian J. Validation française de l'EPDS. Eur Psychiatry 1998.", "HAS : préparation à la naissance et à la parentalité ; CRAT (lecrat.fr)."]
+  },
+
+  audit: {
+    nom: "AUDIT", long: "Alcohol Use Disorders Identification Test", resume: "Repérage du mésusage d'alcool", court: "Alcool",
+    lead: "Questionnaire de **repérage du mésusage d'alcool** sur les **12 derniers mois**. 1 verre standard = **10 g d'alcool** (25 cl de bière à 5°, 10 cl de vin, 3 cl d'alcool fort).",
+    ctx: [{ id: "sexe", lab: "Sexe (seuils d'interprétation)", o: [["h", "Homme"], ["f", "Femme"]] }],
+    items: [
+      { t: "Fréquence de consommation d'alcool", o: [[0, "Jamais"], [1, "1 fois par mois ou moins"], [2, "2 à 4 fois par mois"], [3, "2 à 3 fois par semaine"], [4, "4 fois ou plus par semaine"]] },
+      { t: "Nombre de verres standard un jour typique de consommation", o: [[0, "1 ou 2"], [1, "3 ou 4"], [2, "5 ou 6"], [3, "7 à 9"], [4, "10 ou plus"]] },
+      { t: "Fréquence de 6 verres ou plus en une même occasion", o: AUD_F },
+      { t: "Incapable de s'arrêter de boire une fois commencé", h: "Au cours de l'année écoulée.", o: AUD_F },
+      { t: "N'a pas pu faire ce qui était attendu à cause de l'alcool", h: "Au cours de l'année écoulée.", o: AUD_F },
+      { t: "Besoin d'un premier verre le matin pour se sentir en forme", h: "Au cours de l'année écoulée.", o: AUD_F },
+      { t: "Sentiment de culpabilité ou remords après avoir bu", h: "Au cours de l'année écoulée.", o: AUD_F },
+      { t: "Incapable de se rappeler la soirée précédente à cause de l'alcool", h: "Au cours de l'année écoulée.", o: AUD_F },
+      { t: "S'est blessé ou a blessé quelqu'un parce qu'il avait bu", o: AUD_910 },
+      { t: "Un proche ou un soignant s'est inquiété de sa consommation ou lui a conseillé de la réduire", o: AUD_910 }
+    ],
+    calc(r) {
+      const s = r.total, a = r.ans, f = r.ctx.sexe === "f";
+      const seuil = f ? 6 : 7;
+      let niv, lab, sub;
+      if (s < seuil) { niv = 0; lab = "Consommation à faible risque"; sub = "Score < " + seuil + " (" + (f ? "femme" : "homme") + ")."; }
+      else if (s <= 12) { niv = 2; lab = "Consommation à risque"; sub = "Score " + seuil + " à 12 (" + (f ? "femme" : "homme") + ") : mésusage sans dépendance probable."; }
+      else { niv = 3; lab = "Dépendance probable"; sub = "Score ≥ 13."; }
+      const auc = (a[0] || 0) + (a[1] || 0) + (a[2] || 0), sauc = f ? 3 : 4;
+      const al = ["**AUDIT-C** (items 1 à 3) : **" + auc + " / 12**" + (auc >= sauc ? ", positif (seuil " + sauc + ")." : ", négatif (seuil " + sauc + ").")];
+      if ((a[3] || 0) + (a[4] || 0) + (a[5] || 0) >= 4) al.push("Items 4 à 6 élevés : en faveur d'une **dépendance**.");
+      if (a[5] >= 2) al.push("!!Consommation matinale : risque de syndrome de sevrage à l'arrêt, surveiller le score de Cushman!!");
+      const cat = [];
+      if (niv === 0) cat.push("Renforcer : **repères de consommation** à moindre risque (au plus **10 verres par semaine**, au plus **2 verres par jour**, des **jours sans alcool**).");
+      if (niv === 2) cat.push("**Intervention brève** (RPIB) : restituer le score, informer sur les risques, fixer un **objectif de réduction** choisi par le patient.", "Réévaluation à distance ; proposer un suivi si échec (médecin traitant, CSAPA, consultation d'addictologie).");
+      if (niv === 3) cat.push("**Évaluation addictologique** : critères DSM-5 du trouble de l'usage, complications (GGT, VGM, transaminases), comorbidités psychiatriques, autres addictions.", "Objectif **abstinence ou réduction**, décidé avec le patient ; orientation **ELSA**, **CSAPA** ou consultation d'addictologie.", "Sevrage programmé si besoin : risque de sevrage compliqué, **thiamine** et benzodiazépine selon le **score de Cushman**.", "Aide au maintien : **acamprosate**, **naltrexone** (abstinence) ; **nalméfène**, **baclofène** (réduction).");
+      return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
+    },
+    liens: ["o:cushman", "u:sevrage-alcool"],
+    retenir: ["Seuils français : consommation à risque **≥ 7 chez l'homme**, **≥ 6 chez la femme** ; **dépendance probable ≥ 13**.", "**AUDIT-C** (3 premières questions) : repérage rapide, positif si **≥ 4 (homme)** ou **≥ 3 (femme)**.", "Score élevé : **critères DSM-5** à confirmer en entretien."],
+    sources: ["OMS : AUDIT, guide d'utilisation (2001).", "Gache P et al. Validation française de l'AUDIT. Alcohol Clin Exp Res 2005.", "HAS 2021 : outil d'aide au repérage précoce et intervention brève (RPIB) ; SFA 2015 ; Santé publique France 2017 (repères de consommation)."]
+  },
+
+  cushman: {
+    nom: "Cushman", long: "Score de sevrage alcoolique", resume: "Intensité du sevrage alcoolique et traitement", court: "Sevrage alcool",
+    lead: "Évaluation de l'**intensité du sevrage alcoolique**, répétée toutes les **1 à 4 heures** pour guider la benzodiazépine. Saisir les constantes : la cotation se fait automatiquement.",
+    ctx: [{ id: "age", lab: "Tranche d'âge (cotation de la PA systolique)", o: [["a", "18 à 30 ans"], ["b", "31 à 50 ans"], ["c", "> 50 ans"]] }],
+    items: [
+      { t: "Fréquence cardiaque", num: { u: "bpm", ph: "Ex. 105", max: 3, f: v => palier(v, [80, 100, 120]), leg: "≤ 80 : 0 · 81 à 100 : 1 · 101 à 120 : 2 · > 120 : 3" } },
+      { t: "Pression artérielle systolique", num: { u: "mmHg", ph: "Ex. 150", max: 3, need: "age", f: (v, c) => palier(v, { a: [125, 135, 145], b: [135, 145, 155], c: [145, 155, 165] }[c.age]), leg: "Seuils selon l'âge (18-30 / 31-50 / > 50 ans) : 0 si ≤ 125 / 135 / 145 ; puis +1 par tranche de 10 mmHg" } },
+      { t: "Fréquence respiratoire", num: { u: "/min", ph: "Ex. 20", max: 3, f: v => v < 16 ? 0 : v <= 25 ? 1 : v <= 35 ? 2 : 3, leg: "< 16 : 0 · 16 à 25 : 1 · 26 à 35 : 2 · > 35 : 3" } },
+      { t: "Tremblement", o: [[0, "Absent"], [1, "Des mains, en extension"], [2, "Des membres supérieurs"], [3, "Généralisé"]] },
+      { t: "Sueurs", o: [[0, "Absentes"], [1, "Paumes des mains"], [2, "Paumes et front"], [3, "Généralisées"]] },
+      { t: "Agitation", o: [[0, "Absente"], [1, "Discrète"], [2, "Généralisée, mais contrôlable"], [3, "Incontrôlable"]] },
+      { t: "Troubles sensoriels", o: [[0, "Absents"], [1, "Gêne par le bruit ou la lumière, prurit"], [2, "Hallucinations critiquées"], [3, "Hallucinations non critiquées"]] }
+    ],
+    calc(r) {
+      const s = r.total, a = r.ans;
+      let niv, lab, sub;
+      if (s <= 6) { niv = 0; lab = "Sevrage léger"; sub = "Score 0 à 6."; }
+      else if (s <= 14) { niv = 2; lab = "Sevrage modéré"; sub = "Score 7 à 14."; }
+      else { niv = 4; lab = "Sevrage sévère"; sub = "Score ≥ 15."; }
+      const al = [];
+      if (a[6] >= 3 || a[5] >= 3) al.push("!!Hallucinations non critiquées ou agitation incontrôlable : rechercher un delirium tremens (confusion, fièvre), USC ou réanimation!!");
+      const cat = [];
+      if (niv === 0) cat.push("**Pas de benzodiazépine systématique** : réassurance, environnement calme, hydratation per os.", "Recoter le score **toutes les 4 heures**.");
+      if (niv === 2) cat.push("**Diazépam (Valium®) 10 à 20 mg PO** (oxazépam si sujet âgé ou insuffisance hépatique).", "Recoter **1 à 2 heures** après : renouveler tant que le score reste **≥ 7**, **sauf somnolence**.");
+      if (niv === 4) cat.push("!!Avis médical immédiat!! : **diazépam 10 à 20 mg PO**, recoter **toutes les heures** et renouveler jusqu'à sédation légère (patient calme et réveillable).", "Voie orale impossible ou delirium tremens : **diazépam IV titré** (10 mg IV lente toutes les 5 à 10 min) en **USC ou réanimation**, sous scope.");
+      cat.push("**Thiamine (vitamine B1)** : **500 mg/j** ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Hydratation** ; ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "Benzodiazépine pour **7 jours au plus**, décroissance rapide ; rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
+      return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
+    },
+    poso: [
+      { m: "Diazépam (Valium®)", d: "10 à 20 mg PO", n: "Selon le score, réévaluation à 1 ou 2 h ; pas de prise si somnolence." },
+      { m: "Oxazépam (Séresta®)", d: "Jusqu'à 50 mg toutes les 4 à 6 h", n: "Sujet âgé, insuffisance hépatique ou respiratoire." },
+      { m: "Diazépam IV (delirium tremens)", d: "10 mg IV lente, toutes les 5 à 10 min", n: "En milieu surveillé avec matériel de ventilation." },
+      { m: "Thiamine (vitamine B1)", d: "500 mg/j pendant 5 jours", n: "500 mg × 3/j IV si Gayet-Wernicke suspecté, puis relais per os." }
+    ],
+    liens: ["u:sevrage-alcool", "o:cam", "o:audit"],
+    retenir: ["Seuils : **0 à 6** léger ; **7 à 14** modéré ; **≥ 15** sévère.", "Traitement **guidé par les symptômes** : le score se répète, il ne se fait pas une seule fois.", "!!Antécédent de delirium tremens ou de convulsions de sevrage : risque élevé de sevrage compliqué, quel que soit le score initial!!"],
+    sources: ["Cushman P et al. Alcohol Clin Exp Res 1985.", "ANAES-SFA 1999 : modalités du sevrage chez le patient alcoolodépendant.", "SFA 2015 : mésusage de l'alcool ; VIDAL Recos : Sevrage alcoolique."]
+  },
+
+  cows: {
+    nom: "COWS", long: "Clinical Opiate Withdrawal Scale", resume: "Sevrage aux opioïdes, mise sous buprénorphine", court: "Sevrage opioïdes",
+    lead: "Évaluation de l'**intensité du sevrage aux opioïdes**, notamment pour décider du **moment d'introduction de la buprénorphine**. Observer le patient sur **1 à 2 minutes** ; symptômes de la **dernière demi-heure**, sans lien avec une autre cause.",
+    items: [
+      { t: "Pouls au repos", h: "Après 1 minute en position assise ou allongée.", num: { u: "bpm", ph: "Ex. 95", max: 4, f: v => v <= 80 ? 0 : v <= 100 ? 1 : v <= 120 ? 2 : 4, leg: "≤ 80 : 0 · 81 à 100 : 1 · 101 à 120 : 2 · > 120 : 4" } },
+      { t: "Sueurs", o: [[0, "Pas de frissons ni de bouffées de chaleur"], [1, "Frissons ou bouffées de chaleur rapportés"], [2, "Visage rouge ou moite"], [3, "Gouttes de sueur sur le front ou le visage"], [4, "Sueur ruisselant sur le visage"]] },
+      { t: "Agitation", o: [[0, "Peut rester assis tranquillement"], [1, "Dit avoir du mal à rester assis, mais y parvient"], [3, "Change souvent de position, mouvements parasites des membres"], [5, "Incapable de rester assis plus de quelques secondes"]] },
+      { t: "Taille des pupilles", o: [[0, "En myosis ou normales pour la luminosité"], [1, "Peut-être plus larges que la normale"], [2, "Modérément dilatées"], [5, "Très dilatées, seul le bord de l'iris est visible"]] },
+      { t: "Douleurs osseuses ou articulaires", h: "Ne coter que la part attribuable au sevrage.", o: [[0, "Absentes"], [1, "Inconfort diffus léger"], [2, "Douleurs diffuses sévères des articulations ou des muscles"], [4, "Se frotte les articulations, ne tient pas en place à cause de la douleur"]] },
+      { t: "Rhinorrhée ou larmoiement", h: "Hors rhume ou allergie.", o: [[0, "Absents"], [1, "Nez bouché ou yeux humides"], [2, "Nez qui coule ou larmoiement"], [4, "Rhinorrhée continue ou larmes coulant sur les joues"]] },
+      { t: "Troubles digestifs", o: [[0, "Aucun"], [1, "Crampes abdominales"], [2, "Nausées ou selles molles"], [3, "Vomissements ou diarrhée"], [5, "Épisodes multiples de diarrhée ou de vomissements"]] },
+      { t: "Tremblement", h: "Bras tendus.", o: [[0, "Absent"], [1, "Perçu au toucher, non visible"], [2, "Léger tremblement visible"], [4, "Tremblement important ou fasciculations"]] },
+      { t: "Bâillements", h: "Pendant l'évaluation.", o: [[0, "Aucun"], [1, "1 ou 2 fois"], [2, "3 fois ou plus"], [4, "Plusieurs fois par minute"]] },
+      { t: "Anxiété ou irritabilité", o: [[0, "Absente"], [1, "Dit être de plus en plus irritable ou anxieux"], [2, "Manifestement irritable ou anxieux"], [4, "Au point de gêner l'évaluation"]] },
+      { t: "Chair de poule", o: [[0, "Peau lisse"], [3, "Piloérection palpable ou poils dressés sur les bras"], [5, "Piloérection franche"]] }
+    ],
+    calc(r) {
+      const s = r.total;
+      let niv, lab, sub;
+      if (s <= 4) { niv = 0; lab = "Pas de sevrage objectif"; sub = "Score 0 à 4."; }
+      else if (s <= 12) { niv = 1; lab = "Sevrage léger"; sub = "Score 5 à 12."; }
+      else if (s <= 24) { niv = 2; lab = "Sevrage modéré"; sub = "Score 13 à 24."; }
+      else if (s <= 36) { niv = 3; lab = "Sevrage modérément sévère"; sub = "Score 25 à 36."; }
+      else { niv = 4; lab = "Sevrage sévère"; sub = "Score > 36."; }
+      const al = [];
+      const cat = [];
+      if (s < 8) al.push("!!Ne pas débuter la buprénorphine : risque de sevrage précipité (agoniste partiel déplaçant l'opioïde)!! Recoter dans 1 à 2 h.");
+      else if (s < 13) cat.push("Buprénorphine **possible** si le délai depuis la dernière prise est respecté ; sinon attendre un score **≥ 13**.");
+      else cat.push("**Sevrage objectif** : introduction de la **buprénorphine** possible.");
+      if (s >= 8) cat.push("**Buprénorphine (Subutex®) sublinguale** : **2 à 4 mg**, réévaluation à **1 à 2 h**, puis **+ 2 à 4 mg** si persistance ; en général **8 à 12 mg le 1er jour** (au plus 24 mg/j, RCP).");
+      cat.push("Délais avant la buprénorphine : **≥ 12 h** après héroïne ou opioïde de courte durée d'action, **≥ 24 à 72 h** après méthadone. !!Fentanyl : risque de sevrage précipité prolongé, avis spécialisé!!",
+        "**Méthadone** : initiation encadrée (CSAPA, hôpital), **20 à 30 mg** la 1re dose, paliers de **10 mg** tous les 1 à 3 jours ; **ECG** (QTc) avant et sous traitement.",
+        "**Traitement symptomatique** : paracétamol, antispasmodique (phloroglucinol), antiémétique, lopéramide ou racécadotril, **hydroxyzine** pour l'anxiété ; éviter les benzodiazépines au long cours.",
+        "!!Perte de tolérance après sevrage : risque d'overdose à la reprise. Remettre un kit de naloxone (Prenoxad®, Nyxoid®)!!",
+        "Orientation **CSAPA** ou consultation d'addictologie ; dépistage VIH, VHB, VHC.");
+      if (niv >= 3) cat.unshift("Sevrage marqué : **hydratation**, surveillance des pertes digestives et de l'ionogramme.");
+      return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
+    },
+    liens: ["o:qtc"],
+    retenir: ["Seuils : **5 à 12** léger ; **13 à 24** modéré ; **25 à 36** modérément sévère ; **> 36** sévère.", "Buprénorphine : attendre des **signes objectifs** de sevrage (COWS ≥ 8 au minimum, idéalement ≥ 13).", "Les signes **subjectifs** seuls (craving, anxiété) ne suffisent pas à introduire la buprénorphine."],
+    sources: ["Wesson DR, Ling W. The Clinical Opiate Withdrawal Scale (COWS). J Psychoactive Drugs 2003.", "HAS 2004 : stratégies thérapeutiques pour les personnes dépendantes des opiacés (traitements de substitution).", "RCP Subutex®, méthadone AP-HP ; ASAM 2020 : National Practice Guideline for the Treatment of Opioid Use Disorder."]
+  },
+
+  fagerstrom: {
+    nom: "Fagerström", long: "Test de dépendance à la nicotine", resume: "Dépendance au tabac et substitution nicotinique", court: "Tabac",
+    lead: "Évaluation de la **dépendance physique à la nicotine**, pour adapter le **traitement nicotinique de substitution**.",
+    items: [
+      { t: "Délai entre le réveil et la première cigarette", o: [[3, "Dans les 5 minutes"], [2, "6 à 30 minutes"], [1, "31 à 60 minutes"], [0, "Plus de 60 minutes"]] },
+      { t: "Difficile de ne pas fumer dans les lieux où c'est interdit", o: ON },
+      { t: "Cigarette à laquelle il serait le plus difficile de renoncer", o: [[1, "La première du matin"], [0, "N'importe quelle autre"]] },
+      { t: "Nombre de cigarettes par jour", o: [[0, "10 ou moins"], [1, "11 à 20"], [2, "21 à 30"], [3, "31 ou plus"]] },
+      { t: "Fume davantage le matin que le reste de la journée", o: ON },
+      { t: "Fume même malade, alité la majeure partie de la journée", o: ON }
+    ],
+    calc(r) {
+      const s = r.total, a = r.ans;
+      let niv, lab, sub;
+      if (s <= 2) { niv = 0; lab = "Pas de dépendance"; sub = "Score 0 à 2."; }
+      else if (s <= 4) { niv = 1; lab = "Dépendance faible"; sub = "Score 3 à 4."; }
+      else if (s <= 6) { niv = 2; lab = "Dépendance moyenne"; sub = "Score 5 à 6."; }
+      else { niv = 3; lab = "Dépendance forte"; sub = "Score 7 à 10."; }
+      const al = ["!!Arrêt ou réduction du tabac : hausse des taux de clozapine et d'olanzapine (fin de l'induction du CYP1A2 par la fumée, la nicotine n'y est pour rien). Surveiller et réduire la dose si besoin!!"];
+      const cat = [];
+      if (niv === 0) cat.push("Arrêt possible sans substitution ; **forme orale** de nicotine à la demande si envies.");
+      else {
+        cat.push("**Substitution nicotinique** : environ **1 mg de nicotine par cigarette** fumée par jour.");
+        if (a[3] >= 2 || s >= 7) cat.push("**Patch 21 mg/24 h**, éventuellement **associé à un second patch** (7 ou 14 mg) si plus de 30 cigarettes/j, **plus une forme orale** (gomme, pastille, inhaleur, spray) pour les envies.");
+        else if (a[3] === 1 || s >= 5) cat.push("**Patch 14 à 21 mg/24 h** + **forme orale** à la demande.");
+        else cat.push("**Forme orale** à la demande (gommes ou pastilles 2 mg), ou **patch 7 à 14 mg/24 h**.");
+        cat.push("Adapter sur la clinique : **sous-dosage** (envies, irritabilité, troubles du sommeil, faim) → augmenter ; **surdosage** (nausées, palpitations, céphalées, bouche pâteuse) → diminuer.", "Durée : au moins **3 mois**, puis décroissance progressive.", "Alternatives : **varénicline** (2e intention, HAS), **entretien motivationnel**, TCC ; Tabac Info Service **39 89**.");
+      }
+      return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
+    },
+    retenir: ["Seuils : **0 à 2** pas de dépendance ; **3 à 4** faible ; **5 à 6** moyenne ; **7 à 10** forte.", "Les items **1 (première cigarette)** et **4 (nombre par jour)** sont les plus prédictifs.", "!!Chez un patient sous clozapine ou olanzapine, tout arrêt du tabac (hospitalisation, unité non-fumeur) impose de surveiller la tolérance et les taux!!"],
+    sources: ["Heatherton TF, Fagerström KO et al. Br J Addict 1991.", "HAS 2014 : arrêt de la consommation de tabac, du dépistage individuel au maintien de l'abstinence en premier recours.", "RCP clozapine (Leponex®) et olanzapine (Zyprexa®) : interactions avec le tabac."]
+  },
+
+  bfcrs: {
+    nom: "Bush-Francis", long: "Bush-Francis Catatonia Rating Scale", resume: "Dépistage et sévérité de la catatonie", court: "Catatonie",
+    lead: "Les **items 1 à 14** forment l'outil de **dépistage** (BFCSI) ; les **23 items** cotés de 0 à 3 donnent la **sévérité** (0 à 69). Coter ce qui est observé pendant l'examen. Les items non renseignés sont comptés absents.",
+    comp: { lab: "Score avant test au lorazépam (facultatif)", ph: "Ex. 18", aide: "Pour mesurer la réponse au test thérapeutique." },
+    sep: { 0: "Dépistage (items 1 à 14)", 14: "Items complémentaires (15 à 23)" },
+    items: [
+      { t: "Excitation", h: "Hyperactivité extrême, agitation motrice constante, sans but apparent.", o: [[0, "Absente"], [1, "Activité motrice excessive, intermittente"], [2, "Activité motrice constante, hyperkinétique, sans repos"], [3, "Excitation catatonique franche, activité frénétique sans fin"]] },
+      { t: "Immobilité, stupeur", h: "Hypoactivité extrême, réponse minimale aux stimulations.", o: [[0, "Absente"], [1, "Anormalement immobile, interactions brèves possibles"], [2, "Pratiquement aucune interaction avec l'environnement"], [3, "Stupeur, aucune réaction aux stimulations douloureuses"]] },
+      { t: "Mutisme", o: [[0, "Absent"], [1, "Ne répond pas à la plupart des questions, chuchotements incompréhensibles"], [2, "Moins de 20 mots en 5 minutes"], [3, "Aucune parole"]] },
+      { t: "Regard fixe", h: "Regard fixe, peu d'exploration visuelle, clignements réduits.", o: [[0, "Absent"], [1, "Mauvais contact visuel, regard fixé moins de 20 s, clignements réduits"], [2, "Regard fixé plus de 20 s, change parfois de cible"], [3, "Regard fixe, sans réaction"]] },
+      { t: "Prise de posture, catalepsie", h: "Maintien spontané d'une posture, même banale.", o: [[0, "Absente"], [1, "Moins d'1 minute"], [2, "1 à 15 minutes"], [3, "Posture bizarre, ou posture banale maintenue plus de 15 minutes"]] },
+      { t: "Grimaces", o: [[0, "Absentes"], [1, "Moins de 10 secondes"], [2, "Moins d'1 minute"], [3, "Expression bizarre ou maintenue plus d'1 minute"]] },
+      { t: "Échopraxie, écholalie", h: "Imitation des gestes ou des paroles de l'examinateur.", o: FREQ3 },
+      { t: "Stéréotypies", h: "Activité motrice répétitive, non dirigée vers un but.", o: FREQ3 },
+      { t: "Maniérismes", h: "Mouvements bizarres mais dirigés vers un but (sautiller, marcher sur la pointe des pieds…).", o: FREQ3 },
+      { t: "Verbigération", h: "Répétition de phrases ou de mots, comme un disque rayé.", o: FREQ3 },
+      { t: "Rigidité", h: "Résistance à la mobilisation passive, hors roue dentée et tremblement.", o: [[0, "Absente"], [1, "Résistance légère"], [2, "Résistance modérée"], [3, "Résistance sévère, impossible de modifier la posture"]] },
+      { t: "Négativisme", h: "Résistance sans motif aux consignes, ou fait l'inverse.", o: [[0, "Absent"], [1, "Résistance légère ou opposition occasionnelle"], [2, "Résistance modérée ou opposition fréquente"], [3, "Résistance sévère ou opposition constante"]] },
+      { t: "Flexibilité cireuse", h: "Résistance initiale puis maintien de la posture imposée, comme de la cire.", o: ABS3 },
+      { t: "Retrait, refus alimentaire", h: "Refus de manger, de boire ou d'établir un contact visuel.", o: [[0, "Absent"], [1, "Apports ou interactions minimes, moins d'1 jour"], [2, "Apports ou interactions minimes, plus d'1 jour"], [3, "Aucun apport ni interaction depuis 1 jour ou plus"]] },
+      { t: "Impulsivité", h: "Comportements inappropriés soudains, sans provocation.", o: [[0, "Absente"], [1, "Occasionnelle"], [2, "Fréquente"], [3, "Constante ou impossible à réorienter"]] },
+      { t: "Obéissance automatique", h: "Coopération exagérée, exécute les consignes de façon automatique.", o: FREQ3 },
+      { t: "Mitgehen", h: "Lever le bras à la moindre pression du doigt, malgré la consigne contraire.", o: ABS3 },
+      { t: "Gegenhalten", h: "Résistance proportionnelle à la force de la mobilisation passive.", o: ABS3 },
+      { t: "Ambitendance", h: "Semble bloqué, hésitant, dans un mouvement indécis.", o: ABS3 },
+      { t: "Réflexe de préhension", h: "Grasping, recherché pendant l'examen neurologique.", o: ABS3 },
+      { t: "Persévération", h: "Revient sans cesse au même sujet ou au même mouvement.", o: ABS3 },
+      { t: "Combativité", h: "Agressivité, généralement non dirigée.", o: [[0, "Absente"], [1, "Frappe occasionnellement, faible risque de blessure"], [2, "Frappe souvent, risque modéré"], [3, "Dangereux pour autrui"]] },
+      { t: "Anomalies neurovégétatives", h: "Température, pression artérielle, pouls, fréquence respiratoire, sueurs (hors HTA connue).", o: [[0, "Absentes"], [1, "1 paramètre anormal"], [2, "2 paramètres anormaux"], [3, "3 paramètres anormaux ou plus"]] }
+    ],
+    zeroDefaut: true,
+    calc(r) {
+      const a = r.ans, s = r.total;
+      const pos = a.slice(0, 14).filter(x => x > 0).length;
+      let niv, lab, sub;
+      if (pos >= 2) { niv = 3; lab = "Catatonie probable"; sub = "Dépistage positif : **" + pos + " signes sur 14**. Sévérité : **" + s + " / 69**."; }
+      else { niv = pos ? 1 : 0; lab = "Dépistage négatif"; sub = (pos ? "1 signe sur 14" : "Aucun signe sur 14") + " (positif si ≥ 2). Sévérité : " + s + " / 69."; }
+      const al = [];
+      if ((a[22] || 0) >= 1 && pos >= 2) al.push("!!Anomalies neurovégétatives : catatonie maligne possible (fièvre, instabilité tensionnelle, tachycardie). Urgence vitale : CPK, réanimation, éliminer un syndrome malin des neuroleptiques!!");
+      if (a[13] >= 2) al.push("!!Refus alimentaire prolongé : déshydratation, insuffisance rénale, risque thromboembolique. Hydratation, bilan, prévention des complications!!");
+      const cat = [];
+      if (pos >= 2) cat.push("**Test au lorazépam** : **1 à 2,5 mg PO** (diazépam 10 mg IV si voie orale impossible), puis **recoter 30 à 60 min après** : une baisse **≥ 50 %** confirme le diagnostic.", "**Arrêter les antipsychotiques** (risque de catatonie maligne et de syndrome malin).", "**Lorazépam** : **2,5 mg × 3/j**, augmentation par paliers (souvent **10 à 15 mg/j**) ; décroissance très lente après la résolution.", "**Bilan étiologique** : causes médicales (encéphalite auto-immune, épilepsie, troubles métaboliques, sevrage), troubles de l'humeur (cause la plus fréquente), schizophrénie ; CPK, ionogramme, bilan infectieux, EEG, imagerie selon le contexte.", "Prévention des complications : **hydratation**, **anticoagulation préventive**, nutrition, escarres.", "Échec ou forme maligne : **sismothérapie** sans délai.");
+      else cat.push("Dépistage négatif : réévaluer si le tableau évolue ; une catatonie peut être **fluctuante**.");
+      return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
+    },
+    compare(s, p) {
+      const d = Math.round((p - s) / p * 100);
+      return "Évolution : " + p + " → " + s + " (" + (d >= 0 ? "baisse de " + d : "hausse de " + -d) + " %). " +
+        (d >= 50 ? "**Réponse au lorazépam** (baisse ≥ 50 %) : confirme le diagnostic, poursuivre le lorazépam." : "Réponse insuffisante (< 50 %) : augmenter le lorazépam ; si échec, **sismothérapie**.");
+    },
+    liens: ["u:catatonie", "s:smn"],
+    retenir: ["**Dépistage positif** : au moins **2 signes** parmi les items 1 à 14.", "DSM-5 : au moins **3 signes sur 12** (stupeur, catalepsie, flexibilité cireuse, mutisme, négativisme, posture, maniérisme, stéréotypie, agitation, grimaces, écholalie, échopraxie).", "!!Fièvre, instabilité tensionnelle, rigidité : catatonie maligne, urgence vitale!!"],
+    sources: ["Bush G, Fink M, Petrides G et al. Catatonia I: rating scale and standardized examination. Acta Psychiatr Scand 1996.", "DSM-5 : catatonie.", "Collège national des universitaires en psychiatrie (CNUP) : catatonie."]
+  },
+
+  cam: {
+    nom: "CAM", long: "Confusion Assessment Method", resume: "Diagnostic rapide de la confusion", court: "Confusion",
+    lead: "Algorithme de **diagnostic de la confusion** (delirium). Répondre à chaque critère d'après l'examen et l'entourage.",
+    items: [
+      { t: "1. Début brutal et évolution fluctuante", h: "Changement aigu de l'état mental par rapport à l'état habituel, et/ou fluctuation dans la journée (va et vient, variations d'intensité). Interroger l'entourage et l'équipe.", o: ON },
+      { t: "2. Inattention", h: "Difficulté à focaliser l'attention : distrait, perd le fil. Tester : mois de l'année à l'envers, empan de chiffres, épeler MONDE à l'envers.", o: ON },
+      { t: "3. Désorganisation de la pensée", h: "Discours incohérent ou décousu, passage du coq à l'âne, enchaînement illogique des idées.", o: ON },
+      { t: "4. Altération de la vigilance", h: "Tout état autre que « alerte » : hypervigilant, somnolent, stuporeux ou comateux.", o: ON }
+    ],
+    calc(r) {
+      const a = r.ans;
+      const v = i => a[i] === undefined ? null : a[i] === 1;
+      const c1 = v(0), c2 = v(1), c3 = v(2), c4 = v(3);
+      let niv, lab, sub;
+      if (c1 === false || c2 === false || (c3 === false && c4 === false)) { niv = 0; lab = "CAM négative"; sub = "Algorithme non rempli : pas d'argument pour une confusion à cet examen."; }
+      else if (c1 && c2 && (c3 || c4)) { niv = 3; lab = "Confusion (CAM positive)"; sub = "Critères **1 et 2**, et **3 ou 4**."; }
+      else { niv = 1; lab = "Indéterminé"; sub = "Compléter les critères manquants pour conclure."; }
+      const cat = [];
+      if (niv === 3) cat.push("**Urgence médicale** : rechercher la cause, souvent multiple. **Glycémie capillaire**, constantes, **SpO2**, température, examen neurologique.",
+        "**Médicaments** : anticholinergiques (correcteurs, tricycliques, antihistaminiques), benzodiazépines, opioïdes, lithium (lithémie), introductions ou arrêts récents.",
+        "**Rétention urinaire**, **fécalome**, douleur, déshydratation ; **sevrage** (alcool, benzodiazépines).",
+        "**Bilan** : ionogramme, **natrémie**, **calcémie**, créatinine, glycémie, NFS, CRP, bilan hépatique, BU ; ECG ; imagerie cérébrale si signe focal, chute ou anticoagulant.",
+        "**Mesures non médicamenteuses** : environnement calme et éclairé, réorientation, lunettes et appareils auditifs, présence des proches, hydratation, éviter la contention.",
+        "Antipsychotique **seulement** si agitation dangereuse ou symptômes psychotiques envahissants : **halopéridol 0,25 à 0,5 mg** chez le sujet âgé, dose minimale, courte durée. !!Pas d'halopéridol en cas de maladie de Parkinson ou à corps de Lewy (quétiapine à faible dose)!!",
+        "!!Pas de benzodiazépine, sauf sevrage alcoolique ou en benzodiazépines!!");
+      else if (niv === 0) cat.push("Pas de confusion à cet examen ; la confusion **fluctue** : recontrôler si changement de comportement.");
+      else cat.push("Renseigner les critères 1 et 2 en priorité : ils sont **obligatoires**.");
+      return { niv: niv, lab: lab, sub: sub, al: [], cat: cat };
+    },
+    sansTotal: true,
+    liens: ["s:anticholinergique", "u:sevrage-alcool", "o:cushman"],
+    retenir: ["Confusion = critère **1** + critère **2** + critère **3 ou 4**.", "Sensibilité et spécificité élevées (> 90 %) quand l'évaluation est faite par un examinateur entraîné.", "!!Une confusion est une urgence médicale : ne pas l'attribuer d'emblée à une cause psychiatrique!!"],
+    sources: ["Inouye SK et al. Clarifying confusion: the Confusion Assessment Method. Ann Intern Med 1990.", "HAS : confusion aiguë chez la personne âgée, prise en charge initiale de l'agitation (2009).", "Collège national des universitaires en psychiatrie (CNUP) : confusion mentale."]
+  }
+};
+
+/* ---------- Pages ---------- */
+const OUT_AUTRES = [["#/qtc", "Calcul QT corrigé", "QTc à partir du QT et de la FC ou de l'intervalle RR"], ["#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam"]];
+function pageOutils() {
+  let h = '<p class="lead">Scores avec <b class="k">cotation automatique</b> : renseigner les items, puis <b class="k">Calculer</b> pour obtenir le score, l\'interprétation et la conduite à tenir.</p>';
+  OUT_GROUPES.forEach(g => {
+    h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => rowLink("#/outils/" + id, SCORES[id].nom, SCORES[id].resume)));
+  });
+  h += '<h2 class="grp">Autres calculs</h2>' + listBlock(OUT_AUTRES.map(x => rowLink(x[0], x[1], x[2])));
+  return h + '<p class="mention">' + MENTION + "</p>";
+}
+
+const SC = { id: null, ans: [], raw: [], ctx: {} };
+function optBtns(i, o) {
+  return '<div class="opts' + (o.length <= 3 && o.every(x => x[1].length < 14) ? " inline" : "") + '">' + o.map((x, k) =>
+    '<button type="button" class="opt" data-i="' + i + '" data-k="' + k + '" aria-pressed="false"><span class="pt">' + x[0] + "</span><span>" + x[1] + "</span></button>").join("") + "</div>";
+}
+function pageScore(id) {
+  const S = SCORES[id];
+  let h = '<div class="fiche-head"><h2>' + S.nom + '</h2><span class="famille">' + S.court + '</span></div><p class="marques">' + S.long + "</p>" +
+    '<p class="lead">' + fmt(S.lead) + "</p>";
+  (S.ctx || []).forEach(c => { h += '<div class="field"><span>' + c.lab + "</span>" + seg("ctx-" + c.id, c.o, "") + "</div>"; });
+  S.items.forEach((it, i) => {
+    if (S.sep && S.sep[i] !== undefined) h += '<h2 class="grp">' + S.sep[i] + "</h2>";
+    h += '<section class="item" id="it' + i + '"><h3><span class="inum">' + (i + 1) + "</span>" + it.t.replace(/^\d+\.\s*/, "") + "</h3>" +
+      (it.h ? '<p class="hint">' + it.h + "</p>" : "");
+    if (it.num) h += '<div class="numrow"><input class="numin" data-i="' + i + '" type="text" inputmode="decimal" placeholder="' + it.num.ph + '" autocomplete="off"><span class="unit">' + it.num.u + '</span></div><p class="num-out" id="no' + i + '"></p><p class="hint">' + it.num.leg + "</p>";
+    else h += optBtns(i, it.o);
+    h += "</section>";
+  });
+  if (S.comp) h += '<label class="field"><span>' + S.comp.lab + '</span><input id="sc-prev" type="text" inputmode="numeric" placeholder="' + S.comp.ph + '" autocomplete="off"></label><p class="hint">' + S.comp.aide + "</p>";
+  h += '<div class="btns"><button type="button" class="btn" id="sc-go">Calculer</button><button type="button" class="btn ghost" id="sc-reset">Effacer</button></div>' +
+    '<div id="sc-out"></div>' +
+    '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts(S.retenir) + "</div>" +
+    '<section class="sources"><h2 class="sec">Sources</h2>' + pts(S.sources) + "</section>" +
+    '<p class="mention">' + fmt("!!Score indicatif!! : il complète l'examen clinique sans le remplacer. ") + MENTION + "</p>" +
+    '<div class="calc-bar"><span id="sc-prog"></span><button type="button" class="btn" id="sc-go2">Calculer</button></div>';
+  return h;
+}
+
+function outLink(id) {
+  if (id.startsWith("o:")) {
+    const k = id.slice(2);
+    if (k === "qtc") return rowLink("#/qtc", "Calcul QT corrigé", "QTc : Bazett, Fridericia, Framingham, Hodges", "Outil");
+    return rowLink("#/outils/" + k, SCORES[k].nom, SCORES[k].resume, "Score");
+  }
+  return linkRow(id);
+}
+
+function scProg() {
+  const S = SCORES[SC.id], n = S.items.filter((_, i) => SC.ans[i] !== undefined).length;
+  $("#sc-prog").textContent = n + " / " + S.items.length + " renseigné" + (n > 1 ? "s" : "");
+}
+function scNum(i) {
+  const S = SCORES[SC.id], it = S.items[i], o = $("#no" + i);
+  const v = parseFloat(SC.raw[i]);
+  delete SC.ans[i];
+  if (!(v > 0)) { o.textContent = ""; return; }
+  if (it.num.need && !SC.ctx[it.num.need]) { o.textContent = "Choisir la tranche d'âge pour coter."; return; }
+  SC.ans[i] = it.num.f(v, SC.ctx);
+  o.textContent = "→ " + SC.ans[i] + " point" + (SC.ans[i] > 1 ? "s" : "");
+}
+function scRun() {
+  const S = SCORES[SC.id], out = $("#sc-out");
+  const ctxManque = (S.ctx || []).filter(c => !SC.ctx[c.id]);
+  document.querySelectorAll(".item").forEach((el, i) => el.classList.toggle("miss", SC.ans[i] === undefined && !S.zeroDefaut));
+  const n = S.items.filter((_, i) => SC.ans[i] !== undefined).length;
+  if (ctxManque.length) { out.innerHTML = '<div class="result">' + pts(["Renseigner : **" + ctxManque.map(c => c.lab.replace(/ \(.*/, "").toLowerCase()).join(", ") + "**."]) + "</div>"; out.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (!n) { out.innerHTML = '<p class="empty">Renseigner au moins un item, puis Calculer.</p>'; out.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const ans = S.items.map((_, i) => SC.ans[i] === undefined ? (S.zeroDefaut ? 0 : undefined) : SC.ans[i]);
+  const total = ans.reduce((t, x) => t + (x || 0), 0);
+  const max = S.items.reduce((t, it) => t + (it.num ? it.num.max : Math.max(...it.o.map(x => x[0]))), 0);
+  const r = S.calc({ total: total, ans: ans, ctx: SC.ctx });
+  const manque = S.items.length - n;
+  let h = '<div class="verdict v' + r.niv + '"><span class="vlab">' + S.nom + "</span>" +
+    '<div class="vbig">' + (S.sansTotal ? "" : total + " / " + max + " · ") + r.lab + "</div>" +
+    '<div class="vsub">' + fmt(r.sub) + "</div>" +
+    (manque && !S.zeroDefaut && !S.sansTotal ? '<div class="vmols">' + fmt("Score partiel : " + manque + " item" + (manque > 1 ? "s" : "") + " non renseigné" + (manque > 1 ? "s" : "") + " (score minimal).") + "</div>" : "") + "</div>";
+  const prev = $("#sc-prev") ? parseFloat($("#sc-prev").value.replace(",", ".")) : NaN;
+  const al = r.al.slice();
+  if (S.compare && prev > 0) al.unshift(S.compare(total, prev));
+  if (al.length) h += '<div class="result">' + pts(al) + "</div>";
+  h += '<h2 class="sec">Conduite à tenir</h2><ol class="usteps">' + r.cat.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>";
+  if (S.poso && r.niv > 0) h += '<h2 class="sec">Molécules et posologies</h2>' + posoHtml(S.poso);
+  if (S.liens) h += '<h2 class="sec">Fiches liées</h2>' + listBlock(S.liens.map(outLink));
+  out.innerHTML = h;
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function bindScore(id) {
+  SC.id = id; SC.ans = []; SC.raw = []; SC.ctx = {};
+  const S = SCORES[id];
+  document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.i, k = +b.dataset.k, sel = b.getAttribute("aria-pressed") === "true";
+    b.parentNode.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", "false"));
+    if (sel) delete SC.ans[i]; else { b.setAttribute("aria-pressed", "true"); SC.ans[i] = S.items[i].o[k][0]; }
+    $("#it" + i).classList.remove("miss");
+    scProg();
+  }));
+  document.querySelectorAll(".numin").forEach(inp => inp.addEventListener("input", () => {
+    const i = +inp.dataset.i;
+    SC.raw[i] = inp.value.replace(",", ".");
+    scNum(i); $("#it" + i).classList.remove("miss"); scProg();
+  }));
+  (S.ctx || []).forEach(c => {
+    const el = $("#ctx-" + c.id);
+    el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      SC.ctx[c.id] = b.dataset.v;
+      el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      S.items.forEach((it, i) => { if (it.num) scNum(i); });
+      scProg();
+    }));
+  });
+  $("#sc-go").addEventListener("click", scRun);
+  $("#sc-go2").addEventListener("click", scRun);
+  $("#sc-reset").addEventListener("click", () => { route(); });
+  scProg();
+}
+
 /* ---------- Routage ---------- */
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -3473,6 +3969,8 @@ function route() {
   }
   else if (a === "switch") { html = pageSwitch(); title = "Switch thérapeutique"; parent = "#/"; after = () => bindSwitch(b, c); }
   else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
+  else if (a === "outils" && !b) { html = pageOutils(); title = "Boîte à outils"; parent = "#/"; }
+  else if (a === "outils" && SCORES[b]) { html = '<div class="page-score">' + pageScore(b) + "</div>"; title = SCORES[b].nom; parent = "#/outils"; after = () => bindScore(b); }
   else if (a === "qtc") { html = pageQtc(); title = "Calcul QT corrigé"; parent = "#/"; after = bindQtc; }
   else if (a === "equivalences") {
     html = pageBzd(); title = "Équivalences BZD"; parent = "#/";
