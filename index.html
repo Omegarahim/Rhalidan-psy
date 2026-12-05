@@ -1744,6 +1744,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
+  { date: "2026-12-05", titre: "Switch thérapeutique : Correctif", texte: ["Benzodiazépines : le switch direct à posologie équivalente devient la stratégie proposée par défaut."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Mise à jour", texte: ["Ajout de l'outil de switch thérapeutique : schémas de relais entre antidépresseurs, antipsychotiques, thymorégulateurs et benzodiazépines."] },
   { date: "2026-12-05", titre: "Calcul QT corrigé : Mise à jour", texte: ["Ajout d'un calculateur du QT corrigé (Bazett, Fridericia, Framingham, Hodges) à partir du QT et de la fréquence cardiaque ou de l'intervalle RR."] },
   { date: "2026-12-05", titre: "Thérapeutiques : Mise à jour", texte: ["Ajout de rappels concernant les différents syndromes que peuvent causer les traitements."] },
@@ -2551,7 +2552,8 @@ const SW_PRINC = {
     "!!Valproate : contre-indiqué chez la femme en âge de procréer hors programme de prévention de grossesse!!"
   ],
   bzd: [
-    "Substitution **progressive**, une prise à la fois, sur **1 à 2 semaines**.",
+    "En pratique : **switch direct**, arrêt de la 1re BZD et reprise de la 2e **à posologie équivalente** (tolérance croisée : même cible, le récepteur GABA-A).",
+    "**Substitution progressive** (une prise à la fois) si fortes doses, usage prolongé, sujet âgé ou antécédent de sevrage compliqué.",
     "Les équivalences sont **approximatives** : viser un peu en dessous et ajuster sur la clinique.",
     "Sujet âgé : préférer l'**oxazépam** ou le **lorazépam** (pas de métabolite actif).",
     "Durée maximale de prescription : **12 semaines** (anxiolytique), **4 semaines** (hypnotique), sevrage compris."
@@ -2854,10 +2856,11 @@ function swBzd(a, b) {
   if (lb && !la) v.push("Vers une demi-vie **longue** : **accumulation** sur plusieurs jours (sédation, chutes, surtout chez le sujet âgé) : viser un peu en dessous de l'équivalence.");
   if (la && !lb) v.push("Vers une demi-vie **courte** : **anxiété de rebond entre les prises** : fractionner en 2 à 3 prises.");
   v.push("!!Dépression respiratoire avec l'alcool, les opioïdes et les autres sédatifs!!", "!!Pas d'arrêt brutal : syndrome de sevrage, convulsions!!");
-  return { n: 0, meth: "Substitution progressive", resume: "Remplacement **prise par prise** par la dose équivalente de **" + B.nom + "**, sur **1 à 2 semaines**.", etapes: [
-    "Dose équivalente : **" + fmtMg(A.eq) + "** de " + A.nom.toLowerCase() + " ≈ **" + fmtMg(B.eq) + "** de " + B.nom.toLowerCase() + " (≈ 10 mg de diazépam), soit un facteur **× " + fmtMg(B.eq / A.eq).replace(" mg", "") + "**.",
-    "Remplacer **une prise à la fois** par la dose équivalente de " + B.nom.toLowerCase() + ", une étape tous les **2 à 4 jours**.",
-    "Ajuster sur la clinique : **sédation** (dose trop forte) ; **anxiété, insomnie, tremblements** (dose insuffisante)."],
+  return { n: 0, meth: "Switch direct à posologie équivalente", resume: "Arrêt de **" + A.nom + "** et reprise de **" + B.nom + "** à dose équivalente, à l'heure de la prise suivante.", etapes: [
+    "Dose équivalente : **" + fmtMg(A.eq) + "** de " + A.nom.toLowerCase() + " ≈ **" + fmtMg(B.eq) + "** de " + B.nom.toLowerCase() + " (≈ 10 mg de diazépam), soit un facteur **× " + fmtMg(B.eq / A.eq).replace(" mg", "") + "** appliqué à la dose quotidienne actuelle.",
+    "Arrêter " + A.nom.toLowerCase() + " et donner " + B.nom.toLowerCase() + " à **dose équivalente** dès la prise suivante, en " + (lb ? "**1 à 2 prises** (demi-vie longue)" : "**2 à 3 prises** (demi-vie courte)") + ".",
+    "Réévaluer à **48 à 72 h** et ajuster : **sédation** (dose trop forte) ; **anxiété, insomnie, tremblements** (dose insuffisante)."],
+    alt: ["**Substitution progressive** sur 1 à 2 semaines (remplacer une prise à la fois, tous les 2 à 4 jours) si **fortes doses**, usage **prolongé**, **sujet âgé** ou antécédent de **sevrage compliqué**."],
     vigil: v,
     surv: ["Vigilance, sédation, chutes ; signes de sevrage pendant la substitution.", "Réévaluer l'indication et prévoir l'**arrêt progressif** (HAS)."],
     info: ["Demi-vie : " + A.nom.toLowerCase() + " " + A.t + " ; " + B.nom.toLowerCase() + " " + B.t + "."],
