@@ -64,6 +64,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn[hidden]{visibility:hidden;display:flex}
 .bar .grp-l,.bar .grp-r{display:flex;align-items:center;gap:4px}
+.bar .grp-l{gap:2px}
+.bar .grp-l .icon-btn{width:40px}
 .bar .grp-r{justify-content:flex-end;gap:2px}
 .bar .grp-r .icon-btn{width:40px}
 #garde[aria-pressed="true"]{background:var(--red);color:#fff}
@@ -329,6 +331,44 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 #fav[aria-pressed="true"] svg{fill:currentColor}
 /* Mode garde */
 .garde-sub{margin:0 0 4px}
+/* Accueil épuré */
+.welcome{margin:11vh 0 22px;text-align:center;font:600 34px/1.15 var(--serif);color:var(--g)}
+.home-ep.searching .welcome{margin-top:8px}
+.home-ep.searching .mention{display:none}
+.home-online{display:flex;justify-content:center}
+.home-online .online{margin:-8px 0 16px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:380px;margin:22px auto 0;padding:0;list-style:none}
+.quick[hidden]{display:none}
+.quick a{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:22px;background:var(--surface);border:1px solid var(--line);transition:transform .12s ease}
+.quick a:active{transform:scale(.94)}
+.quick svg{width:28px;height:28px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quick .qn{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--y)}
+.home-ep .mention{margin-top:48px;text-align:center}
+/* Menu latéral (bouton ☰ de l'en-tête) */
+.drawer{position:fixed;inset:0;z-index:20;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .veil{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .22s ease}
+.drawer.open .veil{opacity:1}
+.drawer .panel{
+  position:absolute;top:0;bottom:0;left:0;width:min(84vw,330px);background:var(--bg);
+  border-right:1px solid var(--line);box-shadow:4px 0 24px rgba(0,0,0,.14);
+  transform:translateX(-102%);transition:transform .25s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));
+}
+.drawer.open .panel{transform:none}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.dr-head span{font:600 22px/1.2 var(--serif);color:var(--g)}
+.dr-list{margin:0;padding:0;list-style:none}
+.dr-list a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:12px;font-weight:600;font-size:16px}
+.dr-list a:active{background:var(--surface)}
+.dr-list a.cur{background:var(--surface);color:var(--g)}
+.dr-list svg{width:21px;height:21px;flex:none;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dr-list .new{margin-left:auto}
+.dr-sec{display:flex;align-items:center;gap:6px;margin:18px 10px 4px;font:700 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.dr-list.small a{min-height:42px;font-weight:500;font-size:15px}
+.dr-list.small .s{margin-left:auto;font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
+.dr-list.small a .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.drawer .panel,.drawer .veil{transition:none}}
 /* Favoris et récents (rubans horizontaux de l'accueil) */
 .strip-h{display:flex;align-items:center;gap:6px;margin:20px 0 8px;font:600 17px/1.25 var(--serif);color:var(--g)}
 .strip-h svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -354,6 +394,9 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 <body>
 <header class="bar">
   <div class="grp-l">
+    <button id="menu-btn" class="icon-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a id="back" class="icon-btn" href="#/" aria-label="Retour" hidden>
       <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
     </a>
@@ -375,6 +418,15 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
   </div>
 </header>
 <main id="app"></main>
+<div id="drawer" class="drawer" aria-hidden="true">
+  <div class="veil"></div>
+  <nav class="panel" aria-label="Menu principal">
+    <div class="dr-head"><span>Memo Ψ</span>
+      <button id="drawer-close" class="icon-btn" aria-label="Fermer le menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="drawer-body"></div>
+  </nav>
+</div>
 
 <script>
 /* ---------- Mise en forme : **vert gras**  /  !!rouge gras!! ---------- */
@@ -2219,6 +2271,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
+  { date: "2026-12-05", titre: "Accueil : Nouvelle présentation", texte: ["Accueil épuré : une barre de recherche et 4 raccourcis (Urgences psy, Thérapeutiques, Boîte à outils, Associations médicamenteuses).", "Toutes les rubriques, les actualités, les favoris et les fiches consultées récemment sont dans le **menu** (bouton en haut à gauche)."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un mode garde (icône en haut de l'écran), des fiches favorites et consultées récemment, et d'un badge Nouveau sur les fiches modifiées récemment."] },
   { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Ajout d'une boîte à outils avec cotation automatique des scores MADRS, EPDS, AUDIT, Cushman, COWS, Fagerström, Bush-Francis et CAM."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Ajout d'un menu Urgences psy : agitation et sédation, syndrome malin des neuroleptiques, syndrome sérotoninergique, catatonie, sevrage alcoolique et delirium tremens, intoxications au lithium et aux tricycliques."] },
@@ -2352,28 +2405,69 @@ function setGarde(on) {
   if (location.hash.replace(/^#\/?/, "") === "") route(); else location.hash = "#/";
 }
 
+/* Rubriques de l'appli : menu latéral (☰) ; QUICK = raccourcis de l'accueil */
+const RUBRIQUES = [
+  ["#/therapeutiques", "pill", "Thérapeutiques"],
+  ["#/urgences", "urg", "Urgences psy"],
+  ["#/memo", "book", "Fiches mémo"],
+  ["#/semio", "dict", "Sémiologie Ψ"],
+  ["#/outils", "tools", "Boîte à outils"],
+  ["#/associations", "combo", "Associations médicamenteuses"],
+  ["#/switch", "swap", "Switch thérapeutique"],
+  ["#/equivalences", "scale", "Équivalences benzodiazépines"],
+  ["#/qtc", "ecg", "Calcul QT corrigé"]
+];
+const QUICK = ["#/urgences", "#/therapeutiques", "#/outils", "#/associations"];
+function quickIcons() {
+  return '<ul id="menu" class="quick">' + QUICK.map(h => {
+    const r = RUBRIQUES.find(x => x[0] === h);
+    return '<li><a href="' + h + '" aria-label="' + r[2] + '" title="' + r[2] + '"><svg viewBox="0 0 24 24">' + ICONS[r[1]] + "</svg>" +
+      (estNouveau(h) ? '<span class="qn" aria-hidden="true"></span>' : "") + "</a></li>";
+  }).join("") + "</ul>";
+}
+
 function pageHome() {
   if (garde) return pageGarde();
-  return '<h2 class="home-title">Memo Ψ</h2>' +
-    '<p class="home-sub">Pour les internes qui doivent se débrouiller solo dans la France de Macron</p>' +
-    onlineBadge() +
-    newsCard() +
-    '<input id="q" class="search" type="search" placeholder="Rechercher une molécule, une pathologie, un signe" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
+  return '<div class="home-ep"><h2 class="welcome">Bienvenue</h2>' +
+    '<div class="home-online">' + onlineBadge() + "</div>" +
+    '<input id="q" class="search" type="search" placeholder="Rechercher dans l\'appli" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
-    '<div id="strips">' + homeStrips() + "</div>" +
-    '<ul id="menu" class="cards">' +
-    homeCard("#/therapeutiques", "pill", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
-    homeCard("#/urgences", "urg", "Urgences psy", "Agitation, syndromes graves, catatonie, sevrage, intoxications") +
-    homeCard("#/memo", "book", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
-    homeCard("#/semio", "dict", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
-    homeCard("#/outils", "tools", "Boîte à outils", "Scores avec cotation automatique : humeur, addictologie, catatonie, confusion") +
-    homeCard("#/associations", "combo", "Associations médicamenteuses", "Associations thérapeutiques et contrôle d'association") +
-    homeCard("#/switch", "swap", "Switch thérapeutique", "Relais entre deux molécules d'une même classe") +
-    homeCard("#/equivalences", "scale", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
-    homeCard("#/qtc", "ecg", "Calcul QT corrigé", "QTc à partir du QT et de la fréquence cardiaque ou de l'intervalle RR") +
-    "</ul>" +
-    '<p class="mention">' + MENTION + "</p>";
+    quickIcons() +
+    '<p class="mention">' + MENTION + "</p></div>";
 }
+
+/* ---------- Menu latéral ---------- */
+const HOME_IC = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>';
+const NEWS_PATH = '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>';
+function drawerHtml() {
+  const cur = "#/" + location.hash.replace(/^#\/?/, "").split("/")[0];
+  const item = (h, ic, nom) => '<li><a href="' + h + '"' + (cur === h || (h === "#/" && cur === "#/") ? ' class="cur"' : "") + '><svg viewBox="0 0 24 24">' + ic + "</svg>" + nom + newBadge(h) + "</a></li>";
+  const mini = h => { const m = metaHref(h); return '<li><a href="' + m.h + '"><span class="t">' + m.t + '</span><span class="s">' + m.s + "</span></a></li>"; };
+  const f = getFavs(), r = getRecents();
+  return '<ul class="dr-list">' + item("#/", HOME_IC, "Accueil") +
+    RUBRIQUES.map(x => item(x[0], ICONS[x[1]], x[2])).join("") +
+    item("#/actualites", NEWS_PATH, "Actualités") + "</ul>" +
+    (f.length ? '<p class="dr-sec">Favoris</p><ul class="dr-list small">' + f.map(mini).join("") + "</ul>" : "") +
+    (r.length ? '<p class="dr-sec">Consultées récemment</p><ul class="dr-list small">' + r.map(mini).join("") + "</ul>" : "");
+}
+const drawer = document.getElementById("drawer");
+function openDrawer() {
+  document.getElementById("drawer-body").innerHTML = drawerHtml();
+  drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+  document.getElementById("menu-btn").setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+function closeDrawer() {
+  if (!drawer.classList.contains("open")) return;
+  drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
+  document.getElementById("menu-btn").setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+document.getElementById("menu-btn").addEventListener("click", openDrawer);
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+drawer.querySelector(".veil").addEventListener("click", closeDrawer);
+drawer.addEventListener("click", e => { if (e.target.closest("a")) closeDrawer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 function pageTherapeutiques() {
   return '<ul class="list">' + CLASSES.map(c =>
@@ -3553,9 +3647,10 @@ function bindSearch() {
   const q = $("#q"), res = $("#results"), menu = $("#menu");
   q.addEventListener("input", () => {
     const t = norm(q.value.trim());
-    const strips = $("#strips");
-    if (!t) { res.innerHTML = ""; menu.hidden = false; strips.hidden = false; return; }
-    menu.hidden = true; strips.hidden = true;
+    const ep = document.querySelector(".home-ep");
+    if (ep) ep.classList.toggle("searching", !!t);
+    if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
+    menu.hidden = true;
     const rows = [];
     if (norm("calcul qt corrige qtc ecg bazett fridericia").includes(t) || /^qt/.test(t)) rows.push(rowLink("#/qtc", "Calcul QT corrigé", "QTc : Bazett, Fridericia, Framingham, Hodges", "Outil"));
     if (norm("boite a outils scores echelles calculateur").includes(t)) rows.push(rowLink("#/outils", "Boîte à outils", "Scores avec cotation automatique", "Outil"));
@@ -4110,6 +4205,7 @@ function route() {
   }
   else { location.replace("#/"); return; }
 
+  closeDrawer();
   app.innerHTML = html;
   $("#title").textContent = title;
   const back = $("#back");
