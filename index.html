@@ -71,6 +71,11 @@ main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 /* Accueil */
 .home-title{font:600 32px/1.15 var(--serif);color:var(--g);margin:8px 0 4px}
 .home-sub{margin:0 0 20px}
+/* Compteur « en ligne » (présence Supabase Realtime, aucune donnée personnelle) */
+.online{display:inline-flex;align-items:center;gap:7px;margin:-10px 0 16px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent)}
+.online[hidden]{display:none}
+.online .dot{width:8px;height:8px;border-radius:50%;background:var(--g);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .search{
   width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;
   background:var(--surface);color:var(--txt);font:16px var(--sans);margin-bottom:8px;
@@ -1744,6 +1749,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
+  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un compteur du nombre de personnes connectées en direct, sans aucune collecte de données personnelles."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Correctif", texte: ["Benzodiazépines : le switch direct à posologie équivalente devient la stratégie proposée par défaut."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Mise à jour", texte: ["Ajout de l'outil de switch thérapeutique : schémas de relais entre antidépresseurs, antipsychotiques, thymorégulateurs et benzodiazépines."] },
   { date: "2026-12-05", titre: "Calcul QT corrigé : Mise à jour", texte: ["Ajout d'un calculateur du QT corrigé (Bazett, Fridericia, Framingham, Hodges) à partir du QT et de la fréquence cardiaque ou de l'intervalle RR."] },
@@ -1777,6 +1783,7 @@ const actu = id => actusTri().find(a => a.id === id);
 function pageHome() {
   return '<h2 class="home-title">Memo Ψ</h2>' +
     '<p class="home-sub">Pour les internes qui doivent se débrouiller solo dans la France de Macron</p>' +
+    onlineBadge() +
     newsCard() +
     '<input id="q" class="search" type="search" placeholder="Rechercher une molécule, une pathologie, un signe" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
@@ -3034,6 +3041,35 @@ $("#theme").addEventListener("click", () => {
   try { localStorage.setItem("psy-theme", theme); } catch (e) {}
   applyTheme(theme);
 });
+
+/* ---------- Compteur « en ligne » : Supabase Realtime Presence ----------
+   Aucune table, aucune donnée personnelle : chaque appareil ouvert rejoint un canal
+   avec un identifiant aléatoire, et on compte les présents. Inactif si les clés sont vides. */
+const SUPA_URL = "https://msqkeuaylczcpekrdmvk.supabase.co";
+const SUPA_KEY = "sb_publishable_8LzmII6WVn9lUSro-PcNiQ_fmu1Oe6M";
+let enLigne = 0;
+function onlineBadge() {
+  return '<p id="online" class="online"' + (enLigne ? '' : ' hidden') + '><span class="dot"></span><span id="online-n">' + onlineTexte() + '</span></p>';
+}
+function onlineTexte() { return enLigne + (enLigne > 1 ? " personnes en ligne" : " personne en ligne"); }
+function majOnline() {
+  const el = document.getElementById("online");
+  if (!el) return;
+  el.hidden = !enLigne;
+  document.getElementById("online-n").textContent = onlineTexte();
+}
+async function startPresence() {
+  if (!SUPA_URL || !SUPA_KEY) return;
+  try {
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    const sb = createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false } });
+    const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+    const ch = sb.channel("en-ligne", { config: { presence: { key: id } } });
+    ch.on("presence", { event: "sync" }, () => { enLigne = Object.keys(ch.presenceState()).length; majOnline(); })
+      .subscribe(st => { if (st === "SUBSCRIBED") ch.track({ depuis: Date.now() }); });
+  } catch (e) { /* hors ligne ou service indisponible : on n'affiche rien */ }
+}
+startPresence();
 
 route();
 
