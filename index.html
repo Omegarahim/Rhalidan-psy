@@ -377,7 +377,19 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 .dr-list.small a{min-height:42px;font-weight:500;font-size:15px}
 .dr-list.small .s{margin-left:auto;font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
 .dr-list.small a .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.drawer .panel,.drawer .veil{transition:none}}
+.dr-fav{margin:14px 0 0;border-top:2px solid var(--g2);border-bottom:2px solid var(--g2);padding:4px 0}
+.dr-fav-t{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;border-radius:12px;text-align:left;font:700 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.5px;color:var(--g);-webkit-tap-highlight-color:transparent}
+.dr-fav-t:active{background:var(--surface)}
+.dr-fav-t .nb{font-weight:600;color:var(--muted)}
+.dr-fav-t svg{width:19px;height:19px;flex:none;stroke:var(--g);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dr-fav-t svg.st,.dr-list .st{fill:var(--g)}
+.dr-fav-t .chv{margin-left:auto;stroke:var(--g2);stroke-width:2.2;transition:transform .2s ease}
+.dr-fav.closed .dr-fav-t .chv{transform:rotate(-90deg)}
+.dr-fav.closed .dr-fav-b{display:none}
+.dr-fav-b{padding-bottom:4px}
+.dr-list.small a svg.st{width:16px;height:16px;stroke-width:2}
+.dr-fav-b .strip-hint{padding:4px 10px 8px}
+@media (prefers-reduced-motion:reduce){.drawer .panel,.drawer .veil,.dr-fav-t .chv{transition:none}}
 /* Favoris et récents (rubans horizontaux de l'accueil) */
 .strip-h{display:flex;align-items:center;gap:6px;margin:20px 0 8px;font:600 17px/1.25 var(--serif);color:var(--g)}
 .strip-h svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -2346,6 +2358,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Menu : Mise à jour", texte: ["Les favoris se déroulent ou se rangent d'un toucher et les fiches consultées récemment sont limitées aux 5 dernières."] },
   { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout d'un sommaire sous le titre de chaque fiche pour accéder directement à une section."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Sevrage alcoolique : prise en charge séparée entre standard et urgence, avec un schéma principal (protocole de Fontan 2 et vitamine B1 per os)."] },
   { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Le calcul du QT corrigé est retiré de la boîte à outils et reste accessible depuis le menu principal."] },
@@ -2416,8 +2429,8 @@ function ficheMeta(parts) {
 }
 const metaHref = h => ficheMeta(h.replace(/^#\/?/, "").split("/").filter(Boolean));
 
-/* Favoris (ordre d'ajout, le plus récent en premier) et fiches consultées récemment (8 dernières) */
-const NB_RECENTS = 8;
+/* Favoris (ordre d'ajout, le plus récent en premier) et fiches consultées récemment (5 dernières) */
+const NB_RECENTS = 5;
 const getFavs = () => Store.get("favoris", []).filter(metaHref);
 const estFav = h => getFavs().includes(h);
 function toggleFav(h) {
@@ -2427,9 +2440,10 @@ function toggleFav(h) {
 function noteRecent(h) {
   Store.set("recents", [h].concat(Store.get("recents", []).filter(x => x !== h)).slice(0, NB_RECENTS));
 }
-const getRecents = () => Store.get("recents", []).filter(metaHref);
+const getRecents = () => Store.get("recents", []).filter(metaHref).slice(0, NB_RECENTS);
 
-const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>';
+const STAR_PATH = '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>';
+const STAR = '<svg viewBox="0 0 24 24">' + STAR_PATH + '</svg>';
 const CLOCK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
 function chip(h) {
   const m = metaHref(h);
@@ -2538,11 +2552,17 @@ function drawerHtml() {
   const cur = "#/" + location.hash.replace(/^#\/?/, "").split("/")[0];
   const item = (h, ic, nom) => '<li><a href="' + h + '"' + (cur === h || (h === "#/" && cur === "#/") ? ' class="cur"' : "") + '><svg viewBox="0 0 24 24">' + ic + "</svg>" + nom + newBadge(h) + "</a></li>";
   const mini = h => { const m = metaHref(h); return '<li><a href="' + m.h + '"><span class="t">' + m.t + '</span><span class="s">' + m.s + "</span></a></li>"; };
-  const f = getFavs(), r = getRecents();
+  const favMini = h => { const m = metaHref(h); return '<li><a href="' + m.h + '"><svg class="st" viewBox="0 0 24 24">' + STAR_PATH + '</svg><span class="t">' + m.t + '</span><span class="s">' + m.s + "</span></a></li>"; };
+  const f = getFavs(), r = getRecents(), ouv = Store.get("favOuverts", false);
+  const favBloc = '<div class="dr-fav' + (ouv ? "" : " closed") + '"><button type="button" id="dr-fav-t" class="dr-fav-t" aria-expanded="' + ouv + '">' +
+    '<svg class="st" viewBox="0 0 24 24">' + STAR_PATH + '</svg>Favoris<span class="nb">' + (f.length ? "(" + f.length + ")" : "") + "</span>" +
+    '<svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="dr-fav-b">' +
+    (f.length ? '<ul class="dr-list small">' + f.map(favMini).join("") + "</ul>"
+      : '<p class="strip-hint">Touchez l\'étoile en haut d\'une fiche pour l\'ajouter à vos favoris.</p>') + "</div></div>";
   return '<ul class="dr-list">' + item("#/", HOME_IC, "Accueil") +
     RUBRIQUES.map(x => item(x[0], ICONS[x[1]], x[2])).join("") +
     item("#/actualites", NEWS_PATH, "Actualités") + "</ul>" +
-    (f.length ? '<p class="dr-sec">Favoris</p><ul class="dr-list small">' + f.map(mini).join("") + "</ul>" : "") +
+    favBloc +
     (r.length ? '<p class="dr-sec">Consultées récemment</p><ul class="dr-list small">' + r.map(mini).join("") + "</ul>" : "") +
     '<p class="dr-sec">Taille du texte</p>' + tailleHtml();
 }
@@ -4419,6 +4439,13 @@ function tailleHtml() {
 }
 applyTaille();
 document.getElementById("drawer-body").addEventListener("click", e => {
+  const ft = e.target.closest("#dr-fav-t");
+  if (ft) {
+    const bloc = ft.parentElement, ouv = bloc.classList.toggle("closed") === false;
+    ft.setAttribute("aria-expanded", ouv);
+    Store.set("favOuverts", ouv);
+    return;
+  }
   const b = e.target.closest("[data-ts]");
   if (!b) return;
   taille = Math.min(TAILLES.length - 1, Math.max(0, taille + (+b.dataset.ts)));
