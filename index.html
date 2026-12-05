@@ -2270,9 +2270,11 @@ function homeCard(href, icon, nom, desc, tag) {
     '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a></li>';
 }
 
-/* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
-/* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
-const ACTUS = [
+/* ---------- Mises à jour : journal des mises à jour et correctifs (sous-menu « Mise à jour » des Actualités) ---------- */
+/* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
+   { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
+const MAJS = [
+  { date: "2026-12-05", titre: "Actualités : Mise à jour", texte: ["Les mises à jour sont désormais regroupées dans le sous-menu Mise à jour ; le fil Actualités est réservé aux messages."] },
   { date: "2026-12-05", titre: "Accueil : Nouvelle présentation", texte: ["Accueil épuré : une barre de recherche et 4 raccourcis (Urgences psy, Thérapeutiques, Boîte à outils, Associations médicamenteuses).", "Toutes les rubriques, les actualités, les favoris et les fiches consultées récemment sont dans le **menu** (bouton en haut à gauche)."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un mode garde (icône en haut de l'écran), des fiches favorites et consultées récemment, et d'un badge Nouveau sur les fiches modifiées récemment."] },
   { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Ajout d'une boîte à outils avec cotation automatique des scores MADRS, EPDS, AUDIT, Cushman, COWS, Fagerström, Bush-Francis et CAM."] },
@@ -2281,7 +2283,12 @@ const ACTUS = [
   { date: "2026-12-05", titre: "Switch thérapeutique : Correctif", texte: ["Benzodiazépines : le switch direct à posologie équivalente devient la stratégie proposée par défaut."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Mise à jour", texte: ["Ajout de l'outil de switch thérapeutique : schémas de relais entre antidépresseurs, antipsychotiques, thymorégulateurs et benzodiazépines."] },
   { date: "2026-12-05", titre: "Calcul QT corrigé : Mise à jour", texte: ["Ajout d'un calculateur du QT corrigé (Bazett, Fridericia, Framingham, Hodges) à partir du QT et de la fréquence cardiaque ou de l'intervalle RR."] },
-  { date: "2026-12-05", titre: "Thérapeutiques : Mise à jour", texte: ["Ajout de rappels concernant les différents syndromes que peuvent causer les traitements."] },
+  { date: "2026-12-05", titre: "Thérapeutiques : Mise à jour", texte: ["Ajout de rappels concernant les différents syndromes que peuvent causer les traitements."] }
+];
+
+/* ---------- Actualités : messages écrits uniquement (pas les mises à jour) ---------- */
+/* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
+const ACTUS = [
   { date: "2026-12-04", titre: "Ça part de là", texte: ["Bonjour/bonsoir à vous !", "Si vous êtes là c’est que je vous ai logiquement envoyé le lien pour partager le site/la pseudo app avec vous", "J’en avais marre de toujours oublier mon livre de prescription/ordonnance en psy et d’à chaque fois devoir aller rechercher les infos partout, ou juste de me poser des questions sur des traitements/relais en forme injectable ou encore m’interroger sur des associations therapeutiques", "(Ma derniere garde j’ai eu un appel de la clinique du nouveau monde pour une akathisie chez quelqu’un traité par tegretol/teralithe : je vous cache pas j’etais bien perdu sur cette association, je savais meme pas que le nom commercial de la carbamazepine c’etait tegretol mdrrr..)", "Et j’utilise regulièrement aussi des outils genre medicalc pour le calcul du qtc (pas encore ajouté ici mais en projet) ou psychopharma pour les equivalences bzd/switch antidep, donc à chaque fois je dois repartir sur les sites jongler entre les differents supports etc..", "Alors je me suis dit pourquoi pas moi même centraliser tout ça", "Et en le faisant je me suis dit autant partager, en plus en le faisant si ya des choses à corriger/rajouter, des erreurs, ou juste des conseils en plus, c’est aussi benef pour ce support !", "Et donc voilà : ça part de là", "Pour le moment tout n’est pas dispo et tout n’est pas mentionné, je fais les ajouts un peu au fur et à mesure ou alors des gros blocs d’un coup entre deux periodes de temps", "Au moment où j’écris ce message il y a :", ["Quelques fiches traitements antidep/antipsychotiques/thymoreg", "Des fiches memo surtout axées troubles de l’humeur et troubles psychotiques (pour l’instant)", "Un petit dico de semiologie organisé par cadre nosographique", "Un outil d’equivalence benzo où à partir d’une benzo d’origine et d’une dose ça donne un tableau d’equivalences avec les autres principales benzo, et aussi à chaque fois leur demie vie estimee pour pouvoir comparer"], "Et enfin il y a une page associations therapeutiques avec 2 menus", ["Un menu propose les associations courantes de bi/tritherapie qpour des pathologies resistantes ou avec symptomes supplementaires", "L’autre permet de verifier l’association de traitements (2 à 3) avec le niveau d’alerte (conseillée (si oui avec quelles modalités); possible, deconseillee, CI relative, CI absolue)"], "Pour le moment il n’y a pas beaucoup de medoc dispo, en fait les seuls disponibles sont ceux déjà présents dans les fiches therapeutiques mais j’essayerai d’elargir la base de données", "Les sources principales d’informations sont", ["le college national des universitaires de psy", "Les recos HAS", "Le DSM V", "Les recos canadiennes CANMAT"], "Voilà un peu tout ce que j’avais à dire pour aujourd’hui", "Pour les vaillants encore là je pense que vous allez potentiellement checker le reste de l’appli/du site et peut etre l’utiliser", "Si c’est le cas, svp, si vous voyez des erreurs, des trucs aberrants ou encore des trucs importants à faire/surveiller qui manquent : dites le moi !", "Pareil si vous avez des suggestions d’ajout ou des demandes sur des sujets precis hesitez pas", "En tout cas voilà, merci à vous d’avoir lu jusqu’ici !", "J’espère que ça sera vraiment utile et pas juste un gadget sympa a regarder une fois et qui au final n’a aucune utilité !", "Enfin bref,", "Bonne soirée à vous !"] }
 ];
 
@@ -2364,8 +2371,10 @@ function homeStrips() {
 /* ---------- Pages ---------- */
 const NEWS_IC = '<svg class="ni" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>';
 const fmtDate = d => { const [y, m, j] = d.split("-"); return +j + "/" + +m + "/" + y.slice(2); };
-const actusTri = () => ACTUS.map((a, i) => Object.assign({ id: String(ACTUS.length - i) }, a))
+const triDate = L => L.map((a, i) => Object.assign({ id: String(L.length - i) }, a))
   .sort((x, y) => y.date.localeCompare(x.date));
+const actusTri = () => triDate(ACTUS);
+const majsTri = () => triDate(MAJS);
 function newsCard() {
   const a = actusTri()[0];
   return '<a class="news" href="#/actualites">' + NEWS_IC + '<span class="t"><span class="nl">Actualités</span>' +
@@ -2373,16 +2382,24 @@ function newsCard() {
     '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>';
 }
 function pageActus() {
-  const l = actusTri();
-  if (!l.length) return '<p class="empty">Aucun message pour le moment. Les nouveautés et mises à jour de l\'appli apparaîtront ici.</p>';
-  return '<p class="lead">Nouveautés et mises à jour de l\'appli.</p>' +
-    listBlock(l.map(a => rowLink("#/actualites/" + a.id, fmtDate(a.date) + " : " + a.titre, "")));
+  const l = actusTri(), m = majsTri();
+  return listBlock([rowLink("#/actualites/maj", "Mise à jour", m.length ? "Dernière : " + fmtDate(m[0].date) + " · " + m.length + " entrée" + (m.length > 1 ? "s" : "") : "Journal des mises à jour et correctifs")]) +
+    '<h2 class="grp">Messages</h2>' +
+    (l.length ? listBlock(l.map(a => rowLink("#/actualites/" + a.id, fmtDate(a.date) + " : " + a.titre, "")))
+      : '<p class="empty">Aucun message pour le moment.</p>');
+}
+function pageMajs() {
+  const l = majsTri();
+  if (!l.length) return '<p class="empty">Aucune mise à jour pour le moment.</p>';
+  return '<p class="lead">Journal des mises à jour et correctifs de l\'appli.</p>' +
+    listBlock(l.map(a => rowLink("#/actualites/maj/" + a.id, fmtDate(a.date) + " : " + a.titre, "")));
 }
 function pageActu(a) {
   return '<article class="actu"><span class="ad">' + fmtDate(a.date) + "</span><h2>" + a.titre + "</h2>" +
     a.texte.map(p => Array.isArray(p) ? pts(p) : "<p>" + fmt(p) + "</p>").join("") + "</article>";
 }
 const actu = id => actusTri().find(a => a.id === id);
+const maj = id => majsTri().find(a => a.id === id);
 
 /* ---------- Mode garde : accueil épuré (urgences, QTc, scores) ---------- */
 let garde = Store.get("garde", false);
@@ -4181,6 +4198,8 @@ function route() {
   else if (a === "urgences" && !b) { html = pageUrgList(); title = "Urgences psy"; parent = "#/"; }
   else if (a === "urgences" && URGS[b]) { html = pageUrg(b); title = URGS[b].nom; parent = "#/urgences"; }
   else if (a === "actualites" && !b) { html = pageActus(); title = "Actualités"; parent = "#/"; }
+  else if (a === "actualites" && b === "maj" && !c) { html = pageMajs(); title = "Mise à jour"; parent = "#/actualites"; }
+  else if (a === "actualites" && b === "maj" && maj(c)) { html = pageActu(maj(c)); title = "Mise à jour"; parent = "#/actualites/maj"; }
   else if (a === "actualites" && actu(b)) { html = pageActu(actu(b)); title = "Actualités"; parent = "#/actualites"; }
   else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
   else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
