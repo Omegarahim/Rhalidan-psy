@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bar{
   position:sticky;top:0;z-index:5;background:var(--bg);
   border-bottom:1px solid var(--line);
-  display:grid;grid-template-columns:92px 1fr 92px;align-items:center;
+  display:grid;grid-template-columns:124px 1fr 124px;align-items:center;
   padding:0 8px;min-height:52px;
 }
 .bar h1{
@@ -64,7 +64,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn[hidden]{visibility:hidden;display:flex}
 .bar .grp-l,.bar .grp-r{display:flex;align-items:center;gap:4px}
-.bar .grp-r{justify-content:flex-end}
+.bar .grp-r{justify-content:flex-end;gap:2px}
+.bar .grp-r .icon-btn{width:40px}
+#garde[aria-pressed="true"]{background:var(--red);color:#fff}
+[data-theme="dark"] #garde[aria-pressed="true"]{color:#1a0d0c}
 
 main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 
@@ -324,15 +327,8 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 #sc-out{scroll-margin-top:64px}
 /* Favoris (étoile de l'en-tête) */
 #fav[aria-pressed="true"] svg{fill:currentColor}
-/* Tuile « Garde » */
-.garde{margin:0 0 14px;padding:12px 12px 12px 14px;border-radius:20px;background:var(--g);color:var(--bg)}
-.garde .gh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.6px}
-.garde .gh svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.garde .gb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.garde a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:74px;padding:8px 4px;border-radius:14px;background:color-mix(in srgb,var(--bg) 16%,transparent);font-weight:650;font-size:14.5px;line-height:1.2;text-align:center}
-.garde a:active{transform:scale(.97)}
-.garde a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-[data-theme="dark"] .garde{background:#1F5C44;color:#fff}
+/* Mode garde */
+.garde-sub{margin:0 0 4px}
 /* Favoris et récents (rubans horizontaux de l'accueil) */
 .strip-h{display:flex;align-items:center;gap:6px;margin:20px 0 8px;font:600 17px/1.25 var(--serif);color:var(--g)}
 .strip-h svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -369,6 +365,9 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
   <div class="grp-r">
     <button id="fav" class="icon-btn" aria-label="Ajouter aux favoris" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+    </button>
+    <button id="garde" class="icon-btn" aria-label="Activer le mode garde" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2.5 12h2M19.5 12h2"/></svg>
     </button>
     <button id="theme" class="icon-btn" aria-label="Changer le thème">
       <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -2220,7 +2219,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
-  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'une tuile Garde, des fiches favorites et consultées récemment, et d'un badge Nouveau sur les fiches modifiées récemment."] },
+  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un mode garde (icône en haut de l'écran), des fiches favorites et consultées récemment, et d'un badge Nouveau sur les fiches modifiées récemment."] },
   { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Ajout d'une boîte à outils avec cotation automatique des scores MADRS, EPDS, AUDIT, Cushman, COWS, Fagerström, Bush-Francis et CAM."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Ajout d'un menu Urgences psy : agitation et sédation, syndrome malin des neuroleptiques, syndrome sérotoninergique, catatonie, sevrage alcoolique et delirium tremens, intoxications au lithium et aux tricycliques."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un compteur du nombre de personnes connectées en direct."] },
@@ -2306,13 +2305,6 @@ function homeStrips() {
   return h;
 }
 
-/* Tuile « Garde » : accès direct en un tap */
-const GARDE_IC = '<path d="M12 3a6 6 0 0 0-6 6c0 4-2 5.5-2 7h16c0-1.5-2-3-2-7a6 6 0 0 0-6-6z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>';
-function homeGarde() {
-  const b = (href, ic, nom) => '<a href="' + href + '"><svg viewBox="0 0 24 24">' + ICONS[ic] + "</svg>" + nom + "</a>";
-  return '<section class="garde" aria-label="Garde"><p class="gh"><svg viewBox="0 0 24 24">' + GARDE_IC + "</svg>Garde</p>" +
-    '<div class="gb">' + b("#/urgences", "urg", "Urgences") + b("#/qtc", "ecg", "QTc") + b("#/outils", "tools", "Scores") + "</div></section>";
-}
 
 /* ---------- Pages ---------- */
 const NEWS_IC = '<svg class="ni" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>';
@@ -2337,11 +2329,34 @@ function pageActu(a) {
 }
 const actu = id => actusTri().find(a => a.id === id);
 
+/* ---------- Mode garde : accueil épuré (urgences, QTc, scores) ---------- */
+let garde = Store.get("garde", false);
+function pageGarde() {
+  return '<h2 class="home-title">Mode garde</h2>' +
+    '<p class="home-sub garde-sub">Uniquement l\'essentiel pour la garde et les urgences.</p>' +
+    '<ul class="cards">' +
+    homeCard("#/urgences", "urg", "Urgences psy", "Agitation, syndromes graves, catatonie, sevrage, intoxications") +
+    homeCard("#/qtc", "ecg", "Calcul QT corrigé", "QTc à partir du QT et de la FC ou de l'intervalle RR") +
+    homeCard("#/outils", "tools", "Scores", "Cotation automatique : humeur, addictologie, catatonie, confusion") +
+    "</ul>" +
+    '<div class="btns"><button id="garde-off" class="btn ghost">Quitter le mode garde</button></div>' +
+    '<p class="mention">' + MENTION + "</p>";
+}
+function majGarde() {
+  const b = $("#garde");
+  b.setAttribute("aria-pressed", garde);
+  b.setAttribute("aria-label", garde ? "Quitter le mode garde" : "Activer le mode garde");
+}
+function setGarde(on) {
+  garde = on; Store.set("garde", on); majGarde();
+  if (location.hash.replace(/^#\/?/, "") === "") route(); else location.hash = "#/";
+}
+
 function pageHome() {
+  if (garde) return pageGarde();
   return '<h2 class="home-title">Memo Ψ</h2>' +
     '<p class="home-sub">Pour les internes qui doivent se débrouiller solo dans la France de Macron</p>' +
     onlineBadge() +
-    homeGarde() +
     newsCard() +
     '<input id="q" class="search" type="search" placeholder="Rechercher une molécule, une pathologie, un signe" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
@@ -4060,7 +4075,7 @@ function route() {
   let html, title = "Ψ", parent = null, after = null;
   const [a, b, c, d] = parts;
 
-  if (!a) { html = pageHome(); after = bindSearch; }
+  if (!a) { html = pageHome(); after = garde ? () => $("#garde-off").addEventListener("click", () => setGarde(false)) : bindSearch; }
   else if (a === "therapeutiques" && !b) { html = pageTherapeutiques(); title = "Thérapeutiques"; parent = "#/"; }
   else if (a === "therapeutiques" && b === "syndromes" && !c) { html = pageSyndList(); title = "Rappels des syndromes"; parent = "#/therapeutiques"; }
   else if (a === "therapeutiques" && b === "syndromes" && SYNDS[c]) { html = pageSynd(c); title = SYNDS[c].nom; parent = "#/therapeutiques/syndromes"; }
@@ -4107,6 +4122,9 @@ function route() {
   if (after) { after(); }
 }
 window.addEventListener("hashchange", route);
+
+majGarde();
+$("#garde").addEventListener("click", () => setGarde(!garde));
 
 /* Étoile de l'en-tête : épingler la fiche affichée */
 function majFav(h) {
