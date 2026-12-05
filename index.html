@@ -337,10 +337,13 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 .home-ep.searching .mention{display:none}
 .home-online{display:flex;justify-content:center}
 .home-online .online{margin:-8px 0 16px}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:380px;margin:22px auto 0;padding:0;list-style:none}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:380px;margin:22px auto 0;padding:0;list-style:none}
 .quick[hidden]{display:none}
-.quick a{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:22px;background:var(--surface);border:1px solid var(--line);transition:transform .12s ease}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .12s ease}
 .quick a:active{transform:scale(.94)}
+.quick .qi{position:relative;width:100%;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
+.quick .ql{font-size:11.5px;line-height:1.25;white-space:nowrap;letter-spacing:-.1px;font-weight:600;color:var(--g);text-align:center}
+[data-theme="dark"] .quick .ql{color:var(--txt)}
 .quick svg{width:28px;height:28px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quick .qn{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--y)}
 .home-ep .mention{margin-top:48px;text-align:center}
@@ -2418,11 +2421,12 @@ const RUBRIQUES = [
   ["#/qtc", "ecg", "Calcul QT corrigé"]
 ];
 const QUICK = ["#/urgences", "#/therapeutiques", "#/outils", "#/associations"];
+const QUICK_LIB = { "#/urgences": "Urgences psy", "#/therapeutiques": "Thérapeutiques", "#/outils": "Boîte à outils", "#/associations": "Associations" };
 function quickIcons() {
   return '<ul id="menu" class="quick">' + QUICK.map(h => {
     const r = RUBRIQUES.find(x => x[0] === h);
-    return '<li><a href="' + h + '" aria-label="' + r[2] + '" title="' + r[2] + '"><svg viewBox="0 0 24 24">' + ICONS[r[1]] + "</svg>" +
-      (estNouveau(h) ? '<span class="qn" aria-hidden="true"></span>' : "") + "</a></li>";
+    return '<li><a href="' + h + '" aria-label="' + r[2] + '"><span class="qi"><svg viewBox="0 0 24 24">' + ICONS[r[1]] + "</svg>" +
+      (estNouveau(h) ? '<span class="qn" aria-hidden="true"></span>' : "") + '</span><span class="ql" aria-hidden="true">' + QUICK_LIB[h] + "</span></a></li>";
   }).join("") + "</ul>";
 }
 
