@@ -173,6 +173,24 @@ ul.pts li::before{
 .retenir.causes h2.sec+ul.pts+h2.sec{margin-top:14px}
 .synd-card{margin-top:28px}
 
+/* Urgences psy */
+ol.usteps{margin:0;padding:0;list-style:none;counter-reset:ust}
+ol.usteps li{position:relative;padding:2px 0 2px 38px;margin:10px 0;counter-increment:ust;min-height:28px}
+ol.usteps li::before{content:counter(ust);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--bg);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.poso{margin:0;padding:0;list-style:none}
+.poso li{padding:12px 0;border-bottom:1px solid var(--line)}
+.poso .um{display:block;font-weight:650}
+.poso .ud{display:block;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums;margin-top:2px}
+.poso .un{display:block;font-size:14px;margin-top:3px;color:var(--muted)}
+h3.psub{font:600 16px/1.3 var(--sans);color:var(--g2);margin:18px 0 0;text-transform:uppercase;letter-spacing:.4px;font-size:13px}
+.legal{margin:24px 0 0;padding:14px 16px 10px;background:var(--surface);border-radius:10px;border-left:5px solid var(--g2)}
+.legal h2.sec{margin:0 0 4px;font-size:18px}
+.sources{margin:28px 0 0}
+.sources h2.sec{font-size:16px;margin:0 0 4px;color:var(--muted)}
+.sources ul.pts li{font-size:14px;color:var(--muted)}
+.sources ul.pts li::before{background:var(--muted)}
+.urg-link{margin-top:22px}
+
 .mention{margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 
 /* Équivalences BZD */
@@ -1154,6 +1172,402 @@ const BZD = [
   { id: "loprazolam",  nom: "Loprazolam",  marque: "Havlane®",    eq: 1,   t: "6 à 12 h" }
 ];
 
+/* ---------- Données : urgences psychiatriques ---------- */
+/* clés : nom, tag, resume, synd (fiche syndrome liée), alertes, reco (reconnaître), gravite, cat (étapes numérotées),
+   poso ([{ g: "sous-titre" } ou { m: "molécule", d: "dose", n: "remarque" }]), extra ({ titre, items }), surveillance, apres, liens, sources */
+const URG_GROUPES = [
+  { nom: "Agitation", ids: ["agitation"] },
+  { nom: "Syndromes iatrogènes graves", ids: ["smn", "serotoninergique"] },
+  { nom: "Catatonie", ids: ["catatonie"] },
+  { nom: "Sevrage", ids: ["sevrage-alcool"] },
+  { nom: "Intoxications", ids: ["lithium", "tricycliques"] }
+];
+const URG_RETENIR = [
+  "**Éliminer une cause organique** avant de conclure à une cause psychiatrique : glycémie capillaire, constantes, température, examen neurologique.",
+  "Dans un service de psychiatrie, **savoir quand transférer** : réanimation, USC, urgences générales.",
+  "!!Hyperthermie + rigidité + troubles de conscience : penser syndrome malin, syndrome sérotoninergique, catatonie maligne!!",
+  "Avis du **centre antipoison** (24 h/24) pour toute intoxication : Hauts-de-France (Lille) **0 800 59 59 59**."
+];
+const URGS = {
+  agitation: {
+    nom: "Agitation aiguë et sédation", tag: "Urgence",
+    resume: "Désescalade, choix de la molécule et de la voie, surveillance, contention",
+    alertes: [
+      "!!Toute agitation est organique jusqu'à preuve du contraire : hypoglycémie, hypoxie, confusion, intoxication, sevrage, traumatisme crânien!!",
+      "!!Une seule molécule d'abord : l'association benzodiazépine + antipsychotique n'a pas de bénéfice prouvé et majore la dépression respiratoire!!",
+      "!!Après une injection : surveillance rapprochée de la vigilance, de la respiration et de la TA, matériel de réanimation à proximité!!",
+      "!!Isolement et contention : dernier recours, toujours avec une sédation, dans le cadre légal!!"
+    ],
+    reco: [
+      "Évaluer le **danger immédiat** et sécuriser : équipe en nombre suffisant, issue dégagée, pas d'objet dangereux.",
+      "**Désescalade verbale** en première intention : un seul interlocuteur, ton calme, écoute, proposer des choix (lieu, boisson, traitement per os).",
+      "Rechercher une **cause non psychiatrique** : hypoglycémie, hypoxie, sepsis, douleur, rétention urinaire, **confusion** (début brutal, fluctuation, désorientation, vigilance altérée), **intoxication** (alcool, cocaïne, amphétamines, cathinones, cannabis), **sevrage** (alcool, benzodiazépines), **iatrogénie** (anticholinergiques, corticoïdes, **akathisie**).",
+      "Orienter le tableau : **psychotique ou maniaque**, **anxieux**, lié à l'**alcool** ou à un **psychostimulant**, **confusionnel**, **démence** du sujet âgé."
+    ],
+    cat: [
+      "**Sécuriser** et tenter la **désescalade verbale**.",
+      "**Bilan minimal** dès que possible : glycémie capillaire, TA, FC, FR, SpO2, température, éthylomètre, examen neurologique ; **ECG** avant un antipsychotique si possible.",
+      "**Proposer un traitement per os** en premier, **une seule molécule**, choisie selon l'orientation clinique.",
+      "Refus et danger persistant : **voie IM**.",
+      "Réévaluer à **30 à 60 minutes** ; renouveler si besoin, sans dépasser les doses maximales.",
+      "**Objectif** : patient **calme et réveillable**, pas endormi.",
+      "Isolement ou contention seulement en **dernier recours** (cadre ci-dessous), avec sédation.",
+      "Une fois le patient calme : examen somatique complet, recherche étiologique, évaluation psychiatrique, choix du cadre de soins."
+    ],
+    poso: [
+      { g: "Trouble psychotique ou maniaque" },
+      { m: "Olanzapine (Zyprexa®, Zyprexa Velotab®)", d: "10 mg PO (orodispersible)", n: "Antipsychotique de 2e génération : 1re intention per os (VIDAL Recos). Maximum 20 mg/j." },
+      { m: "Loxapine (Loxapac®) per os", d: "50 à 100 mg PO", n: "Solution buvable à 25 mg/mL. 100 mg si risque de violence (SFMU 2021)." },
+      { m: "Loxapine (Loxapac® 50 mg/2 mL)", d: "50 mg IM", n: "Renouvelable : 50 à 300 mg/j en 2 ou 3 injections (RCP). Hypotension, sédation, abaissement du seuil épileptogène." },
+      { m: "Halopéridol (Haldol® 5 mg/mL)", d: "5 mg IM", n: "Renouvelable toutes les heures, maximum 20 mg/j (5 mg/j chez le sujet âgé). ECG recommandé (QT). Dystonie aiguë possible : tropatépine IM." },
+      { g: "Anxiété, agitation sans orientation, alcool" },
+      { m: "Diazépam (Valium®)", d: "10 mg PO ou IM", n: "IV en milieu surveillé pour l'agitation liée à l'alcool (SFMU 2021). Absorption IM lente et irrégulière." },
+      { m: "Lorazépam (Témesta®)", d: "1 à 2,5 mg PO", n: "Demi-vie courte, sans métabolite actif : à préférer chez le sujet âgé ou en cas d'insuffisance hépatique (dose réduite)." },
+      { m: "Alprazolam (Xanax®)", d: "0,25 mg PO", n: "Attaque de panique (SFMU 2021)." },
+      { g: "Psychostimulants (cocaïne, amphétamines, cathinones)" },
+      { m: "Benzodiazépine en 1re intention", d: "Diazépam 10 mg ou lorazépam 1 à 2,5 mg", n: "Midazolam IM (hors AMM) seulement en milieu surveillé. Éviter les antipsychotiques en 1re intention (hyperthermie, convulsions, QT)." },
+      { g: "Sujet âgé, démence" },
+      { m: "Tiapride (Tiapridal®)", d: "50 mg PO ou SC", n: "Puis 25 mg × 3/j. Alternative : rispéridone 0,5 mg PO. !!Démence à corps de Lewy : éviter les antipsychotiques!!" }
+    ],
+    extra: {
+      titre: "Isolement et contention : cadre légal",
+      items: [
+        "Réservés aux patients en **soins sans consentement** (SPDT, SPPI, SPDRE), sur **décision d'un psychiatre**, en **dernier recours**, pour prévenir un dommage immédiat ou imminent (art. **L3222-5-1** du CSP).",
+        "**Isolement** : **12 h** maximum, renouvelable jusqu'à **48 h** au total ; 2 évaluations médicales par 24 h.",
+        "**Contention** : uniquement **au sein d'un isolement**, **6 h** maximum, renouvelable jusqu'à **24 h** au total ; 2 évaluations médicales par 12 h.",
+        "Au-delà, renouvellement à titre exceptionnel avec information du **JLD**, qui doit être **saisi avant la 72e heure** d'isolement ou la **48e heure** de contention.",
+        "Contention décidée en urgence par l'équipe soignante : **prescription médicale dans l'heure** ; contention partielle proscrite (SFMU 2021).",
+        "Sous contention : **sédation associée**, surveillance rapprochée, **prévention thromboembolique** selon le risque, hydratation, levée dès que possible, **traçabilité** dans le registre."
+      ]
+    },
+    surveillance: [
+      "Après une injection : **vigilance, FR, SpO2, TA, FC** toutes les 15 minutes la première heure, puis toutes les heures.",
+      "**ECG** et QTc après un antipsychotique, surtout halopéridol, doses répétées ou association à d'autres molécules allongeant le QT.",
+      "Hydratation, diurèse, température ; **CPK** si agitation prolongée ou contention (rhabdomyolyse).",
+      "Effets indésirables : dystonie aiguë, hypotension, dépression respiratoire, syndrome malin."
+    ],
+    apres: [
+      "Agitation maniaque : instaurer ou ajuster le **traitement de fond de la manie** (CANMAT/ISBD 2018, 1re ligne : lithium, quétiapine, valproate, aripiprazole, rispéridone, palipéridone, asénapine, cariprazine).",
+      "Reprendre l'épisode avec le patient (débriefing) et tracer les mesures prises."
+    ],
+    liens: ["olanzapine", "haloperidol", "s:dystonie", "s:akathisie", "u:sevrage-alcool"],
+    sources: [
+      "SFMU 2021 : prise en charge du patient adulte à présentation psychiatrique dans les structures d'urgences.",
+      "VIDAL Recos : Agitation.",
+      "RCP Haldol® solution injectable et Loxapac® solution injectable (base de données publique des médicaments).",
+      "HAS 2017 : Isolement et contention en psychiatrie générale ; article L3222-5-1 du CSP (loi du 22 janvier 2022).",
+      "CANMAT/ISBD 2018 : traitement de la manie aiguë."
+    ]
+  },
+
+  smn: {
+    nom: "Syndrome malin des neuroleptiques", tag: "Urgence vitale", synd: "smn",
+    resume: "Arrêt de l'antipsychotique, réanimation, benzodiazépine, dantrolène, bromocriptine",
+    alertes: [
+      "!!Arrêter immédiatement tous les antipsychotiques et appeler le réanimateur!!",
+      "!!Toute fièvre inexpliquée sous antipsychotique, surtout avec rigidité ou confusion : doser les CPK!!",
+      "!!Complications : rhabdomyolyse, insuffisance rénale aiguë, CIVD, troubles du rythme, pneumopathie d'inhalation, thrombose!!",
+      "!!Formes à action prolongée : la durée du syndrome est allongée!!"
+    ],
+    reco: [
+      "Éléments diagnostiques du **DSM-5-TR** (consensus international) : antagoniste dopaminergique dans les **72 h** précédentes ; **hyperthermie > 38 °C** (au moins 2 mesures) ; **rigidité généralisée** ; **CPK ≥ 4 × la normale** ; **altération de la conscience** ; **dysautonomie** (tachycardie, sueurs, TA élevée ou instable, incontinence, pâleur) ; tachypnée ; absence d'autre cause (infectieuse, toxique, métabolique, neurologique).",
+      "Installation sur **24 à 72 h**, surtout dans les **2 premières semaines** après une introduction, une augmentation rapide ou une injection ; rigidité et confusion précèdent souvent la fièvre.",
+      "Biologie : **CPK élevées**, **hyperleucocytose**, **fer sérique bas**, myoglobinurie, insuffisance rénale, cytolyse.",
+      "Diagnostics différentiels : syndrome sérotoninergique, **catatonie maligne** (même prise en charge), sepsis, méningo-encéphalite, coup de chaleur, sevrage alcool ou benzodiazépines, syndrome anticholinergique."
+    ],
+    gravite: [
+      "!!Température > 40 °C, coma, instabilité hémodynamique, insuffisance rénale, CPK très élevées : réanimation!!"
+    ],
+    cat: [
+      "**Arrêter tous les antipsychotiques** (noter la date de la dernière injection retard), le **lithium** et les antiémétiques antidopaminergiques ; reprendre un **antiparkinsonien dopaminergique** s'il a été arrêté.",
+      "**Appeler le réanimateur** : USC ou réanimation pour toute forme modérée ou sévère.",
+      "**Bilan** : CPK, ionogramme, créatinine, bilan hépatique, NFS, CRP, hémostase, fer sérique, myoglobinurie, gaz du sang ; hémocultures, ECBU, radiographie thoracique ; ponction lombaire et imagerie si doute neurologique.",
+      "**Mesures symptomatiques** : hydratation IV abondante, refroidissement externe, correction des troubles électrolytiques, prévention thromboembolique, prévention de l'inhalation.",
+      "**Benzodiazépine** en première ligne médicamenteuse.",
+      "Absence d'amélioration ou forme sévère : **dantrolène** et/ou **bromocriptine** en réanimation.",
+      "Échec ou composante catatonique : **sismothérapie**."
+    ],
+    poso: [
+      { m: "Lorazépam (Témesta®)", d: "1 à 2,5 mg PO, 3 à 4 fois/j", n: "Ou diazépam IV si la voie orale est impossible (lorazépam injectable non commercialisé en France)." },
+      { m: "Diazépam (Valium®)", d: "10 mg IV lente", n: "À renouveler selon la réponse, en milieu surveillé." },
+      { m: "Dantrolène (Dantrium® IV)", d: "1 à 2,5 mg/kg IV", n: "Renouvelable, jusqu'à 10 mg/kg/j. Hépatotoxicité. Ne pas associer au vérapamil ni au diltiazem." },
+      { m: "Bromocriptine (Parlodel®)", d: "2,5 mg × 2 à 3/j PO ou par sonde", n: "Augmenter progressivement jusqu'à 30 à 45 mg/j. Risque d'aggravation psychotique et d'hypotension." }
+    ],
+    surveillance: [
+      "Température, FC, TA, FR, vigilance, diurèse.",
+      "**CPK**, créatinine, ionogramme au moins quotidiens.",
+      "Évolution habituelle : **7 à 10 jours** après l'arrêt d'une forme orale, davantage avec une forme à action prolongée."
+    ],
+    apres: [
+      "Attendre **au moins 2 semaines** après la guérison complète avant de reprendre un antipsychotique.",
+      "Choisir une molécule de **2e génération de faible puissance**, **titration lente**, **pas de forme injectable**, hydratation, surveillance de la température et des CPK : récidive dans environ **30 %** des cas.",
+      "Déclarer au **centre régional de pharmacovigilance** et noter l'antécédent dans le dossier."
+    ],
+    liens: ["s:smn", "u:catatonie", "u:serotoninergique", "haloperidol", "clozapine"],
+    sources: [
+      "DSM-5-TR : troubles des mouvements induits par un médicament (syndrome malin des neuroleptiques).",
+      "RCP des antipsychotiques, rubrique 4.4 (VIDAL).",
+      "Collège national des universitaires de psychiatrie (CNUP) : référentiel de psychiatrie et d'addictologie."
+    ]
+  },
+
+  serotoninergique: {
+    nom: "Syndrome sérotoninergique", tag: "Urgence", synd: "serotoninergique",
+    resume: "Critères de Hunter, arrêt des sérotoninergiques, benzodiazépine, cyproheptadine",
+    alertes: [
+      "!!Installation rapide : quelques heures après une introduction, une augmentation ou une association!!",
+      "!!Pas de contention physique : elle aggrave l'hyperthermie et l'acidose!!",
+      "!!Antipyrétiques inefficaces : l'hyperthermie est d'origine musculaire!!",
+      "!!Température > 41 °C, rigidité, troubles de conscience : réanimation, sédation et curarisation!!"
+    ],
+    reco: [
+      "Contexte : **agent sérotoninergique** (ISRS, IRSNa, IMAO, clomipramine, vortioxétine, lithium, tramadol, fentanyl, triptans, linézolide, MDMA…), le plus souvent **dans les 24 h** (souvent moins de 6 h).",
+      "**Critères de Hunter** (un seul suffit) : **clonus spontané** ; **clonus inductible** + agitation ou sueurs ; **clonus oculaire** + agitation ou sueurs ; **tremblement + hyperréflexie** ; **hypertonie + température > 38 °C** + clonus oculaire ou inductible.",
+      "Signes associés : **mydriase**, **diarrhée**, tachycardie, HTA, frissons, confusion ; signes neuromusculaires plus marqués aux **membres inférieurs**.",
+      "Différentiel : syndrome malin (installation en jours, bradykinésie, pas de clonus), syndrome anticholinergique (peau sèche, réflexes normaux), sevrage, sympathomimétiques."
+    ],
+    gravite: [
+      "!!Forme légère : tremblement, diarrhée, sueurs ; forme modérée : clonus, hyperthermie < 40 °C ; forme sévère : hyperthermie > 40 °C, rigidité, troubles de conscience, choc!!"
+    ],
+    cat: [
+      "**Arrêter tous les agents sérotoninergiques**.",
+      "Évaluer la sévérité : forme légère, surveillance de quelques heures ; forme modérée, hospitalisation et scope ; forme sévère, **réanimation**.",
+      "**Benzodiazépine** pour l'agitation, les myoclonies et la tachycardie.",
+      "Hydratation, refroidissement externe.",
+      "Symptômes persistants : **cyproheptadine**, sur avis du **centre antipoison**.",
+      "Forme sévère : sédation, curarisation et ventilation en réanimation."
+    ],
+    poso: [
+      { m: "Diazépam (Valium®)", d: "10 mg PO ou IV", n: "À renouveler selon les symptômes." },
+      { m: "Lorazépam (Témesta®)", d: "1 à 2,5 mg PO", n: "Alternative per os." },
+      { m: "Cyproheptadine (Périactine® 4 mg)", d: "12 mg PO ou par sonde (comprimés écrasés)", n: "Puis 2 mg toutes les 2 h si les symptômes persistent ; entretien 8 mg toutes les 6 h. Sédation, effet anticholinergique. Hors AMM, liste I." }
+    ],
+    surveillance: [
+      "Température, FC, TA, vigilance, clonus.",
+      "CPK, créatinine, ionogramme, gaz du sang, hémostase (CIVD) si forme modérée ou sévère.",
+      "Régression habituelle en **24 h** après l'arrêt ; plus longue avec la fluoxétine ou un IMAO."
+    ],
+    apres: [
+      "Reprendre **un seul** antidépresseur sérotoninergique, à dose progressive.",
+      "Respecter les délais de relais : **2 semaines** après un IMAO irréversible ; **5 semaines** après la fluoxétine avant un IMAO.",
+      "Vérifier les associations avec l'outil **Contrôle d'association**."
+    ],
+    liens: ["s:serotoninergique", "u:smn", "sertraline", "venlafaxine", "clomipramine", "lithium"],
+    sources: [
+      "Critères de Hunter (Dunkley et al., 2003).",
+      "VIDAL : RCP et interactions des antidépresseurs (thésaurus des interactions de l'ANSM).",
+      "CANMAT 2023 : trouble dépressif caractérisé (changements et associations d'antidépresseurs)."
+    ]
+  },
+
+  catatonie: {
+    nom: "Catatonie", tag: "Urgence",
+    resume: "Critères DSM-5, test au lorazépam, bilan étiologique, sismothérapie",
+    alertes: [
+      "!!Ne pas introduire ni augmenter un antipsychotique en phase aiguë : risque de catatonie maligne ou de syndrome malin!!",
+      "!!Catatonie maligne (hyperthermie, dysautonomie) : urgence vitale, réanimation et sismothérapie rapide!!",
+      "!!Cause organique fréquente : encéphalite auto-immune (anti-NMDA), état de mal non convulsif, troubles métaboliques, toxiques, sevrage!!",
+      "!!Complications de l'immobilité : thrombose et embolie pulmonaire, dénutrition, déshydratation, escarres, pneumopathie d'inhalation!!"
+    ],
+    reco: [
+      "**DSM-5** : au moins **3 symptômes sur 12** : **stupeur**, **catalepsie**, **flexibilité cireuse**, **mutisme**, **négativisme**, **prise de posture**, maniérisme, **stéréotypies**, agitation non influencée par l'environnement, grimaces, **écholalie**, **échopraxie**.",
+      "Spécifications : associée à un autre trouble mental (**troubles de l'humeur** en premier lieu, schizophrénie, autisme), due à une affection médicale, ou non spécifiée.",
+      "Échelle **Bush-Francis (BFCRS)** : 14 premiers items pour le dépistage (2 items positifs ou plus), 23 items pour la sévérité et le suivi.",
+      "Formes **stuporeuses** et formes **agitées** ; refus alimentaire et hydrique fréquent."
+    ],
+    gravite: [
+      "!!Fièvre, tachycardie, TA instable, sueurs, CPK élevées : catatonie maligne!!",
+      "!!Arrêt des apports, déshydratation, insuffisance rénale, rhabdomyolyse!!"
+    ],
+    cat: [
+      "**Arrêter les antipsychotiques** ; ne pas arrêter brutalement une benzodiazépine ni la clozapine (leur sevrage peut causer la catatonie).",
+      "**Test thérapeutique** au lorazépam, puis réévaluation BFCRS : une **amélioration d'au moins 50 %** confirme le diagnostic et prédit la réponse.",
+      "**Bilan étiologique** : NFS, ionogramme, calcémie, glycémie, créatinine, bilan hépatique, **CPK**, TSH, fer sérique, toxiques ; **EEG** (état de mal non convulsif), **IRM cérébrale**, **ponction lombaire** avec anticorps anti-NMDA si contexte évocateur ; sérologies selon le contexte.",
+      "**Lorazépam** à dose progressivement croissante jusqu'à la résolution, sans interruption.",
+      "**Sismothérapie** si échec ou réponse partielle après **3 à 5 jours**, ou d'emblée si catatonie maligne ou risque vital.",
+      "Prévention des complications : **HBPM préventive**, hydratation, nutrition (sonde si besoin), soins de nursing, kinésithérapie.",
+      "Traiter le **trouble sous-jacent** ; reprendre un antipsychotique seulement après amélioration, avec prudence et sous benzodiazépine."
+    ],
+    poso: [
+      { m: "Lorazépam (Témesta®) : test", d: "1 à 2,5 mg PO", n: "Réévaluation BFCRS 30 à 60 minutes après." },
+      { m: "Zolpidem (Stilnox®) : test", d: "10 mg PO", n: "Alternative de pratique française ; effet bref." },
+      { m: "Lorazépam (Témesta®) : traitement", d: "2,5 mg × 3/j, puis paliers", n: "Souvent jusqu'à 10 à 15 mg/j, parfois plus : dose généralement bien tolérée dans la catatonie ; réduire si sédation excessive. Décroissance très lente après la résolution." },
+      { m: "Diazépam (Valium®) IV", d: "10 mg IV lente", n: "Si la voie orale est impossible (lorazépam injectable non commercialisé en France)." }
+    ],
+    surveillance: [
+      "**BFCRS** quotidienne.",
+      "Constantes et **température** (catatonie maligne), apports et diurèse, poids.",
+      "**CPK**, créatinine, ionogramme ; signes de thrombose."
+    ],
+    apres: [
+      "Risque de récidive à la décroissance des benzodiazépines : décroissance lente.",
+      "Sismothérapie de consolidation à discuter si rechutes."
+    ],
+    liens: ["u:smn", "s:smn", "bipolaire1", "schizophrenie"],
+    sources: [
+      "DSM-5 : catatonie associée à un autre trouble mental, due à une affection médicale, non spécifiée.",
+      "HAS 2021 : PNDS Syndrome catatonique (filière DéfiScience).",
+      "Collège national des universitaires de psychiatrie (CNUP)."
+    ]
+  },
+
+  "sevrage-alcool": {
+    nom: "Sevrage alcoolique et delirium tremens", tag: "Urgence",
+    resume: "Scores, benzodiazépine, vitamine B1, hydratation, delirium tremens",
+    alertes: [
+      "!!Vitamine B1 systématique, avant tout soluté glucosé!!",
+      "!!Delirium tremens : urgence vitale, USC ou réanimation!!",
+      "!!Rechercher une encéphalopathie de Gayet-Wernicke : confusion, ataxie, troubles oculomoteurs (triade souvent incomplète)!!",
+      "!!Ne pas traiter un delirium tremens par un antipsychotique seul : abaisse le seuil épileptogène!!",
+      "!!Crise convulsive focale, prolongée ou avec traumatisme : imagerie cérébrale (hématome sous-dural)!!"
+    ],
+    reco: [
+      "**DSM-5** : arrêt ou réduction d'une consommation importante et prolongée, puis **au moins 2 signes** en quelques heures à quelques jours : hyperactivité neurovégétative (sueurs, FC > 100), **tremblement des mains**, insomnie, nausées ou vomissements, hallucinations ou illusions transitoires, agitation, anxiété, **crise tonico-clonique**.",
+      "Chronologie : premiers signes **6 à 24 h** après le dernier verre ; **convulsions 6 à 48 h** ; **delirium tremens 48 à 72 h** (jusqu'à 5 jours).",
+      "**Delirium tremens** : confusion, désorientation, agitation, hallucinations (zoopsies), fièvre, sueurs profuses, déshydratation, tachycardie.",
+      "Scores répétés pour guider le traitement : **Cushman** (pratique française) ou **CIWA-Ar**."
+    ],
+    gravite: [
+      "!!Facteurs de risque de sevrage compliqué : antécédent de delirium tremens ou de convulsions de sevrage, consommation élevée, comorbidité somatique, âge, hypokaliémie, thrombopénie!!"
+    ],
+    cat: [
+      "**Évaluer** : heure du dernier verre, quantités, antécédents de sevrage compliqué, autres substances (benzodiazépines) ; alcoolémie, glycémie capillaire.",
+      "**Bilan** : ionogramme, **kaliémie**, **magnésémie**, **phosphorémie**, créatinine, glycémie, NFS-plaquettes, bilan hépatique, TP, CPK ; ECG ; scanner cérébral si traumatisme, signe focal ou crise atypique.",
+      "**Thiamine (B1)** systématique, avant tout apport glucosé.",
+      "**Hydratation** per os ou IV selon l'état, correction de la kaliémie, de la magnésémie et de la phosphorémie.",
+      "**Benzodiazépine** adaptée à l'intensité du sevrage, de préférence **selon les symptômes** (scores répétés), sinon schéma fixe dégressif ; **durée de 7 jours au plus**.",
+      "**Delirium tremens** : USC ou réanimation, diazépam IV titré jusqu'à un patient calme et réveillable, scope.",
+      "Après le sevrage : projet addictologique (maintien de l'abstinence ou réduction), consultation spécialisée."
+    ],
+    poso: [
+      { g: "Benzodiazépines" },
+      { m: "Diazépam (Valium®) selon les symptômes", d: "10 à 20 mg PO si score élevé", n: "Réévaluation toutes les 1 à 2 h (CIWA-Ar ≥ 10 ou Cushman élevé) ; pas de prise si le patient est somnolent." },
+      { m: "Diazépam (Valium®) schéma fixe", d: "10 mg × 4/j pendant 1 à 3 jours", n: "Puis décroissance et arrêt en 7 jours au plus." },
+      { m: "Oxazépam (Séresta®)", d: "Jusqu'à 50 mg toutes les 4 à 6 h", n: "Insuffisance hépatique, sujet âgé, insuffisance respiratoire : demi-vie courte, pas de métabolite actif." },
+      { m: "Diazépam IV (delirium tremens)", d: "10 mg IV lente, toutes les 5 à 10 min", n: "Jusqu'à un patient calme et réveillable, en milieu surveillé avec matériel de ventilation." },
+      { m: "Convulsions", d: "Diazépam 10 mg IV ou clonazépam 1 mg IV", n: "Pas de phénytoïne." },
+      { g: "Vitamine B1" },
+      { m: "Thiamine : prévention", d: "500 mg/j pendant 5 jours", n: "Puis 250 mg/j pendant 2 semaines (SFA, en l'absence de dénutrition)." },
+      { m: "Thiamine : Gayet-Wernicke suspecté", d: "500 mg × 3/j IV", n: "Pendant 3 à 5 jours, puis relais per os." }
+    ],
+    surveillance: [
+      "**Score de sevrage** toutes les 1 à 4 h selon l'intensité.",
+      "Température, FC, TA, vigilance, hydratation, diurèse.",
+      "Signes de **surdosage** en benzodiazépine : somnolence, bradypnée.",
+      "Kaliémie, magnésémie, phosphorémie les premiers jours (syndrome de renutrition)."
+    ],
+    liens: ["u:agitation", "s:sevrage-bzd"],
+    sources: [
+      "DSM-5 : sevrage de l'alcool.",
+      "ANAES-SFA 1999 : conférence de consensus sur les modalités du sevrage chez le patient alcoolodépendant.",
+      "SFA 2015 : mésusage de l'alcool (dépistage, diagnostic et traitement).",
+      "SFMU 2021 ; VIDAL Recos : Sevrage alcoolique et Agitation."
+    ]
+  },
+
+  lithium: {
+    nom: "Intoxication au lithium", tag: "Urgence", synd: "lithium-intox",
+    resume: "Lithémie répétée, réhydratation, critères d'hémodialyse (EXTRIP)",
+    alertes: [
+      "!!Intoxication chronique : grave même à lithémie modérée (accumulation cérébrale)!!",
+      "!!Forme LP : pic retardé et rebond, lithémie à répéter!!",
+      "!!Pas de charbon activé : inefficace sur le lithium!!",
+      "!!Séquelles neurologiques possibles (syndrome cérébelleux) : ne pas retarder l'épuration si critères!!"
+    ],
+    reco: [
+      "**Aiguë** (ingestion massive sans traitement préalable) : signes **digestifs** au premier plan, signes neurologiques retardés.",
+      "**Aiguë sur chronique** (patient traité qui ingère une surdose) : la plus fréquente en intoxication volontaire.",
+      "**Chronique** (accumulation : déshydratation, insuffisance rénale, AINS, IEC, ARA2, diurétiques, régime sans sel) : signes **neurologiques** au premier plan.",
+      "Signes : vomissements, diarrhée, **tremblement grossier**, **ataxie**, **dysarthrie**, **myoclonies**, hyperréflexie, **confusion**, convulsions, coma ; ECG : ondes T aplaties, bradycardie, allongement du QT ; polyurie (diabète insipide néphrogénique).",
+      "Lithémie cible : **0,6 à 0,8 mmol/L** en entretien, jusqu'à 1,2 en phase maniaque ; toxicité au-delà de **1,2 à 1,5 mmol/L**."
+    ],
+    gravite: [
+      "!!Troubles de conscience, convulsions, arythmie : épuration extrarénale quelle que soit la lithémie!!"
+    ],
+    cat: [
+      "**Arrêter le lithium** et les médicaments qui augmentent la lithémie.",
+      "**Lithémie** en urgence en notant l'heure de la dernière prise, **à répéter toutes les 6 h**.",
+      "**Bilan** : créatinine, ionogramme (natrémie), calcémie, glycémie, TSH ; **ECG** et scope.",
+      "Appeler le **centre antipoison**, et le **néphrologue** ou le **réanimateur** si critères de gravité.",
+      "**Réhydratation** au NaCl 0,9 % pour restaurer la volémie et la diurèse ; surveiller la natrémie (hypernatrémie si diabète insipide).",
+      "Ingestion massive de **forme LP** : **irrigation intestinale** à discuter.",
+      "**Hémodialyse** selon les critères EXTRIP (ci-dessous) ; lithémie de contrôle 6 h après la séance (rebond).",
+      "Intoxication volontaire : **évaluation du risque suicidaire** après stabilisation."
+    ],
+    extra: {
+      titre: "Épuration extrarénale : critères EXTRIP 2015",
+      items: [
+        "**Recommandée** : lithémie **> 4,0 mmol/L avec insuffisance rénale** ; ou **troubles de conscience**, **convulsions** ou **arythmie menaçante**, quelle que soit la lithémie.",
+        "**Suggérée** : lithémie **> 5,0 mmol/L** ; **confusion importante** ; délai prévisible pour revenir **sous 1,0 mmol/L supérieur à 36 h** malgré un traitement optimal.",
+        "Hémodialyse intermittente en première intention ; poursuivre jusqu'à une lithémie < 1,0 mmol/L ou une amélioration clinique."
+      ]
+    },
+    surveillance: [
+      "Lithémie toutes les 6 h jusqu'à décroissance stable, puis quotidienne.",
+      "Créatinine, natrémie, diurèse, examen neurologique répété, ECG."
+    ],
+    apres: [
+      "Rechercher la cause (déshydratation, interaction, insuffisance rénale, intoxication volontaire).",
+      "Réintroduction à discuter selon le rapport bénéfice/risque, avec éducation : hydratation, éviter AINS et régime sans sel, suspendre en cas de fièvre, vomissements ou diarrhée."
+    ],
+    liens: ["lithium", "s:lithium-intox"],
+    sources: [
+      "EXTRIP Workgroup 2015 : recommandations sur l'épuration extracorporelle dans l'intoxication au lithium.",
+      "RCP Téralithe® (VIDAL).",
+      "CANMAT/ISBD 2018 : lithémies cibles.",
+      "Collège national des universitaires de psychiatrie (CNUP)."
+    ]
+  },
+
+  tricycliques: {
+    nom: "Intoxication aux tricycliques", tag: "Urgence vitale", synd: "stabilisant",
+    resume: "ECG répétés, QRS, bicarbonate molaire, convulsions, interdits",
+    alertes: [
+      "!!Aggravation brutale possible dans les premières heures : coma, convulsions, arrêt cardiaque!!",
+      "!!QRS ≥ 100 ms : risque de convulsions ; ≥ 160 ms : risque d'arythmie ventriculaire!!",
+      "!!Interdits : flumazénil (même si benzodiazépines associées), antiarythmiques de classe IA et IC, physostigmine!!",
+      "!!Limiter les quantités délivrées chez un patient à risque suicidaire!!"
+    ],
+    reco: [
+      "Molécules : **clomipramine** (Anafranil®), amitriptyline (Laroxyl®), imipramine (Tofranil®) ; effet proche avec la venlafaxine à forte dose et la carbamazépine.",
+      "Toxicité possible dès **10 mg/kg** (environ 1 g chez l'adulte) ; signes en **1 à 6 h**.",
+      "**Syndrome anticholinergique** : mydriase, tachycardie, peau sèche, rétention urinaire, confusion.",
+      "**Neurologique** : somnolence, coma, **convulsions**.",
+      "**Cardiaque** (effet stabilisant de membrane) : **QRS élargi**, aspect de bloc de branche droit, **onde R terminale en aVR > 3 mm**, QT allongé, tachycardie, arythmies ventriculaires, **hypotension**."
+    ],
+    gravite: [
+      "!!Coma, convulsions, QRS ≥ 120 ms, arythmie, hypotension, acidose : réanimation!!"
+    ],
+    cat: [
+      "**ECG immédiat**, répété, et **scope** ; voie veineuse ; appeler le **réanimateur** et le **centre antipoison**.",
+      "Coma : protection des voies aériennes (intubation) ; éviter l'**hypoventilation** et l'**acidose**, qui aggravent la toxicité cardiaque.",
+      "**Charbon activé** si ingestion récente (moins de 1 à 2 h) et voies aériennes protégées.",
+      "**Bicarbonate de sodium molaire 8,4 %** si QRS ≥ 120 ms (à discuter dès 100 ms), arythmie ventriculaire ou hypotension.",
+      "Convulsions : **benzodiazépine IV**.",
+      "Hypotension : remplissage, puis noradrénaline.",
+      "Patient asymptomatique : **surveillance scopée d'au moins 6 h** avec ECG normaux répétés ; patient symptomatique : réanimation.",
+      "Après stabilisation : **évaluation psychiatrique** et du risque suicidaire."
+    ],
+    poso: [
+      { m: "Bicarbonate de sodium 8,4 % (molaire)", d: "100 à 250 mL IV en 10 à 20 min", n: "Soit 1 à 2 mmol/kg ; à renouveler selon le QRS. Cible pH 7,45 à 7,55. Surveiller kaliémie et natrémie." },
+      { m: "Charbon activé (Carbomix®)", d: "50 g PO ou par sonde", n: "Si ingestion récente, patient conscient ou intubé." },
+      { m: "Convulsions", d: "Diazépam 10 mg IV ou clonazépam 1 mg IV", n: "Pas de phénytoïne." },
+      { m: "Émulsion lipidique à 20 %", d: "1,5 mL/kg IV en bolus", n: "Traitement de sauvetage (arrêt cardiaque, choc réfractaire), sur décision du réanimateur." }
+    ],
+    surveillance: [
+      "ECG répétés : **largeur du QRS**, aVR, QTc, rythme.",
+      "Vigilance, convulsions, TA, température.",
+      "Gaz du sang (pH), kaliémie, glycémie ; alcoolémie et paracétamolémie (co-ingestions)."
+    ],
+    liens: ["clomipramine", "s:stabilisant", "s:anticholinergique"],
+    sources: [
+      "SRLF-SFMU 2020 : recommandations d'experts sur la prise en charge des intoxications par médicaments et drogues récréatives.",
+      "RCP Anafranil® et Laroxyl®, rubrique Surdosage (VIDAL).",
+      "Collège national des universitaires de psychiatrie (CNUP)."
+    ]
+  }
+};
+
 /* ---------- Pages « en préparation » ---------- */
 const PREVUES = {};
 
@@ -1720,6 +2134,8 @@ function listBlock(rows) {
 
 /* Lien vers une fiche : molécule ou injectable */
 function linkRow(id) {
+  if (id.startsWith("u:")) { const u = URGS[id.slice(2)]; return rowLink("#/urgences/" + id.slice(2), u.nom, u.resume, "Urgence"); }
+  if (id.startsWith("s:")) { const y = SYNDS[id.slice(2)]; return rowLink("#/therapeutiques/syndromes/" + id.slice(2), y.nom, y.resume, "Syndrome"); }
   if (MEMOS[id]) return rowLink("#/memo/" + id, MEMOS[id].nom, MEMOS[id].tag, "Mémo");
   if (INJ[id]) return rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, INJ[id].nom, INJ[id].marques, "Injectable");
   const m = MOLS[id];
@@ -1736,6 +2152,7 @@ const ICONS = {
   check: '<path d="M9 3h6v3H9z"/><path d="M8 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2"/><path d="M9 13.5l2 2 4-4"/>',
   ecg: '<path d="M2 12.5h4.5l2-4 3 9 3-13 2.5 8h5"/>',
   alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
+  urg: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2.5 12h2M19.5 12h2"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
 };
 function homeCard(href, icon, nom, desc, tag) {
@@ -1749,6 +2166,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
+  { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Ajout d'un menu Urgences psy : agitation et sédation, syndrome malin des neuroleptiques, syndrome sérotoninergique, catatonie, sevrage alcoolique et delirium tremens, intoxications au lithium et aux tricycliques."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un compteur du nombre de personnes connectées en direct."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Correctif", texte: ["Benzodiazépines : le switch direct à posologie équivalente devient la stratégie proposée par défaut."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Mise à jour", texte: ["Ajout de l'outil de switch thérapeutique : schémas de relais entre antidépresseurs, antipsychotiques, thymorégulateurs et benzodiazépines."] },
@@ -1789,6 +2207,7 @@ function pageHome() {
     '<div id="results"></div>' +
     '<ul id="menu" class="cards">' +
     homeCard("#/therapeutiques", "pill", "Thérapeutiques", "Classes médicamenteuses et fiches par molécule") +
+    homeCard("#/urgences", "urg", "Urgences psy", "Agitation, syndromes graves, catatonie, sevrage, intoxications") +
     homeCard("#/memo", "book", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
     homeCard("#/semio", "dict", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
     homeCard("#/associations", "combo", "Associations médicamenteuses", "Associations thérapeutiques et contrôle d'association") +
@@ -1818,6 +2237,10 @@ function pageSyndList() {
   return h + '<p class="mention">' + MENTION + "</p>";
 }
 
+const urgLien = sid => {
+  const k = Object.keys(URGS).find(u => URGS[u].synd === sid);
+  return k ? '<ul class="cards urg-link">' + homeCard("#/urgences/" + k, "urg", "Conduite à tenir en urgence", "Étapes, posologies et critères de gravité") + "</ul>" : "";
+};
 function pageSynd(id) {
   const p = SYNDS[id];
   return '<div class="fiche-head"><h2>' + p.nom + '</h2><span class="famille">' + p.tag + "</span></div>" +
@@ -1828,6 +2251,7 @@ function pageSynd(id) {
     section("Diagnostics différentiels", p.diff) +
     section("Surveillance", p.surveillance) +
     section("Prise en charge et traitements", p.ttt) +
+    urgLien(id) +
     (p.liens && p.liens.length ? '<h2 class="sec">Fiches liées</h2>' + listBlock(p.liens.map(linkRow)) : "") +
     '<p class="mention">' + MENTION + "</p>";
 }
@@ -1891,6 +2315,39 @@ function pageInj(id) {
     section("À savoir", m.savoir) +
     (m.oral ? '<h2 class="sec">Forme orale</h2>' + listBlock([linkRow(m.oral)]) : "") +
     '<p class="mention">' + fmt("!!Équivalences indicatives!! : la conversion dépend du patient, de la molécule et de la tolérance. Se référer au RCP du produit.") + " " + MENTION + "</p>";
+}
+
+/* Urgences psy */
+function pageUrgList() {
+  let h = '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts(URG_RETENIR) + "</div>";
+  URG_GROUPES.forEach(g => {
+    h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => rowLink("#/urgences/" + id, URGS[id].nom, URGS[id].resume)));
+  });
+  return h + '<p class="mention">' + MENTION + "</p>";
+}
+function posoHtml(arr) {
+  let h = "", open = false;
+  arr.forEach(x => {
+    if (x.g) { if (open) h += "</ul>"; h += '<h3 class="psub">' + x.g + '</h3><ul class="poso">'; open = true; return; }
+    if (!open) { h += '<ul class="poso">'; open = true; }
+    h += '<li><span class="um">' + fmt(x.m) + '</span><span class="ud">' + fmt(x.d) + "</span>" + (x.n ? '<span class="un">' + fmt(x.n) + "</span>" : "") + "</li>";
+  });
+  return open ? h + "</ul>" : h;
+}
+function pageUrg(id) {
+  const p = URGS[id];
+  return '<div class="fiche-head"><h2>' + p.nom + '</h2><span class="famille">' + p.tag + "</span></div>" +
+    '<section class="alertes"><h2 class="sec">À ne pas manquer</h2>' + pts(p.alertes) + "</section>" +
+    section("Reconnaître", p.reco) +
+    (p.gravite ? '<section class="alertes"><h2 class="sec">Signes de gravité</h2>' + pts(p.gravite) + "</section>" : "") +
+    '<h2 class="sec">Conduite à tenir</h2><ol class="usteps">' + p.cat.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>" +
+    (p.poso ? '<h2 class="sec">Molécules et posologies</h2>' + posoHtml(p.poso) : "") +
+    (p.extra ? '<section class="legal"><h2 class="sec">' + p.extra.titre + "</h2>" + pts(p.extra.items) + "</section>" : "") +
+    section("Surveillance", p.surveillance) +
+    section("Après l'épisode aigu", p.apres) +
+    (p.liens && p.liens.length ? '<h2 class="sec">Fiches liées</h2>' + listBlock(p.liens.map(linkRow)) : "") +
+    '<section class="sources"><h2 class="sec">Sources</h2>' + pts(p.sources) + "</section>" +
+    '<p class="mention">' + MENTION + "</p>";
 }
 
 /* Fiches mémo */
@@ -2954,6 +3411,12 @@ function bindSearch() {
       if (norm(m.nom + " " + m.marques + " " + m.famille + " injectable injection lp retard action prolongee").includes(t))
         rows.push(rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, m.nom, m.marques + " · injectable", "Injectable"));
     });
+    if (norm("urgences psy urgence").includes(t)) rows.push(rowLink("#/urgences", "Urgences psy", "Conduites à tenir en urgence", "Urgence"));
+    Object.keys(URGS).forEach(id => {
+      const p = URGS[id];
+      if (norm(p.nom + " " + p.resume).includes(t))
+        rows.push(rowLink("#/urgences/" + id, p.nom, p.resume, "Urgence"));
+    });
     Object.keys(SYNDS).forEach(id => {
       const p = SYNDS[id];
       if (norm(p.nom + " " + p.tag + " " + p.resume).includes(t))
@@ -2992,6 +3455,8 @@ function route() {
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) { html = pageInj(d); title = INJ[d].nom; parent = "#/therapeutiques/antipsychotiques/injectables"; }
   else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques"; }
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
+  else if (a === "urgences" && !b) { html = pageUrgList(); title = "Urgences psy"; parent = "#/"; }
+  else if (a === "urgences" && URGS[b]) { html = pageUrg(b); title = URGS[b].nom; parent = "#/urgences"; }
   else if (a === "actualites" && !b) { html = pageActus(); title = "Actualités"; parent = "#/"; }
   else if (a === "actualites" && actu(b)) { html = pageActu(actu(b)); title = "Actualités"; parent = "#/actualites"; }
   else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
