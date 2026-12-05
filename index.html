@@ -446,11 +446,21 @@ html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:ma
 /* Paramètres (rouage de l'accueil) */
 .set-sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .set-sec{margin:18px 2px 8px;font:700 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.seg button{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:10px;font-weight:600;color:var(--g);-webkit-tap-highlight-color:transparent}
-.seg button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:4px 2px;font-size:13.5px;line-height:1.2;text-align:center;border-radius:10px;font-weight:600;color:var(--g);-webkit-tap-highlight-color:transparent}
+.seg button svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .seg button[aria-pressed="true"]{background:var(--g);color:var(--bg)}
 #settings-body .ts{margin:0}
+.set-act{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin:0 0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;color:var(--txt);-webkit-tap-highlight-color:transparent}
+.set-act .sa-t{display:block;font-weight:600;color:var(--g)}
+[data-theme="dark"] .set-act .sa-t{color:#fff}
+.set-act .sa-d{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.set-act .sa-b{flex:none;font-size:13.5px;font-weight:700;color:var(--red)}
+.set-act.arm{border-color:var(--red);background:var(--redbg)}
+.set-act:disabled{opacity:.5}
+.about{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:15px}
+.about p{margin:0 0 8px}.about p:last-child{margin:0}
+.about .ver{font-weight:700;color:var(--g)}
 .ts-prev{margin:10px 4px 0;font-size:calc(16px * var(--z,1));line-height:1.45;color:var(--muted)}
 /* Lot 3 : message bref (lien copié) */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:30;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:var(--g);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:nowrap}
@@ -2376,6 +2386,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Paramètres : Mise à jour", texte: ["Ajout du thème automatique (thème de l'appareil), de l'effacement des badges Nouveau et des favoris, et d'une rubrique À propos."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un bouton Paramètres (rouage en haut à droite de l'accueil) regroupant le mode jour/sombre et la taille du texte."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Agitation aiguë : ajout du clonazépam (Rivotril®) dans les molécules et posologies."] },
   { date: "2026-12-05", titre: "Menu : Mise à jour", texte: ["Les favoris se déroulent ou se rangent d'un toucher et les fiches consultées récemment sont limitées aux 5 dernières."] },
@@ -2424,9 +2435,13 @@ const MAJ = {
   "#/outils": "2026-12-05"
 };
 const recentMaj = d => (Date.now() - new Date(d + "T00:00:00")) / 864e5 < NOUVEAU_J;
+/* « Effacer les badges Nouveau » (Paramètres) : masque les badges des mises à jour datées jusqu'à ce jour ;
+   les mises à jour suivantes en affichent de nouveau. */
+const badgesVus = () => Store.get("badgesVus", "");
 function estNouveau(href) {
   if (!href || href === "#/") return false;
-  return Object.keys(MAJ).some(k => (k === href || k.startsWith(href + "/")) && recentMaj(MAJ[k]));
+  const vu = badgesVus();
+  return Object.keys(MAJ).some(k => (k === href || k.startsWith(href + "/")) && recentMaj(MAJ[k]) && !(vu && MAJ[k] <= vu));
 }
 const newBadge = href => estNouveau(href) ? '<span class="new">Nouveau</span>' : "";
 
@@ -4568,21 +4583,60 @@ $("#fav").addEventListener("click", () => {
 /* ---------- Thème ---------- */
 const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
 const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const AUTO_IC = '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>';
+const sysDark = matchMedia("(prefers-color-scheme: dark)");
 function applyTheme(t) {
-  document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0E1713" : "#ffffff";
+  const r = t === "auto" ? (sysDark.matches ? "dark" : "light") : t;
+  document.documentElement.dataset.theme = r;
+  document.querySelector('meta[name="theme-color"]').content = r === "dark" ? "#0E1713" : "#ffffff";
 }
 let theme = "light";
 try { theme = localStorage.getItem("psy-theme") || "light"; } catch (e) {}
 applyTheme(theme);
+/* Thème de l'appareil : suit le changement jour/nuit d'iOS en direct */
+const suitSysteme = () => { if (theme === "auto") applyTheme("auto"); };
+if (sysDark.addEventListener) sysDark.addEventListener("change", suitSysteme); else if (sysDark.addListener) sysDark.addListener(suitSysteme);
 
 /* ---------- Paramètres : rouage en haut à droite, visible sur l'accueil uniquement ---------- */
 const setSheet = $("#settings");
 function settingsHtml() {
   const th = (v, ic, lab) => '<button type="button" data-theme-set="' + v + '" aria-pressed="' + (theme === v) + '"><svg viewBox="0 0 24 24">' + ic + "</svg>" + lab + "</button>";
-  return '<p class="set-sec">Apparence</p><div class="seg" role="group" aria-label="Apparence">' + th("light", SUN, "Mode jour") + th("dark", MOON, "Mode sombre") + "</div>" +
+  const act = (id, t, d, b, off) => '<button type="button" class="set-act" data-act="' + id + '"' + (off ? " disabled" : "") + '><span><span class="sa-t">' + t + '</span><span class="sa-d">' + d + '</span></span><span class="sa-b">' + b + "</span></button>";
+  const nbFav = getFavs().length;
+  return '<p class="set-sec">Apparence</p><div class="seg" role="group" aria-label="Apparence">' + th("light", SUN, "Mode jour") + th("dark", MOON, "Mode sombre") + th("auto", AUTO_IC, "Auto (thème de l\'appareil)") + "</div>" +
     '<p class="set-sec">Taille du texte</p>' + tailleHtml() +
-    '<p class="ts-prev">Aperçu : la taille choisie s\'applique à toute l\'appli.</p>';
+    '<p class="ts-prev">Aperçu : la taille choisie s\'applique à toute l\'appli.</p>' +
+    '<p class="set-sec">Données de l\'appli</p>' +
+    act("badges", "Effacer les badges « Nouveau »", "Ils réapparaîtront aux prochaines mises à jour.", "Effacer") +
+    act("favoris", "Effacer mes favoris", nbFav ? nbFav + " fiche" + (nbFav > 1 ? "s" : "") + " en favori" : "Aucun favori", "Effacer", !nbFav) +
+    '<p class="set-sec">À propos</p><div class="about">' +
+    '<p class="ver">Version : Alpha 0.1.3</p>' +
+    "<p>Application ayant pour but de centraliser les recommandations et ressources de psychiatrie que l\'on utilise quotidiennement pour optimiser notre organisation.</p>" +
+    "<p>Usage uniquement informatif, ne remplace aucune évaluation clinique ou décision médicale (mais vous le savez déjà)</p></div>";
+}
+/* Effacements : 1er toucher arme le bouton (« Confirmer ? »), 2e toucher dans les 4 s efface */
+let armeT = null;
+function actionReglage(btn) {
+  if (!btn.classList.contains("arm")) {
+    setSheet.querySelectorAll(".set-act.arm").forEach(x => { x.classList.remove("arm"); x.querySelector(".sa-b").textContent = "Effacer"; });
+    btn.classList.add("arm"); btn.querySelector(".sa-b").textContent = "Confirmer ?";
+    clearTimeout(armeT);
+    armeT = setTimeout(() => { btn.classList.remove("arm"); btn.querySelector(".sa-b").textContent = "Effacer"; }, 4000);
+    return;
+  }
+  clearTimeout(armeT);
+  if (btn.dataset.act === "badges") {
+    const d = new Date(), z = n => String(n).padStart(2, "0");
+    Store.set("badgesVus", d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()));
+    toast("Badges « Nouveau » effacés");
+  } else if (btn.dataset.act === "favoris") {
+    Store.set("favoris", []);
+    toast("Favoris effacés");
+  }
+  /* Rafraîchit l'accueil (pastilles « Nouveau ») puis rouvre le volet, que route() referme */
+  const sh = setSheet.querySelector(".toc-sheet"), y = sh ? sh.scrollTop : 0;
+  route(); openSettings();
+  if (sh) sh.scrollTop = y;
 }
 function openSettings() { $("#settings-body").innerHTML = settingsHtml(); setSheet.hidden = false; document.body.style.overflow = "hidden"; }
 function closeSettings() { if (setSheet.hidden) return; setSheet.hidden = true; document.body.style.overflow = ""; }
@@ -4590,6 +4644,8 @@ $("#settings-btn").addEventListener("click", openSettings);
 $("#settings-close").addEventListener("click", closeSettings);
 setSheet.addEventListener("click", e => {
   if (e.target === setSheet) { closeSettings(); return; }
+  const ac = e.target.closest("[data-act]");
+  if (ac) { if (!ac.disabled) actionReglage(ac); return; }
   const t = e.target.closest("[data-theme-set]");
   if (t) {
     theme = t.dataset.themeSet;
