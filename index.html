@@ -390,6 +390,33 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 .new{display:inline-block;vertical-align:middle;margin-left:7px;padding:1px 7px;border-radius:999px;background:var(--y);color:var(--bg);font:700 10.5px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
 [data-theme="dark"] .new{color:#1a1505}
 .chip .new{margin:0 0 3px;display:table}
+/* Lot 3 : sections repliables */
+.fold-h{margin-bottom:8px}
+.fold-t{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;margin:-8px 0;padding:0;text-align:left;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.fold-t svg{width:20px;height:20px;flex:none;stroke:var(--g2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.fold.closed .fold-t svg{transform:rotate(-90deg)}
+.fold.closed>.fold-h{margin-bottom:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fold-b[hidden]{display:none}
+.legal.fold.closed>.fold-h,.sources.fold.closed>.fold-h{border:0;padding-bottom:0}
+/* Lot 3 : notes perso */
+.notes{margin:30px 0 0;padding:14px 16px 12px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
+.notes h2.sec{margin:0 0 8px;font-size:18px}
+.notes textarea{display:block;width:100%;min-height:96px;resize:none;overflow:hidden;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:17px/1.45 var(--sans)}
+.notes textarea:focus{outline:2px solid var(--g2);outline-offset:0;border-color:transparent}
+.note-st{margin:6px 2px 0;min-height:1.4em;font-size:13px;color:var(--muted)}
+/* Lot 3 : taille du texte (4 crans, toute l'appli) */
+#app,#drawer-body{zoom:var(--z,1)}
+.cadre h2.grp{top:calc(52px / var(--z,1))}
+html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:max(1em,17.8px)}
+.ts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ts button{min-width:52px;height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--g);font:700 16px/1 var(--serif)}
+.ts button#ts-p{font-size:20px}
+.ts button:disabled{opacity:.35}
+.ts-dots{display:flex;gap:8px}
+.ts-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.ts-dots i.on{background:var(--g2)}
+/* Lot 3 : message bref (lien copié) */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:30;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:var(--g);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
   .alertes{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -413,6 +440,9 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
   <div class="grp-r">
     <button id="fav" class="icon-btn" aria-label="Ajouter aux favoris" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+    </button>
+    <button id="share" class="icon-btn" aria-label="Partager la fiche" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.5a1 1 0 0 0-1-1h-2"/></svg>
     </button>
     <button id="theme" class="icon-btn" aria-label="Changer le thème">
       <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -2274,6 +2304,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout de sections repliables, d'un bouton de partage, de notes personnelles en bas de chaque fiche et d'un réglage de la taille du texte (menu)."] },
   { date: "2026-12-05", titre: "Actualités : Mise à jour", texte: ["Les mises à jour sont désormais regroupées dans le sous-menu Mise à jour ; le fil Actualités est réservé aux messages."] },
   { date: "2026-12-05", titre: "Accueil : Nouvelle présentation", texte: ["Accueil épuré : une barre de recherche et 4 raccourcis (Urgences psy, Thérapeutiques, Boîte à outils, Associations médicamenteuses).", "Toutes les rubriques, les actualités, les favoris et les fiches consultées récemment sont dans le **menu** (bouton en haut à gauche)."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un mode garde (icône en haut de l'écran), des fiches favorites et consultées récemment, et d'un badge Nouveau sur les fiches modifiées récemment."] },
@@ -2464,7 +2495,8 @@ function drawerHtml() {
     RUBRIQUES.map(x => item(x[0], ICONS[x[1]], x[2])).join("") +
     item("#/actualites", NEWS_PATH, "Actualités") + "</ul>" +
     (f.length ? '<p class="dr-sec">Favoris</p><ul class="dr-list small">' + f.map(mini).join("") + "</ul>" : "") +
-    (r.length ? '<p class="dr-sec">Consultées récemment</p><ul class="dr-list small">' + r.map(mini).join("") + "</ul>" : "");
+    (r.length ? '<p class="dr-sec">Consultées récemment</p><ul class="dr-list small">' + r.map(mini).join("") + "</ul>" : "") +
+    '<p class="dr-sec">Taille du texte</p>' + tailleHtml();
 }
 const drawer = document.getElementById("drawer");
 function openDrawer() {
@@ -4181,6 +4213,123 @@ function bindScore(id) {
   scProg();
 }
 
+/* ---------- Lot 3 : sections repliables ----------
+   Sur les fiches, chaque titre de section s'ouvre / se ferme d'un tap. Les blocs d'alerte
+   (« À surveiller », « À ne pas manquer », « Pièges et urgences », « Signes de gravité ») restent toujours ouverts.
+   L'état fermé est retenu par titre de section, sur toutes les fiches (ex. « Bilan pré-thérapeutique »). */
+const CHEV_D = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const getReplies = () => Store.get("replies", []);
+function rendFold(wrap, h, body) {
+  const t = h.textContent.trim(), ferme = getReplies().includes(t);
+  wrap.classList.add("fold");
+  h.classList.add("fold-h");
+  h.innerHTML = '<button type="button" class="fold-t" aria-expanded="' + !ferme + '"><span>' + h.innerHTML + "</span>" + CHEV_D + "</button>";
+  h.dataset.t = t;
+  wrap.classList.toggle("closed", ferme);
+  body.hidden = ferme;
+}
+function foldify(root) {
+  const stop = el => el.matches("h2.sec, section, .retenir, .fiche-head, .mention, ul.cards");
+  Array.from(root.children).forEach(el => {
+    if (el.parentNode !== root) return;
+    if (el.matches("h2.sec")) {
+      const body = document.createElement("div"); body.className = "fold-b";
+      let n = el.nextElementSibling;
+      while (n && !stop(n)) { const nx = n.nextElementSibling; body.appendChild(n); n = nx; }
+      if (!body.children.length) return;
+      const wrap = document.createElement("div");
+      root.insertBefore(wrap, el); wrap.appendChild(el); wrap.appendChild(body);
+      rendFold(wrap, el, body);
+    } else if (el.matches("section.legal, section.sources")) {
+      const h = el.querySelector(":scope > h2.sec");
+      if (!h) return;
+      const body = document.createElement("div"); body.className = "fold-b";
+      while (h.nextSibling) body.appendChild(h.nextSibling);
+      el.appendChild(body);
+      rendFold(el, h, body);
+    }
+  });
+}
+app.addEventListener("click", e => {
+  const b = e.target.closest(".fold-t");
+  if (!b) return;
+  const wrap = b.closest(".fold"), h = b.parentNode, body = wrap.querySelector(":scope > .fold-b");
+  const ferme = !wrap.classList.contains("closed");
+  wrap.classList.toggle("closed", ferme); body.hidden = ferme; b.setAttribute("aria-expanded", !ferme);
+  const t = h.dataset.t, l = getReplies().filter(x => x !== t);
+  Store.set("replies", ferme ? l.concat(t) : l);
+});
+
+/* ---------- Lot 3 : notes perso (en bas de chaque fiche, enregistrées automatiquement sur l'appareil) ---------- */
+const estFiche = h => /^#\/(therapeutiques|urgences|memo)\/./.test(h) && h !== "#/therapeutiques/syndromes";
+const getNotes = () => Store.get("notes", {});
+function notesBloc(h) {
+  const sec = document.createElement("section");
+  sec.className = "notes";
+  sec.innerHTML = '<h2 class="sec">Notes perso</h2>' +
+    '<textarea id="note" rows="3" placeholder="Vos notes sur cette fiche : posologies habituelles du service, astuces, rappels…" aria-label="Notes personnelles sur cette fiche"></textarea>' +
+    '<p id="note-st" class="note-st" aria-live="polite"></p>';
+  const ta = sec.querySelector("textarea"), st = sec.querySelector(".note-st");
+  ta.value = getNotes()[h] || "";
+  const grow = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px"; };
+  let tm = null;
+  const save = () => {
+    clearTimeout(tm); tm = null;
+    const n = getNotes(), v = ta.value.replace(/\s+$/, "");
+    if (v) n[h] = v; else delete n[h];
+    Store.set("notes", n);
+    st.textContent = v ? "Enregistré" : "";
+  };
+  ta.addEventListener("input", () => { grow(); st.textContent = ""; clearTimeout(tm); tm = setTimeout(save, 500); });
+  ta.addEventListener("blur", () => { if (tm) save(); });
+  window.addEventListener("pagehide", () => { if (tm) save(); }, { once: true });
+  window.addEventListener("hashchange", () => { if (tm) save(); }, { once: true });
+  if (ta.value) { st.textContent = "Enregistré"; requestAnimationFrame(grow); }
+  return sec;
+}
+
+/* ---------- Lot 3 : taille du texte (A− / A+, 4 crans, toute l'appli) ---------- */
+const TAILLES = [0.9, 1, 1.12, 1.25];
+let taille = Math.min(TAILLES.length - 1, Math.max(0, Store.get("taille", 1) | 0));
+function applyTaille() {
+  document.documentElement.style.setProperty("--z", TAILLES[taille]);
+  document.documentElement.dataset.ts = taille;
+}
+function tailleHtml() {
+  return '<div class="ts"><button type="button" id="ts-m" data-ts="-1" aria-label="Réduire la taille du texte"' + (taille === 0 ? " disabled" : "") + ">A−</button>" +
+    '<span class="ts-dots" role="img" aria-label="Cran ' + (taille + 1) + " sur " + TAILLES.length + '">' +
+    TAILLES.map((x, i) => "<i" + (i <= taille ? ' class="on"' : "") + "></i>").join("") + "</span>" +
+    '<button type="button" id="ts-p" data-ts="1" aria-label="Augmenter la taille du texte"' + (taille === TAILLES.length - 1 ? " disabled" : "") + ">A+</button></div>";
+}
+applyTaille();
+document.getElementById("drawer-body").addEventListener("click", e => {
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  taille = Math.min(TAILLES.length - 1, Math.max(0, taille + (+b.dataset.ts)));
+  Store.set("taille", taille);
+  applyTaille();
+  b.closest(".ts").outerHTML = tailleHtml();
+});
+
+/* ---------- Lot 3 : partager la fiche (feuille de partage iOS, sinon lien copié) ---------- */
+function toast(t) {
+  const el = document.createElement("div");
+  el.className = "toast"; el.setAttribute("role", "status"); el.textContent = t;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+$("#share").addEventListener("click", async () => {
+  const meta = ficheMeta(location.hash.replace(/^#\/?/, "").split("/").filter(Boolean));
+  if (!meta) return;
+  const url = location.href.split("#")[0] + meta.h;
+  if (navigator.share) {
+    try { await navigator.share({ title: meta.t + " · Ψ", url: url }); } catch (e) { /* partage annulé */ }
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); toast("Lien de la fiche copié"); }
+  catch (e) { toast("Partage indisponible sur cet appareil"); }
+});
+
 /* ---------- Routage ---------- */
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -4232,7 +4381,13 @@ function route() {
   $("#home").hidden = !a;
   const meta = ficheMeta(parts), fav = $("#fav");
   fav.hidden = !meta;
+  $("#share").hidden = !meta;
   if (meta) { noteRecent(meta.h); majFav(meta.h); }
+  if (meta && estFiche(meta.h)) {
+    foldify(app);
+    const ment = app.querySelector(":scope > .mention");
+    app.insertBefore(notesBloc(meta.h), ment);
+  }
   window.scrollTo(0, 0);
   if (after) { after(); }
 }
