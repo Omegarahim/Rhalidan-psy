@@ -1389,6 +1389,7 @@ const URGS = {
       { m: "Diazépam (Valium®)", d: "10 mg PO ou IM", n: "IV en milieu surveillé pour l'agitation liée à l'alcool (SFMU 2021). Absorption IM lente et irrégulière." },
       { m: "Lorazépam (Témesta®)", d: "1 à 2,5 mg PO", n: "Demi-vie courte, sans métabolite actif : à préférer chez le sujet âgé ou en cas d'insuffisance hépatique (dose réduite)." },
       { m: "Alprazolam (Xanax®)", d: "0,25 mg PO", n: "Attaque de panique (SFMU 2021)." },
+      { m: "Clonazépam (Rivotril®)", d: "0,5 à 2 mg PO (5 à 20 gouttes)", n: "!!Hors AMM : AMM limitée à l'épilepsie (RCP) ; pas de place dans les recommandations HAS, SFMU ou CANMAT pour l'agitation!!. Gouttes à 2,5 mg/mL : 1 goutte = 0,1 mg. Formes orales : prescription initiale annuelle réservée au neurologue ou au pédiatre, ordonnance sécurisée (ANSM) ; à réserver au patient déjà traité ou au protocole du service. Ampoule 1 mg/mL (IV lente ou IM) : AMM limitée à l'état de mal épileptique. Demi-vie longue (30 à 40 h) : accumulation, éviter chez le sujet âgé." },
       { g: "Psychostimulants (cocaïne, amphétamines, cathinones)" },
       { m: "Benzodiazépine en 1re intention", d: "Diazépam 10 mg ou lorazépam 1 à 2,5 mg", n: "Midazolam IM (hors AMM) seulement en milieu surveillé. Éviter les antipsychotiques en 1re intention (hyperthermie, convulsions, QT)." },
       { g: "Sujet âgé, démence" },
@@ -2358,6 +2359,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Agitation aiguë : ajout du clonazépam (Rivotril®) dans les molécules et posologies."] },
   { date: "2026-12-05", titre: "Menu : Mise à jour", texte: ["Les favoris se déroulent ou se rangent d'un toucher et les fiches consultées récemment sont limitées aux 5 dernières."] },
   { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout d'un sommaire sous le titre de chaque fiche pour accéder directement à une section."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Sevrage alcoolique : prise en charge séparée entre standard et urgence, avec un schéma principal (protocole de Fontan 2 et vitamine B1 per os)."] },
@@ -2400,6 +2402,7 @@ const MAJ = {
   "#/qtc": "2026-12-05",
   "#/urgences": "2026-12-05",
   "#/urgences/sevrage-alcool": "2026-12-05",
+  "#/urgences/agitation": "2026-12-05",
   "#/outils": "2026-12-05"
 };
 const recentMaj = d => (Date.now() - new Date(d + "T00:00:00")) / 864e5 < NOUVEAU_J;
