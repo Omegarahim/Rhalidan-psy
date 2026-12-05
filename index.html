@@ -1749,7 +1749,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
-  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un compteur du nombre de personnes connectées en direct, sans aucune collecte de données personnelles."] },
+  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un compteur du nombre de personnes connectées en direct."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Correctif", texte: ["Benzodiazépines : le switch direct à posologie équivalente devient la stratégie proposée par défaut."] },
   { date: "2026-12-05", titre: "Switch thérapeutique : Mise à jour", texte: ["Ajout de l'outil de switch thérapeutique : schémas de relais entre antidépresseurs, antipsychotiques, thymorégulateurs et benzodiazépines."] },
   { date: "2026-12-05", titre: "Calcul QT corrigé : Mise à jour", texte: ["Ajout d'un calculateur du QT corrigé (Bazett, Fridericia, Framingham, Hodges) à partir du QT et de la fréquence cardiaque ou de l'intervalle RR."] },
@@ -1771,7 +1771,7 @@ function newsCard() {
 function pageActus() {
   const l = actusTri();
   if (!l.length) return '<p class="empty">Aucun message pour le moment. Les nouveautés et mises à jour de l\'appli apparaîtront ici.</p>';
-  return '<p class="lead">Nouveautés et mises à jour de l\'appli, les plus récentes en haut.</p>' +
+  return '<p class="lead">Nouveautés et mises à jour de l\'appli.</p>' +
     listBlock(l.map(a => rowLink("#/actualites/" + a.id, fmtDate(a.date) + " : " + a.titre, "")));
 }
 function pageActu(a) {
