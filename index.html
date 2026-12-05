@@ -68,8 +68,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bar .grp-l .icon-btn{width:40px}
 .bar .grp-r{justify-content:flex-end;gap:2px}
 .bar .grp-r .icon-btn{width:40px}
-#garde[aria-pressed="true"]{background:var(--red);color:#fff}
-[data-theme="dark"] #garde[aria-pressed="true"]{color:#1a0d0c}
 
 main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 
@@ -347,6 +345,10 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 .quick svg{width:28px;height:28px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quick .qn{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--y)}
 .home-ep .mention{margin-top:48px;text-align:center}
+.garde-wrap{display:flex;justify-content:center;margin:30px 0 0}
+.garde-wrap[hidden]{display:none}
+.btn.garde-btn{display:inline-flex;align-items:center;gap:9px;background:#B3201E;color:#fff;padding:0 26px;box-shadow:0 2px 8px rgba(179,32,30,.25)}
+.btn.garde-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Menu latéral (bouton ☰ de l'en-tête) */
 .drawer{position:fixed;inset:0;z-index:20;visibility:hidden}
 .drawer.open{visibility:visible}
@@ -411,9 +413,6 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
   <div class="grp-r">
     <button id="fav" class="icon-btn" aria-label="Ajouter aux favoris" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
-    </button>
-    <button id="garde" class="icon-btn" aria-label="Activer le mode garde" aria-pressed="false">
-      <svg viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2.5 12h2M19.5 12h2"/></svg>
     </button>
     <button id="theme" class="icon-btn" aria-label="Changer le thème">
       <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -2398,13 +2397,8 @@ function pageGarde() {
     '<div class="btns"><button id="garde-off" class="btn ghost">Quitter le mode garde</button></div>' +
     '<p class="mention">' + MENTION + "</p>";
 }
-function majGarde() {
-  const b = $("#garde");
-  b.setAttribute("aria-pressed", garde);
-  b.setAttribute("aria-label", garde ? "Quitter le mode garde" : "Activer le mode garde");
-}
 function setGarde(on) {
-  garde = on; Store.set("garde", on); majGarde();
+  garde = on; Store.set("garde", on);
   if (location.hash.replace(/^#\/?/, "") === "") route(); else location.hash = "#/";
 }
 
@@ -2437,6 +2431,7 @@ function pageHome() {
     '<input id="q" class="search" type="search" placeholder="Rechercher dans l\'appli" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
     quickIcons() +
+    '<div id="garde-wrap" class="garde-wrap"><button id="garde-on" class="btn garde-btn"><svg viewBox="0 0 24 24">' + ICONS.urg + "</svg>Mode Garde</button></div>" +
     '<p class="mention">' + MENTION + "</p></div>";
 }
 
@@ -3653,6 +3648,7 @@ function bindSearch() {
     const t = norm(q.value.trim());
     const ep = document.querySelector(".home-ep");
     if (ep) ep.classList.toggle("searching", !!t);
+    $("#garde-wrap").hidden = !!t;
     if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
     menu.hidden = true;
     const rows = [];
@@ -4174,7 +4170,7 @@ function route() {
   let html, title = "Ψ", parent = null, after = null;
   const [a, b, c, d] = parts;
 
-  if (!a) { html = pageHome(); after = garde ? () => $("#garde-off").addEventListener("click", () => setGarde(false)) : bindSearch; }
+  if (!a) { html = pageHome(); after = garde ? () => $("#garde-off").addEventListener("click", () => setGarde(false)) : () => { bindSearch(); $("#garde-on").addEventListener("click", () => setGarde(true)); }; }
   else if (a === "therapeutiques" && !b) { html = pageTherapeutiques(); title = "Thérapeutiques"; parent = "#/"; }
   else if (a === "therapeutiques" && b === "syndromes" && !c) { html = pageSyndList(); title = "Rappels des syndromes"; parent = "#/therapeutiques"; }
   else if (a === "therapeutiques" && b === "syndromes" && SYNDS[c]) { html = pageSynd(c); title = SYNDS[c].nom; parent = "#/therapeutiques/syndromes"; }
@@ -4223,8 +4219,6 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 
-majGarde();
-$("#garde").addEventListener("click", () => setGarde(!garde));
 
 /* Étoile de l'en-tête : épingler la fiche affichée */
 function majFav(h) {
