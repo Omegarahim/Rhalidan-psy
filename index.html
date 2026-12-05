@@ -443,6 +443,15 @@ html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:ma
 .ts-dots{display:flex;gap:8px}
 .ts-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
 .ts-dots i.on{background:var(--g2)}
+/* Paramètres (rouage de l'accueil) */
+.set-sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.set-sec{margin:18px 2px 8px;font:700 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:10px;font-weight:600;color:var(--g);-webkit-tap-highlight-color:transparent}
+.seg button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg button[aria-pressed="true"]{background:var(--g);color:var(--bg)}
+#settings-body .ts{margin:0}
+.ts-prev{margin:10px 4px 0;font-size:calc(16px * var(--z,1));line-height:1.45;color:var(--muted)}
 /* Lot 3 : message bref (lien copié) */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:30;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:var(--g);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
@@ -472,8 +481,8 @@ html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:ma
     <button id="share" class="icon-btn" aria-label="Partager la fiche" hidden>
       <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.5a1 1 0 0 0-1-1h-2"/></svg>
     </button>
-    <button id="theme" class="icon-btn" aria-label="Changer le thème">
-      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <button id="settings-btn" class="icon-btn" aria-label="Paramètres" aria-haspopup="dialog" aria-controls="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
   </div>
 </header>
@@ -486,6 +495,14 @@ html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:ma
     </div>
     <div id="drawer-body"></div>
   </nav>
+</div>
+<div id="settings" class="toc" hidden role="dialog" aria-modal="true" aria-labelledby="settings-h">
+  <div class="toc-sheet set-sheet">
+    <div class="toc-head"><h2 id="settings-h">Paramètres</h2>
+      <button id="settings-close" class="icon-btn" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="settings-body"></div>
+  </div>
 </div>
 
 <script>
@@ -2359,6 +2376,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un bouton Paramètres (rouage en haut à droite de l'accueil) regroupant le mode jour/sombre et la taille du texte."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Agitation aiguë : ajout du clonazépam (Rivotril®) dans les molécules et posologies."] },
   { date: "2026-12-05", titre: "Menu : Mise à jour", texte: ["Les favoris se déroulent ou se rangent d'un toucher et les fiches consultées récemment sont limitées aux 5 dernières."] },
   { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout d'un sommaire sous le titre de chaque fiche pour accéder directement à une section."] },
@@ -2566,8 +2584,7 @@ function drawerHtml() {
     RUBRIQUES.map(x => item(x[0], ICONS[x[1]], x[2])).join("") +
     item("#/actualites", NEWS_PATH, "Actualités") + "</ul>" +
     favBloc +
-    (r.length ? '<p class="dr-sec">Consultées récemment</p><ul class="dr-list small">' + r.map(mini).join("") + "</ul>" : "") +
-    '<p class="dr-sec">Taille du texte</p>' + tailleHtml();
+    (r.length ? '<p class="dr-sec">Consultées récemment</p><ul class="dr-list small">' + r.map(mini).join("") + "</ul>" : "");
 }
 const drawer = document.getElementById("drawer");
 function openDrawer() {
@@ -4447,14 +4464,7 @@ document.getElementById("drawer-body").addEventListener("click", e => {
     const bloc = ft.parentElement, ouv = bloc.classList.toggle("closed") === false;
     ft.setAttribute("aria-expanded", ouv);
     Store.set("favOuverts", ouv);
-    return;
   }
-  const b = e.target.closest("[data-ts]");
-  if (!b) return;
-  taille = Math.min(TAILLES.length - 1, Math.max(0, taille + (+b.dataset.ts)));
-  Store.set("taille", taille);
-  applyTaille();
-  b.closest(".ts").outerHTML = tailleHtml();
 });
 
 /* ---------- Lot 3 : partager la fiche (feuille de partage iOS, sinon lien copié) ---------- */
@@ -4525,6 +4535,8 @@ function route() {
   const back = $("#back");
   if (parent) { back.href = parent; back.hidden = false; } else { back.hidden = true; }
   $("#home").hidden = !a;
+  $("#settings-btn").hidden = !!a;
+  closeSettings();
   const meta = ficheMeta(parts), fav = $("#fav");
   fav.hidden = !meta;
   $("#share").hidden = !meta;
@@ -4558,17 +4570,42 @@ const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
 const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
-  $("#theme svg").innerHTML = t === "dark" ? SUN : MOON;
   document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0E1713" : "#ffffff";
 }
 let theme = "light";
 try { theme = localStorage.getItem("psy-theme") || "light"; } catch (e) {}
 applyTheme(theme);
-$("#theme").addEventListener("click", () => {
-  theme = theme === "dark" ? "light" : "dark";
-  try { localStorage.setItem("psy-theme", theme); } catch (e) {}
-  applyTheme(theme);
+
+/* ---------- Paramètres : rouage en haut à droite, visible sur l'accueil uniquement ---------- */
+const setSheet = $("#settings");
+function settingsHtml() {
+  const th = (v, ic, lab) => '<button type="button" data-theme-set="' + v + '" aria-pressed="' + (theme === v) + '"><svg viewBox="0 0 24 24">' + ic + "</svg>" + lab + "</button>";
+  return '<p class="set-sec">Apparence</p><div class="seg" role="group" aria-label="Apparence">' + th("light", SUN, "Mode jour") + th("dark", MOON, "Mode sombre") + "</div>" +
+    '<p class="set-sec">Taille du texte</p>' + tailleHtml() +
+    '<p class="ts-prev">Aperçu : la taille choisie s\'applique à toute l\'appli.</p>';
+}
+function openSettings() { $("#settings-body").innerHTML = settingsHtml(); setSheet.hidden = false; document.body.style.overflow = "hidden"; }
+function closeSettings() { if (setSheet.hidden) return; setSheet.hidden = true; document.body.style.overflow = ""; }
+$("#settings-btn").addEventListener("click", openSettings);
+$("#settings-close").addEventListener("click", closeSettings);
+setSheet.addEventListener("click", e => {
+  if (e.target === setSheet) { closeSettings(); return; }
+  const t = e.target.closest("[data-theme-set]");
+  if (t) {
+    theme = t.dataset.themeSet;
+    try { localStorage.setItem("psy-theme", theme); } catch (e2) {}
+    applyTheme(theme);
+    $("#settings-body").innerHTML = settingsHtml();
+    return;
+  }
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  taille = Math.min(TAILLES.length - 1, Math.max(0, taille + (+b.dataset.ts)));
+  Store.set("taille", taille);
+  applyTaille();
+  $("#settings-body").innerHTML = settingsHtml();
 });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSettings(); });
 
 /* ---------- Compteur « en ligne » : Supabase Realtime Presence ----------
    Aucune table, aucune donnée personnelle : chaque appareil ouvert rejoint un canal
