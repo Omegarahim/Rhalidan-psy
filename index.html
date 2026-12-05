@@ -267,6 +267,15 @@ h3.rang{display:inline-block;margin:18px 0 2px;padding:3px 12px;border-radius:99
 h3.ph{margin:12px 0 2px;font:700 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.4px;color:var(--c)}
 .who{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .field select optgroup{font-weight:600}
+/* Switch thérapeutique */
+.sw-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.sw-row .field{margin-top:14px}
+.sw-row .field span{font-size:15px;line-height:1.3}
+ol.steps{margin:8px 0 6px;padding:0;list-style:none;counter-reset:st}
+ol.steps li{position:relative;padding-left:34px;margin:10px 0;counter-increment:st}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--bg);font:700 13px/24px var(--sans);text-align:center}
+details.princ{margin-top:22px}
+details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--g);padding:2px 0 8px;list-style-position:inside}
 @media (prefers-reduced-motion:no-preference){
   .alertes{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -1141,13 +1150,7 @@ const BZD = [
 ];
 
 /* ---------- Pages « en préparation » ---------- */
-const PREVUES = {
-  switch: {
-    titre: "Switch thérapeutique",
-    texte: "Relais d'un traitement vers un autre, avec les règles par paire de molécules (relais croisé, arrêt, délai).",
-    items: ["Sertraline → venlafaxine", "ISRS → ISRS", "Antidépresseur → IMAO (délais)", "Antipsychotique → antipsychotique"]
-  }
-};
+const PREVUES = {};
 
 /* ---------- Données : associations thérapeutiques, par situation clinique ---------- */
 /* Chaque cadre : id, nom, desc, groupes [{ nom, items [{ t, ind, pts, ex (molécules pour le contrôle) }] }] */
@@ -1741,6 +1744,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* ---------- Actualités : ajouter un message EN HAUT de la liste (le plus récent d'abord) ---------- */
 /* Ordre indifférent : l'appli trie par date. { date: "AAAA-MM-JJ", titre: "…", texte: ["paragraphe", ["puce 1", "puce 2"]] } — **gras vert** et !!gras rouge!! acceptés */
 const ACTUS = [
+  { date: "2026-12-05", titre: "Switch thérapeutique : Mise à jour", texte: ["Ajout de l'outil de switch thérapeutique : schémas de relais entre antidépresseurs, antipsychotiques, thymorégulateurs et benzodiazépines."] },
   { date: "2026-12-05", titre: "Calcul QT corrigé : Mise à jour", texte: ["Ajout d'un calculateur du QT corrigé (Bazett, Fridericia, Framingham, Hodges) à partir du QT et de la fréquence cardiaque ou de l'intervalle RR."] },
   { date: "2026-12-05", titre: "Thérapeutiques : Mise à jour", texte: ["Ajout de rappels concernant les différents syndromes que peuvent causer les traitements."] },
   { date: "2026-12-04", titre: "Ça part de là", texte: ["Bonjour/bonsoir à vous !", "Si vous êtes là c’est que je vous ai logiquement envoyé le lien pour partager le site/la pseudo app avec vous", "J’en avais marre de toujours oublier mon livre de prescription/ordonnance en psy et d’à chaque fois devoir aller rechercher les infos partout, ou juste de me poser des questions sur des traitements/relais en forme injectable ou encore m’interroger sur des associations therapeutiques", "(Ma derniere garde j’ai eu un appel de la clinique du nouveau monde pour une akathisie chez quelqu’un traité par tegretol/teralithe : je vous cache pas j’etais bien perdu sur cette association, je savais meme pas que le nom commercial de la carbamazepine c’etait tegretol mdrrr..)", "Et j’utilise regulièrement aussi des outils genre medicalc pour le calcul du qtc (pas encore ajouté ici mais en projet) ou psychopharma pour les equivalences bzd/switch antidep, donc à chaque fois je dois repartir sur les sites jongler entre les differents supports etc..", "Alors je me suis dit pourquoi pas moi même centraliser tout ça", "Et en le faisant je me suis dit autant partager, en plus en le faisant si ya des choses à corriger/rajouter, des erreurs, ou juste des conseils en plus, c’est aussi benef pour ce support !", "Et donc voilà : ça part de là", "Pour le moment tout n’est pas dispo et tout n’est pas mentionné, je fais les ajouts un peu au fur et à mesure ou alors des gros blocs d’un coup entre deux periodes de temps", "Au moment où j’écris ce message il y a :", ["Quelques fiches traitements antidep/antipsychotiques/thymoreg", "Des fiches memo surtout axées troubles de l’humeur et troubles psychotiques (pour l’instant)", "Un petit dico de semiologie organisé par cadre nosographique", "Un outil d’equivalence benzo où à partir d’une benzo d’origine et d’une dose ça donne un tableau d’equivalences avec les autres principales benzo, et aussi à chaque fois leur demie vie estimee pour pouvoir comparer"], "Et enfin il y a une page associations therapeutiques avec 2 menus", ["Un menu propose les associations courantes de bi/tritherapie qpour des pathologies resistantes ou avec symptomes supplementaires", "L’autre permet de verifier l’association de traitements (2 à 3) avec le niveau d’alerte (conseillée (si oui avec quelles modalités); possible, deconseillee, CI relative, CI absolue)"], "Pour le moment il n’y a pas beaucoup de medoc dispo, en fait les seuls disponibles sont ceux déjà présents dans les fiches therapeutiques mais j’essayerai d’elargir la base de données", "Les sources principales d’informations sont", ["le college national des universitaires de psy", "Les recos HAS", "Le DSM V", "Les recos canadiennes CANMAT"], "Voilà un peu tout ce que j’avais à dire pour aujourd’hui", "Pour les vaillants encore là je pense que vous allez potentiellement checker le reste de l’appli/du site et peut etre l’utiliser", "Si c’est le cas, svp, si vous voyez des erreurs, des trucs aberrants ou encore des trucs importants à faire/surveiller qui manquent : dites le moi !", "Pareil si vous avez des suggestions d’ajout ou des demandes sur des sujets precis hesitez pas", "En tout cas voilà, merci à vous d’avoir lu jusqu’ici !", "J’espère que ça sera vraiment utile et pas juste un gadget sympa a regarder une fois et qui au final n’a aucune utilité !", "Enfin bref,", "Bonne soirée à vous !"] }
@@ -1780,7 +1784,7 @@ function pageHome() {
     homeCard("#/memo", "book", "Fiches mémo", "Troubles de l'humeur et troubles psychotiques") +
     homeCard("#/semio", "dict", "Sémiologie Ψ", "Signes cliniques par grand cadre nosographique") +
     homeCard("#/associations", "combo", "Associations médicamenteuses", "Associations thérapeutiques et contrôle d'association") +
-    homeCard("#/switch", "swap", "Switch thérapeutique", "Relais entre deux traitements", "À venir") +
+    homeCard("#/switch", "swap", "Switch thérapeutique", "Relais entre deux molécules d'une même classe") +
     homeCard("#/equivalences", "scale", "Équivalences benzodiazépines", "Conversion en équivalent diazépam") +
     homeCard("#/qtc", "ecg", "Calcul QT corrigé", "QTc à partir du QT et de la fréquence cardiaque ou de l'intervalle RR") +
     "</ul>" +
@@ -2512,6 +2516,414 @@ function bindControle(pre) {
   if (pre) controleRun();
 }
 
+/* ---------- Switch thérapeutique ---------- */
+/* Sources : RCP, HAS, CANMAT, CANMAT/ISBD, Collège de psychiatrie ; Gauthier et al. (L'Encéphale 2018) ; Keks et al. (Australian Prescriber 2016) ;
+   fiches de switch du SPS (NHS) ; Psychopharmacology Institute (relais d'antipsychotiques). */
+const SW_CL = [
+  { id: "antidepresseurs", lab: "Antidépresseur", pl: "Antidépresseurs", f: 0 },
+  { id: "antipsychotiques", lab: "Antipsychotique", pl: "Antipsychotiques", f: 0 },
+  { id: "thymoregulateurs", lab: "Thymorégulateur", pl: "Thymorégulateurs", f: 0 },
+  { id: "bzd", lab: "Benzodiazépine", pl: "Benzodiazépines", f: 1 }
+];
+const swCl = id => SW_CL.find(c => c.id === id);
+const SW_METH = ["Simple", "Relais progressif", "Précautions", "Switch complexe : avis spécialisé conseillé"];
+
+const SW_PRINC = {
+  antidepresseurs: [
+    "**Switch direct** : arrêt de la 1re molécule et début de la 2e **le lendemain**.",
+    "**Relais croisé** : décroissance de la 1re pendant l'introduction progressive de la 2e, sur **2 à 4 semaines**.",
+    "**Arrêt puis washout** : décroissance, arrêt, puis fenêtre sans traitement (≈ **5 demi-vies**) avant la 2e molécule.",
+    "Changer de molécule si **absence de réponse** après **4 à 6 semaines** à dose efficace ; en cas de **réponse partielle**, discuter plutôt une potentialisation (voir Associations).",
+    "Changer au sein des ISRS n'est pas moins efficace que changer de classe.",
+    "!!IMAO : jamais de relais croisé. Washout de 2 semaines après un IMAO irréversible, de 5 semaines après la fluoxétine, de 1 à 2 semaines après les autres antidépresseurs. Avis spécialisé!!"
+  ],
+  antipsychotiques: [
+    "**Relais en plateau** à privilégier : nouvelle molécule à **dose efficace avant** de diminuer l'ancienne (pas de période sans couverture).",
+    "Décroissance **lente** des molécules sédatives et anticholinergiques (**olanzapine, quétiapine, clozapine**) : rebond cholinergique et histaminergique.",
+    "Le switch direct (arrêt brutal) est réservé à l'urgence ou à un effet indésirable grave.",
+    "Résistance : échec de **2 antipsychotiques** à dose efficace pendant **6 semaines** chacun → **clozapine**.",
+    "Terminer le relais en **1 à 3 mois** : éviter une bithérapie qui se prolonge."
+  ],
+  thymoregulateurs: [
+    "Toujours **ajouter puis retirer** : ne jamais laisser le patient sans couverture thymorégulatrice.",
+    "!!Lithium : décroissance sur au moins 4 semaines (rechute maniaque si arrêt brutal)!!",
+    "Interactions clés : le **valproate double** la concentration de lamotrigine ; la **carbamazépine** (inducteur) diminue valproate, lamotrigine, antipsychotiques et contraception orale.",
+    "!!Valproate : contre-indiqué chez la femme en âge de procréer hors programme de prévention de grossesse!!"
+  ],
+  bzd: [
+    "Substitution **progressive**, une prise à la fois, sur **1 à 2 semaines**.",
+    "Les équivalences sont **approximatives** : viser un peu en dessous et ajuster sur la clinique.",
+    "Sujet âgé : préférer l'**oxazépam** ou le **lorazépam** (pas de métabolite actif).",
+    "Durée maximale de prescription : **12 semaines** (anxiolytique), **4 semaines** (hypnotique), sevrage compris."
+  ]
+};
+
+/* Antidépresseurs : famille, demi-vie, décroissance, dose de départ basse ; d6 = inhibiteur du CYP2D6 */
+const SWAD = {
+  sertraline:   { f: "isrs", demi: "≈ 26 h", dec: "diminuer de **50 mg** par semaine (25 mg/j en dernier palier)", bas: "**25 à 50 mg/j**" },
+  escitalopram: { f: "isrs", demi: "≈ 30 h", dec: "diminuer de **5 mg** par semaine", bas: "**5 mg/j**" },
+  paroxetine:   { f: "isrs", demi: "≈ 24 h", dec: "diminuer de **10 mg** toutes les 1 à 2 semaines, plus lentement en fin de décroissance (**sevrage fréquent**)", bas: "**10 mg/j**", d6: "inhibiteur puissant du CYP2D6" },
+  fluoxetine:   { f: "fluox", demi: "4 à 6 jours ; norfluoxétine 4 à 16 jours", dec: "arrêt direct possible jusqu'à **40 mg/j** (demi-vie longue) ; au-delà, passer d'abord à **20 mg/j**", bas: "**10 mg/j**", d6: "inhibiteur puissant du CYP2D6" },
+  venlafaxine:  { f: "irsna", demi: "≈ 5 h ; métabolite actif ≈ 11 h", dec: "diminuer de **37,5 à 75 mg** par semaine, plus lentement en fin de décroissance (**sevrage fréquent et intense**)", bas: "**37,5 mg/j** (LP)" },
+  duloxetine:   { f: "irsna", demi: "≈ 12 h", dec: "diminuer de **30 mg** par semaine", bas: "**30 mg/j**", d6: "inhibiteur modéré du CYP2D6" },
+  mirtazapine:  { f: "mirta", demi: "20 à 40 h", dec: "diminuer de **15 mg** par semaine", bas: "**15 mg** le soir" },
+  agomelatine:  { f: "agom", demi: "1 à 2 h", dec: "arrêt **sans décroissance** (pas de syndrome de discontinuation)", bas: "**25 mg** au coucher" },
+  vortioxetine: { f: "vortio", demi: "≈ 66 h", dec: "à 15 ou 20 mg/j, passer à **10 mg/j** pendant 1 semaine, puis arrêt", bas: "**5 mg/j**" },
+  clomipramine: { f: "tca", demi: "≈ 21 h ; métabolite actif ≈ 36 h", dec: "diminuer de **25 mg** par semaine (**rebond cholinergique** si arrêt brutal)", bas: "**10 à 25 mg/j**" }
+};
+const EQ_ISRS = { sertraline: 50, escitalopram: 10, paroxetine: 20, fluoxetine: 20 };
+const bk = id => "**" + MOLS[id].nom + "**";
+const lc = id => MOLS[id].nom.toLowerCase();
+const la = id => (/^[aeiouyhéè]/i.test(lc(id)) ? "l'" : "la ") + lc(id);
+const SERO = ["isrs", "fluox", "irsna", "vortio", "tca"];
+
+function swAD(a, b) {
+  const A = SWAD[a], B = SWAD[b], fa = A.f, fb = B.f, na = bk(a), nb = bk(b);
+  let r;
+  if (fa === "agom") r = { n: 0, meth: "Switch direct", resume: "Arrêt de l'agomélatine et début de " + nb + " **le lendemain**.", etapes: [
+    "Arrêter l'**agomélatine** sans décroissance : ni syndrome de discontinuation ni interaction attendue.",
+    "Débuter " + nb + " **le lendemain** à sa dose d'introduction habituelle (voir plus bas)."] };
+  else if (fb === "agom") r = { n: 1, meth: "Relais croisé", resume: "Introduction de l'agomélatine et décroissance de " + na + " sur **2 à 4 semaines**.", etapes: [
+    "**Transaminases** avant l'introduction : !!contre-indiquée si transaminases > 3 N ou insuffisance hépatique!!",
+    "Débuter l'**agomélatine 25 mg** au coucher.",
+    fa === "fluox" ? "Arrêter la **fluoxétine** (passer d'abord à 20 mg/j si dose > 40 mg/j) : sa demi-vie longue assure une décroissance progressive." : "Décroissance de " + na + " sur **2 à 4 semaines** : " + A.dec + ".",
+    "Passer à **50 mg** si réponse insuffisante après 2 semaines."],
+    vigil: ["L'agomélatine **ne prévient pas** le syndrome de discontinuation de " + na + " : ses symptômes peuvent être pris à tort pour des effets indésirables de l'agomélatine.", "!!Hépatotoxicité de l'agomélatine!!"],
+    surv: ["**Transaminases** à **3, 6, 12 et 24 semaines** (RCP)."] };
+  else if (fb === "mirta") r = { n: 1, meth: "Relais croisé", resume: "Ajout de la mirtazapine, puis décroissance de " + na + " sur **2 à 4 semaines**.", etapes: [
+    "Débuter la **mirtazapine 15 mg** le soir, en gardant " + na + ".",
+    fa === "fluox" ? "Arrêter la **fluoxétine** (passer d'abord à 20 mg/j si dose > 40 mg/j)." : "Décroissance de " + na + " sur **2 à 4 semaines** : " + A.dec + ".",
+    "Augmenter la mirtazapine à **30 mg** après 1 à 2 semaines selon la réponse (maximum 45 mg/j)."],
+    vigil: ["**Sédation**, augmentation de l'**appétit** et **prise de poids**.", "Chevauchement **peu à risque**, mais syndrome sérotoninergique possible" + (fa === "tca" || fa === "irsna" ? ", surtout avec la " + lc(a) : "") + "."] };
+  else if (fa === "mirta") r = { n: 1, meth: "Relais croisé", resume: "Introduction de " + nb + ", puis décroissance de la mirtazapine sur **2 à 4 semaines**.", etapes: [
+    fb === "tca" ? "**ECG** avant la clomipramine (QT, troubles de conduction)." : "",
+    "Débuter " + nb + " à faible dose : " + B.bas + ", en gardant la mirtazapine.",
+    "Augmenter " + nb + " jusqu'à la dose efficace selon la tolérance.",
+    "En parallèle, décroissance de la **mirtazapine** : " + A.dec + "."].filter(Boolean),
+    vigil: ["**Rebond d'insomnie et d'anxiété** à la décroissance de la mirtazapine.", fb === "vortio" || fb === "tca" ? "Expérience limitée : prudence vis-à-vis du **syndrome sérotoninergique**." : ""] };
+  else if (fa === "fluox") {
+    if (fb === "tca") r = { n: 3, meth: "Arrêt puis washout prolongé", resume: "Arrêt de la fluoxétine, **washout de 14 à 21 jours**, puis clomipramine à faible dose.", etapes: [
+      "Ramener la **fluoxétine** à **20 mg/j** si dose supérieure, puis l'arrêter.",
+      "**Washout de 14 à 21 jours** (à adapter au cas par cas).",
+      "**ECG**, puis débuter la **clomipramine** à faible dose (" + B.bas + "), augmentation **lente** selon la tolérance."],
+      vigil: ["!!La fluoxétine (inhibiteur puissant du CYP2D6) augmente les taux de clomipramine plusieurs semaines après son arrêt!!", "Switch complexe : **avis spécialisé** conseillé."] };
+    else if (fb === "vortio") r = { n: 2, meth: "Arrêt puis washout", resume: "Arrêt de la fluoxétine, **washout de 4 à 7 jours**, puis vortioxétine à faible dose.", etapes: [
+      "Ramener la **fluoxétine** à **20 mg/j** si dose supérieure, puis l'arrêter.",
+      "**Washout de 4 à 7 jours**.",
+      "Débuter la **vortioxétine 5 mg/j**, puis 10 mg/j selon la tolérance."],
+      vigil: ["Fluoxétine : inhibiteur du **CYP2D6** (voie principale de la vortioxétine), effet persistant après l'arrêt : **débuter bas**.", "Interactions possibles jusqu'à **5 à 6 semaines** après l'arrêt de la fluoxétine."] };
+    else r = { n: 2, meth: "Arrêt puis washout", resume: "Arrêt de la fluoxétine, **washout de 4 à 7 jours**, puis " + nb + " à faible dose.", etapes: [
+      "Arrêter la **fluoxétine** (passer d'abord à 20 mg/j si dose > 40 mg/j).",
+      "**Washout de 4 à 7 jours**.",
+      "Débuter " + nb + " à faible dose : " + B.bas + ", puis augmenter selon la tolérance."],
+      vigil: ["Demi-vie très longue (norfluoxétine) : **interactions possibles jusqu'à 5 à 6 semaines** après l'arrêt.",
+        fb === "irsna" ? "Inhibition persistante du **CYP2D6** : taux de " + lc(b) + " augmentés (nausées" + (b === "venlafaxine" ? ", **HTA**" : "") + ") : augmenter lentement." : "",
+        b === "paroxetine" ? "Deux inhibiteurs du CYP2D6 successifs : augmenter lentement." : ""] };
+  }
+  else if (fa === "tca") r = { n: 2, meth: "Arrêt progressif puis relais", resume: "Décroissance de la clomipramine, puis " + nb + " à faible dose **le lendemain** de l'arrêt.", etapes: [
+    "Décroissance de la **clomipramine** : " + A.dec + ".",
+    "Débuter " + nb + " **le lendemain de l'arrêt**, à faible dose : " + B.bas + ".",
+    "Augmenter ensuite jusqu'à la dose efficace selon la tolérance."],
+    alt: ["**Relais croisé** uniquement sur **avis spécialisé** : la clomipramine est un inhibiteur puissant de la recapture de la sérotonine."],
+    vigil: ["**Rebond cholinergique** si décroissance trop rapide : nausées, sueurs, diarrhée, céphalées, insomnie, anxiété.",
+      B.d6 ? "La " + lc(b) + " est un " + B.d6 + " : elle augmente les taux de clomipramine résiduelle, ne pas chevaucher." : ""] };
+  else if (fb === "fluox") r = { n: 1, meth: "Switch direct avec court chevauchement", resume: "Début de la fluoxétine, puis arrêt de " + na + " après **quelques jours** de chevauchement.", etapes: [
+    "Débuter la **fluoxétine 20 mg/j** (10 mg/j si patient fragile ou anxieux).",
+    "Poursuivre " + na + " **3 à 7 jours** à dose réduite, le temps que la fluoxétine s'accumule, puis l'arrêter" + (fa === "irsna" ? " (décroissance plus lente si dose élevée)" : "") + ".",
+    "Réévaluer la dose de fluoxétine à **3 à 4 semaines** (état d'équilibre long à atteindre)."],
+    alt: fa === "isrs" ? ["**Switch direct** strict : arrêt de " + na + " et fluoxétine le lendemain, à dose équivalente (" + eqIsrs(a, "fluoxetine") + ")."] : [],
+    vigil: ["La fluoxétine est un **inhibiteur puissant du CYP2D6**" + (fa === "irsna" || fa === "vortio" ? " : elle augmente les taux de " + lc(a) + " pendant le chevauchement, le garder **court et à dose réduite**." : " : chevauchement court."),
+      "Atout : sa demi-vie longue **atténue le syndrome de discontinuation** de " + na + "."] };
+  else if (fb === "tca") r = { n: 2, meth: "Arrêt progressif puis relais", resume: "Décroissance de " + na + ", puis clomipramine à faible dose **le lendemain** de l'arrêt.", etapes: [
+    "Décroissance de " + na + " : " + A.dec + ".",
+    "**ECG** avant la clomipramine (QT, troubles de conduction).",
+    "Débuter la **clomipramine** à faible dose (" + B.bas + ") **le lendemain de l'arrêt**, augmentation **progressive**."],
+    alt: ["Arrêt puis **washout** d'environ **5 demi-vies** de " + na + " (demi-vie " + A.demi + ") si terrain fragile."],
+    vigil: ["Pas de relais croisé **sans avis spécialisé** : !!risque de syndrome sérotoninergique avec la clomipramine!!",
+      A.d6 ? "La " + lc(a) + " est un " + A.d6 + " : taux de clomipramine augmentés si chevauchement." : "",
+      "Effets **anticholinergiques**, hypotension orthostatique, !!cardiotoxicité en surdosage!!"] };
+  else if (fb === "vortio") r = { n: 0, meth: "Switch direct", resume: "Arrêt de " + na + " et début de la vortioxétine **le lendemain**.", etapes: [
+    a === "venlafaxine" ? "Si venlafaxine **≥ 225 mg/j** : ramener d'abord à 150 mg/j sur 1 à 2 semaines." : "",
+    "Arrêter " + na + ".",
+    "Débuter la **vortioxétine le lendemain** : " + (A.d6 ? "**5 mg/j** (" + lc(a) + " : " + A.d6 + ", effet résiduel), puis 10 mg/j" : "**10 mg/j** (5 mg/j après 65 ans ou si nausées)") + ".",
+    "Ajuster entre **5 et 20 mg/j** à 2 à 4 semaines."].filter(Boolean),
+    alt: ["**Relais croisé** sur 2 à 4 semaines, ou décroissance puis **washout** d'environ 5 demi-vies si mauvaise tolérance antérieure."],
+    vigil: ["Switch direct évalué dans l'essai **REVIVE** (passage direct d'un ISRS ou IRSNa à la vortioxétine).", "**Nausées** fréquentes en début de traitement."] };
+  else if (fa === "vortio") r = { n: 0, meth: "Switch direct", resume: "Arrêt de la vortioxétine et début de " + nb + " **le lendemain**.", etapes: [
+    "À 15 ou 20 mg/j, ramener la vortioxétine à **10 mg/j** pendant 1 semaine.",
+    "Arrêter la vortioxétine.",
+    "Débuter " + nb + " **le lendemain** à faible dose : " + B.bas + ", puis augmenter selon la tolérance."],
+    alt: ["**Relais croisé** sur 2 à 4 semaines, ou arrêt puis **washout** (demi-vie ≈ 66 h)."],
+    vigil: [B.d6 ? "La " + lc(b) + " est un " + B.d6 + " : elle augmente les taux de vortioxétine résiduelle, augmenter progressivement." : "Demi-vie longue : effet résiduel de quelques jours, augmenter " + nb + " progressivement."] };
+  else if (fa === "isrs" && fb === "isrs") r = { n: 0, meth: "Switch direct", resume: "Arrêt de " + na + " et début de " + nb + " **le lendemain** à dose équivalente.", etapes: [
+    "Arrêter " + na + " (si dose élevée, ramener d'abord à la dose usuelle).",
+    "Débuter " + nb + " **le lendemain** à dose équivalente : " + eqIsrs(a, b) + ".",
+    "Réévaluer à **4 à 6 semaines** à dose efficace."],
+    alt: ["**Relais croisé** sur 1 à 2 semaines, ou décroissance puis début à faible dose (" + B.bas + ") si mauvaise tolérance antérieure."],
+    vigil: [a === "paroxetine" ? "Arrêt de la **paroxétine** : syndrome de discontinuation fréquent, en général couvert par le nouvel ISRS ; sinon décroissance plus lente." : "",
+      b === "paroxetine" ? "La paroxétine est un **inhibiteur puissant du CYP2D6** : nombreuses interactions (bêtabloquants, tamoxifène, antipsychotiques…)." : ""] };
+  else if (fa === "isrs" && fb === "irsna") r = { n: 0, meth: "Switch direct", resume: "Arrêt de " + na + " et début de " + nb + " **le lendemain** à faible dose.", etapes: [
+    "Arrêter " + na + ".",
+    "Débuter " + nb + " **le lendemain** : " + (b === "venlafaxine" ? "**75 mg/j** LP (**37,5 mg/j** si patient fragile ou anxieux)" : "**30 mg/j** pendant 1 semaine") + ".",
+    "Augmenter ensuite : " + (b === "venlafaxine" ? "**150 mg/j** après 1 à 2 semaines si besoin (75 à 225 mg/j)" : "**60 mg/j**") + "."],
+    alt: ["**Relais croisé** sur 1 à 2 semaines : " + na + " à demi-dose et " + nb + " à faible dose pendant 1 semaine, puis arrêt de " + na + "."],
+    vigil: [A.d6 ? "La " + lc(a) + " est un " + A.d6 + " : effet résiduel quelques jours sur la " + lc(b) + " (nausées" + (b === "venlafaxine" ? ", HTA" : "") + "), débuter bas." : "",
+      b === "venlafaxine" ? "Venlafaxine : **HTA dose-dépendante**, contrôler la TA." : ""] };
+  else if (fa === "irsna" && fb === "isrs") r = { n: 0, meth: "Switch direct", resume: "Arrêt de " + na + " et début de " + nb + " **le lendemain**.", etapes: [
+    a === "venlafaxine" ? "Si venlafaxine **≥ 225 mg/j** : ramener d'abord à 75 à 150 mg/j sur 1 à 2 semaines." : "Si duloxétine **> 60 mg/j** : ramener d'abord à 60 mg/j.",
+    "Arrêter " + na + ".",
+    "Débuter " + nb + " **le lendemain** à sa dose d'introduction usuelle (voir plus bas)."],
+    alt: ["**Relais croisé** sur 1 à 2 semaines si mauvaise tolérance du sevrage."],
+    vigil: [a === "venlafaxine" ? "Arrêt de la **venlafaxine** : syndrome de discontinuation fréquent et intense, partiellement couvert par l'ISRS ; sinon décroissance plus lente." : "",
+      B.d6 ? "La " + lc(b) + " est un " + B.d6 + " : ne pas prolonger un chevauchement avec la " + lc(a) + "." : ""] };
+  else if (fa === "irsna" && fb === "irsna") r = { n: 0, meth: "Switch direct", resume: "Arrêt de " + na + " et début de " + nb + " **le lendemain**.", etapes: [
+    "Arrêter " + na + (a === "venlafaxine" ? " (si ≥ 225 mg/j, ramener d'abord à 150 mg/j)" : "") + ".",
+    "Débuter " + nb + " **le lendemain** : " + (b === "duloxetine" ? "**60 mg/j** (30 mg/j si patient fragile)" : "**75 mg/j** LP, puis **150 mg/j** après 1 à 2 semaines si besoin") + ".",
+    "Repère indicatif : venlafaxine **150 mg/j** ≈ duloxétine **60 mg/j**."],
+    vigil: ["Venlafaxine : **HTA dose-dépendante**, contrôler la TA."] };
+  /* Communs */
+  r.vigil = (r.vigil || []).filter(Boolean);
+  if (SERO.includes(fa) && SERO.includes(fb)) r.vigil.push("!!Syndrome sérotoninergique pendant le chevauchement : agitation, tremblements, myoclonies, hyperthermie, diarrhée, tachycardie!!");
+  if (fa !== "agom" && fa !== "fluox") r.vigil.push("Prévenir le patient des **symptômes de discontinuation** (vertiges, paresthésies, irritabilité, insomnie, syndrome pseudo-grippal) : ils ne signent pas une rechute.");
+  r.surv = ["Revoir le patient **1 à 2 semaines** après le début du switch.", "Efficacité de " + nb + " à **4 à 6 semaines** à dose efficace."].concat(r.surv || [],
+    ["!!Risque suicidaire pendant la transition, surtout avant 25 ans!!", "!!Virage de l'humeur : rechercher un trouble bipolaire méconnu!!"]);
+  r.info = ["Demi-vie : " + MOLS[a].nom.toLowerCase() + " " + A.demi + " ; " + lc(b) + " " + B.demi + "."];
+  return r;
+}
+function eqIsrs(a, b) {
+  return EQ_ISRS[a] && EQ_ISRS[b] ? "**" + EQ_ISRS[a] + " mg** de " + lc(a) + " ≈ **" + EQ_ISRS[b] + " mg** de " + lc(b) + ", proportionnellement à la dose actuelle (repère indicatif)" : "dose d'introduction usuelle";
+}
+
+/* Antipsychotiques : d2 2 = antagoniste puissant ; sed / ach = sédation, effet anticholinergique ; qt ; prl = prolactine */
+const SWAP = {
+  risperidone:  { d2: 2, qt: 1, prl: 1, demi: "≈ 20 h (avec la 9-OH-rispéridone)", dec: "diminuer de **1 à 2 mg** par semaine" },
+  olanzapine:   { d2: 1, sed: 2, ach: 2, demi: "≈ 30 h", dec: "diminuer de **5 mg** par semaine (2,5 mg en fin de décroissance)" },
+  aripiprazole: { pa: 1, demi: "≈ 75 h", dec: "diminuer de **5 mg** par semaine ; arrêt direct possible à 10 mg/j (demi-vie longue)" },
+  quetiapine:   { sed: 2, ach: 1, qt: 1, demi: "≈ 7 h", dec: "diminuer de **100 à 150 mg** par semaine (**rebond d'insomnie**)" },
+  amisulpride:  { d2: 2, qt: 2, prl: 2, demi: "≈ 12 h", dec: "diminuer de **100 à 200 mg** par semaine" },
+  clozapine:    { sed: 2, ach: 2, demi: "≈ 12 h", dec: "diminuer de **25 à 50 mg** par semaine, sur **au moins 4 semaines**, souvent plus" },
+  haloperidol:  { d2: 2, qt: 2, prl: 1, demi: "≈ 20 h", dec: "diminuer de **25 à 50 %** de la dose par semaine" }
+};
+const SYN = id => rowLink("#/therapeutiques/syndromes/" + id, SYNDS[id].nom, SYNDS[id].resume, "Syndrome");
+
+function swAP(a, b) {
+  const A = SWAP[a], B = SWAP[b], na = bk(a), nb = bk(b), liens = [];
+  const intro = "Introduire " + nb + " selon son schéma (voir plus bas) jusqu'à la **dose efficace**";
+  const sedA = (A.sed || 0) + (A.ach || 0), sedB = (B.sed || 0) + (B.ach || 0);
+  let r;
+  if (b === "clozapine") {
+    r = { n: 3, meth: "Relais croisé lent", resume: "Titration de la clozapine sur **2 à 3 semaines**, sous surveillance hématologique, pendant la décroissance de " + na + ".", etapes: [
+      "Bilan : **NFS avec PNN** (leucocytes ≥ 3 500/mm³, PNN ≥ 2 000/mm³), **ECG**, **troponine et CRP** de référence, poids, TA, glycémie, bilan lipidique ; aucun autre traitement à risque d'agranulocytose.",
+      "**Clozapine 12,5 mg** une à deux fois le 1er jour, puis **+ 25 à 50 mg** par jour ou tous les 2 jours, vers **300 mg/j** en 2 à 3 semaines.",
+      "Diminuer " + na + " **à mesure que la clozapine augmente** : " + A.dec + " ; arrêt complet quand la clozapine atteint une dose efficace (≈ 300 mg/j).",
+      "Ajuster sur la clinique et la **clozapinémie** (efficacité à partir d'environ 350 µg/L)."],
+      vigil: ["!!NFS hebdomadaire pendant 18 semaines, puis mensuelle (RCP)!!",
+        "!!Myocardite (surtout les 4 premières semaines) : fièvre, tachycardie, douleur thoracique, dyspnée → troponine, CRP, ECG!!",
+        "!!Hypomotilité intestinale : prévenir la constipation (laxatif)!!",
+        "Hypotension orthostatique, sédation, hypersalivation, convulsions : **titration lente**." + (sedA >= 2 ? " Effets **cumulés** avec " + la(a) + " : la diminuer plus tôt." : ""),
+        "**Tabac** : inducteur du CYP1A2. Un **arrêt du tabac** augmente nettement la clozapinémie.",
+        "Éviter l'association à un **antipsychotique injectable retard** (arrêt rapide impossible en cas de neutropénie)."] };
+    liens.push(SYN("neutropenie"), SYN("myocardite"), SYN("hypomotilite"));
+  }
+  else if (a === "clozapine") r = { n: 3, meth: "Relais en plateau, décroissance très lente", resume: "Introduction de " + nb + " à dose efficace, puis décroissance de la clozapine sur **au moins 4 semaines**.", etapes: [
+    intro + ", en gardant la clozapine.",
+    "**Plateau** d'environ **2 semaines** sous les deux traitements.",
+    "Décroissance de la **clozapine** : " + A.dec + ".",
+    "Surveillance clinique rapprochée pendant **au moins 1 mois** après l'arrêt."],
+    vigil: ["!!Rechute psychotique précoce et sévère à l'arrêt (hypersensibilité dopaminergique), d'autant plus que la décroissance est rapide!!",
+      "!!Rebond cholinergique : sueurs, nausées, vomissements, diarrhée, céphalées, agitation, confusion ; un anticholinergique peut être nécessaire!!",
+      "**Arrêt brutal imposé** (neutropénie, myocardite) : hospitalisation, surveillance rapprochée, traitement du rebond cholinergique.",
+      "!!Interruption de plus de 48 h : toute reprise de la clozapine impose une nouvelle titration depuis 12,5 mg!!"] };
+  else if (b === "aripiprazole") r = { n: 2, meth: "Relais en plateau (impératif)", resume: "Aripiprazole amené à dose efficace **sous " + MOLS[a].nom.toLowerCase() + " à dose pleine**, puis décroissance lente.", etapes: [
+    "Débuter l'**aripiprazole 10 mg/j** (5 mg/j si sujet âgé ou anxieux), en gardant " + na + " à **dose pleine**.",
+    "Augmenter à **15 mg/j** (10 à 30 mg/j) et maintenir le **plateau** environ **2 semaines**.",
+    "Puis décroissance **lente** de " + na + " sur **3 à 4 semaines** : " + A.dec + "."],
+    vigil: ["!!Agoniste partiel D2 de haute affinité : il déplace l'antagoniste. Une décroissance trop rapide de " + MOLS[a].nom.toLowerCase() + " expose à l'agitation, à l'insomnie et à la rechute psychotique!!",
+      "**Akathisie**, insomnie, nausées en début de traitement."] };
+  else if (a === "aripiprazole") r = { n: 1, meth: "Relais croisé", resume: "Introduction de " + nb + " à dose efficace, puis arrêt de l'aripiprazole en **1 à 2 semaines**.", etapes: [
+    intro + ".",
+    "Arrêt de l'**aripiprazole** sur **1 à 2 semaines** : " + A.dec + ".",
+    "Réévaluer l'efficacité de " + nb + " à **4 à 6 semaines** à dose efficace."],
+    vigil: ["Perte de l'effet agoniste partiel : apparition possible d'effets **extrapyramidaux**, de **sédation** ou d'**hyperprolactinémie** selon la molécule."] };
+  else if ((A.sed || 0) >= 2 && (B.sed || 0) >= 2) r = { n: 1, meth: "Relais croisé", resume: "Introduction progressive de " + nb + " et décroissance **simultanée** de " + na + " sur **2 à 4 semaines**.", etapes: [
+    intro + ".",
+    "Commencer la décroissance de " + na + " **dès l'introduction** de " + nb + " (pas de plateau, effets sédatifs cumulés) : " + A.dec + ".",
+    "Réévaluer l'efficacité de " + nb + " à **4 à 6 semaines** à dose efficace."],
+    vigil: ["**Sédation**, **hypotension orthostatique** et **prise de poids** cumulées pendant le chevauchement."] };
+  else r = { n: 1, meth: "Relais croisé en plateau", resume: "Introduction de " + nb + " à dose efficace, **plateau**, puis décroissance de " + na + " sur **2 à 4 semaines**.", etapes: [
+    intro + ", en gardant " + na + " à dose pleine.",
+    "**Plateau** : poursuivre les deux à dose efficace environ **1 à 2 semaines** (couverture antipsychotique continue).",
+    "Décroissance de " + na + " sur **2 à 4 semaines** : " + A.dec + ".",
+    "Réévaluer l'efficacité de " + nb + " à **4 à 6 semaines** à dose efficace."],
+    alt: ["**Relais croisé simple** (décroissance de " + na + " dès l'introduction) si effets indésirables cumulés.", "**Switch direct** : réservé à l'urgence ou à un effet indésirable grave (rebond, rechute)."] };
+  /* Communs */
+  const v = r.vigil || [];
+  if (A.qt && B.qt) v.push("!!Deux molécules allongeant le QT pendant le chevauchement : ECG avant et pendant le relais, kaliémie et magnésémie!!");
+  if (sedA >= 3 && a !== "clozapine") v.push("Décroissance de " + la(a) + " : **rebond cholinergique et histaminergique** (insomnie, agitation, anxiété, nausées, sueurs) : décroissance lente.");
+  if (A.d2 === 2 && b !== "aripiprazole" && (B.d2 || 0) < 2) v.push("Passage d'un **antagoniste D2 puissant** à une molécule moins antagoniste : akathisie, **dyskinésies de sevrage**, rechute (hypersensibilité dopaminergique) : décroissance lente.");
+  if (B.prl && !A.prl) v.push("Apparition possible d'une **hyperprolactinémie** (galactorrhée, aménorrhée, troubles sexuels).");
+  if (A.prl && !B.prl) v.push("Normalisation de la prolactine : **retour possible de la fertilité**, discuter la contraception.");
+  if ((b === "olanzapine" || b === "clozapine") && a !== "olanzapine" && a !== "clozapine") v.push("**Prise de poids** et risque **métabolique** marqués.");
+  r.vigil = v;
+  r.surv = ["Revoir le patient **chaque semaine** pendant le relais.",
+    "Effets du chevauchement : **sédation, hypotension orthostatique, effets extrapyramidaux**.",
+    "Bilan métabolique : **poids chaque mois pendant 3 mois**, glycémie et lipides **à 3 mois**.",
+    "Viser la fin du relais en **1 à 3 mois** : éviter une bithérapie qui se prolonge."];
+  r.info = ["Demi-vie : " + lc(a) + " " + A.demi + " ; " + lc(b) + " " + B.demi + "."];
+  if (A.d2 === 2) r.info.push("Correcteur anticholinergique en cours (tropatépine) : le poursuivre pendant le relais, puis le diminuer progressivement.");
+  liens.push(rowLink("#/therapeutiques/antipsychotiques/injectables", "Formes injectables", "Patient sous forme retard ou relais vers un injectable", "Injectable"));
+  r.liens = liens;
+  return r;
+}
+
+/* Thymorégulateurs : règles par paire */
+const LI_INTRO = ["Bilan pré-lithium : **créatinine et DFG, TSH, calcémie, ionogramme, ECG**, βHCG.",
+  "Introduire le **lithium** : **400 mg/j** le soir (LP), puis adapter.",
+  "**Lithémie à J5**, 12 h après la dernière prise : cible **0,6 à 0,8 mmol/L** en entretien (0,8 à 1,2 en phase aiguë)."];
+const VPA_INTRO = ["Vérifier l'**absence de grossesse** et la contraception : !!valproate contre-indiqué chez la femme en âge de procréer hors programme de prévention de grossesse!!",
+  "Introduire le **valproate** (Dépakote®) : **750 mg/j** en 2 à 3 prises, puis vers **≈ 20 mg/kg/j** ; **valproatémie** cible **50 à 100 mg/L**."];
+const CBZ_INTRO = ["Bilan : **NFS, bilan hépatique, natrémie, ECG** ; **HLA-B*1502** si origine asiatique (Chine, Asie du Sud-Est).",
+  "Introduire la **carbamazépine** : **200 à 400 mg/j** en 2 prises (LP), puis paliers de 200 mg ; **carbamazépinémie** cible **4 à 12 mg/L**, à recontrôler à 3 à 4 semaines (auto-induction)."];
+const LI_DEC = "Puis décroissance du **lithium** sur **au moins 4 semaines** (paliers de 200 à 400 mg/semaine).";
+const LTG_DEC = "Puis décroissance de la **lamotrigine** sur **au moins 2 semaines** (RCP).";
+const V_LI_STOP = "!!Arrêt brutal du lithium : rechute maniaque précoce (rebond)!!";
+const V_RASH = "!!Toute éruption cutanée sous lamotrigine impose l'arrêt immédiat (Stevens-Johnson, Lyell)!!";
+const V_CBZ = "!!Carbamazépine : inducteur enzymatique puissant. Contraception orale inefficace, baisse des taux de valproate, lamotrigine, antipsychotiques!!";
+const V_LI_CBZ = "!!Lithium + carbamazépine : neurotoxicité possible (confusion, ataxie, tremblements) même à lithémie normale!!";
+const V_LTG_MANIE = "La lamotrigine prévient surtout les **récidives dépressives** et protège peu de la manie : si la polarité est maniaque, prévoir une **couverture antimaniaque** (antipsychotique de 2e génération).";
+const V_FIN_INDUC = "Fin de l'**induction enzymatique** **2 à 3 semaines** après l'arrêt de la carbamazépine : les taux des autres traitements **remontent**, réévaluer leurs doses. !!Contraception non hormonale jusqu'à 4 semaines après l'arrêt!!";
+const SWTH = {
+  "lithium>valproate": { n: 1, meth: "Ajout puis retrait", resume: "Valproate amené à dose efficace, puis décroissance du lithium sur **au moins 4 semaines**.",
+    etapes: VPA_INTRO.concat([LI_DEC]),
+    vigil: [V_LI_STOP, "Chevauchement **bien toléré** (association validée par CANMAT/ISBD) : **tremblements** et **prise de poids** cumulés."] },
+  "lithium>lamotrigine": { n: 2, meth: "Ajout progressif puis retrait", resume: "Titration de la lamotrigine sur **6 semaines** sous lithium, puis décroissance du lithium.",
+    etapes: ["Titration **obligatoire** de la lamotrigine : **25 mg/j** semaines 1-2, **50 mg/j** semaines 3-4, **100 mg/j** semaine 5, **200 mg/j** semaine 6.", "Garder le **lithium** à dose efficace pendant toute la titration.", LI_DEC],
+    vigil: [V_RASH, V_LTG_MANIE, V_LI_STOP, "Pas d'interaction pharmacocinétique notable entre les deux."] },
+  "lithium>carbamazepine": { n: 2, meth: "Ajout puis retrait", resume: "Carbamazépine amenée à dose efficace, puis décroissance du lithium.",
+    etapes: CBZ_INTRO.concat([LI_DEC]),
+    vigil: [V_LI_CBZ, V_CBZ, V_LI_STOP, "**Hyponatrémie** sous carbamazépine."] },
+  "valproate>lithium": { n: 1, meth: "Ajout puis retrait", resume: "Lithium amené à lithémie efficace, puis décroissance du valproate.",
+    etapes: LI_INTRO.concat(["Puis décroissance du **valproate** sur **2 à 4 semaines** (paliers de 250 à 500 mg/semaine)."]),
+    vigil: ["**Tremblements** cumulés pendant le chevauchement.", "!!Surdosage lithié : tremblements grossiers, diarrhée, vomissements, ataxie, confusion!!"] },
+  "valproate>lamotrigine": { n: 2, meth: "Ajout progressif puis retrait", resume: "Lamotrigine titrée selon le schéma **avec valproate**, puis retrait du valproate et **ajustement** de la lamotrigine.",
+    etapes: ["Titration de la lamotrigine selon le schéma **avec valproate** : **25 mg un jour sur deux** semaines 1-2, **25 mg/j** semaines 3-4, **50 mg/j** semaine 5, **100 mg/j** semaine 6.",
+      "Puis décroissance du **valproate** sur **2 à 4 semaines**.",
+      "Sans valproate, la concentration de lamotrigine **diminue de moitié** environ : **150 mg/j** la 1re semaine après l'arrêt, puis **200 mg/j** (RCP)."],
+    vigil: ["!!Le valproate double la concentration de lamotrigine : respecter strictement le schéma (éruption grave, Stevens-Johnson, Lyell)!!", V_RASH, V_LTG_MANIE] },
+  "valproate>carbamazepine": { n: 2, meth: "Ajout puis retrait", resume: "Carbamazépine introduite progressivement pendant la décroissance du valproate, sous dosages.",
+    etapes: CBZ_INTRO.concat(["Décroissance du **valproate** sur **2 à 4 semaines** pendant la montée de la carbamazépine.", "Doser **carbamazépinémie** et **valproatémie** pendant le chevauchement."]),
+    vigil: ["Interaction réciproque : la carbamazépine **diminue** la valproatémie ; le valproate **augmente** le métabolite actif de la carbamazépine (époxyde) : **somnolence, ataxie, diplopie**, nausées.", "Risque accru d'**hépatotoxicité** et d'**hyperammoniémie** du valproate sous inducteur.", V_CBZ] },
+  "lamotrigine>lithium": { n: 1, meth: "Ajout puis retrait", resume: "Lithium amené à lithémie efficace, puis décroissance de la lamotrigine.",
+    etapes: LI_INTRO.concat([LTG_DEC]),
+    vigil: ["Pas d'interaction notable.", "Lamotrigine : en cas d'**éruption cutanée**, arrêt **immédiat** sans décroissance."] },
+  "lamotrigine>valproate": { n: 2, meth: "Réduction, ajout puis retrait", resume: "Lamotrigine **réduite de moitié** avant d'introduire le valproate, puis arrêtée progressivement.",
+    etapes: ["**Réduire la lamotrigine de moitié** avant d'introduire le valproate (par exemple 200 → 100 mg/j)."].concat(VPA_INTRO, [LTG_DEC]),
+    vigil: ["!!Le valproate double environ la concentration de lamotrigine : risque d'éruption grave (Stevens-Johnson, Lyell) et de toxicité (vertiges, diplopie, ataxie)!!", "**Tremblements** cumulés."] },
+  "lamotrigine>carbamazepine": { n: 2, meth: "Ajout puis retrait", resume: "Carbamazépine introduite progressivement, décroissance de la lamotrigine en parallèle.",
+    etapes: CBZ_INTRO.concat(["Décroissance de la **lamotrigine** sur **au moins 2 semaines** pendant la montée de la carbamazépine."]),
+    vigil: ["La carbamazépine **diminue de moitié** environ la concentration de lamotrigine : perte rapide d'efficacité pendant le chevauchement.", "Effets neurologiques cumulés (vertiges, diplopie, ataxie).", V_CBZ] },
+  "carbamazepine>lithium": { n: 2, meth: "Ajout puis retrait", resume: "Lithium amené à lithémie efficace, puis décroissance de la carbamazépine.",
+    etapes: LI_INTRO.concat(["Puis décroissance de la **carbamazépine** sur **2 à 4 semaines** (paliers de 200 mg/semaine)."]),
+    vigil: [V_LI_CBZ, V_FIN_INDUC] },
+  "carbamazepine>valproate": { n: 2, meth: "Ajout puis retrait", resume: "Valproate introduit sous carbamazépine, puis retrait de la carbamazépine et **réajustement** de la valproatémie.",
+    etapes: VPA_INTRO.concat(["Sous carbamazépine, des doses **plus élevées** de valproate sont souvent nécessaires pour atteindre la cible.", "Décroissance de la **carbamazépine** sur **2 à 4 semaines**.", "Dans les **2 à 3 semaines** suivant l'arrêt, la valproatémie **augmente** (fin de l'induction) : la contrôler et réduire la dose si besoin."]),
+    vigil: ["Le valproate augmente l'**époxyde** de carbamazépine pendant le chevauchement : **somnolence, ataxie, diplopie**.", "Risque accru d'**hépatotoxicité** et d'**hyperammoniémie** du valproate sous inducteur.", V_FIN_INDUC] },
+  "carbamazepine>lamotrigine": { n: 2, meth: "Ajout progressif puis retrait", resume: "Lamotrigine titrée selon le schéma **avec inducteur**, puis retrait de la carbamazépine et **réduction** de la lamotrigine.",
+    etapes: ["Titration de la lamotrigine selon le schéma **avec inducteur** (sans valproate) : **50 mg/j** semaines 1-2, **100 mg/j** en 2 prises semaines 3-4, **200 mg/j** semaine 5, jusqu'à **300 à 400 mg/j** (RCP).",
+      "Puis décroissance de la **carbamazépine** sur **2 à 4 semaines**.",
+      "Après l'arrêt de la carbamazépine : **maintenir** la lamotrigine 1 semaine, puis la **réduire** vers **200 mg/j** (par exemple 400 → 300 → 200 mg/j, une étape par semaine, RCP)."],
+    vigil: ["!!Respecter le schéma de titration : éruption cutanée grave (Stevens-Johnson, Lyell)!!", V_FIN_INDUC] }
+};
+const SURV_TH = {
+  lithium: "**Lithémie** à J5 puis à chaque changement de dose ; créatinine, TSH.",
+  valproate: "**Valproatémie**, bilan hépatique et NFS-plaquettes.",
+  lamotrigine: "**Peau** : toute éruption, surtout dans les **8 premières semaines**.",
+  carbamazepine: "**NFS, bilan hépatique, natrémie**, carbamazépinémie."
+};
+function swTH(a, b) {
+  const r = Object.assign({}, SWTH[a + ">" + b]);
+  r.surv = ["Surveillance **rapprochée de l'humeur** pendant toute la transition (rechute maniaque ou dépressive).", SURV_TH[b], "Pendant le chevauchement : " + SURV_TH[a]];
+  return r;
+}
+
+/* Benzodiazépines : à partir du tableau d'équivalences */
+const BZD_LONG = ["diazepam", "clorazepate", "nordazepam", "clonazepam", "clobazam"];
+function swBzd(a, b) {
+  const A = BZD.find(x => x.id === a), B = BZD.find(x => x.id === b), la = BZD_LONG.includes(a), lb = BZD_LONG.includes(b);
+  const v = [];
+  if (lb && !la) v.push("Vers une demi-vie **longue** : **accumulation** sur plusieurs jours (sédation, chutes, surtout chez le sujet âgé) : viser un peu en dessous de l'équivalence.");
+  if (la && !lb) v.push("Vers une demi-vie **courte** : **anxiété de rebond entre les prises** : fractionner en 2 à 3 prises.");
+  v.push("!!Dépression respiratoire avec l'alcool, les opioïdes et les autres sédatifs!!", "!!Pas d'arrêt brutal : syndrome de sevrage, convulsions!!");
+  return { n: 0, meth: "Substitution progressive", resume: "Remplacement **prise par prise** par la dose équivalente de **" + B.nom + "**, sur **1 à 2 semaines**.", etapes: [
+    "Dose équivalente : **" + fmtMg(A.eq) + "** de " + A.nom.toLowerCase() + " ≈ **" + fmtMg(B.eq) + "** de " + B.nom.toLowerCase() + " (≈ 10 mg de diazépam), soit un facteur **× " + fmtMg(B.eq / A.eq).replace(" mg", "") + "**.",
+    "Remplacer **une prise à la fois** par la dose équivalente de " + B.nom.toLowerCase() + ", une étape tous les **2 à 4 jours**.",
+    "Ajuster sur la clinique : **sédation** (dose trop forte) ; **anxiété, insomnie, tremblements** (dose insuffisante)."],
+    vigil: v,
+    surv: ["Vigilance, sédation, chutes ; signes de sevrage pendant la substitution.", "Réévaluer l'indication et prévoir l'**arrêt progressif** (HAS)."],
+    info: ["Demi-vie : " + A.nom.toLowerCase() + " " + A.t + " ; " + B.nom.toLowerCase() + " " + B.t + "."],
+    liens: [rowLink("#/equivalences", "Équivalences benzodiazépines", "Calcul de la dose équivalente à partir de la dose actuelle", "Outil")] };
+}
+
+/* Interface */
+function swOptions(cl) {
+  let h = '<option value="">— Choisir —</option>';
+  if (cl === "bzd") return h + BZD.map(x => '<option value="' + x.id + '">' + x.nom + "</option>").join("");
+  return h + classe(cl).groupes.map(g => '<optgroup label="' + g.nom + '">' +
+    g.mols.map(id => '<option value="' + id + '">' + MOLS[id].nom + "</option>").join("") + "</optgroup>").join("");
+}
+function pageSwitch() {
+  return '<p class="lead">Choisir une <b class="k">classe thérapeutique</b>, puis la molécule actuelle et la molécule souhaitée.</p>' +
+    '<label class="field"><span>Classe thérapeutique</span><select id="sw-cl"><option value="">— Choisir une classe —</option>' +
+    SW_CL.map(c => '<option value="' + c.id + '">' + c.pl + "</option>").join("") + "</select></label>" +
+    '<div id="sw-row"></div><div id="sw-out"></div>' +
+    '<p class="mention">' + fmt("!!Proposition indicative!!, d'après les RCP, les recommandations HAS, CANMAT et CANMAT/ISBD, le Collège de psychiatrie, Gauthier et al. (L'Encéphale, 2018), Keks et al. (Australian Prescriber, 2016), les fiches de switch du SPS (NHS) et le Psychopharmacology Institute. Le schéma est à adapter à la dose, à l'âge, aux comorbidités, aux autres traitements et à la clinique.") + "</p>";
+}
+function swRow() {
+  const c = swCl($("#sw-cl").value);
+  $("#sw-out").innerHTML = "";
+  if (!c) { $("#sw-row").innerHTML = ""; return; }
+  const opts = swOptions(c.id);
+  $("#sw-row").innerHTML = '<div class="sw-row">' +
+    '<label class="field"><span>' + c.lab + (c.f ? " actuelle" : " actuel") + '</span><select id="sw-a">' + opts + "</select></label>" +
+    '<label class="field"><span>' + c.lab + (c.f ? " souhaitée" : " souhaité") + '</span><select id="sw-b">' + opts + "</select></label></div>" +
+    '<div class="btns"><button id="sw-go" class="btn">Switch</button><button id="sw-reset" class="btn ghost">Effacer</button></div>' +
+    '<details class="retenir princ"><summary>Principes du switch : ' + c.pl.toLowerCase() + "</summary>" + pts(SW_PRINC[c.id]) + "</details>";
+  $("#sw-go").addEventListener("click", swRun);
+  $("#sw-reset").addEventListener("click", () => { $("#sw-a").value = ""; $("#sw-b").value = ""; $("#sw-out").innerHTML = ""; });
+}
+function swRun() {
+  const cl = $("#sw-cl").value, a = $("#sw-a").value, b = $("#sw-b").value, out = $("#sw-out"), c = swCl(cl);
+  if (!a || !b) { out.innerHTML = '<p class="empty">Choisir la molécule <b class="k">actuelle</b> et la molécule <b class="k">souhaitée</b>.</p>'; return; }
+  if (a === b) { out.innerHTML = '<p class="empty">La molécule actuelle et la molécule souhaitée sont identiques.</p>'; return; }
+  const bz = cl === "bzd";
+  const r = bz ? swBzd(a, b) : cl === "antidepresseurs" ? swAD(a, b) : cl === "antipsychotiques" ? swAP(a, b) : swTH(a, b);
+  const nom = id => bz ? BZD.find(x => x.id === id).nom : MOLS[id].nom;
+  let h = '<div class="verdict v' + r.n + '"><span class="vlab">Stratégie proposée · ' + SW_METH[r.n] + '</span><div class="vbig">' + r.meth + "</div>" +
+    '<div class="vsub">' + fmt(r.resume) + '</div><div class="vmols">' + nom(a) + " → " + nom(b) + "</div></div>" +
+    '<div class="pair v' + r.n + '"><div class="phead"><span class="pn">Schéma proposé</span></div>' +
+    '<ol class="steps">' + r.etapes.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>" +
+    (r.alt && r.alt.length ? '<h3 class="ph">Alternative</h3>' + pts(r.alt) : "") + "</div>";
+  if (r.vigil && r.vigil.length) h += '<section class="alertes"><h2 class="sec">Points de vigilance</h2>' + pts(r.vigil) + "</section>";
+  h += section("Surveillance", r.surv) + section("Repères", r.info);
+  if (!bz) {
+    h += section("Bilan avant " + lc(b), MOLS[b].bilan) + section("Introduction de " + lc(b) + " (rappel de la fiche)", MOLS[b].intro);
+  }
+  h += '<h2 class="sec">Fiches</h2>' + listBlock((bz ? [] : [a, b].map(linkRow)).concat(r.liens || []));
+  out.innerHTML = h;
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+  try { history.replaceState(null, "", "#/switch/" + cl + "/" + a + "+" + b); } catch (e) {}
+}
+function bindSwitch(cl, pair) {
+  $("#sw-cl").addEventListener("change", swRow);
+  if (!swCl(cl)) return;
+  $("#sw-cl").value = cl;
+  swRow();
+  const [a, b] = (pair || "").split("+");
+  if (a && b && $("#sw-a").querySelector('option[value="' + a + '"]') && $("#sw-b").querySelector('option[value="' + b + '"]')) {
+    $("#sw-a").value = a; $("#sw-b").value = b; swRun();
+  }
+}
+
 /* ---------- Recherche ---------- */
 function bindSearch() {
   const q = $("#q"), res = $("#results"), menu = $("#menu");
@@ -2521,6 +2933,7 @@ function bindSearch() {
     menu.hidden = true;
     const rows = [];
     if (norm("calcul qt corrige qtc ecg bazett fridericia").includes(t) || /^qt/.test(t)) rows.push(rowLink("#/qtc", "Calcul QT corrigé", "QTc : Bazett, Fridericia, Framingham, Hodges", "Outil"));
+    if (norm("switch therapeutique relais changement de traitement").includes(t) || /^swi/.test(t)) rows.push(rowLink("#/switch", "Switch thérapeutique", "Relais entre deux molécules d'une même classe", "Outil"));
     Object.keys(MOLS).forEach(id => {
       const m = MOLS[id];
       if (norm(m.nom + " " + m.marques + " " + m.famille).includes(t))
@@ -2583,6 +2996,7 @@ function route() {
   else if (a === "associations" && b === "controle") {
     html = pageControle(); title = "Contrôle d'association"; parent = "#/associations"; after = () => bindControle(c);
   }
+  else if (a === "switch") { html = pageSwitch(); title = "Switch thérapeutique"; parent = "#/"; after = () => bindSwitch(b, c); }
   else if (PREVUES[a]) { html = pagePrevue(a); title = PREVUES[a].titre; parent = "#/"; }
   else if (a === "qtc") { html = pageQtc(); title = "Calcul QT corrigé"; parent = "#/"; after = bindQtc; }
   else if (a === "equivalences") {
