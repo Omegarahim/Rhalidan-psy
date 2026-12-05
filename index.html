@@ -2308,6 +2308,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Le calcul du QT corrigé est retiré de la boîte à outils et reste accessible depuis le menu principal."] },
   { date: "2026-12-05", titre: "Accueil : Correctif", texte: ["Les libellés des raccourcis de l'accueil ne se chevauchent plus lorsque la taille du texte est augmentée."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Le texte d'avertissement de l'accueil est remplacé par la liste des sources utilisées."] },
   { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout de sections repliables, d'un bouton de partage, de notes personnelles en bas de chaque fiche et d'un réglage de la taille du texte (menu)."] },
@@ -4103,7 +4104,7 @@ const SCORES = {
 };
 
 /* ---------- Pages ---------- */
-const OUT_AUTRES = [["#/qtc", "Calcul QT corrigé", "QTc à partir du QT et de la FC ou de l'intervalle RR"], ["#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam"]];
+const OUT_AUTRES = [["#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam"]];
 function pageOutils() {
   let h = '<p class="lead">Scores avec <b class="k">cotation automatique</b> : renseigner les items, puis <b class="k">Calculer</b> pour obtenir le score, l\'interprétation et la conduite à tenir.</p>';
   OUT_GROUPES.forEach(g => {
