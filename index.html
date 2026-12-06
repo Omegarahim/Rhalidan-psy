@@ -306,6 +306,26 @@ h3.rang{display:inline-block;margin:18px 0 2px;padding:3px 12px;border-radius:99
 h3.ph{margin:12px 0 2px;font:700 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.4px;color:var(--c)}
 .who{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .field select optgroup{font-weight:600}
+/* Contrôle d'association : saisie avec autocomplétion */
+.cm-box{position:relative;margin:18px 0 0}
+.cm-box .search{margin:0}
+.cm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.cm-chip{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 6px 0 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--g2);color:var(--g);font-weight:650;font-size:15px}
+[data-theme="dark"] .cm-chip{color:#fff}
+.cm-chip small{font-weight:500;color:var(--muted);font-size:12.5px}
+.cm-chip button{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--muted)}
+.cm-chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.cm-hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.cm-sug{list-style:none;margin:6px 0 0;padding:4px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.cm-sug[hidden]{display:none}
+.cm-sug button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 14px;text-align:left}
+.cm-sug button:active,.cm-sug button.on{background:var(--surface)}
+.cm-sug .sn{font-weight:650;color:var(--g)}
+[data-theme="dark"] .cm-sug .sn{color:#fff}
+.cm-sug .sd{display:block;font-size:13px;color:var(--muted)}
+.cm-sug .t{flex:1;min-width:0}
+.cm-sug .add{width:20px;height:20px;flex:none;stroke:var(--g2);fill:none;stroke-width:2.4;stroke-linecap:round}
+.cm-sug .none{padding:10px 14px;color:var(--muted);font-size:14px}
 /* Switch thérapeutique */
 .sw-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
 .sw-row .field{margin-top:14px}
@@ -2963,6 +2983,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-06", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : saisie avec suggestions (DCI, nom commercial ou classe) et analyse affichée automatiquement dès 2 traitements."] },
   { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Rubrique Somatique : texte d'introduction allégé, seule la légende du badge Interaction psy est conservée."] },
   { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Thérapeutiques séparées en deux rubriques, Psychiatrique et Somatique, avec l'ajout de fiches somatiques (douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques) et de leurs interactions avec les traitements psy."] },
   { date: "2026-12-05", titre: "Paramètres : Mise à jour", texte: ["Ajout du thème automatique (thème de l'appareil), de l'effacement des badges Nouveau et des favoris, et d'une rubrique À propos."] },
@@ -3005,6 +3026,7 @@ const Store = {
    sur le lien de la fiche et sur les liens des rubriques qui la contiennent. */
 const NOUVEAU_J = 14;
 const MAJ = {
+  "#/associations/controle": "2026-12-06",
   "#/therapeutiques/somatique": "2026-12-06",
   "#/therapeutiques/syndromes": "2026-12-05",
   "#/switch": "2026-12-05",
@@ -3968,33 +3990,36 @@ function bindAsso(cadreId) {
   if (cadreId) { const el = document.getElementById("c-" + cadreId); if (el) el.scrollIntoView(); }
 }
 
-/* ---------- Page : contrôle d'association ---------- */
-function optionsMols() {
-  let h = '<option value="">— Choisir —</option>';
-  CLASSES.filter(c => !c.bientot).forEach(c => c.groupes.forEach(g => {
-    h += '<optgroup label="' + c.nom + " · " + g.nom + '">' +
-      g.mols.map(id => '<option value="' + id + '">' + MOLS[id].nom + " (" + MOLS[id].marques.split(",")[0] + ")</option>").join("") + "</optgroup>";
-  }));
-  return h;
+/* ---------- Page : contrôle d'association (saisie avec autocomplétion, analyse automatique) ---------- */
+/* Molécules proposées : celles des classes thérapeutiques ayant un profil d'interaction (IA) */
+function molsControle() {
+  const out = [];
+  CLASSES.filter(c => !c.bientot && c.groupes).forEach(c => c.groupes.forEach(g => g.mols.forEach(id => {
+    if (MOLS[id] && IA[id] && !out.some(x => x.id === id)) {
+      const m = MOLS[id];
+      out.push({ id: id, nom: m.nom, marque: m.marques.split(",")[0].trim(), grp: c.nom + " · " + g.nom,
+        cle: norm(m.nom + " " + m.marques + " " + m.famille + " " + g.nom + " " + c.nom) });
+    }
+  })));
+  return out;
 }
 
 function pageControle() {
-  const opts = optionsMols();
-  const sel = (i, lab) => '<label class="field"><span>' + lab + '</span><select id="cm' + i + '">' + opts.replace("— Choisir —", i === 3 ? "— Aucun —" : "— Choisir —") + "</select></label>";
-  return '<p class="lead">Choisir <b class="k">2 ou 3 traitements</b>, puis lancer le contrôle.</p>' +
-    sel(1, "Traitement 1") + sel(2, "Traitement 2") + sel(3, "Traitement 3 (facultatif)") +
-    '<div class="btns"><button id="cm-go" class="btn">Contrôler</button><button id="cm-reset" class="btn ghost">Effacer</button></div>' +
+  return '<p class="lead">Taper le nom de <b class="k">2 ou 3 traitements</b> (DCI, nom commercial ou classe) : l\'analyse s\'affiche dès 2 molécules.</p>' +
+    '<div class="cm-box"><input id="cm-q" class="search" type="search" placeholder="Ex. sertraline, Téralithe, ISRS" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Ajouter un traitement" aria-controls="cm-sug" aria-autocomplete="list">' +
+    '<ul id="cm-sug" class="cm-sug" role="listbox" hidden></ul></div>' +
+    '<div id="cm-chips" class="cm-chips" aria-live="polite"></div>' +
+    '<p id="cm-hint" class="cm-hint"></p>' +
+    '<div class="btns"><button id="cm-reset" class="btn ghost">Effacer</button></div>' +
     '<div id="cm-out"></div>' +
     '<p class="mention">' + fmt("!!Analyse indicative!!, limitée aux interactions et associations les plus pertinentes en psychiatrie, d'après les RCP, le Thésaurus ANSM des interactions médicamenteuses (dernière version 2023, informations reprises dans les RCP) et les recommandations HAS, CANMAT et CANMAT/ISBD. Ne tient compte ni des autres traitements du patient, ni de la dose, de l'âge, des fonctions rénale et hépatique. À vérifier dans le Vidal ou une base agréée.") + "</p>";
 }
 
 function blocListe(titre, arr) { return arr.length ? '<h3 class="ph">' + titre + "</h3>" + pts(arr) : ""; }
 
-function controleRun() {
+function controleRun(ids) {
   const out = $("#cm-out");
-  const ids = [1, 2, 3].map(i => $("#cm" + i).value).filter(Boolean);
-  if (ids.length < 2) { out.innerHTML = '<p class="empty">Choisir au moins <b class="k">2 traitements</b>.</p>'; return; }
-  if (new Set(ids).size !== ids.length) { out.innerHTML = '<p class="empty">La même molécule est sélectionnée deux fois.</p>'; return; }
+  if (ids.length < 2) { out.innerHTML = ""; return; }
   const paires = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) paires.push([ids[i], ids[j], controlePaire(ids[i], ids[j])]);
   paires.sort((x, y) => y[2].n - x[2].n);
@@ -4011,14 +4036,71 @@ function controleRun() {
   if (cum.length) h += '<div class="pair cumul"><div class="phead"><span class="pn">Effets cumulés de l\'association</span></div>' + pts(cum) + "</div>";
   h += '<h2 class="sec">Fiches</h2>' + listBlock(ids.map(linkRow));
   out.innerHTML = h;
-  out.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function bindControle(pre) {
-  if (pre) pre.split("+").filter(id => MOLS[id]).slice(0, 3).forEach((id, i) => { $("#cm" + (i + 1)).value = id; });
-  $("#cm-go").addEventListener("click", controleRun);
-  $("#cm-reset").addEventListener("click", () => { [1, 2, 3].forEach(i => { $("#cm" + i).value = ""; }); $("#cm-out").innerHTML = ""; });
-  if (pre) controleRun();
+  const LISTE = molsControle(), MAX = 3;
+  const q = $("#cm-q"), sug = $("#cm-sug"), chips = $("#cm-chips"), hint = $("#cm-hint");
+  const X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const PLUS = '<svg class="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+  let sel = [], hits = [], actif = 0;
+  if (pre) sel = pre.split("+").filter((id, i, a) => MOLS[id] && IA[id] && a.indexOf(id) === i).slice(0, MAX);
+
+  const majAdresse = () => {
+    const h = "#/associations/controle" + (sel.length ? "/" + sel.join("+") : "");
+    try { history.replaceState(null, "", h); } catch (e) {}
+  };
+  function rendre(defiler) {
+    chips.innerHTML = sel.map(id => {
+      const m = LISTE.find(x => x.id === id);
+      return '<span class="cm-chip">' + m.nom + ' <small>' + m.marque + '</small><button data-id="' + id + '" aria-label="Retirer ' + m.nom + '">' + X + "</button></span>";
+    }).join("");
+    chips.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      sel = sel.filter(id => id !== b.dataset.id); rendre(false); majAdresse();
+    }));
+    const plein = sel.length >= MAX;
+    q.disabled = plein;
+    q.placeholder = plein ? "3 traitements maximum" : sel.length ? "Ajouter un traitement" : "Ex. sertraline, Téralithe, ISRS";
+    hint.innerHTML = sel.length === 0 ? "" : sel.length === 1 ? 'Ajouter <b class="k">au moins 1 autre traitement</b>.' : "";
+    hint.hidden = !hint.innerHTML;
+    $("#cm-reset").parentNode.hidden = !sel.length;
+    controleRun(sel);
+    if (defiler && sel.length >= 2) $("#cm-out").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function proposer() {
+    const t = norm(q.value.trim());
+    if (!t) { sug.hidden = true; sug.innerHTML = ""; hits = []; return; }
+    const libres = LISTE.filter(m => !sel.includes(m.id));
+    /* d'abord les DCI/marques qui commencent par la saisie, puis le reste */
+    const debut = libres.filter(m => norm(m.nom).startsWith(t) || norm(m.marque).startsWith(t));
+    hits = debut.concat(libres.filter(m => !debut.includes(m) && m.cle.includes(t))).slice(0, 8);
+    actif = 0;
+    sug.innerHTML = hits.length ? hits.map((m, i) =>
+      '<li role="option"><button type="button" data-id="' + m.id + '"' + (i === 0 ? ' class="on"' : "") + '><span class="t"><span class="sn">' + m.nom + '</span><span class="sd">' + m.marque + " · " + m.grp + "</span></span>" + PLUS + "</button></li>").join("")
+      : '<li class="none">Molécule non disponible dans le contrôle pour l\'instant.</li>';
+    sug.hidden = false;
+    /* pointerdown : l'ajout se fait avant que le champ perde le focus */
+    sug.querySelectorAll("button").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); ajouter(b.dataset.id); }));
+  }
+  function ajouter(id) {
+    if (!id || sel.includes(id) || sel.length >= MAX) return;
+    sel.push(id); q.value = ""; sug.hidden = true; sug.innerHTML = "";
+    if (sel.length >= 2) q.blur();
+    rendre(sel.length >= 2); majAdresse();
+  }
+  q.addEventListener("input", proposer);
+  q.addEventListener("focus", proposer);
+  q.addEventListener("blur", () => setTimeout(() => { sug.hidden = true; }, 150));
+  q.addEventListener("keydown", e => {
+    if (!hits.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      actif = (actif + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+      sug.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === actif));
+    } else if (e.key === "Enter") { e.preventDefault(); ajouter(hits[actif].id); }
+  });
+  $("#cm-reset").addEventListener("click", () => { sel = []; q.value = ""; sug.hidden = true; rendre(false); majAdresse(); q.focus(); });
+  rendre(false);
 }
 
 /* ---------- Switch thérapeutique ---------- */
