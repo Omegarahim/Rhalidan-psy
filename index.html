@@ -2963,6 +2963,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Rubrique Somatique : texte d'introduction allégé, seule la légende du badge Interaction psy est conservée."] },
   { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Thérapeutiques séparées en deux rubriques, Psychiatrique et Somatique, avec l'ajout de fiches somatiques (douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques) et de leurs interactions avec les traitements psy."] },
   { date: "2026-12-05", titre: "Paramètres : Mise à jour", texte: ["Ajout du thème automatique (thème de l'appareil), de l'effacement des badges Nouveau et des favoris, et d'une rubrique À propos."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un bouton Paramètres (rouage en haut à droite de l'accueil) regroupant le mode jour/sombre et la taille du texte."] },
@@ -3226,7 +3227,7 @@ const somaRow = (cl, id) => {
     .replace('<span class="tag">' + IPSY_TAG, '<span class="tag ipsy-tag">' + IPSY_TAG);
 };
 function pageSomaList() {
-  return '<p class="lead">Traitements somatiques fréquents en psychiatrie. Chaque fiche commence par les <b class="k">interactions avec les traitements psy</b> ; le badge <span class="tag ipsy-tag">' + IPSY_TAG + '</span> signale une interaction majeure.</p>' +
+  return '<p class="lead" style="margin:4px 0 22px">Le badge <span class="tag ipsy-tag">' + IPSY_TAG + '</span> signale une interaction majeure.</p>' +
     '<ul class="list">' + SOMA_CLASSES.map(c => rowLink("#/therapeutiques/somatique/" + c.id, c.nom, c.resume)).join("") + "</ul>" +
     '<p class="mention">' + MENTION + " Sources complémentaires : ANSM (Thésaurus des interactions 2023), HAS, RCP, SPS (NHS), Collège des enseignants de pneumologie, ESC, ACCP.</p>";
 }
