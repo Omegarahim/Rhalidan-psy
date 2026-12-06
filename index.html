@@ -175,6 +175,15 @@ ul.pts li::before{
 .retenir.causes{margin-top:14px}
 .retenir.causes h2.sec+ul.pts+h2.sec{margin-top:14px}
 .synd-card{margin-top:28px}
+/* Thérapeutiques somatiques : interactions avec les traitements psy */
+.ipsy{margin:16px 0 0;padding:14px 16px 10px;background:var(--orangebg);border-left:5px solid var(--orange);border-radius:0 10px 10px 0}
+.ipsy h2.sec{color:var(--orange);margin:0 0 4px;font-size:18px}
+.ipsy ul.pts li::before{background:var(--orange)}
+.tag.ipsy-tag{color:var(--orange);border-color:var(--orange)}
+.score-l{margin:6px 0 0;padding:0;list-style:none}
+.score-l li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.score-l li b{color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+.score-s{margin:10px 0 4px}
 
 /* Urgences psy */
 ol.usteps{margin:0;padding:0;list-style:none;counter-reset:ust}
@@ -727,7 +736,8 @@ const MOLS = {
     bilan: ["Bilan commun aux antipsychotiques, avec **bilan métabolique complet** (glycémie, lipides, poids, tour de taille).", "ECG."],
     surveillance: ["**Poids mensuel** les 3 premiers mois.", "Glycémie et lipides à 3 mois, puis annuels.", "Sédation."],
     alertes: ["!!Prise de poids rapide, syndrome métabolique, diabète!!", "!!Olanzapine IM avec benzodiazépine par voie parentérale : risque d'hypotension et de dépression cardiorespiratoire, à éviter!!", "!!Forme injectable LP : syndrome post-injection (sédation, confusion), surveillance de 3 heures!!", "!!Arrêt du tabac : augmentation de l'olanzapinémie (CYP1A2)!!"],
-    savoir: ["Très efficace dans la **manie** et la **schizophrénie**.", "Avec la clozapine, l'antipsychotique le plus **métabolique**."]
+    savoir: ["Très efficace dans la **manie** et la **schizophrénie**.", "Avec la clozapine, l'antipsychotique le plus **métabolique**."],
+    soma: ["sm:tabac-psy"]
   },
   aripiprazole: {
     nom: "Aripiprazole", marques: "Abilify®, Abilify Maintena® (injectable)", famille: "2e génération", classe: "antipsychotiques",
@@ -772,7 +782,8 @@ const MOLS = {
     bilan: ["**NFS avec PNN avant l'introduction** : PNN ≥ 1 500/mm³ (≥ 1 000/mm³ en cas de neutropénie ethnique bénigne).", "ECG, TA, bilan métabolique complet.", "Bilan cardiaque initial selon le protocole du service (CRP, troponine)."],
     surveillance: ["**NFS toutes les semaines pendant 18 semaines**, puis **tous les mois** tant que dure le traitement.", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
     alertes: ["!!Agranulocytose : NFS hebdomadaire 18 semaines puis mensuelle ; arrêt selon les seuils de PNN du RCP!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent de neutropénie ou d'agranulocytose toxique, médicaments myélosuppresseurs, épilepsie non contrôlée, insuffisance cardiaque sévère!!"],
-    savoir: ["**Seul antipsychotique** à l'efficacité démontrée dans la schizophrénie résistante.", "Hypersalivation nocturne fréquente ; hypotension orthostatique ; prise de poids et diabète.", "**Prescription initiale hospitalière** selon le RCP."]
+    savoir: ["**Seul antipsychotique** à l'efficacité démontrée dans la schizophrénie résistante.", "Hypersalivation nocturne fréquente ; hypotension orthostatique ; prise de poids et diabète.", "**Prescription initiale hospitalière** selon le RCP."],
+    soma: ["sm:constipation-clozapine", "sm:tabac-psy"]
   },
   haloperidol: {
     nom: "Halopéridol", marques: "Haldol®, Haldol® décanoate (injectable)", famille: "1re génération", classe: "antipsychotiques",
@@ -797,7 +808,8 @@ const MOLS = {
     bilan: ["**Créatininémie et DFG**, ionogramme sanguin (natrémie, kaliémie), **calcémie**.", "**TSH**.", "**ECG** (après 45 ans ou si cardiopathie).", "NFS, poids, glycémie.", "**Test de grossesse** chez la femme en âge de procréer."],
     surveillance: ["**Lithémie 5 jours après chaque changement de dose**, puis tous les 3 à 6 mois.", "**Créatinine et DFG** tous les 6 mois.", "**TSH** tous les 6 mois.", "**Calcémie** annuelle.", "Poids, tremblement, polyurie à chaque consultation.", "Contraception et projet de grossesse."],
     alertes: ["!!Marge thérapeutique étroite : intoxication dès 1,5 mmol/L!!", "!!Intoxication : vomissements, diarrhée, tremblement grossier, ataxie, dysarthrie, confusion, convulsions : lithémie en urgence, arrêt!!", "!!Interactions : AINS, IEC et ARA2, diurétiques (thiazidiques), régime sans sel : augmentent la lithémie!!", "!!Déshydratation (fièvre, vomissements, canicule) : suspendre et contrôler la lithémie!!", "!!Contre-indiqué : insuffisance rénale sévère, insuffisance cardiaque non contrôlée, maladie d'Addison!!", "!!Tératogène (malformation cardiaque d'Ebstein) : contraception, discuter en cas de grossesse!!", "!!Ne jamais arrêter brutalement : rebond maniaque et risque suicidaire!!"],
-    savoir: ["**Seul thymorégulateur** avec effet **anti-suicide** démontré.", "Meilleure réponse dans les formes classiques (manie euphorique, épisodes bien délimités).", "Éducation du patient : hydratation, pas d'AINS, signes d'intoxication, régularité des prises.", "Atteinte rénale chronique et hyperparathyroïdie possibles au long cours."]
+    savoir: ["**Seul thymorégulateur** avec effet **anti-suicide** démontré.", "Meilleure réponse dans les formes classiques (manie euphorique, épisodes bien délimités).", "Éducation du patient : hydratation, pas d'AINS, signes d'intoxication, régularité des prises.", "Atteinte rénale chronique et hyperparathyroïdie possibles au long cours."],
+    soma: ["sm:ains"]
   },
   valproate: {
     nom: "Valproate", marques: "Dépakote® (divalproate), Dépamide® (valpromide)", famille: "Thymorégulateur", classe: "thymoregulateurs",
@@ -2328,6 +2340,569 @@ const SEMIO = [
 ];
 
 
+/* ---------- Données : thérapeutiques somatiques (traitements fréquents en psychiatrie) ---------- */
+/* Classe : id, nom, resume, retenir, groupes [{ nom, ids }], sources
+   Fiche : nom, marques, famille, classe, alertes (À surveiller), ipsy (Interactions avec les traitements psy, toujours affiché),
+   etapes (conduite à tenir numérotée), score ({ titre, items: [[critère, points]], seuil }), indications, posologie, ci,
+   ei, surveillance, savoir, liens (fiches psy ou « sm:id »), sources */
+const SOMA_CLASSES = [
+  {
+    id: "douleur", nom: "Douleur et antalgiques",
+    resume: "Paracétamol, AINS, néfopam, tramadol, codéine, morphine",
+    retenir: [
+      "Commencer par le **paracétamol**, puis ajouter selon l'intensité et le type de douleur ; réévaluer la douleur (EVA, EN) après chaque changement.",
+      "Sous psychotropes, les pièges sont **pharmacologiques** : syndrome sérotoninergique, convulsions, dépression respiratoire, effets atropiniques cumulés, lithémie.",
+      "!!Lithium + AINS : association déconseillée (hausse de la lithémie jusqu'à des valeurs toxiques)!!",
+      "!!Tramadol + ISRS ou IRSNa : risque de convulsions et de syndrome sérotoninergique!!",
+      "!!Opioïde + benzodiazépine ou autre sédatif : risque de dépression respiratoire, coma, décès!!",
+      "!!Fluoxétine, paroxétine, duloxétine, bupropion : codéine et tramadol deviennent peu ou pas efficaces (inhibition du CYP2D6)!!",
+      "Patient à **risque suicidaire** : limiter les quantités délivrées (paracétamol, opioïdes, tramadol)."
+    ],
+    groupes: [
+      { nom: "Non opioïdes", ids: ["paracetamol", "ains", "nefopam"] },
+      { nom: "Opioïdes faibles", ids: ["tramadol", "codeine"] },
+      { nom: "Opioïdes forts", ids: ["morphine"] }
+    ]
+  },
+  {
+    id: "laxatifs", nom: "Constipation et laxatifs",
+    resume: "Constipation sous clozapine, osmotiques, stimulants, voie rectale",
+    retenir: [
+      "Constipation iatrogène très fréquente en psychiatrie : **clozapine** surtout, mais aussi tricycliques, paroxétine, phénothiazines, correcteurs anticholinergiques, opioïdes.",
+      "!!Clozapine : la constipation peut évoluer vers l'occlusion, le fécalome ou l'iléus paralytique, potentiellement mortels!!",
+      "Ne pas attendre : traiter dès **2 jours sans selles** sous clozapine.",
+      "!!Laxatifs de lest (ispaghul, psyllium, son) : à éviter sous clozapine!! (hypomotilité : les fibres n'agissent pas et peuvent former un bouchon).",
+      "Traitement de fond iatrogène : **osmotique** (macrogol, lactulose) ± **stimulant** ; voie rectale en cas de fécalome."
+    ],
+    groupes: [
+      { nom: "Conduite à tenir", ids: ["constipation-clozapine"] },
+      { nom: "Laxatifs oraux", ids: ["macrogol", "lactulose", "stimulants", "lest"] },
+      { nom: "Voie rectale", ids: ["rectaux"] }
+    ]
+  },
+  {
+    id: "thromboprophylaxie", nom: "Thromboprophylaxie",
+    resume: "Contention, énoxaparine, fondaparinux",
+    retenir: [
+      "**HAS 2017** : la prévention thromboembolique doit être **envisagée pour chaque patient sous contention mécanique**, notamment par un traitement anticoagulant.",
+      "Contention mécanique : risque de MTEV **multiplié par 2 environ** par rapport à la contention chimique (cohorte danoise, BMJ 2026), maximal juste après la contention.",
+      "Facteurs propres à la psychiatrie : **antipsychotiques de 2e génération et antidépresseurs** (cités par la HAS), sédation, déshydratation, immobilité.",
+      "!!Toujours évaluer aussi le risque hémorragique et la fonction rénale avant une HBPM!!",
+      "Aucun score n'est validé chez le patient psychiatrique : décision individuelle, **tracée** dans le dossier."
+    ],
+    groupes: [
+      { nom: "Démarche", ids: ["contention-mtev"] },
+      { nom: "Anticoagulants préventifs", ids: ["enoxaparine", "fondaparinux"] }
+    ]
+  },
+  {
+    id: "tabac", nom: "Tabac et sevrage tabagique",
+    resume: "Arrêt du tabac sous psychotropes, substituts nicotiniques, varénicline, bupropion",
+    retenir: [
+      "!!Arrêter de fumer (y compris à l'hospitalisation, sevrage forcé) fait monter la clozapinémie et l'olanzapinémie en quelques jours!!",
+      "C'est la **fumée** (hydrocarbures) qui induit le CYP1A2, **pas la nicotine** : les substituts nicotiniques ne modifient pas ces taux.",
+      "Inversement, la **reprise du tabac** à la sortie fait baisser les taux : risque de rechute.",
+      "Proposer systématiquement les **substituts nicotiniques** dès l'admission chez le fumeur.",
+      "Le sevrage tabagique n'aggrave pas l'état psychique : il améliore plutôt l'anxiété et l'humeur."
+    ],
+    groupes: [
+      { nom: "Interactions", ids: ["tabac-psy"] },
+      { nom: "Aides au sevrage", ids: ["tsn", "varenicline", "bupropion"] }
+    ]
+  },
+  {
+    id: "antiemetiques", nom: "Nausées et antiémétiques",
+    resume: "Dompéridone, métoclopramide, ondansétron",
+    retenir: [
+      "Antiémétique seulement s'il est **indispensable**, à la dose minimale et sur la durée la plus courte (ANSM, HAS).",
+      "!!Dompéridone : contre-indiquée avec tous les médicaments allongeant le QT, donc avec la plupart des antipsychotiques, le citalopram, l'escitalopram et l'hydroxyzine!!",
+      "!!Métoclopramide : c'est un neuroleptique, à éviter avec un antipsychotique (effets extrapyramidaux, syndrome malin)!!",
+      "Ondansétron : QT dose-dépendant, syndrome sérotoninergique avec les ISRS/IRSNa, constipation.",
+      "Chercher la cause : début de traitement par ISRS, lithium (surdosage ?), sevrage, grossesse."
+    ],
+    groupes: [
+      { nom: "Antiémétiques", ids: ["domperidone", "metoclopramide", "ondansetron"] }
+    ]
+  }
+];
+
+const SMOLS = {
+  /* ---- Douleur ---- */
+  paracetamol: {
+    nom: "Paracétamol", marques: "Doliprane®, Dafalgan®, Efferalgan®, Perfalgan® (IV)", famille: "Antalgique non opioïde (palier 1)", classe: "douleur",
+    alertes: [
+      "!!Hépatotoxicité en cas de surdosage (hépatite fulminante) : antidote N-acétylcystéine, dosage de la paracétamolémie!!",
+      "!!Maximum 3 g/j (60 mg/kg/j) si poids < 50 kg, alcoolisme chronique, malnutrition (anorexie mentale), déshydratation, insuffisance hépatique légère à modérée!!",
+      "!!Intoxication volontaire fréquente : limiter les quantités délivrées en cas de risque suicidaire!!"
+    ],
+    ipsy: [
+      "Pas d'interaction notable avec les psychotropes : antalgique de 1re intention chez le patient sous traitement psychiatrique.",
+      "Penser aux **associations cachées** (paracétamol + codéine, + tramadol, automédication) pour ne pas dépasser la dose maximale."
+    ],
+    indications: ["Douleur d'intensité légère à modérée", "Fièvre", "En association aux autres antalgiques (épargne)"],
+    posologie: ["**500 mg à 1 g par prise**, intervalle d'au moins **4 heures**.", "**3 g/j** habituellement ; jusqu'à **4 g/j** sur avis médical, adulte de plus de 50 kg **sans facteur de risque** hépatique.", "Facteurs de risque (voir ci-dessus) : **60 mg/kg/j sans dépasser 3 g/j**."],
+    ci: ["Insuffisance hépatique sévère.", "Hypersensibilité au paracétamol."],
+    ei: ["Rares aux doses usuelles : réactions cutanées, thrombopénie exceptionnelle."],
+    surveillance: ["Dose totale quotidienne, toutes spécialités confondues.", "Bilan hépatique si usage prolongé avec facteur de risque."],
+    savoir: ["Intoxication : la dose toxique est évaluée sur le nomogramme ; ne pas attendre les signes cliniques (retardés de 24 à 72 h)."],
+    sources: ["ANSM : dossier thématique Le paracétamol ; mesures de réduction du risque (2024, 2026).", "RCP Efferalgan® et spécialités à base de paracétamol (base de données publique des médicaments)."]
+  },
+  ains: {
+    nom: "AINS (ibuprofène, kétoprofène…)", marques: "Advil®, Nurofen®, Profénid®…", famille: "Anti-inflammatoire non stéroïdien", classe: "douleur",
+    alertes: [
+      "!!Lithium : association déconseillée (hausse de la lithémie, risque d'intoxication) ; si elle est inévitable, lithémie rapprochée pendant l'association et après l'arrêt de l'AINS!!",
+      "!!Insuffisance rénale fonctionnelle : sujet âgé, déshydratation, diurétiques, IEC ou ARA2!!",
+      "!!Contre-indiqués dès le 6e mois de grossesse (24 SA)!!"
+    ],
+    ipsy: [
+      "**Lithium** : association **déconseillée** (Thésaurus ANSM). Préférer le paracétamol ; sinon, lithémie et créatinine pendant l'association et après l'arrêt.",
+      "**ISRS** (et IRSNa) : risque **hémorragique** majoré, notamment digestif (à prendre en compte, Thésaurus ANSM) ; envisager un IPP si autre facteur de risque (âge, antécédent d'ulcère, anticoagulant, antiagrégant).",
+      "**Valproate** : risque hémorragique majoré si thrombopénie associée."
+    ],
+    indications: ["Douleur aiguë d'intensité légère à modérée, notamment inflammatoire", "Fièvre"],
+    posologie: ["Ibuprofène : **200 à 400 mg par prise**, toutes les 6 à 8 heures, **maximum 1 200 mg/j** en antalgique.", "Dose minimale efficace, **durée la plus courte** possible."],
+    ci: ["Ulcère gastroduodénal évolutif, antécédent d'hémorragie digestive sous AINS.", "Insuffisance hépatique, rénale ou cardiaque sévère.", "Grossesse à partir de 24 SA.", "Antécédent d'asthme ou d'allergie déclenché par un AINS ou l'aspirine."],
+    ei: ["Troubles digestifs, ulcère, hémorragie digestive.", "Insuffisance rénale aiguë, rétention hydrosodée, HTA.", "Réactions cutanées, bronchospasme."],
+    surveillance: ["Lithémie si association avec le lithium.", "Créatinine chez le sujet à risque rénal.", "Signes d'hémorragie digestive."],
+    savoir: ["Risque de complication infectieuse grave (varicelle, infection cutanée ou pulmonaire) : ne pas masquer une fièvre infectieuse."],
+    liens: ["lithium", "sertraline"],
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : AINS + lithium, AINS + ISRS.", "ANSM 2013 : rappel des règles de bon usage des AINS.", "RCP des spécialités à base d'ibuprofène."]
+  },
+  nefopam: {
+    nom: "Néfopam", marques: "Acupan® (injectable, comprimé 30 mg)", famille: "Antalgique central non opioïde", classe: "douleur",
+    alertes: [
+      "!!Effets atropiniques : rétention urinaire, tachycardie, sécheresse buccale, confusion du sujet âgé!!",
+      "!!Contre-indiqué en cas de convulsions ou d'antécédent de troubles convulsifs!!",
+      "!!Risque de dépendance et de mésusage!!"
+    ],
+    ipsy: [
+      "**Effets atropiniques cumulés** avec clozapine, tricycliques, paroxétine, phénothiazines (cyamémazine…), hydroxyzine, correcteurs anticholinergiques : !!rétention urinaire, constipation (iléus sous clozapine), confusion!!.",
+      "**Abaissement du seuil épileptogène** : prudence avec clozapine, bupropion, tricycliques, tramadol.",
+      "**Sédation** additive avec les benzodiazépines et antipsychotiques sédatifs."
+    ],
+    indications: ["Douleur aiguë modérée à sévère, en particulier postopératoire, dans un traitement multimodal"],
+    posologie: ["**IV** : 20 mg en perfusion lente sur **15 minutes**, patient allongé, toutes les 4 heures si besoin.", "**IM** : 20 mg en IM profonde, toutes les 6 heures si besoin.", "Injectable : **maximum 120 mg/24 h**.", "**Comprimé 30 mg** : 1 à 2 comprimés, puis 1 comprimé à la demande, **maximum 6 comprimés/j**."],
+    ci: ["Convulsions ou antécédent de troubles convulsifs.", "Risque de rétention urinaire lié à des troubles urétroprostatiques.", "Risque de glaucome par fermeture de l'angle.", "Enfant de moins de 15 ans."],
+    ei: ["Nausées, sueurs, vertiges, somnolence.", "Tachycardie, palpitations, sécheresse buccale, rétention urinaire.", "Convulsions, état confusionnel."],
+    surveillance: ["Diurèse et globe vésical, transit.", "Fréquence cardiaque.", "Vigilance et confusion chez le sujet âgé."],
+    savoir: ["N'est **ni un morphinique ni un antagoniste** : il ne prévient pas un sevrage en opioïdes.", "Non indiqué dans la douleur chronique."],
+    sources: ["RCP Acupan® solution injectable et Acupan® comprimé (ANSM, base de données publique des médicaments).", "ANSM, Thésaurus 2023 : néfopam dans les classes « médicaments atropiniques » et « médicaments sédatifs »."]
+  },
+  tramadol: {
+    nom: "Tramadol", marques: "Contramal®, Topalgic®, Ixprim® et Zaldiar® (+ paracétamol)", famille: "Opioïde faible (palier 2), action sérotoninergique", classe: "douleur",
+    alertes: [
+      "!!Syndrome sérotoninergique : le tramadol associé à un ISRS en est la cause la plus fréquente!!",
+      "!!Convulsions, même aux doses recommandées, surtout si seuil abaissé (antidépresseurs, antipsychotiques, bupropion)!!",
+      "!!Contre-indiqué avec les IMAO irréversibles!!",
+      "!!Dépression respiratoire avec benzodiazépines et autres sédatifs ; trouble de l'usage!!"
+    ],
+    ipsy: [
+      "**ISRS, venlafaxine** : risque de **convulsions** et de **syndrome sérotoninergique** (à prendre en compte, Thésaurus ANSM).",
+      "**Fluoxétine, paroxétine, duloxétine, bupropion** : association **déconseillée**, l'opiacé devient **moins efficace** (inhibition de sa transformation en métabolite actif par le CYP2D6).",
+      "**IMAO irréversibles** : **contre-indication** ; IMAO-A réversibles : déconseillé (syndrome sérotoninergique).",
+      "**Benzodiazépines, antipsychotiques sédatifs** : risque majoré de sédation et de dépression respiratoire.",
+      "**Clozapine, tricycliques, bupropion** : seuil épileptogène abaissé cumulé."
+    ],
+    indications: ["Douleur modérée à intense, après échec ou insuffisance des antalgiques de palier 1"],
+    posologie: ["Forme immédiate : **50 à 100 mg** toutes les 4 à 6 heures.", "**Maximum 400 mg/j**.", "Sujet âgé de plus de 75 ans, insuffisance rénale ou hépatique : espacer les prises (RCP).", "Définir dès le départ la **durée** et le **plan d'arrêt**."],
+    ci: ["IMAO irréversibles.", "Épilepsie non contrôlée.", "Intoxication aiguë par alcool, hypnotiques, analgésiques ou psychotropes."],
+    ei: ["Nausées, vomissements, vertiges, somnolence, constipation.", "Sueurs, sécheresse buccale.", "Hypoglycémie, hyponatrémie.", "Dépendance, syndrome de sevrage même après un traitement court."],
+    surveillance: ["Signes de syndrome sérotoninergique : agitation, tremblements, myoclonies, sueurs, diarrhée, hyperthermie.", "Vigilance et fréquence respiratoire si sédatifs associés.", "Efficacité réelle sous fluoxétine ou paroxétine."],
+    savoir: ["Sous fluoxétine ou paroxétine, préférer un autre antalgique (paracétamol, AINS hors lithium, morphine à faible dose)."],
+    liens: ["s:serotoninergique", "fluoxetine", "paroxetine"],
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : tramadol.", "RCP Contramal® (ANSM, 2024).", "HAS 2022 : bon usage des médicaments opioïdes.", "MSD Manuals : syndrome sérotoninergique."]
+  },
+  codeine: {
+    nom: "Codéine", marques: "Dafalgan codéiné®, Codoliprane® (+ paracétamol)", famille: "Opioïde faible (palier 2), prodrogue", classe: "douleur",
+    alertes: [
+      "!!Efficacité dépendante du CYP2D6 : quasi nulle sous fluoxétine, paroxétine, duloxétine ou bupropion!!",
+      "!!Métaboliseurs ultrarapides du CYP2D6 : surdosage en morphine possible!!",
+      "!!Dépression respiratoire avec benzodiazépines et autres sédatifs!!"
+    ],
+    ipsy: [
+      "**Fluoxétine, paroxétine, duloxétine, bupropion** : association **déconseillée** (Thésaurus ANSM), l'antalgie est diminuée voire absente.",
+      "**Benzodiazépines et sédatifs** : sédation et dépression respiratoire majorées.",
+      "**Clozapine** et autres atropiniques : constipation cumulée."
+    ],
+    indications: ["Douleur modérée à intense, en association au paracétamol, chez l'adulte et l'adolescent de plus de 12 ans"],
+    posologie: ["Selon la spécialité (codéine **20 à 30 mg** par comprimé associée au paracétamol) : **1 à 2 comprimés par prise**, intervalle d'au moins **6 heures**.", "Respecter la **dose maximale de paracétamol** de la spécialité (RCP)."],
+    ci: ["Enfant de moins de 12 ans.", "Allaitement.", "Métaboliseur ultrarapide connu du CYP2D6.", "Insuffisance respiratoire."],
+    ei: ["Constipation, nausées, somnolence, vertiges.", "Dépendance."],
+    surveillance: ["Efficacité antalgique (inefficacité sous inhibiteur du CYP2D6).", "Transit, vigilance."],
+    savoir: ["Sous ISRS inhibiteur du CYP2D6, la codéine n'est pas un bon choix : préférer un autre antalgique."],
+    liens: ["fluoxetine", "paroxetine"],
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : codéine.", "RCP des associations paracétamol-codéine.", "HAS 2022 : bon usage des médicaments opioïdes."]
+  },
+  morphine: {
+    nom: "Morphine et opioïdes forts", marques: "Actiskenan®, Oramorph® (immédiate), Skenan® LP, oxycodone (Oxynorm®, Oxycontin®)", famille: "Opioïde fort (palier 3)", classe: "douleur",
+    alertes: [
+      "!!Opioïde + benzodiazépine ou autre sédatif : risque majoré de sédation et de dépression respiratoire pouvant entraîner coma et décès, surtout chez le sujet âgé!!",
+      "!!Surdosage : somnolence, bradypnée, myosis : naloxone (Narcan®)!!",
+      "!!Constipation constante : laxatif systématique dès le début!!"
+    ],
+    ipsy: [
+      "**Benzodiazépines, hypnotiques, antipsychotiques sédatifs, prégabaline, alcool** : sédation et **dépression respiratoire** (Thésaurus ANSM) ; doses minimales et surveillance de la vigilance et de la fréquence respiratoire.",
+      "**Clozapine** : constipation cumulée, risque d'iléus ; laxatifs systématiques.",
+      "**Trouble de l'usage** : antécédent d'addiction fréquent en psychiatrie ; prescription limitée et réévaluée.",
+      "Patient sous **méthadone ou buprénorphine** : ne pas arrêter le traitement de substitution ; avis addictologique pour l'antalgie."
+    ],
+    indications: ["Douleur intense, ou rebelle aux antalgiques de palier inférieur"],
+    posologie: ["Morphine orale immédiate : titration par **5 à 10 mg toutes les 4 heures**, interdoses si besoin, puis relais par une forme LP.", "Sujet âgé, insuffisance rénale : réduire les doses et espacer les prises.", "**Toujours** associer un laxatif osmotique."],
+    ci: ["Insuffisance respiratoire décompensée.", "Insuffisance hépatique sévère."],
+    ei: ["Constipation, nausées, vomissements, somnolence.", "Rétention urinaire, prurit, confusion.", "Dépression respiratoire, dépendance."],
+    surveillance: ["Vigilance (échelle de sédation) et fréquence respiratoire, surtout les premières 24 heures et en association aux sédatifs.", "Transit.", "Efficacité (EVA, EN)."],
+    savoir: ["Kit de **naloxone** à envisager à la sortie si risque de surdose (association aux sédatifs, antécédent d'addiction)."],
+    liens: ["sm:constipation-clozapine"],
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : morphiniques + benzodiazépines.", "HAS 2022 : bon usage des médicaments opioïdes, prévention et prise en charge du trouble de l'usage et des surdoses.", "RCP des spécialités à base de morphine."]
+  },
+
+  /* ---- Constipation ---- */
+  "constipation-clozapine": {
+    nom: "Constipation sous clozapine", marques: "Hypomotilité digestive induite par la clozapine", famille: "Conduite à tenir", classe: "laxatifs",
+    alertes: [
+      "!!Signes d'occlusion : douleur abdominale de plus d'une heure, abdomen distendu, vomissements (surtout fécaloïdes), diarrhée de débordement, absence de bruits hydro-aériques, signes de sepsis : urgence chirurgicale!!",
+      "!!Une diarrhée peut être une diarrhée de débordement sur fécalome!!",
+      "!!Mortalité d'environ 20 % des formes graves ; des décès sont survenus quelques heures après les premiers signes!!",
+      "!!Éviter les laxatifs de lest!!"
+    ],
+    ipsy: [
+      "Risque majoré par les **autres atropiniques** : tricycliques, paroxétine, phénothiazines, hydroxyzine, correcteurs anticholinergiques (tropatépine, trihexyphénidyle) : à éviter ou réduire.",
+      "**Opioïdes** : constipation cumulée.",
+      "Une **clozapinémie élevée** (arrêt du tabac, inhibiteur du CYP1A2) aggrave l'hypomotilité.",
+      "**Caféine** : peut augmenter la clozapinémie."
+    ],
+    etapes: [
+      "**Prévenir** : informer le patient et l'entourage, signaler toute constipation **immédiatement** ; fibres, au moins **2 litres de boisson** non caféinée par jour, activité physique.",
+      "**Surveiller** : chaque selle notée (jour, aspect, échelle de Bristol) **chaque jour les 4 premières semaines**, puis chaque semaine ; risque maximal les **4 premiers mois**.",
+      "Laxatif **préventif dès l'instauration** si facteur de risque : antécédent de constipation ou d'occlusion, âge de 60 ans et plus, chirurgie abdominale basse, autres médicaments constipants.",
+      "**Traiter dès 2 jours sans selles**, après avoir éliminé une occlusion : **laxatif stimulant** (bisacodyl, séné), efficacité vérifiée à 24 heures.",
+      "Si insuffisant : ajouter un **osmotique** (macrogol ou lactulose), efficacité vérifiée à 48 heures ; augmenter les doses toutes les 48 heures jusqu'aux doses maximales.",
+      "**Fécalome** : macrogol à forte dose ou voie rectale répétée (suppositoires, lavement).",
+      "Constipation persistante : avis spécialisé, revoir la **clozapinémie** et les médicaments associés ; **ne pas arrêter brutalement** la clozapine sans avis."
+    ],
+    savoir: ["Un laxatif au long cours est sans danger sous clozapine et utile chez les patients qui ne perçoivent pas leur constipation.", "Contre-indication de la clozapine : iléus paralytique."],
+    liens: ["clozapine", "sm:macrogol", "sm:stimulants", "sm:tabac-psy"],
+    sources: ["SPS (NHS) : Managing constipation in people taking clozapine.", "MHRA, Drug Safety Update 2017 et 2020 : clozapine, risque d'occlusion, de fécalome et d'iléus ; surveillance de la clozapinémie.", "FDA, Drug Safety Communication, janvier 2020 : constipation sous clozapine.", "RCP Leponex®."]
+  },
+  macrogol: {
+    nom: "Macrogol (PEG)", marques: "Forlax®, Movicol®, Transipeg®", famille: "Laxatif osmotique", classe: "laxatifs",
+    alertes: ["!!Éliminer une occlusion avant tout laxatif!!", "!!Fécalome à forte dose : surveiller l'hydratation et l'ionogramme!!"],
+    ipsy: ["Pas d'interaction avec les psychotropes : **laxatif de fond de choix** sous clozapine, opioïdes ou atropiniques."],
+    indications: ["Constipation, notamment iatrogène", "Fécalome (Movicol®)"],
+    posologie: ["Forlax® 10 g : **1 à 2 sachets/j**.", "Movicol® : **1 à 3 sachets/j**.", "Fécalome (Movicol®) : **8 sachets/j** dans 1 litre d'eau, bus en 6 heures, **3 jours maximum** (RCP).", "Effet en **24 à 48 heures**."],
+    ci: ["Occlusion ou perforation digestive, syndrome occlusif.", "Maladie inflammatoire colique sévère (MICI, colectasie).", "Douleurs abdominales de cause indéterminée."],
+    ei: ["Diarrhée, ballonnements, douleurs abdominales."],
+    surveillance: ["Fréquence et aspect des selles, hydratation."],
+    savoir: ["Bon choix sur la durée : pas d'accoutumance, peu de ballonnements."],
+    sources: ["RCP Forlax® et Movicol® (base de données publique des médicaments).", "SPS (NHS) : Managing constipation in people taking clozapine."]
+  },
+  lactulose: {
+    nom: "Lactulose", marques: "Duphalac®", famille: "Laxatif osmotique", classe: "laxatifs",
+    alertes: ["!!Éliminer une occlusion avant tout laxatif!!"],
+    ipsy: ["Pas d'interaction avec les psychotropes. À prendre **régulièrement**, avec une hydratation suffisante."],
+    indications: ["Constipation", "Encéphalopathie hépatique (autre indication)"],
+    posologie: ["**1 à 3 sachets (10 g) par jour**, à adapter selon la réponse.", "Effet en **24 à 48 heures**."],
+    ci: ["Occlusion, perforation digestive, douleurs abdominales de cause indéterminée.", "Galactosémie."],
+    ei: ["**Ballonnements**, flatulences, douleurs abdominales, diarrhée."],
+    surveillance: ["Transit, ballonnements."],
+    savoir: ["Moins bien toléré que le macrogol (ballonnements)."],
+    sources: ["RCP Duphalac®.", "SPS (NHS) : Managing constipation in people taking clozapine."]
+  },
+  stimulants: {
+    nom: "Laxatifs stimulants", marques: "Bisacodyl (Dulcolax®), séné, picosulfate de sodium", famille: "Laxatif stimulant", classe: "laxatifs",
+    alertes: [
+      "!!Hypokaliémie en cas d'usage prolongé ou de diarrhée : elle majore le risque de torsades de pointes!!",
+      "!!Contre-indiqués en cas d'occlusion, de MICI ou de douleur abdominale de cause indéterminée!!"
+    ],
+    ipsy: [
+      "**Médicaments allongeant le QT** (antipsychotiques, citalopram, escitalopram, méthadone, hydroxyzine) : l'**hypokaliémie** induite majore le risque de torsades ; kaliémie si usage prolongé.",
+      "Sous **clozapine** : **1re intention** dès 2 jours sans selles (SPS), associé si besoin à un osmotique."
+    ],
+    indications: ["Constipation, en cure courte", "Constipation iatrogène (clozapine, opioïdes), en association à un osmotique"],
+    posologie: ["Bisacodyl : **5 à 10 mg le soir** (1 à 2 comprimés).", "Effet en **6 à 12 heures**."],
+    ci: ["Occlusion ou subocclusion, MICI, douleurs abdominales de cause indéterminée.", "Déshydratation sévère."],
+    ei: ["Douleurs abdominales, crampes, diarrhée.", "Hypokaliémie en usage prolongé."],
+    surveillance: ["Kaliémie si usage prolongé, surtout avec un traitement allongeant le QT."],
+    savoir: ["En principe en cure courte (RCP) ; un usage plus long se discute dans la constipation iatrogène (clozapine, opioïdes)."],
+    sources: ["RCP Dulcolax® et des laxatifs stimulants.", "SPS (NHS) : Managing constipation in people taking clozapine."]
+  },
+  lest: {
+    nom: "Laxatifs de lest (mucilages)", marques: "Ispaghul (Spagulax®), psyllium, son de blé, gomme de sterculia", famille: "Laxatif de lest", classe: "laxatifs",
+    alertes: [
+      "!!À éviter sous clozapine et en cas de constipation iatrogène par hypomotilité (anticholinergiques, opioïdes)!!",
+      "!!Risque de fécalome ou d'obstruction si apport hydrique insuffisant!!"
+    ],
+    ipsy: [
+      "**Clozapine** : à **éviter** : la constipation vient d'une hypomotilité, que les fibres ne corrigent pas (SPS, NHS).",
+      "Patients qui boivent peu (catatonie, mélancolie, démence) : risque d'obstruction."
+    ],
+    indications: ["Constipation fonctionnelle, avec apport hydrique suffisant"],
+    posologie: ["Selon la spécialité, avec **un grand verre d'eau** à chaque prise, à distance des autres médicaments."],
+    ci: ["Occlusion ou sténose digestive, fécalome.", "Troubles de la déglutition."],
+    ei: ["Ballonnements, flatulences.", "Obstruction digestive ou œsophagienne si hydratation insuffisante."],
+    surveillance: ["Hydratation, transit."],
+    savoir: ["Pas un bon choix en psychiatrie dans la constipation médicamenteuse."],
+    sources: ["SPS (NHS) : Managing constipation in people taking clozapine.", "RCP Spagulax®."]
+  },
+  rectaux: {
+    nom: "Laxatifs par voie rectale", marques: "Microlax®, Eductyl®, Normacol® lavement", famille: "Laxatif rectal", classe: "laxatifs",
+    alertes: ["!!Fécalome avec signes d'occlusion ou de gravité : avis chirurgical, pas de lavement à l'aveugle!!"],
+    ipsy: ["Pas d'interaction avec les psychotropes ; utiles en cas de **fécalome** sous clozapine ou opioïdes, en complément du traitement oral."],
+    indications: ["Constipation distale, dyschésie", "Fécalome"],
+    posologie: ["Microlax® : **1 canule** (effet en 5 à 20 minutes).", "Eductyl® : **1 suppositoire**.", "Normacol® lavement : **1 lavement**, à renouveler si besoin selon le RCP."],
+    ci: ["Poussée hémorroïdaire, fissure anale, rectocolite hémorragique en poussée (selon la spécialité).", "Occlusion."],
+    ei: ["Brûlures et irritation anales ; rectite en usage prolongé."],
+    surveillance: ["Efficacité, tolérance locale."],
+    savoir: ["Ne traitent pas la cause : à associer à un laxatif oral de fond."],
+    sources: ["RCP Microlax®, Eductyl® et Normacol®.", "SPS (NHS) : Managing constipation in people taking clozapine."]
+  },
+
+  /* ---- Thromboprophylaxie ---- */
+  "contention-mtev": {
+    nom: "Contention : prévenir la MTEV", marques: "Isolement et contention mécanique en psychiatrie", famille: "Conduite à tenir", classe: "thromboprophylaxie", ipsyTitre: "Facteurs de risque liés à la psychiatrie",
+    alertes: [
+      "!!HAS 2017 : la prévention des maladies thromboemboliques doit être envisagée pour chaque patient mis sous contention mécanique, notamment par un anticoagulant!!",
+      "!!Douleur ou œdème d'un mollet, dyspnée, douleur thoracique, tachycardie, malaise : rechercher une TVP ou une embolie pulmonaire!!",
+      "!!Risque hémorragique à évaluer aussi : automutilation, plaies, chute, thrombopénie, insuffisance rénale!!"
+    ],
+    ipsy: [
+      "**Antipsychotiques de 2e génération et antidépresseurs** : facteurs de risque thromboemboliques cités par la HAS.",
+      "**Sédation** (benzodiazépines, antipsychotiques), **déshydratation** et refus alimentaire, **catatonie** : immobilité prolongée.",
+      "**Contraception œstroprogestative**, post-partum : risque additionnel chez la femme jeune.",
+      "Un traitement **anticoagulant en cours** (AVK, AOD) ne s'additionne pas à une HBPM préventive."
+    ],
+    etapes: [
+      "Dès la mise sous contention, **évaluer le risque thromboembolique** : contention mécanique (immobilité), facteurs du patient (score ci-dessous), traitements, hydratation.",
+      "**Évaluer le risque hémorragique** : saignement actif, ulcère évolutif, thrombopénie, insuffisance rénale (**DFG**), anticoagulant ou antiagrégant en cours, automutilations.",
+      "En l'absence de contre-indication et si le risque le justifie : **HBPM préventive** (énoxaparine **4 000 UI SC 1 fois par jour**), selon le protocole du service.",
+      "**NFS-plaquettes de référence** avant la 1re injection ; **créatinine**.",
+      "Mesures associées : **hydratation**, levée de la contention dès que possible, mobilisation, sédation à dose minimale.",
+      "**Tracer** la décision (prescrite ou non, et pourquoi) dans le dossier et la fiche de surveillance.",
+      "**Réévaluer chaque jour** et à la levée de la contention : poursuivre si l'immobilité ou les facteurs de risque persistent."
+    ],
+    score: {
+      titre: "Score de Padua (patient médical hospitalisé)",
+      items: [
+        ["Cancer actif", 3], ["Antécédent de MTEV (hors thrombose superficielle)", 3], ["Mobilité réduite (alitement d'au moins 3 jours)", 3], ["Thrombophilie connue", 3],
+        ["Traumatisme ou chirurgie récents (moins d'un mois)", 2], ["Âge de 70 ans ou plus", 1], ["Insuffisance cardiaque ou respiratoire", 1],
+        ["Infarctus du myocarde ou AVC ischémique", 1], ["Infection aiguë ou maladie rhumatologique", 1], ["Obésité (IMC ≥ 30)", 1], ["Traitement hormonal en cours", 1]
+      ],
+      seuil: "**Score ≥ 4 : risque élevé**, thromboprophylaxie recommandée chez le patient médical (ACCP). !!Non validé en psychiatrie!! : la contention mécanique n'y figure pas et la durée d'alitement est souvent inférieure à 3 jours ; il aide à repérer les patients les plus à risque."
+    },
+    savoir: [
+      "Cohorte danoise de 24 423 patients (BMJ 2026) : à 30 jours, **3,5 MTEV pour 1 000** après contention mécanique contre **1,7 pour 1 000** après contention chimique ; sur-risque maximal juste après la contention.",
+      "Aucun outil de stratification n'est validé chez le patient psychiatrique ; les **bas de contention** posent un **risque de strangulation** (éditorial du BMJ).",
+      "La fiche de surveillance de la HAS prévoit la **prescription d'HBPM** et la **surveillance des plaquettes**.",
+      "Le meilleur moyen de réduire ce risque reste de **réduire le recours à la contention** et sa durée."
+    ],
+    liens: ["sm:enoxaparine", "sm:fondaparinux", "u:agitation"],
+    sources: [
+      "HAS, février 2017 : Isolement et contention en psychiatrie générale (recommandations et fiche de surveillance, accord professionnel).",
+      "Viuff et al., BMJ 2026 : contention mécanique et thromboembolie veineuse en psychiatrie (cohorte nationale danoise) ; éditorial associé.",
+      "Barbar S et al., J Thromb Haemost 2010 : score de Padua ; Kahn SR et al., ACCP 2012 : prévention de la MTEV chez le patient médical non chirurgical.",
+      "Collège des enseignants de pneumologie : item 226, thrombose veineuse profonde et embolie pulmonaire ; ESC 2019 : embolie pulmonaire aiguë (facteurs de risque).",
+      "ANSM (Afssaps) 2011 : surveillance plaquettaire sous HBPM."
+    ]
+  },
+  enoxaparine: {
+    nom: "Énoxaparine", marques: "Lovenox®, Inhixa® et biosimilaires", famille: "Héparine de bas poids moléculaire (HBPM)", classe: "thromboprophylaxie",
+    alertes: [
+      "!!Thrombopénie induite par l'héparine (TIH) : chute des plaquettes de plus de 30 à 50 %, ou thrombose, entre J5 et J21 : arrêt et avis spécialisé!!",
+      "!!Insuffisance rénale : DFG 15 à 30 mL/min, dose réduite ; < 15 mL/min, non recommandée!!",
+      "!!Antécédent de TIH : ne pas utiliser (préférer le fondaparinux)!!"
+    ],
+    ipsy: [
+      "**ISRS, IRSNa** : risque hémorragique un peu majoré (effet sur l'agrégation plaquettaire), surtout avec un AINS ou un antiagrégant associé.",
+      "**Valproate** : surveiller les plaquettes (thrombopénie propre au valproate).",
+      "**Clozapine, carbamazépine** : NFS déjà surveillée, en profiter pour suivre les plaquettes.",
+      "Patient **agité ou automutilateur** : risque d'hématome au point d'injection, saignement sur plaie."
+    ],
+    indications: ["Prévention de la MTEV chez le patient alité pour une affection médicale aiguë, ou à mobilité réduite à risque", "Prévention en chirurgie ; traitement curatif de la TVP et de l'EP (autres posologies)"],
+    posologie: ["Prévention en médecine : **4 000 UI (0,4 mL) SC, 1 fois par jour**.", "DFG **15 à 30 mL/min** : **2 000 UI/j**.", "Durée (AMM, patient médical alité) : **6 à 14 jours** ; en contention, durée non codifiée, à réévaluer chaque jour."],
+    ci: ["Saignement actif, lésion organique susceptible de saigner.", "Antécédent de TIH (moins de 100 jours, ou anticorps circulants).", "Hémorragie intracérébrale récente.", "Anesthésie péridurale ou rachidienne dans les 24 heures (dose curative)."],
+    ei: ["Hématome au point d'injection, saignements.", "Thrombopénie (TIH), élévation des transaminases.", "Hyperkaliémie (rare)."],
+    surveillance: ["**NFS-plaquettes avant traitement**.", "Surveillance plaquettaire **systématique** seulement si contexte chirurgical ou traumatique récent (moins de 3 mois), exposition à l'héparine dans les 6 derniers mois ou comorbidité importante (ANSM 2011).", "Créatinine, signes hémorragiques."],
+    savoir: ["En psychiatrie, l'injection SC quotidienne peut être mal acceptée : expliquer, et réévaluer l'indication à la levée de la contention."],
+    liens: ["sm:contention-mtev", "sm:fondaparinux"],
+    sources: ["RCP Lovenox® (ANSM ; Vidal, RCP 2022).", "Afssaps 2011 : modification des recommandations sur la surveillance plaquettaire sous HBPM ; prévention et traitement de la MTEV en médecine.", "HAS, février 2017 : Isolement et contention en psychiatrie générale."]
+  },
+  fondaparinux: {
+    nom: "Fondaparinux", marques: "Arixtra® 2,5 mg", famille: "Anti-Xa injectable (pentasaccharide)", classe: "thromboprophylaxie",
+    alertes: [
+      "!!Contre-indiqué si clairance de la créatinine < 20 mL/min!!",
+      "!!Saignement actif : contre-indication!!"
+    ],
+    ipsy: ["Mêmes remarques que pour les HBPM : risque hémorragique un peu majoré avec ISRS/IRSNa, plaquettes sous valproate."],
+    indications: ["Prévention de la MTEV chez le patient médical à haut risque, alité pour une affection aiguë", "Alternative aux HBPM en cas d'**antécédent de TIH**"],
+    posologie: ["**2,5 mg SC, 1 fois par jour**.", "Clairance **20 à 50 mL/min** : **1,5 mg/j**."],
+    ci: ["Saignement actif.", "Endocardite bactérienne aiguë.", "Clairance de la créatinine < 20 mL/min."],
+    ei: ["Saignements, anémie, hématome au point d'injection."],
+    surveillance: ["Créatinine, signes hémorragiques.", "Pas de surveillance plaquettaire systématique (pas de TIH attendue)."],
+    savoir: ["Une injection par jour, sans risque de TIH : utile chez le patient ayant fait une TIH."],
+    liens: ["sm:contention-mtev"],
+    sources: ["RCP Arixtra® (EMA).", "Afssaps 2009 : prévention et traitement de la maladie thromboembolique veineuse en médecine."]
+  },
+
+  /* ---- Tabac ---- */
+  "tabac-psy": {
+    nom: "Arrêt du tabac sous psychotropes", marques: "Induction du CYP1A2 par la fumée de tabac", famille: "Interaction", classe: "tabac", ipsyTitre: "Psychotropes concernés",
+    alertes: [
+      "!!Clozapine : les taux peuvent augmenter de 50 % ou plus en quelques jours après l'arrêt du tabac : sédation, hypersalivation, hypotension, convulsions, constipation sévère!!",
+      "!!Hospitalisation = arrêt brutal du tabac : vérifier la clozapinémie et adapter la dose!!",
+      "!!Reprise du tabac (sortie, permission) : baisse des taux et risque de rechute!!"
+    ],
+    ipsy: [
+      "**Clozapine** : chez le fumeur, taux en moyenne **50 % plus bas** ; à l'arrêt, hausse dès **3 à 5 jours**. Clozapinémie **avant** l'arrêt si possible, réduction de dose de l'ordre de **25 à 30 %** (parfois plus), clozapinémie de contrôle à **1 semaine**.",
+      "**Olanzapine** : réduire la dose d'environ **25 %** à l'arrêt, puis adapter sur la clinique (sédation, effets extrapyramidaux).",
+      "Également concernés (CYP1A2) : **halopéridol**, **duloxétine**, **fluvoxamine**, **agomélatine** : surveiller la tolérance.",
+      "À la **reprise** du tabac : remonter progressivement à la dose antérieure sur environ une semaine, avec dosage.",
+      "**Caféine** (CYP1A2) : peut aussi augmenter la clozapinémie."
+    ],
+    etapes: [
+      "Repérer le **statut tabagique** à l'admission (nombre de cigarettes par jour, test de Fagerström).",
+      "Proposer d'emblée des **substituts nicotiniques** (ils ne modifient pas les taux des psychotropes).",
+      "Sous clozapine ou olanzapine : **dosage** avant ou dès l'arrêt, **réduction de dose** anticipée, nouveau dosage à **1 semaine**.",
+      "Surveiller : sédation, hypersalivation, hypotension orthostatique, myoclonies, **transit**.",
+      "Prévoir la sortie : si le patient refume, réaugmenter la dose avec dosage ; s'il reste abstinent, garder la dose adaptée."
+    ],
+    savoir: ["La cigarette électronique (sans combustion) n'induit pas le CYP1A2 : passer à la vapoteuse a le même effet qu'un arrêt du tabac."],
+    liens: ["clozapine", "olanzapine", "sm:tsn", "sm:constipation-clozapine"],
+    sources: ["SPS (NHS) et NHS Tees, Esk and Wear Valleys : MSS25, Tobacco smoking, smoking cessation and psychotropic drugs (2022).", "NHS Greater Glasgow and Clyde 2024 : clozapine et tabac, suivi des clozapinémies.", "MHRA, Drug Safety Update 2020 : clozapine, dosage plasmatique en cas d'arrêt du tabac.", "RCP Leponex® et Zyprexa®.", "HAS 2014 : arrêt de la consommation de tabac."]
+  },
+  tsn: {
+    nom: "Substituts nicotiniques", marques: "Timbres (Nicopatch®, Nicoretteskin®…), gommes, pastilles, inhaleur, spray", famille: "Traitement de substitution nicotinique (TSN)", classe: "tabac",
+    alertes: [
+      "!!Sous-dosage fréquent : envie de fumer, irritabilité, anxiété, troubles du sommeil, à ne pas prendre pour une décompensation!!",
+      "!!Surdosage : nausées, palpitations, céphalées, bouche pâteuse : réduire la dose!!"
+    ],
+    ipsy: [
+      "**Aucune interaction** pharmacocinétique avec les psychotropes : la nicotine **n'induit pas** le CYP1A2.",
+      "Mais l'**arrêt de la fumée** fait monter la clozapinémie et l'olanzapinémie : voir la fiche Arrêt du tabac sous psychotropes.",
+      "Les symptômes de manque (anxiété, irritabilité, insomnie) peuvent mimer une aggravation psychique."
+    ],
+    indications: ["Sevrage tabagique (1re intention)", "Abstinence temporaire contrainte (hospitalisation)", "Réduction de consommation"],
+    posologie: ["Adapter à la dépendance : environ **1 mg de nicotine par cigarette** fumée par jour.", "Plus de 20 cigarettes/j ou forte dépendance : timbre **21 mg/24 h**, à associer à une **forme orale** contre les envies.", "**Associer** timbre et forme orale est plus efficace qu'une forme seule.", "Durée de plusieurs mois, puis décroissance progressive.", "Remboursés sur prescription."],
+    ci: ["Pas de contre-indication absolue chez le fumeur : la cigarette est plus dangereuse que le substitut (y compris en cardiologie et pendant la grossesse)."],
+    ei: ["Irritation cutanée (timbre), troubles du sommeil (timbre gardé la nuit : rêves).", "Hoquet, irritation buccale (formes orales)."],
+    surveillance: ["Signes de sous-dosage et de surdosage, ajustement les premiers jours.", "Taux de clozapine ou d'olanzapine en parallèle."],
+    savoir: ["Le sevrage tabagique est associé à une **amélioration** de l'anxiété, de la dépression et de la qualité de vie."],
+    liens: ["sm:tabac-psy"],
+    sources: ["HAS, octobre 2014 : arrêt de la consommation de tabac, du dépistage individuel au maintien de l'abstinence en premier recours.", "RCP des substituts nicotiniques.", "NSW Health : clozapine, olanzapine and smoking cessation (TSN sans effet sur les taux).", "Taylor G et al., BMJ 2014 : arrêt du tabac et santé mentale (méta-analyse)."]
+  },
+  varenicline: {
+    nom: "Varénicline", marques: "Champix® et génériques", famille: "Agoniste partiel des récepteurs nicotiniques", classe: "tabac",
+    alertes: [
+      "!!Surveiller l'humeur et le comportement (dépression, idées suicidaires, agitation) : arrêt immédiat si modification!!",
+      "!!Insuffisance rénale sévère : dose réduite!!"
+    ],
+    ipsy: [
+      "Pas d'interaction pharmacocinétique notable avec les psychotropes.",
+      "**Antécédents psychiatriques** : utilisable, avec **surveillance** de l'humeur et du comportement (RCP).",
+      "L'arrêt du tabac obtenu a ses propres conséquences sur la **clozapine** et l'**olanzapine** (voir la fiche dédiée)."
+    ],
+    indications: ["Sevrage tabagique de l'adulte, en 2e intention après échec des substituts nicotiniques"],
+    posologie: ["J1 à J3 : **0,5 mg/j**.", "J4 à J7 : **0,5 mg × 2/j**.", "À partir de J8 : **1 mg × 2/j** pendant **12 semaines** ; arrêt du tabac entre J8 et J14.", "Insuffisance rénale sévère : maximum **1 mg/j**."],
+    ci: ["Hypersensibilité à la varénicline."],
+    ei: ["**Nausées** (très fréquentes), rêves anormaux, insomnie, céphalées.", "Troubles de l'humeur, du comportement (rares)."],
+    surveillance: ["Humeur, idées suicidaires, comportement.", "Tolérance digestive."],
+    savoir: ["Indisponible plusieurs années (impureté nitrosamine), **Champix® est de nouveau disponible depuis janvier 2026**, avec des génériques remboursés."],
+    liens: ["sm:tabac-psy", "sm:tsn"],
+    sources: ["RCP Champix® et génériques de varénicline (base de données publique des médicaments).", "ANSM, disponibilité des produits de santé : remise à disposition de Champix® (12/01/2026).", "HAS 2014 : arrêt de la consommation de tabac ; avis de la Commission de la transparence Champix® (2021, 2025)."]
+  },
+  bupropion: {
+    nom: "Bupropion", marques: "Zyban® LP 150 mg", famille: "Inhibiteur de la recapture de la dopamine et de la noradrénaline", classe: "tabac",
+    alertes: [
+      "!!Convulsions dose-dépendantes : contre-indiqué si antécédent de convulsions, sevrage alcoolique ou benzodiazépinique en cours, boulimie ou anorexie mentale!!",
+      "!!Contre-indiqué en cas d'antécédent de trouble bipolaire et avec les IMAO!!",
+      "!!Inhibiteur puissant du CYP2D6!!"
+    ],
+    ipsy: [
+      "**Inhibiteur puissant du CYP2D6** : augmente les taux de tricycliques, rispéridone, aripiprazole, halopéridol, venlafaxine, vortioxétine, bêtabloquants.",
+      "**Codéine, tramadol** : association **déconseillée** (inefficacité de l'opiacé, Thésaurus ANSM).",
+      "**Seuil épileptogène** abaissé cumulé avec clozapine, tricycliques, tramadol, antipsychotiques.",
+      "**IMAO** : contre-indication (au moins 14 jours d'intervalle)."
+    ],
+    indications: ["Sevrage tabagique de l'adulte, en complément d'un soutien motivationnel"],
+    posologie: ["**150 mg/j** pendant 6 jours, puis **150 mg × 2/j** (8 heures d'intervalle au moins).", "Maximum **300 mg/j** ; traitement de **7 à 9 semaines**, arrêt du tabac dans la 2e semaine."],
+    ci: ["Convulsions ou antécédent, tumeur du SNC.", "Sevrage alcoolique ou aux benzodiazépines en cours.", "Boulimie ou anorexie mentale, actuelle ou passée.", "Antécédent de trouble bipolaire.", "IMAO, cirrhose hépatique sévère."],
+    ei: ["Insomnie, sécheresse buccale, céphalées, nausées.", "HTA, réactions d'hypersensibilité.", "Convulsions (environ 1 pour 1 000)."],
+    surveillance: ["Pression artérielle.", "Humeur, idées suicidaires, virage maniaque."],
+    savoir: ["Rarement le meilleur choix en psychiatrie : nombreuses contre-indications et interactions ; préférer substituts nicotiniques puis varénicline."],
+    liens: ["sm:tabac-psy", "s:serotoninergique"],
+    sources: ["RCP Zyban® LP (base de données publique des médicaments).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : bupropion + codéine, + tramadol.", "HAS 2014 : arrêt de la consommation de tabac."]
+  },
+
+  /* ---- Antiémétiques ---- */
+  domperidone: {
+    nom: "Dompéridone", marques: "Motilium®, Péridys®, génériques", famille: "Antagoniste dopaminergique périphérique", classe: "antiemetiques",
+    alertes: [
+      "!!Allongement du QT, torsades de pointes, mort subite : risque accru après 60 ans et au-delà de 30 mg/j!!",
+      "!!Contre-indiquée avec les médicaments allongeant le QT!!",
+      "!!Maximum 30 mg/j et 7 jours!!"
+    ],
+    ipsy: [
+      "**Contre-indiquée** avec les **neuroleptiques torsadogènes** (amisulpride, halopéridol, chlorpromazine, cyamémazine, tiapride…), le **citalopram**, l'**escitalopram** et l'**hydroxyzine** : le Thésaurus ANSM la contre-indique avec tous les torsadogènes.",
+      "Prudence avec les autres psychotropes allongeant le QT (quétiapine, rispéridone, clozapine, tricycliques, méthadone) : en pratique, **à éviter** chez le patient sous antipsychotique.",
+      "**Hyperprolactinémie** additive avec rispéridone, amisulpride, halopéridol."
+    ],
+    indications: ["Nausées et vomissements de l'adulte et de l'adolescent (≥ 12 ans et ≥ 35 kg)"],
+    posologie: ["**10 mg jusqu'à 3 fois par jour**, avant les repas.", "**Maximum 30 mg/j**, **1 semaine** au plus."],
+    ci: ["Allongement du QT congénital ou acquis, bradycardie, insuffisance cardiaque, troubles électrolytiques.", "Insuffisance hépatique modérée à sévère.", "Médicaments allongeant le QT (sauf apomorphine), inhibiteurs puissants du CYP3A4.", "Prolactinome."],
+    ei: ["Sécheresse buccale, céphalées.", "Galactorrhée, gynécomastie, troubles des règles.", "Troubles du rythme ventriculaire."],
+    surveillance: ["ECG si doute, kaliémie et magnésémie.", "Durée de traitement."],
+    savoir: ["Effets extrapyramidaux très rares (passe peu la barrière hémato-encéphalique), mais **risque cardiaque** au premier plan en psychiatrie."],
+    liens: ["escitalopram", "amisulpride", "haloperidol"],
+    sources: ["RCP des spécialités à base de dompéridone (ANSM 2025-2026) ; arbitrage européen (EMA, 2014).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : torsadogènes, dompéridone.", "HAS : réévaluation des antiémétiques dompéridone, métoclopramide, métopimazine."]
+  },
+  metoclopramide: {
+    nom: "Métoclopramide", marques: "Primpéran®, Prokinyl® LP, génériques", famille: "Neuroleptique antiémétique (antagoniste D2)", classe: "antiemetiques",
+    alertes: [
+      "!!C'est un neuroleptique : dystonie aiguë (sujet jeune), syndrome extrapyramidal, dyskinésies tardives, syndrome malin!!",
+      "!!Contre-indiqué si antécédent de dyskinésie tardive aux neuroleptiques ou au métoclopramide!!",
+      "!!Maximum 30 mg/j (0,5 mg/kg/j) et 5 jours!!"
+    ],
+    ipsy: [
+      "**Antipsychotiques** : effets **extrapyramidaux** et risque de **syndrome malin** additifs ; association **à éviter**.",
+      "**Antécédent de dyskinésie tardive** sous neuroleptique : **contre-indication**.",
+      "**Hyperprolactinémie** additive.",
+      "**Épilepsie** : contre-indication (seuil épileptogène) ; prudence avec clozapine, bupropion.",
+      "**Lévodopa et agonistes dopaminergiques** : contre-indication (Thésaurus ANSM)."
+    ],
+    indications: ["Nausées et vomissements de l'adulte (dont migraine, postopératoire, chimiothérapie)"],
+    posologie: ["**10 mg par prise, 1 à 3 fois par jour**, intervalle d'au moins 6 heures.", "**Maximum 30 mg/j** ou 0,5 mg/kg/j, **5 jours** au plus.", "IV : bolus lent sur au moins 3 minutes."],
+    ci: ["Antécédent de dyskinésie tardive aux neuroleptiques ou au métoclopramide.", "Épilepsie, maladie de Parkinson, lévodopa ou agonistes dopaminergiques.", "Phéochromocytome.", "Occlusion, perforation ou hémorragie digestive."],
+    ei: ["Somnolence, asthénie.", "Dystonie aiguë, akathisie, syndrome parkinsonien.", "Dépression (rare), hyperprolactinémie."],
+    surveillance: ["Signes extrapyramidaux (dystonie : correcteur anticholinergique).", "Durée de traitement."],
+    savoir: ["Chez le patient sous antipsychotique, chercher une alternative ou limiter à une prise unique."],
+    liens: ["s:dystonie", "s:smn"],
+    sources: ["RCP Primpéran® (ANSM) ; arbitrage européen sur le métoclopramide (EMA, 2013).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : neuroleptiques antiémétiques.", "HAS : réévaluation des antiémétiques dompéridone, métoclopramide, métopimazine."]
+  },
+  ondansetron: {
+    nom: "Ondansétron", marques: "Zophren® et génériques", famille: "Antagoniste des récepteurs 5-HT3", classe: "antiemetiques",
+    alertes: [
+      "!!Allongement du QT dose-dépendant : IV 16 mg maximum par dose (8 mg après 75 ans)!!",
+      "!!Syndrome sérotoninergique possible avec les sérotoninergiques!!",
+      "!!Constipation, syndrome occlusif!!"
+    ],
+    ipsy: [
+      "**Médicaments torsadogènes** : précaution d'emploi, **ECG** (Thésaurus ANSM) ; le **RCP de l'escitalopram** contre-indique l'association aux médicaments allongeant le QT.",
+      "**ISRS, IRSNa, tramadol** : syndrome sérotoninergique décrit (RCP).",
+      "**Tramadol** : diminution de l'effet antalgique (à prendre en compte).",
+      "**Clozapine**, atropiniques, opioïdes : constipation cumulée."
+    ],
+    indications: ["En France : nausées et vomissements induits par la chimiothérapie ou la radiothérapie, et postopératoires (hors AMM dans les autres situations)"],
+    posologie: ["Voie orale : **8 mg** par prise selon l'indication (RCP).", "IV : dose unique **maximum 16 mg** (perfusion de 15 minutes au moins), **8 mg après 75 ans**."],
+    ci: ["Association à l'apomorphine.", "QT long congénital : non recommandé."],
+    ei: ["Céphalées, constipation, bouffées de chaleur.", "Allongement du QT, troubles du rythme."],
+    surveillance: ["ECG et kaliémie si facteur de risque de QT long.", "Transit."],
+    savoir: ["Hors de ses indications, son usage chez le patient psychiatrique reste hors AMM."],
+    liens: ["escitalopram", "s:serotoninergique"],
+    sources: ["RCP Zophren® et génériques d'ondansétron (ANSM).", "ANSM, lettres aux professionnels de santé 2012 et 2013 : allongement dose-dépendant du QT.", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : ondansétron."]
+  }
+};
+const soma = id => SOMA_CLASSES.find(c => c.id === id);
+
+
 /* ---------- Outils de rendu ---------- */
 const $ = s => document.querySelector(s);
 const app = $("#app");
@@ -2353,6 +2928,7 @@ function listBlock(rows) {
 /* Lien vers une fiche : molécule ou injectable */
 function linkRow(id) {
   if (id.startsWith("u:")) { const u = URGS[id.slice(2)]; return rowLink("#/urgences/" + id.slice(2), u.nom, u.resume, "Urgence"); }
+  if (id.startsWith("sm:")) { const k = id.slice(3), x = SMOLS[k]; return rowLink("#/therapeutiques/somatique/" + x.classe + "/" + k, x.nom, x.famille, "Somatique"); }
   if (id.startsWith("s:")) { const y = SYNDS[id.slice(2)]; return rowLink("#/therapeutiques/syndromes/" + id.slice(2), y.nom, y.resume, "Syndrome"); }
   if (MEMOS[id]) return rowLink("#/memo/" + id, MEMOS[id].nom, MEMOS[id].tag, "Mémo");
   if (INJ[id]) return rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, INJ[id].nom, INJ[id].marques, "Injectable");
@@ -2372,6 +2948,7 @@ const ICONS = {
   alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
   urg: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2.5 12h2M19.5 12h2"/>',
   tools: '<path d="M3.5 7.5h17v12h-17z"/><path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3"/><path d="M3.5 12.5h17"/><path d="M10.5 12.5v2h3v-2"/>',
+  soma: '<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-1"/><circle cx="21" cy="13" r="2"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
 };
 function homeCard(href, icon, nom, desc, tag) {
@@ -2386,6 +2963,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Thérapeutiques séparées en deux rubriques, Psychiatrique et Somatique, avec l'ajout de fiches somatiques (douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques) et de leurs interactions avec les traitements psy."] },
   { date: "2026-12-05", titre: "Paramètres : Mise à jour", texte: ["Ajout du thème automatique (thème de l'appareil), de l'effacement des badges Nouveau et des favoris, et d'une rubrique À propos."] },
   { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un bouton Paramètres (rouage en haut à droite de l'accueil) regroupant le mode jour/sombre et la taille du texte."] },
   { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Agitation aiguë : ajout du clonazépam (Rivotril®) dans les molécules et posologies."] },
@@ -2426,6 +3004,7 @@ const Store = {
    sur le lien de la fiche et sur les liens des rubriques qui la contiennent. */
 const NOUVEAU_J = 14;
 const MAJ = {
+  "#/therapeutiques/somatique": "2026-12-06",
   "#/therapeutiques/syndromes": "2026-12-05",
   "#/switch": "2026-12-05",
   "#/qtc": "2026-12-05",
@@ -2451,6 +3030,7 @@ function ficheMeta(parts) {
   const m = (h, t, s) => ({ h: h, t: t, s: s });
   if (a === "therapeutiques" && b === "syndromes" && SYNDS[c] && !d) return m("#/therapeutiques/syndromes/" + c, SYNDS[c].nom, "Syndrome");
   if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) return m("#/therapeutiques/antipsychotiques/injectables/" + d, INJ[d].nom, "Injectable");
+  if (a === "therapeutiques" && b === "somatique" && soma(c) && SMOLS[d] && SMOLS[d].classe === c) return m("#/therapeutiques/somatique/" + c + "/" + d, SMOLS[d].nom, "Somatique");
   if (a === "therapeutiques" && classe(b) && MOLS[c] && !d) return m("#/therapeutiques/" + b + "/" + c, MOLS[c].nom, classe(b).nom);
   if (a === "urgences" && URGS[b]) return m("#/urgences/" + b, URGS[b].nom, "Urgence");
   if (a === "memo" && MEMOS[b]) return m("#/memo/" + b, MEMOS[b].nom, "Fiche mémo");
@@ -2621,12 +3201,60 @@ drawer.addEventListener("click", e => { if (e.target.closest("a")) closeDrawer()
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 function pageTherapeutiques() {
+  return '<p class="lead">Deux rubriques : les traitements psychiatriques, et les traitements somatiques courants en psychiatrie avec leurs interactions.</p>' +
+    '<ul class="cards">' +
+    homeCard("#/therapeutiques/psychiatrique", "pill", "Psychiatrique", "Antidépresseurs, antipsychotiques, thymorégulateurs, rappels des syndromes") +
+    homeCard("#/therapeutiques/somatique", "soma", "Somatique", "Douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques : interactions avec les traitements psy") +
+    "</ul>" + '<p class="mention">' + MENTION + "</p>";
+}
+
+function pagePsy() {
   return '<ul class="list">' + CLASSES.map(c =>
     rowLink("#/therapeutiques/" + c.id, c.nom, c.resume, c.bientot ? "À venir" : "")
   ).join("") + "</ul>" +
   '<ul class="cards synd-card">' +
   homeCard("#/therapeutiques/syndromes", "alert", "Rappels des différents syndromes", "Syndromes induits par les traitements : molécules en cause, diagnostic, surveillance, prise en charge") +
   "</ul>";
+}
+
+/* Thérapeutiques somatiques */
+const IPSY_TAG = "Interaction psy";
+const ipsyMajeure = x => x.ipsy && x.ipsy.some(l => /contre-indi|déconseill|!!/i.test(l));
+const somaRow = (cl, id) => {
+  const x = SMOLS[id];
+  return rowLink("#/therapeutiques/somatique/" + cl + "/" + id, x.nom, x.marques, ipsyMajeure(x) ? IPSY_TAG : "")
+    .replace('<span class="tag">' + IPSY_TAG, '<span class="tag ipsy-tag">' + IPSY_TAG);
+};
+function pageSomaList() {
+  return '<p class="lead">Traitements somatiques fréquents en psychiatrie. Chaque fiche commence par les <b class="k">interactions avec les traitements psy</b> ; le badge <span class="tag ipsy-tag">' + IPSY_TAG + '</span> signale une interaction majeure.</p>' +
+    '<ul class="list">' + SOMA_CLASSES.map(c => rowLink("#/therapeutiques/somatique/" + c.id, c.nom, c.resume)).join("") + "</ul>" +
+    '<p class="mention">' + MENTION + " Sources complémentaires : ANSM (Thésaurus des interactions 2023), HAS, RCP, SPS (NHS), Collège des enseignants de pneumologie, ESC, ACCP.</p>";
+}
+function pageSomaClasse(c) {
+  let h = '<div class="retenir"><h2 class="sec">À retenir</h2>' + pts(c.retenir) + "</div>";
+  c.groupes.forEach(g => { h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => somaRow(c.id, id))); });
+  return h + '<p class="mention">' + MENTION + "</p>";
+}
+function pageSomaFiche(id) {
+  const m = SMOLS[id];
+  const sc = m.score ? '<div class="retenir"><h2 class="sec">' + m.score.titre + '</h2><ul class="score-l">' +
+    m.score.items.map(x => "<li><span>" + x[0] + "</span><b>" + x[1] + " pt" + (x[1] > 1 ? "s" : "") + "</b></li>").join("") +
+    '</ul><p class="score-s">' + fmt(m.score.seuil) + "</p></div>" : "";
+  return '<div class="fiche-head"><h2>' + m.nom + '</h2><p class="marques">' + m.marques +
+    '</p><span class="famille">' + m.famille + "</span></div>" +
+    '<section class="alertes"><h2 class="sec">À surveiller</h2>' + pts(m.alertes) + "</section>" +
+    '<section class="ipsy"><h2 class="sec">' + (m.ipsyTitre || "Interactions avec les traitements psy") + "</h2>" + pts(m.ipsy) + "</section>" +
+    (m.etapes ? '<h2 class="sec">Conduite à tenir</h2><ol class="usteps">' + m.etapes.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>" : "") +
+    sc +
+    section("Indications", m.indications) +
+    section("Posologie", m.posologie) +
+    section("Contre-indications", m.ci) +
+    section("Effets indésirables fréquents", m.ei) +
+    section("Surveillance", m.surveillance) +
+    section("À savoir", m.savoir) +
+    (m.liens && m.liens.length ? '<h2 class="sec">Fiches liées</h2>' + listBlock(m.liens.map(linkRow)) : "") +
+    '<section class="sources"><h2 class="sec">Sources</h2>' + pts(m.sources) + "</section>" +
+    '<p class="mention">' + MENTION + "</p>";
 }
 
 /* Rappels des syndromes */
@@ -2691,6 +3319,7 @@ function pageFiche(id) {
     section("Surveillance", m.surveillance) +
     section("À savoir", m.savoir) +
     (m.inj ? '<h2 class="sec">Forme injectable</h2>' + listBlock(m.inj.map(linkRow)) : "") +
+    (m.soma ? '<h2 class="sec">Fiches somatiques liées</h2>' + listBlock(m.soma.map(linkRow)) : "") +
     '<p class="mention">' + MENTION + "</p>";
 }
 
@@ -3824,6 +4453,16 @@ function bindSearch() {
       if (norm(m.nom + " " + m.marques + " " + m.famille).includes(t))
         rows.push(rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille));
     });
+    if (norm("therapeutiques somatiques somatique douleur antalgique laxatif constipation thromboprophylaxie hbpm anticoagulant tabac antiemetique").includes(t))
+      rows.push(rowLink("#/therapeutiques/somatique", "Thérapeutiques somatiques", "Douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques", "Somatique"));
+    SOMA_CLASSES.forEach(c => {
+      if (norm(c.nom + " " + c.resume).includes(t)) rows.push(rowLink("#/therapeutiques/somatique/" + c.id, c.nom, c.resume, "Somatique"));
+    });
+    Object.keys(SMOLS).forEach(id => {
+      const m = SMOLS[id];
+      if (norm(m.nom + " " + m.marques + " " + m.famille).includes(t))
+        rows.push(rowLink("#/therapeutiques/somatique/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille, "Somatique"));
+    });
     Object.keys(INJ).forEach(id => {
       const m = INJ[id];
       if (norm(m.nom + " " + m.marques + " " + m.famille + " injectable injection lp retard action prolongee").includes(t))
@@ -4509,11 +5148,15 @@ function route() {
 
   if (!a) { html = pageHome(); after = garde ? () => $("#garde-off").addEventListener("click", () => setGarde(false)) : () => { bindSearch(); $("#garde-on").addEventListener("click", () => setGarde(true)); }; }
   else if (a === "therapeutiques" && !b) { html = pageTherapeutiques(); title = "Thérapeutiques"; parent = "#/"; }
-  else if (a === "therapeutiques" && b === "syndromes" && !c) { html = pageSyndList(); title = "Rappels des syndromes"; parent = "#/therapeutiques"; }
+  else if (a === "therapeutiques" && b === "psychiatrique" && !c) { html = pagePsy(); title = "Thérapeutiques psy"; parent = "#/therapeutiques"; }
+  else if (a === "therapeutiques" && b === "somatique" && !c) { html = pageSomaList(); title = "Thérapeutiques somatiques"; parent = "#/therapeutiques"; }
+  else if (a === "therapeutiques" && b === "somatique" && soma(c) && !d) { html = pageSomaClasse(soma(c)); title = soma(c).nom; parent = "#/therapeutiques/somatique"; }
+  else if (a === "therapeutiques" && b === "somatique" && soma(c) && SMOLS[d] && SMOLS[d].classe === c) { html = pageSomaFiche(d); title = SMOLS[d].nom; parent = "#/therapeutiques/somatique/" + c; }
+  else if (a === "therapeutiques" && b === "syndromes" && !c) { html = pageSyndList(); title = "Rappels des syndromes"; parent = "#/therapeutiques/psychiatrique"; }
   else if (a === "therapeutiques" && b === "syndromes" && SYNDS[c]) { html = pageSynd(c); title = SYNDS[c].nom; parent = "#/therapeutiques/syndromes"; }
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && !d) { html = pageInjList(); title = "Formes injectables"; parent = "#/therapeutiques/antipsychotiques"; }
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) { html = pageInj(d); title = INJ[d].nom; parent = "#/therapeutiques/antipsychotiques/injectables"; }
-  else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques"; }
+  else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques/psychiatrique"; }
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
   else if (a === "urgences" && !b) { html = pageUrgList(); title = "Urgences psy"; parent = "#/"; }
   else if (a === "urgences" && URGS[b]) { html = pageUrg(b); title = URGS[b].nom; parent = "#/urgences"; }
