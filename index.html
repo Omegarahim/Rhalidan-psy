@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ψ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F2F2F7">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
@@ -497,6 +497,89 @@ html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:ma
   .alertes{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
+/* ===== Thèmes v2 (8/12/26) : clair = style iOS natif (vert conservé) ; sombre = ardoise + turquoise ===== */
+:root{
+  --bg:#F2F2F7;--surface:#FFFFFF;--line:#E3E3E8;--muted:#6C6C70;--redbg:#FFF1F0;
+  --serif:var(--sans);
+}
+[data-theme="dark"]{
+  --bg:#0F1419;--surface:#182029;--line:#26313C;
+  --g:#4FD1C5;--g2:#38B2AC;--txt:#E8EEF2;--muted:#94A3B1;
+  --red:#FF8A80;--redbg:#2B1A1C;--teal:#90CDF4;
+}
+/* Couleur propre à chaque rubrique (pictogrammes) */
+.ic-pill{--c:#34C759}.ic-urg{--c:#FF3B30}.ic-book{--c:#FF9500}.ic-dict{--c:#AF52DE}.ic-tools{--c:#5856D6}
+.ic-combo{--c:#007AFF}.ic-swap{--c:#30B0C7}.ic-scale{--c:#FF2D55}.ic-ecg{--c:#E0383E}.ic-check{--c:#34C759}
+.ic-soma{--c:#FF9500}.ic-alert{--c:#FFB300}.ic-news{--c:#8E8E93}.ic-home{--c:#8E8E93}
+[data-theme="dark"] .ic-pill{--c:#4FD1C5}[data-theme="dark"] .ic-urg{--c:#FC8181}[data-theme="dark"] .ic-book{--c:#B794F4}
+[data-theme="dark"] .ic-dict{--c:#F6AD55}[data-theme="dark"] .ic-tools{--c:#90CDF4}[data-theme="dark"] .ic-combo{--c:#63B3ED}
+[data-theme="dark"] .ic-swap{--c:#A0AEC0}[data-theme="dark"] .ic-scale{--c:#F687B3}[data-theme="dark"] .ic-ecg{--c:#FC8181}
+[data-theme="dark"] .ic-check{--c:#68D391}[data-theme="dark"] .ic-soma{--c:#F6AD55}[data-theme="dark"] .ic-alert{--c:#F6E05E}
+[data-theme="dark"] .ic-news,[data-theme="dark"] .ic-home{--c:#A0AEC0}
+
+/* Titres : sans empattements, plus affirmés */
+.home-title,.welcome,.fiche-head h2,.actu h2{font-weight:800;letter-spacing:-.5px}
+.welcome{font-size:36px}
+.bar h1{font-weight:650}
+[data-theme="light"] .bar h1{color:var(--txt)}
+[data-theme="dark"] :is(.welcome,.home-title,.fiche-head h2,.actu h2){color:#fff}
+
+/* Champs de saisie : blancs sur fond gris (clair) */
+.field select,.field input[type=text],.numin,.opt,.notes textarea,.cm-sug,.ts button{background:var(--surface)}
+[data-theme="light"] .search{background:#E3E3E8;border-color:transparent}
+[data-theme="light"] .field select,[data-theme="light"] .field input[type=text],[data-theme="light"] .numin{border-color:transparent}
+.btn.ghost{background:var(--surface)}
+[data-theme="light"] .btn.ghost{border-color:transparent}
+
+/* Accueil : raccourcis */
+.quick .qi{background:var(--c,var(--g));border:0;border-radius:24%}
+.quick svg{stroke:#fff}
+.quick .ql{color:var(--txt)}
+.quick .qn{background:#fff;box-shadow:0 0 0 2px var(--c,var(--g))}
+[data-theme="dark"] .quick .qi{background:color-mix(in srgb,var(--c,var(--g)) 20%,transparent)}
+[data-theme="dark"] .quick svg{stroke:var(--c,var(--g))}
+[data-theme="dark"] .quick .qn{background:var(--y);box-shadow:none}
+
+/* Cartes — clair : liste groupée façon Réglages iOS */
+[data-theme="light"] .cards{gap:0;background:var(--surface);border-radius:14px;overflow:hidden}
+[data-theme="light"] .card{border:0;border-radius:0;background:transparent;box-shadow:none;min-height:62px;padding:11px 14px;gap:13px}
+[data-theme="light"] .cards>li+li>.card{border-top:1px solid var(--line)}
+[data-theme="light"] .card:active{transform:none;background:#E5E5EA}
+[data-theme="light"] .card .ic{width:32px;height:32px;border-radius:8px;border:0;background:var(--c,var(--g))}
+[data-theme="light"] .card .ic svg{width:19px;height:19px;stroke:#fff;stroke-width:2}
+[data-theme="light"] .card .n{color:var(--txt);font-weight:600}
+[data-theme="light"] .card .chev{stroke:#C4C4C7}
+
+/* Cartes — sombre : tuiles en grille 2 colonnes */
+[data-theme="dark"] .cards:has(>li:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+[data-theme="dark"] .cards:has(>li:nth-child(2))>li{display:flex}
+[data-theme="dark"] .cards:has(>li:nth-child(2)) .card{flex:1;flex-direction:column;align-items:flex-start;gap:12px;min-height:150px;padding:15px}
+[data-theme="dark"] .cards:has(>li:nth-child(2)) .card .chev{display:none}
+[data-theme="dark"] .cards:has(>li:nth-child(2)) .card .n{font-size:15.5px}
+[data-theme="dark"] .cards:has(>li:nth-child(2)) .card .d{font-size:13px}
+[data-theme="dark"] .card{border-radius:20px;box-shadow:none}
+[data-theme="dark"] .card .ic{border-radius:14px;border:0;background:color-mix(in srgb,var(--c,var(--g)) 20%,transparent)}
+[data-theme="dark"] .card .ic svg{stroke:var(--c,var(--g))}
+[data-theme="dark"] .card .tag{color:var(--c,var(--g));border-color:var(--c,var(--g))}
+
+/* Menu latéral : pictos colorés */
+.dr-list svg{stroke:var(--c,var(--g))}
+.drawer .panel{background:var(--bg)}
+
+/* Listes et blocs */
+.alertes{border-radius:0 14px 14px 0}
+[data-theme="light"] .alertes{background:var(--surface);border-left:0;border-radius:14px;box-shadow:inset 4px 0 0 var(--red)}
+.retenir,.result,.notes,.about,.set-act,.legal{border-radius:14px}
+[data-theme="light"] :is(.retenir,.result,.notes,.about,.set-act,.pair,.item,.verdict){border-color:transparent}
+[data-theme="light"] .pair,[data-theme="light"] .item{background:var(--surface)}
+[data-theme="light"] .item.miss{background:var(--orangebg)}
+[data-theme="light"] .famille{background:var(--surface);border-color:transparent}
+[data-theme="dark"] .terme dd{color:var(--muted)}
+[data-theme="dark"] .terme dt{border-left-color:var(--g)}
+[data-theme="light"] #app .list{background:var(--surface);border-radius:14px;padding:0 14px}
+[data-theme="light"] #app .list>li:last-child>.row{border-bottom:0}
+[data-theme="light"] #app h2.grp+.list{margin-top:10px}
+[data-theme="dark"] .verdict.v0,[data-theme="dark"] .verdict.v1{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -2973,7 +3056,7 @@ const ICONS = {
 };
 function homeCard(href, icon, nom, desc, tag) {
   return '<li><a class="card' + (tag ? " soon" : "") + '" href="' + href + '">' +
-    '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICONS[icon] + "</svg></span>" +
+    '<span class="ic ic-' + icon + '" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICONS[icon] + "</svg></span>" +
     '<span class="t"><span class="n">' + nom + newBadge(href) + '</span><span class="d">' + desc + "</span>" +
     (tag ? '<span class="tag">' + tag + "</span>" : "") + "</span>" +
     '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a></li>';
@@ -2983,6 +3066,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-08", titre: "Apparence : Mise à jour", texte: ["Nouveau thème clair de style iOS et nouveau thème sombre ardoise et turquoise, avec une couleur par rubrique."] },
   { date: "2026-12-06", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : saisie avec suggestions (DCI, nom commercial ou classe) et analyse affichée automatiquement dès 2 traitements."] },
   { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Rubrique Somatique : texte d'introduction allégé, seule la légende du badge Interaction psy est conservée."] },
   { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Thérapeutiques séparées en deux rubriques, Psychiatrique et Somatique, avec l'ajout de fiches somatiques (douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques) et de leurs interactions avec les traitements psy."] },
@@ -3168,7 +3252,7 @@ const QUICK_LIB = { "#/urgences": "Urgences psy", "#/therapeutiques": "Thérapeu
 function quickIcons() {
   return '<ul id="menu" class="quick">' + QUICK.map(h => {
     const r = RUBRIQUES.find(x => x[0] === h);
-    return '<li><a href="' + h + '" aria-label="' + r[2] + '"><span class="qi"><svg viewBox="0 0 24 24">' + ICONS[r[1]] + "</svg>" +
+    return '<li><a href="' + h + '" aria-label="' + r[2] + '"><span class="qi ic-' + r[1] + '"><svg viewBox="0 0 24 24">' + ICONS[r[1]] + "</svg>" +
       (estNouveau(h) ? '<span class="qn" aria-hidden="true"></span>' : "") + '</span><span class="ql" aria-hidden="true">' + QUICK_LIB[h] + "</span></a></li>";
   }).join("") + "</ul>";
 }
@@ -3189,7 +3273,7 @@ const HOME_IC = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>';
 const NEWS_PATH = '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>';
 function drawerHtml() {
   const cur = "#/" + location.hash.replace(/^#\/?/, "").split("/")[0];
-  const item = (h, ic, nom) => '<li><a href="' + h + '"' + (cur === h || (h === "#/" && cur === "#/") ? ' class="cur"' : "") + '><svg viewBox="0 0 24 24">' + ic + "</svg>" + nom + newBadge(h) + "</a></li>";
+  const item = (h, ic, nom, k) => '<li><a href="' + h + '"' + (cur === h || (h === "#/" && cur === "#/") ? ' class="cur"' : "") + '><svg class="ic-' + (k || "home") + '" viewBox="0 0 24 24">' + ic + "</svg>" + nom + newBadge(h) + "</a></li>";
   const mini = h => { const m = metaHref(h); return '<li><a href="' + m.h + '"><span class="t">' + m.t + '</span><span class="s">' + m.s + "</span></a></li>"; };
   const favMini = h => { const m = metaHref(h); return '<li><a href="' + m.h + '"><svg class="st" viewBox="0 0 24 24">' + STAR_PATH + '</svg><span class="t">' + m.t + '</span><span class="s">' + m.s + "</span></a></li>"; };
   const f = getFavs(), r = getRecents(), ouv = Store.get("favOuverts", false);
@@ -3199,8 +3283,8 @@ function drawerHtml() {
     (f.length ? '<ul class="dr-list small">' + f.map(favMini).join("") + "</ul>"
       : '<p class="strip-hint">Touchez l\'étoile en haut d\'une fiche pour l\'ajouter à vos favoris.</p>') + "</div></div>";
   return '<ul class="dr-list">' + item("#/", HOME_IC, "Accueil") +
-    RUBRIQUES.map(x => item(x[0], ICONS[x[1]], x[2])).join("") +
-    item("#/actualites", NEWS_PATH, "Actualités") + "</ul>" +
+    RUBRIQUES.map(x => item(x[0], ICONS[x[1]], x[2], x[1])).join("") +
+    item("#/actualites", NEWS_PATH, "Actualités", "news") + "</ul>" +
     favBloc +
     (r.length ? '<p class="dr-sec">Consultées récemment</p><ul class="dr-list small">' + r.map(mini).join("") + "</ul>" : "");
 }
@@ -5314,7 +5398,7 @@ const sysDark = matchMedia("(prefers-color-scheme: dark)");
 function applyTheme(t) {
   const r = t === "auto" ? (sysDark.matches ? "dark" : "light") : t;
   document.documentElement.dataset.theme = r;
-  document.querySelector('meta[name="theme-color"]').content = r === "dark" ? "#0E1713" : "#ffffff";
+  document.querySelector('meta[name="theme-color"]').content = r === "dark" ? "#0F1419" : "#F2F2F7";
 }
 let theme = "light";
 try { theme = localStorage.getItem("psy-theme") || "light"; } catch (e) {}
