@@ -105,6 +105,12 @@ main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 .maj-ban .nl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--y)}
 .maj-ban .mt{display:block;font-weight:650;font-size:15px;line-height:1.3;margin-top:2px}
 .maj-ban .mx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;margin-top:4px}
+.maj-ban ol.ml{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.4}
+.maj-ban ol.ml li{margin:3px 0}
+.maj-ban ol.ml b{font-weight:650}
+ol.maj-l{margin:10px 0 0;padding-left:22px}
+ol.maj-l li{margin:0 0 14px}
+ol.maj-l li p{margin:4px 0 0}
 .maj-ban .x{position:absolute;top:6px;right:6px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--y)}
 .maj-ban .x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
 .actu{margin:4px 0 0}
@@ -3912,35 +3918,12 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
-  { date: "2026-12-10", titre: "Bilans sanguins : Correctif", texte: ["Retrait des conduites à tenir qui ne reposaient pas sur une source vérifiée."] },
+  { date: "2026-12-10", titre: "Actualités : Mise à jour", texte: ["Les mises à jour d'une même journée sont regroupées, sur le bandeau d'accueil comme dans Actualités."] },
   { date: "2026-12-10", titre: "Bilans sanguins : Mise à jour", texte: ["Ajout d'une rubrique Bilans sanguins regroupant les bilans diagnostics et de dépistage et les bilans des traitements, avec une conduite à tenir selon les situations."] },
   { date: "2026-12-10", titre: "Thérapeutiques : Correctif", texte: ["Clozapine : surveillance des neutrophiles alignée sur les recommandations de l'ANSM de septembre 2025."] },
   { date: "2026-12-10", titre: "Thérapeutiques : Mise à jour", texte: ["Le Vidal a été choisi comme source principale d'information concernant les thérapeutiques. Lorsque les informations y sont manquantes ou incomplètes, la source principale devient le RCP officiel de l'ANSM.", "Les fiches traitements ont été relues et corrigées en conséquence : posologies, contre-indications, interactions et spécialités retirées du marché."] },
   { date: "2026-12-08", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : retour aux trois champs Traitement 1, 2 et 3, avec une liste déroulante qui se réduit au fil de la saisie."] },
-  { date: "2026-12-08", titre: "Apparence : Mise à jour", texte: ["Nouveau thème clair de style iOS et nouveau thème sombre ardoise et turquoise, avec une couleur par rubrique."] },
-  { date: "2026-12-06", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : saisie avec suggestions (DCI, nom commercial ou classe) et analyse affichée automatiquement dès 2 traitements."] },
-  { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Rubrique Somatique : texte d'introduction allégé, seule la légende du badge Interaction psy est conservée."] },
-  { date: "2026-12-06", titre: "Thérapeutiques : Mise à jour", texte: ["Thérapeutiques séparées en deux rubriques, Psychiatrique et Somatique, avec l'ajout de fiches somatiques (douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques) et de leurs interactions avec les traitements psy."] },
-  { date: "2026-12-05", titre: "Paramètres : Mise à jour", texte: ["Ajout du thème automatique (thème de l'appareil), de l'effacement des badges Nouveau et des favoris, et d'une rubrique À propos."] },
-  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un bouton Paramètres (rouage en haut à droite de l'accueil) regroupant le mode jour/sombre et la taille du texte."] },
-  { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Agitation aiguë : ajout du clonazépam (Rivotril®) dans les molécules et posologies."] },
-  { date: "2026-12-05", titre: "Menu : Mise à jour", texte: ["Les favoris se déroulent ou se rangent d'un toucher et les fiches consultées récemment sont limitées aux 5 dernières."] },
-  { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout d'un sommaire sous le titre de chaque fiche pour accéder directement à une section."] },
-  { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Sevrage alcoolique : prise en charge séparée entre standard et urgence, avec un schéma principal (protocole de Fontan 2 et vitamine B1 per os)."] },
-  { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Le calcul du QT corrigé est retiré de la boîte à outils et reste accessible depuis le menu principal."] },
-  { date: "2026-12-05", titre: "Accueil : Correctif", texte: ["Les libellés des raccourcis de l'accueil ne se chevauchent plus lorsque la taille du texte est augmentée."] },
-  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Le texte d'avertissement de l'accueil est remplacé par la liste des sources utilisées."] },
-  { date: "2026-12-05", titre: "Fiches : Mise à jour", texte: ["Ajout de sections repliables, d'un bouton de partage, de notes personnelles en bas de chaque fiche et d'un réglage de la taille du texte (menu)."] },
-  { date: "2026-12-05", titre: "Actualités : Mise à jour", texte: ["Les mises à jour sont désormais regroupées dans le sous-menu Mise à jour ; le fil Actualités est réservé aux messages."] },
-  { date: "2026-12-05", titre: "Accueil : Nouvelle présentation", texte: ["Accueil épuré : une barre de recherche et 4 raccourcis (Urgences psy, Thérapeutiques, Boîte à outils, Associations médicamenteuses).", "Toutes les rubriques, les actualités, les favoris et les fiches consultées récemment sont dans le **menu** (bouton en haut à gauche)."] },
-  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un mode garde (icône en haut de l'écran), des fiches favorites et consultées récemment, et d'un badge Nouveau sur les fiches modifiées récemment."] },
-  { date: "2026-12-05", titre: "Boîte à outils : Mise à jour", texte: ["Ajout d'une boîte à outils avec cotation automatique des scores MADRS, EPDS, AUDIT, Cushman, COWS, Fagerström, Bush-Francis et CAM."] },
-  { date: "2026-12-05", titre: "Urgences psy : Mise à jour", texte: ["Ajout d'un menu Urgences psy : agitation et sédation, syndrome malin des neuroleptiques, syndrome sérotoninergique, catatonie, sevrage alcoolique et delirium tremens, intoxications au lithium et aux tricycliques."] },
-  { date: "2026-12-05", titre: "Accueil : Mise à jour", texte: ["Ajout d'un compteur du nombre de personnes connectées en direct."] },
-  { date: "2026-12-05", titre: "Switch thérapeutique : Correctif", texte: ["Benzodiazépines : le switch direct à posologie équivalente devient la stratégie proposée par défaut."] },
-  { date: "2026-12-05", titre: "Switch thérapeutique : Mise à jour", texte: ["Ajout de l'outil de switch thérapeutique : schémas de relais entre antidépresseurs, antipsychotiques, thymorégulateurs et benzodiazépines."] },
-  { date: "2026-12-05", titre: "Calcul QT corrigé : Mise à jour", texte: ["Ajout d'un calculateur du QT corrigé (Bazett, Fridericia, Framingham, Hodges) à partir du QT et de la fréquence cardiaque ou de l'intervalle RR."] },
-  { date: "2026-12-05", titre: "Thérapeutiques : Mise à jour", texte: ["Ajout de rappels concernant les différents syndromes que peuvent causer les traitements."] }
+  { date: "2026-12-08", titre: "Apparence : Mise à jour", texte: ["Nouveau thème clair de style iOS et nouveau thème sombre ardoise et turquoise, avec une couleur par rubrique."] }
 ];
 
 /* ---------- Actualités : messages écrits uniquement (pas les mises à jour) ---------- */
@@ -4071,6 +4054,13 @@ const triDate = L => L.map((a, i) => Object.assign({ id: String(L.length - i) },
   .sort((x, y) => y.date.localeCompare(x.date));
 const actusTri = () => triDate(ACTUS);
 const majsTri = () => triDate(MAJS);
+/* Mises à jour regroupées par date (une entrée par jour, dans l'ordre de publication) */
+const majJours = () => {
+  const j = [];
+  majsTri().forEach(a => { let d = j.find(x => x.date === a.date); if (!d) j.push(d = { date: a.date, id: a.date, items: [] }); d.items.unshift(a); });
+  return j;
+};
+const majItem = a => "<li><b>" + a.titre + "</b> : " + String(a.texte[0] || "").replace(/\*\*|!!/g, "") + "</li>";
 function newsCard() {
   const a = actusTri()[0];
   return '<a class="news" href="#/actualites">' + NEWS_IC + '<span class="t"><span class="nl">Actualités</span>' +
@@ -4078,38 +4068,41 @@ function newsCard() {
     '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>';
 }
 function pageActus() {
-  const l = actusTri(), m = majsTri();
-  return listBlock([rowLink("#/actualites/maj", "Mise à jour", m.length ? "Dernière : " + fmtDate(m[0].date) + " · " + m.length + " entrée" + (m.length > 1 ? "s" : "") : "Journal des mises à jour et correctifs")]) +
+  const l = actusTri(), m = majJours();
+  return listBlock([rowLink("#/actualites/maj", "Mise à jour", m.length ? "Dernière : " + fmtDate(m[0].date) + " · " + m[0].items.length + " mise" + (m[0].items.length > 1 ? "s" : "") + " à jour" : "Journal des mises à jour et correctifs")]) +
     '<h2 class="grp">Messages</h2>' +
     (l.length ? listBlock(l.map(a => rowLink("#/actualites/" + a.id, fmtDate(a.date) + " : " + a.titre, "")))
       : '<p class="empty">Aucun message pour le moment.</p>');
 }
 function pageMajs() {
-  const l = majsTri();
+  const l = majJours();
   if (!l.length) return '<p class="empty">Aucune mise à jour pour le moment.</p>';
-  return '<p class="lead">Journal des mises à jour et correctifs de l\'appli.</p>' +
-    listBlock(l.map(a => rowLink("#/actualites/maj/" + a.id, fmtDate(a.date) + " : " + a.titre, "")));
+  return '<p class="lead">Journal des mises à jour et correctifs de l\'appli, regroupés par date.</p>' +
+    listBlock(l.map(d => rowLink("#/actualites/maj/" + d.id, "Mise à jour du " + fmtDate(d.date), d.items.length + " entrée" + (d.items.length > 1 ? "s" : "") + " : " + d.items.map(a => a.titre.split(" : ")[0]).filter((x, i, t) => t.indexOf(x) === i).join(", "))));
 }
 /* Bandeau jaune de l'accueil : dernière mise à jour publiée, refermable (mémorisé par appareil) */
-const majCle = a => a.date + "|" + a.titre;
+const majCle = d => d.date + "|" + d.items.length;
 function majBanner() {
-  const a = majsTri()[0];
-  if (!a || Store.get("majFermee", "") === majCle(a)) return "";
-  const txt = String(a.texte[0] || "").replace(/\*\*|!!/g, "");
-  return '<div id="maj-ban" class="maj-ban">' + NEWS_IC + '<a href="#/actualites/maj/' + a.id + '"><span class="nl">Mise à jour · ' + fmtDate(a.date) + '</span>' +
-    '<span class="mt">' + a.titre + '</span><span class="mx">' + txt + '</span></a>' +
+  const d = majJours()[0];
+  if (!d || Store.get("majFermee", "") === majCle(d)) return "";
+  return '<div id="maj-ban" class="maj-ban">' + NEWS_IC + '<a href="#/actualites/maj/' + d.id + '"><span class="nl">Dernière MàJ du ' + fmtDate(d.date) + ' :</span>' +
+    '<ol class="ml">' + d.items.map(majItem).join("") + "</ol></a>" +
     '<button type="button" id="maj-x" class="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
 }
 function bindMajBanner() {
   const b = document.getElementById("maj-x");
-  if (b) b.addEventListener("click", () => { Store.set("majFermee", majCle(majsTri()[0])); document.getElementById("maj-ban").remove(); });
+  if (b) b.addEventListener("click", () => { Store.set("majFermee", majCle(majJours()[0])); document.getElementById("maj-ban").remove(); });
 }
 function pageActu(a) {
   return '<article class="actu"><span class="ad">' + fmtDate(a.date) + "</span><h2>" + a.titre + "</h2>" +
     a.texte.map(p => Array.isArray(p) ? pts(p) : "<p>" + fmt(p) + "</p>").join("") + "</article>";
 }
 const actu = id => actusTri().find(a => a.id === id);
-const maj = id => majsTri().find(a => a.id === id);
+const maj = id => majJours().find(d => d.id === id);
+function pageMajJour(d) {
+  return '<article class="actu"><span class="ad">' + fmtDate(d.date) + "</span><h2>Mise à jour du " + fmtDate(d.date) + "</h2>" +
+    '<ol class="maj-l">' + d.items.map(a => "<li><b>" + a.titre + "</b>" + a.texte.map(p => Array.isArray(p) ? pts(p) : "<p>" + fmt(p) + "</p>").join("") + "</li>").join("") + "</ol></article>";
+}
 
 /* ---------- Mode garde : accueil épuré (urgences, QTc, scores) ---------- */
 let garde = Store.get("garde", false);
@@ -6317,7 +6310,7 @@ function route() {
   else if (a === "urgences" && URGS[b]) { html = pageUrg(b); title = URGS[b].nom; parent = "#/urgences"; }
   else if (a === "actualites" && !b) { html = pageActus(); title = "Actualités"; parent = "#/"; }
   else if (a === "actualites" && b === "maj" && !c) { html = pageMajs(); title = "Mise à jour"; parent = "#/actualites"; }
-  else if (a === "actualites" && b === "maj" && maj(c)) { html = pageActu(maj(c)); title = "Mise à jour"; parent = "#/actualites/maj"; }
+  else if (a === "actualites" && b === "maj" && maj(c)) { html = pageMajJour(maj(c)); title = "Mise à jour"; parent = "#/actualites/maj"; }
   else if (a === "actualites" && actu(b)) { html = pageActu(actu(b)); title = "Actualités"; parent = "#/actualites"; }
   else if (a === "bilans" && !b) { html = pageBilanList(); title = "Bilans sanguins"; parent = "#/"; }
   else if (a === "bilans" && BILANS[b] && !c) { html = pageBilan(b); title = BILANS[b].nom; parent = "#/bilans"; }
