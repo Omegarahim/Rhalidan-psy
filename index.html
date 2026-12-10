@@ -105,7 +105,9 @@ main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 .maj-ban .nl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--y)}
 .maj-ban .mt{display:block;font-weight:650;font-size:15px;line-height:1.3;margin-top:2px}
 .maj-ban .mx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;margin-top:4px}
-.maj-ban ol.ml{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.4}
+.maj-ban .mg{display:block;margin-top:8px;font-weight:700;font-size:14px;color:var(--y)}
+h3.maj-g{margin:20px 0 0;font:700 16px/1.3 var(--sans);color:var(--g)}
+.maj-ban ol.ml{margin:2px 0 0;padding-left:20px;font-size:14px;line-height:1.4}
 .maj-ban ol.ml li{margin:3px 0}
 .maj-ban ol.ml b{font-weight:650}
 ol.maj-l{margin:10px 0 0;padding-left:22px}
@@ -3916,14 +3918,14 @@ function homeCard(href, icon, nom, desc, tag) {
 
 /* ---------- Mises à jour : journal des mises à jour et correctifs (sous-menu « Mise à jour » des Actualités) ---------- */
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
-   { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
+   { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
-  { date: "2026-12-10", titre: "Actualités : Mise à jour", texte: ["Les mises à jour d'une même journée sont regroupées, sur le bandeau d'accueil comme dans Actualités."] },
-  { date: "2026-12-10", titre: "Bilans sanguins : Mise à jour", texte: ["Ajout d'une rubrique Bilans sanguins regroupant les bilans diagnostics et de dépistage et les bilans des traitements, avec une conduite à tenir selon les situations."] },
-  { date: "2026-12-10", titre: "Thérapeutiques : Correctif", texte: ["Clozapine : surveillance des neutrophiles alignée sur les recommandations de l'ANSM de septembre 2025."] },
-  { date: "2026-12-10", titre: "Thérapeutiques : Mise à jour", texte: ["Le Vidal a été choisi comme source principale d'information concernant les thérapeutiques. Lorsque les informations y sont manquantes ou incomplètes, la source principale devient le RCP officiel de l'ANSM.", "Les fiches traitements ont été relues et corrigées en conséquence : posologies, contre-indications, interactions et spécialités retirées du marché."] },
-  { date: "2026-12-08", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : retour aux trois champs Traitement 1, 2 et 3, avec une liste déroulante qui se réduit au fil de la saisie."] },
-  { date: "2026-12-08", titre: "Apparence : Mise à jour", texte: ["Nouveau thème clair de style iOS et nouveau thème sombre ardoise et turquoise, avec une couleur par rubrique."] }
+  { date: "2026-12-10", titre: "Actualités : Mise à jour", type: "ui", texte: ["Les mises à jour d'une même journée sont regroupées par type (fonctionnalités, informations, ergonomie), sur le bandeau d'accueil comme dans Actualités."] },
+  { date: "2026-12-10", titre: "Bilans sanguins : Mise à jour", type: "fonc", texte: ["Ajout d'une rubrique Bilans sanguins regroupant les bilans diagnostics et de dépistage et les bilans des traitements, avec une conduite à tenir selon les situations."] },
+  { date: "2026-12-10", titre: "Thérapeutiques : Correctif", type: "info", texte: ["Clozapine : surveillance des neutrophiles alignée sur les recommandations de l'ANSM de septembre 2025."] },
+  { date: "2026-12-10", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Le Vidal a été choisi comme source principale d'information concernant les thérapeutiques. Lorsque les informations y sont manquantes ou incomplètes, la source principale devient le RCP officiel de l'ANSM.", "Les fiches traitements ont été relues et corrigées en conséquence : posologies, contre-indications, interactions et spécialités retirées du marché."] },
+  { date: "2026-12-08", titre: "Associations médicamenteuses : Mise à jour", type: "ui", texte: ["Contrôle d'association : retour aux trois champs Traitement 1, 2 et 3, avec une liste déroulante qui se réduit au fil de la saisie."] },
+  { date: "2026-12-08", titre: "Apparence : Mise à jour", type: "ui", texte: ["Nouveau thème clair de style iOS et nouveau thème sombre ardoise et turquoise, avec une couleur par rubrique."] }
 ];
 
 /* ---------- Actualités : messages écrits uniquement (pas les mises à jour) ---------- */
@@ -4060,6 +4062,9 @@ const majJours = () => {
   majsTri().forEach(a => { let d = j.find(x => x.date === a.date); if (!d) j.push(d = { date: a.date, id: a.date, items: [] }); d.items.unshift(a); });
   return j;
 };
+/* Type de mise à jour (champ « type » de chaque entrée) : fonc, info, ui */
+const MAJ_TYPES = [["fonc", "Nouvelles fonctionnalités"], ["info", "Modification ou ajout d'informations"], ["ui", "Interface utilisateur / ergonomie"]];
+const parType = items => MAJ_TYPES.map(([k, nom]) => ({ nom: nom, items: items.filter(a => (a.type || "info") === k) })).filter(g => g.items.length);
 const majItem = a => "<li><b>" + a.titre + "</b> : " + String(a.texte[0] || "").replace(/\*\*|!!/g, "") + "</li>";
 function newsCard() {
   const a = actusTri()[0];
@@ -4086,7 +4091,7 @@ function majBanner() {
   const d = majJours()[0];
   if (!d || Store.get("majFermee", "") === majCle(d)) return "";
   return '<div id="maj-ban" class="maj-ban">' + NEWS_IC + '<a href="#/actualites/maj/' + d.id + '"><span class="nl">Dernière MàJ du ' + fmtDate(d.date) + ' :</span>' +
-    '<ol class="ml">' + d.items.map(majItem).join("") + "</ol></a>" +
+    (() => { let n = 0; return parType(d.items).map(g => '<span class="mg">' + g.nom + '</span><ol class="ml" start="' + (n + 1) + '">' + g.items.map(a => (n++, majItem(a))).join("") + "</ol>").join(""); })() + "</a>" +
     '<button type="button" id="maj-x" class="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
 }
 function bindMajBanner() {
@@ -4101,7 +4106,7 @@ const actu = id => actusTri().find(a => a.id === id);
 const maj = id => majJours().find(d => d.id === id);
 function pageMajJour(d) {
   return '<article class="actu"><span class="ad">' + fmtDate(d.date) + "</span><h2>Mise à jour du " + fmtDate(d.date) + "</h2>" +
-    '<ol class="maj-l">' + d.items.map(a => "<li><b>" + a.titre + "</b>" + a.texte.map(p => Array.isArray(p) ? pts(p) : "<p>" + fmt(p) + "</p>").join("") + "</li>").join("") + "</ol></article>";
+    parType(d.items).map(g => '<h3 class="maj-g">' + g.nom + '</h3><ol class="maj-l">' + g.items.map(a => "<li><b>" + a.titre + "</b>" + a.texte.map(p => Array.isArray(p) ? pts(p) : "<p>" + fmt(p) + "</p>").join("") + "</li>").join("") + "</ol>").join("") + "</article>";
 }
 
 /* ---------- Mode garde : accueil épuré (urgences, QTc, scores) ---------- */
