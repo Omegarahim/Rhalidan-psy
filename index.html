@@ -99,6 +99,14 @@ main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 .news .nl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--y)}
 .news .nt{display:block;font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .news .chev{width:18px;height:18px;flex:none;stroke:var(--y);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.maj-ban{position:relative;display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:12px 44px 12px 14px;background:var(--ybg);border:1px solid var(--yline);border-left:5px solid var(--y);border-radius:0 14px 14px 0}
+.maj-ban .ni{width:22px;height:22px;flex:none;margin-top:2px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.maj-ban a{flex:1;min-width:0;color:inherit}
+.maj-ban .nl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--y)}
+.maj-ban .mt{display:block;font-weight:650;font-size:15px;line-height:1.3;margin-top:2px}
+.maj-ban .mx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;margin-top:4px}
+.maj-ban .x{position:absolute;top:6px;right:6px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--y)}
+.maj-ban .x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
 .actu{margin:4px 0 0}
 .actu .ad{display:block;font-size:14px;font-weight:600;color:var(--muted)}
 .actu h2{margin:4px 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line);font:600 30px/1.2 var(--serif);color:var(--g)}
@@ -635,7 +643,7 @@ const fmt = s => String(s)
   .replace(/\*\*(.+?)\*\*/g, '<b class="k">$1</b>');
 
 const MENTION = "Aide-mémoire pédagogique rédigé à partir des RCP et des recommandations usuelles (Collège de psychiatrie, HAS, DSM-5, CANMAT). À recouper avec le RCP et les recommandations en vigueur avant toute décision clinique.";
-const SOURCES_ACCUEIL = "Sources : Collège national des universitaires de psychiatrie (CNUP), HAS, RCP des produits (Vidal), Thésaurus des interactions de l'ANSM, DSM-5, CANMAT et CANMAT/ISBD, NICE, SPS (NHS), Psychopharmacology Institute, SFMU.";
+const SOURCES_ACCUEIL = "Sources : Vidal (source principale pour les thérapeutiques), à défaut RCP officiel de l'ANSM ; Collège national des universitaires de psychiatrie (CNUP), HAS, Thésaurus des interactions de l'ANSM, DSM-5, CANMAT et CANMAT/ISBD, NICE, SPS (NHS), Psychopharmacology Institute, SFMU.";
 
 /* ---------- Données : classes ---------- */
 const CLASSES = [
@@ -708,90 +716,90 @@ const CLASSES = [
 const MOLS = {
   sertraline: {
     nom: "Sertraline", marques: "Zoloft®", famille: "ISRS", classe: "antidepresseurs",
-    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "**Anxiété sociale**", "**État de stress post-traumatique**"],
-    intro: ["**50 mg/j** en 1 prise.", "**25 mg/j** pendant 1 semaine si anxiété ou panique, pour limiter l'aggravation initiale."],
-    posologie: ["**50 à 200 mg/j**.", "Paliers de **50 mg**, à au moins 1 semaine d'intervalle.", "TOC : doses souvent plus élevées (150 à 200 mg/j)."],
+    indications: ["Épisode dépressif caractérisé et **prévention des récidives**", "**TOC** (adulte, et enfant dès 6 ans)", "**Trouble panique**", "**Anxiété sociale**", "**État de stress post-traumatique**"],
+    intro: ["EDC, TOC : **50 mg/j** en 1 prise, pendant un repas.", "Trouble panique, ESPT, anxiété sociale : **25 mg/j** pendant 1 semaine, puis 50 mg/j."],
+    posologie: ["**50 à 200 mg/j**, maximum **200 mg/j**.", "Paliers de **50 mg**, à au moins 1 semaine d'intervalle.", "TOC : doses souvent plus élevées (150 à 200 mg/j)."],
     ei: ["**Troubles sexuels très fréquents** : baisse de la **libido**, retard d'éjaculation ou anéjaculation, **troubles de l'érection** chez l'homme, anorgasmie chez la femme.", "**Nausées, diarrhée** en début de traitement, le plus souvent transitoires.", "Céphalées, insomnie ou somnolence, **sueurs**, tremblements, sécheresse buccale.", "Activation anxieuse initiale possible."],
     bilan: ["Pas de bilan systématique.", "Natrémie si **âge > 65 ans**, diurétiques ou autre facteur d'hyponatrémie."],
     surveillance: ["Efficacité à **4 à 6 semaines**.", "Natrémie chez le sujet âgé.", "Saignements en cas d'association aux AINS, antiagrégants ou anticoagulants.", "Troubles digestifs et sexuels."],
-    alertes: ["!!Contre-indiqué avec les IMAO non sélectifs (délai de 14 jours)!!", "!!Syndrome sérotoninergique : agitation, hyperthermie, myoclonies, diarrhée, tachycardie!!", "!!Hyponatrémie (SIADH) chez le sujet âgé!!", "!!Virage maniaque chez le patient bipolaire!!"],
+    alertes: ["!!Contre-indiquée avec les IMAO irréversibles (2 semaines après l'arrêt de l'IMAO ; 1 semaine après l'arrêt de la sertraline avant un IMAO) et avec le pimozide!!", "!!Syndrome sérotoninergique : agitation, hyperthermie, myoclonies, diarrhée, tachycardie!!", "!!Hyponatrémie (SIADH) chez le sujet âgé!!", "!!Virage maniaque chez le patient bipolaire!!"],
     savoir: ["Souvent de **première intention** : bien toléré, peu d'interactions.", "ISRS de référence en **cardiologie** (post-infarctus, insuffisance cardiaque)."]
   },
   escitalopram: {
     nom: "Escitalopram", marques: "Seroplex®", famille: "ISRS", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Anxiété sociale**", "**Trouble panique**", "**TOC**"],
-    intro: ["**10 mg/j** en 1 prise.", "**5 mg/j** au début si trouble panique, sujet âgé ou anxieux."],
+    intro: ["**10 mg/j** en 1 prise.", "Trouble panique : **5 mg/j** pendant 1 semaine.", "Sujet âgé ou métaboliseur lent du CYP2C19 : **5 mg/j** au début, maximum **10 mg/j**."],
     posologie: ["**10 mg/j**, maximum **20 mg/j**.", "**Maximum 10 mg/j après 65 ans**."],
     ei: ["**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie.", "**Nausées** en début de traitement.", "Insomnie ou somnolence, **sueurs**, céphalées, sécheresse buccale, fatigue.", "Prise de poids modérée au long cours."],
     bilan: ["**ECG** si facteur de risque d'allongement du QT (bradycardie, cardiopathie, hypokaliémie, âge).", "Kaliémie et magnésémie si facteur de risque.", "Natrémie chez le sujet âgé."],
     surveillance: ["QT en cas d'association ou de facteur de risque.", "Natrémie chez le sujet âgé.", "Efficacité à **4 à 6 semaines**."],
-    alertes: ["!!Allongement du QT dose-dépendant : ne pas dépasser 20 mg/j (10 mg/j après 65 ans)!!", "!!Contre-indiqué : QT long congénital ou acquis, association à d'autres médicaments allongeant le QT!!", "!!Contre-indiqué avec les IMAO!!"],
+    alertes: ["!!Allongement du QT dose-dépendant : ne pas dépasser 20 mg/j (10 mg/j après 65 ans)!!", "!!Contre-indiqué : QT long congénital ou acquis, association aux médicaments torsadogènes (halopéridol, amisulpride, cyamémazine, citalopram, dompéridone, hydroxyzine, méthadone…)!!", "!!Contre-indiqué avec les IMAO!!"],
     savoir: ["Métabolisme par le **CYP2C19** : l'oméprazole augmente les taux.", "Bonne tolérance globale ; ISRS fréquent dans les **troubles anxieux**."]
   },
   paroxetine: {
     nom: "Paroxétine", marques: "Deroxat®", famille: "ISRS", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "**Anxiété sociale**", "**Trouble anxieux généralisé**", "**État de stress post-traumatique**"],
     intro: ["**20 mg/j** le matin, au cours du repas.", "**10 mg/j** au début si trouble panique."],
-    posologie: ["**20 à 50 mg/j**.", "TOC : jusqu'à **60 mg/j**."],
+    posologie: ["EDC, TAG, ESPT, anxiété sociale : **20 à 50 mg/j**, paliers de 10 mg, maximum **50 mg/j**.", "TOC et trouble panique : jusqu'à **60 mg/j**."],
     ei: ["**Troubles sexuels très fréquents** : **troubles de l'érection** chez l'homme, baisse de la **libido**, retard d'éjaculation, anorgasmie.", "**Prise de poids**, plus marquée qu'avec les autres ISRS.", "**Sédation**, somnolence, vertiges, tremblements.", "**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire.", "Sueurs, nausées.", "Syndrome de discontinuation fréquent à l'arrêt."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["Poids.", "Effets anticholinergiques : sécheresse buccale, constipation, rétention urinaire.", "Symptômes de sevrage à l'arrêt."],
-    alertes: ["!!Syndrome de discontinuation fréquent et marqué : arrêt très progressif!!", "!!Grossesse, 1er trimestre : risque de malformations cardiaques, à éviter!!", "!!Inhibiteur puissant du CYP2D6 : éviter avec le tamoxifène ; interactions avec métoprolol, antipsychotiques, tramadol, codéine!!", "!!Contre-indiquée avec les IMAO!!"],
+    alertes: ["!!Syndrome de discontinuation fréquent et marqué : arrêt très progressif!!", "!!Grossesse, 1er trimestre : risque de malformations cardiaques, à éviter!!", "!!Inhibiteur puissant du CYP2D6 : éviter avec le tamoxifène ; interactions avec métoprolol, antipsychotiques, tramadol, codéine!!", "!!Contre-indiquée avec les IMAO irréversibles, le pimozide et la tétrabénazine!!"],
     savoir: ["ISRS le plus **anticholinergique**, avec prise de poids plus marquée.", "Rarement de première intention."]
   },
   fluoxetine: {
-    nom: "Fluoxétine", marques: "Prozac®", famille: "ISRS", classe: "antidepresseurs",
-    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Boulimie**", "Dépression de l'enfant dès **8 ans**, avec psychothérapie"],
-    intro: ["**20 mg/j** le matin."],
-    posologie: ["**20 à 60 mg/j**.", "Boulimie : **60 mg/j**."],
+    nom: "Fluoxétine", marques: "Génériques (Prozac® retiré du marché fin 2025)", famille: "ISRS", classe: "antidepresseurs",
+    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Boulimie**", "EDC modéré à sévère de l'enfant dès **8 ans**, après échec de 4 à 6 séances de psychothérapie"],
+    intro: ["**20 mg/j** en 1 prise, indépendamment des repas.", "Enfant de 8 à 18 ans : **10 mg/j** pendant 1 à 2 semaines."],
+    posologie: ["**20 à 60 mg/j**, maximum **60 mg/j**.", "TOC : réévaluer en l'absence d'amélioration à **10 semaines**.", "Boulimie : **60 mg/j**, à réévaluer au-delà de 3 mois.", "Enfant : **10 à 20 mg/j**, maximum 20 mg/j."],
     ei: ["**Nausées**, diarrhée, perte d'appétit en début de traitement.", "**Anxiété, agitation, insomnie** initiales (effet activateur).", "**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie.", "Céphalées, tremblements, sueurs."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["Anxiété ou agitation en début de traitement.", "Insomnie.", "Natrémie chez le sujet âgé."],
-    alertes: ["!!IMAO : respecter un délai de 5 semaines après l'arrêt de la fluoxétine (2 semaines pour les autres ISRS)!!", "!!Inhibiteur puissant du CYP2D6!!", "!!Activation anxieuse possible en début de traitement!!"],
+    alertes: ["!!IMAO : respecter un délai de 5 semaines après l'arrêt de la fluoxétine (2 semaines pour les autres ISRS)!!", "!!Inhibiteur puissant du CYP2D6 ; contre-indiquée avec le pimozide et la tétrabénazine!!", "!!Activation anxieuse possible en début de traitement!!"],
     savoir: ["**Demi-vie très longue** (norfluoxétine) : syndrome de discontinuation rare, mais effets et interactions prolongés après l'arrêt.", "ISRS de référence chez l'**enfant et l'adolescent**."]
   },
   venlafaxine: {
     nom: "Venlafaxine", marques: "Effexor® LP", famille: "IRSNa", classe: "antidepresseurs",
-    indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Anxiété sociale**", "**Trouble panique**"],
-    intro: ["**75 mg/j** en 1 prise (forme LP).", "**37,5 mg/j** pendant 1 semaine si patient fragile ou anxieux."],
-    posologie: ["**75 à 225 mg/j**.", "Maximum **375 mg/j** (forme à libération immédiate, en milieu hospitalier)."],
+    indications: ["Épisode dépressif caractérisé et **prévention des récidives**", "**Trouble anxieux généralisé**", "**Anxiété sociale**", "**Trouble panique**"],
+    intro: ["**75 mg/j** en 1 prise (forme LP), pendant un repas.", "Trouble panique : **37,5 mg/j** pendant 7 jours (schéma utile aussi chez le patient fragile)."],
+    posologie: ["Paliers d'au moins **2 semaines** selon la réponse.", "EDC : **75 à 375 mg/j**, maximum **375 mg/j**.", "TAG, anxiété sociale, trouble panique : **75 à 225 mg/j**, maximum **225 mg/j**."],
     ei: ["**Nausées**, vomissements, diarrhée ou constipation, perte d'appétit.", "**Sueurs** abondantes.", "**Élévation de la TA** et tachycardie (dose-dépendantes).", "Céphalées, vertiges, insomnie, tremblements, sécheresse buccale.", "**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie."],
     bilan: ["**Tension artérielle** avant l'introduction.", "ECG si cardiopathie ou autre facteur de risque."],
     surveillance: ["**TA à chaque palier** et régulièrement ensuite.", "Fréquence cardiaque.", "Natrémie chez le sujet âgé."],
-    alertes: ["!!Élévation dose-dépendante de la TA, surtout à partir de 150 mg/j!!", "!!Contre-indiquée en cas d'HTA non contrôlée!!", "!!Toxicité cardiaque en cas de surdosage!!", "!!Syndrome de discontinuation sévère : arrêt très progressif!!", "!!Contre-indiquée avec les IMAO!!"],
+    alertes: ["!!Élévation dose-dépendante de la TA, surtout à partir de 150 mg/j!!", "!!HTA : TA avant et pendant le traitement, arrêt en cas d'HTA sévère (mise en garde du RCP)!!", "!!Toxicité cardiaque en cas de surdosage!!", "!!Syndrome de discontinuation sévère : arrêt très progressif!!", "!!Contre-indiquée avec les IMAO irréversibles ; déconseillée avec le linézolide, le bleu de méthylène et les sympathomimétiques IM ou IV!!"],
     savoir: ["Effet **noradrénergique** à partir de 150 mg/j : intérêt dans les dépressions sévères ou résistantes.", "À éviter en cas d'HTA."]
   },
   duloxetine: {
-    nom: "Duloxétine", marques: "Cymbalta®", famille: "IRSNa", classe: "antidepresseurs",
+    nom: "Duloxétine", marques: "Génériques (Cymbalta® retiré du marché fin 2025)", famille: "IRSNa", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Douleur neuropathique diabétique**"],
-    intro: ["**30 mg/j** pendant 1 semaine, puis **60 mg/j**."],
-    posologie: ["**60 mg/j** en 1 prise.", "Jusqu'à 120 mg/j possible, sans bénéfice démontré au-delà de 60 mg/j."],
+    intro: ["EDC : **60 mg/j** en 1 prise (30 mg/j la 1re semaine possible pour la tolérance digestive).", "TAG : **30 mg/j** (60 mg/j si EDC associé)."],
+    posologie: ["EDC : **60 à 120 mg/j** en 1 à 2 prises ; bénéfice non démontré au-delà de 60 mg/j.", "TAG : **30 à 120 mg/j**.", "Douleur neuropathique diabétique : **60 mg/j**, réévaluer à 2 mois.", "Maximum **120 mg/j** (60 mg par prise)."],
     ei: ["**Nausées**, sécheresse buccale, constipation, perte d'appétit.", "Céphalées, vertiges, somnolence ou insomnie, fatigue, **sueurs**.", "**Troubles sexuels fréquents** : baisse de la **libido**, **troubles de l'érection**, retard d'éjaculation, anorgasmie.", "Élévation modérée de la TA."],
     bilan: ["**Tension artérielle**.", "Bilan hépatique si antécédent hépatique ou consommation d'alcool."],
     surveillance: ["TA.", "Transaminases si symptôme ou facteur de risque.", "Nausées en début de traitement."],
-    alertes: ["!!Contre-indiquée : insuffisance hépatique, insuffisance rénale sévère, HTA non contrôlée!!", "!!Hépatotoxicité : éviter la consommation excessive d'alcool!!", "!!Syndrome de discontinuation!!", "!!Contre-indiquée avec les IMAO!!"],
+    alertes: ["!!Contre-indiquée : insuffisance hépatique, insuffisance rénale sévère (clairance < 30 mL/min), HTA non contrôlée!!", "!!Hépatotoxicité : éviter la consommation excessive d'alcool!!", "!!Syndrome de discontinuation!!", "!!Contre-indiquée avec les IMAO irréversibles, la fluvoxamine et l'énoxacine ; ciprofloxacine déconseillée (CYP1A2)!!"],
     savoir: ["Utile en cas de **douleurs physiques associées** à la dépression."]
   },
   mirtazapine: {
     nom: "Mirtazapine", marques: "Norset®", famille: "Autre mécanisme", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé"],
-    intro: ["**15 mg/j** le soir."],
-    posologie: ["**15 à 45 mg/j**, en 1 prise le soir."],
+    intro: ["**15 à 30 mg/j**, de préférence en 1 prise le soir au coucher."],
+    posologie: ["**15 à 45 mg/j**, en 1 prise le soir ou en 2 prises.", "Sans amélioration au bout de **2 mois** : arrêter et changer de traitement."],
     ei: ["**Somnolence, sédation**, surtout à faible dose.", "**Prise de poids** et augmentation de l'appétit.", "Sécheresse buccale, constipation, vertiges, céphalées.", "Œdèmes des membres inférieurs.", "Troubles sexuels peu fréquents."],
     bilan: ["Pas de bilan systématique.", "Poids ; glycémie et lipides si facteur de risque métabolique."],
     surveillance: ["Poids et appétit.", "Sédation.", "NFS en cas de fièvre, angine ou signe infectieux."],
-    alertes: ["!!Agranulocytose (rare) : NFS en urgence si fièvre, angine ou signe infectieux!!", "!!Prise de poids et sédation!!", "!!Contre-indiquée avec les IMAO!!"],
+    alertes: ["!!Agranulocytose (rare) : NFS en urgence si fièvre, angine ou signe infectieux!!", "!!Prise de poids et sédation!!", "!!Réactions cutanées graves (Stevens-Johnson, Lyell, DRESS) : arrêt!!", "!!Contre-indiquée avec les IMAO (RCP)!!"],
     savoir: ["**Plus sédatif à faible dose** (effet antihistaminique) : utile si insomnie, anorexie ou anxiété.", "Peu de **dysfonction sexuelle**.", "Souvent bien tolérée chez le sujet âgé."]
   },
   agomelatine: {
     nom: "Agomélatine", marques: "Valdoxan®", famille: "Autre mécanisme", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé"],
-    intro: ["**25 mg/j** le soir, au coucher."],
+    intro: ["**25 mg/j** le soir, au coucher.", "Adulte de **18 à 75 ans** uniquement."],
     posologie: ["**25 mg/j**.", "Passage à **50 mg/j** si réponse insuffisante après 2 semaines."],
     ei: ["Nausées, diarrhée ou constipation, douleurs abdominales.", "Céphalées, vertiges, somnolence ou insomnie, anxiété.", "Sueurs, lombalgies.", "**Élévation des transaminases**.", "Troubles sexuels et prise de poids peu fréquents."],
-    bilan: ["**Transaminases (ASAT, ALAT) avant l'introduction**."],
+    bilan: ["**Transaminases (ASAT, ALAT) avant l'introduction**.", "Facteurs de risque hépatique : obésité, stéatose, diabète, consommation d'alcool."],
     surveillance: ["**Transaminases à 3, 6, 12 et 24 semaines**, puis si indiqué cliniquement.", "Même contrôle **après chaque augmentation de dose**."],
-    alertes: ["!!Hépatotoxicité : arrêt si transaminases > 3 fois la normale, ou si ictère, urines foncées, douleur de l'hypochondre droit!!", "!!Contre-indiquée : insuffisance hépatique!!", "!!Contre-indiquée avec les inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine)!!"],
+    alertes: ["!!Hépatotoxicité : arrêt si transaminases > 3 fois la normale, ou si ictère, urines foncées, douleur de l'hypochondre droit!!", "!!Contre-indiquée : insuffisance hépatique, transaminases > 3 fois la normale ; pas d'utilisation après 75 ans!!", "!!Contre-indiquée avec la fluvoxamine ; ciprofloxacine à éviter (inhibiteurs puissants du CYP1A2)!!"],
     savoir: ["Bonne tolérance **sexuelle** et **pondérale**.", "Peu de syndrome de discontinuation.", "Agit sur le **rythme circadien** et le sommeil."]
   },
   vortioxetine: {
@@ -802,18 +810,18 @@ const MOLS = {
     ei: ["**Nausées**, très fréquentes en début de traitement, dose-dépendantes.", "Diarrhée, constipation, vertiges.", "Rêves anormaux, prurit.", "Troubles sexuels possibles, moins fréquents qu'avec les ISRS."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["**Nausées**, effet indésirable le plus fréquent en début de traitement.", "Natrémie chez le sujet âgé.", "Saignements si association aux anticoagulants ou antiagrégants."],
-    alertes: ["!!Contre-indiquée avec les IMAO!!", "!!Syndrome sérotoninergique si association à d'autres sérotoninergiques!!", "!!Inhibiteurs puissants du CYP2D6 (paroxétine, fluoxétine, bupropion) : réduire la dose de moitié!!"],
+    alertes: ["!!Contre-indiquée avec les IMAO!!", "!!Syndrome sérotoninergique si association à d'autres sérotoninergiques!!", "!!Inhibiteurs puissants du CYP2D6 (paroxétine, fluoxétine, bupropion) : envisager une réduction de dose ; inducteurs puissants (rifampicine, carbamazépine) : envisager une augmentation (RCP)!!"],
     savoir: ["Peu de **dysfonction sexuelle**, neutre sur le poids.", "Intérêt dans la **plainte cognitive** de la dépression."]
   },
   clomipramine: {
     nom: "Clomipramine", marques: "Anafranil®", famille: "Tricyclique", classe: "antidepresseurs",
-    indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "Douleur neuropathique"],
+    indications: ["Épisode dépressif caractérisé", "**TOC** (dès 15 ans pour cette forme)", "**Prévention des attaques de panique**", "Épisodes dépressifs de la schizophrénie, en association au neuroleptique", "Douleur neuropathique de l'adulte"],
     intro: ["**25 à 75 mg/j** au début, en 1 à 3 prises.", "Augmentation **progressive** selon la tolérance."],
-    posologie: ["Dépression : **75 à 150 mg/j**.", "TOC : jusqu'à **150 à 250 mg/j** selon le RCP."],
+    posologie: ["Dépression : **75 à 150 mg/j**, réévaluer à 3 semaines.", "TOC : début **25 mg/j**, paliers progressifs, **25 à 150 mg/j**, maximum **250 mg/j**.", "Trouble panique : **20 à 150 mg/j**, instauration progressive."],
     ei: ["**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire, vision floue.", "**Somnolence**, vertiges, **hypotension orthostatique**, tachycardie.", "**Sueurs**, tremblements, prise de poids.", "**Troubles sexuels très fréquents** : baisse de la **libido**, **troubles de l'érection**, retard d'éjaculation, anorgasmie."],
     bilan: ["**ECG** avant l'introduction (conduction, QT), surtout après 50 ans ou si cardiopathie.", "Kaliémie.", "TA couché et debout."],
     surveillance: ["ECG pendant le traitement.", "Hypotension orthostatique.", "Effets anticholinergiques : constipation, rétention urinaire, confusion.", "Poids."],
-    alertes: ["!!Toxicité cardiaque en cas de surdosage : limiter les quantités délivrées si risque suicidaire!!", "!!Contre-indiquée : glaucome à angle fermé, rétention urinaire, infarctus récent, trouble du rythme ou de la conduction!!", "!!Abaisse le seuil épileptogène!!", "!!Contre-indiquée avec les IMAO!!"],
+    alertes: ["!!Toxicité cardiaque en cas de surdosage : limiter les quantités délivrées si risque suicidaire!!", "!!Contre-indiquée : infarctus du myocarde récent, glaucome à angle fermé, risque de rétention urinaire (obstacle urétroprostatique)!!", "!!Troubles du rythme ou de la conduction, QT long : prudence et ECG!!", "!!Agranulocytose (rare) : NFS si fièvre ou angine!!", "!!Abaisse le seuil épileptogène!!", "!!Contre-indiquée avec les IMAO!!"],
     savoir: ["**Référence dans les TOC** résistants.", "Réservée aux formes sévères ou résistantes, après essai d'un ISRS."]
   },
 
@@ -821,25 +829,25 @@ const MOLS = {
   risperidone: {
     nom: "Rispéridone", marques: "Risperdal®, Risperdal Consta® (injectable)", famille: "2e génération", classe: "antipsychotiques",
     inj: ["risperidone_lp"],
-    indications: ["**Schizophrénie**", "**Manie** bipolaire", "Troubles du comportement chez le sujet dément, de courte durée", "Irritabilité associée à l'autisme"],
-    intro: ["**2 mg/j** au début, puis **4 mg/j** au 2e jour.", "**0,5 mg × 2/j** chez le sujet âgé ou en cas d'insuffisance rénale ou hépatique."],
-    posologie: ["Cible **4 à 6 mg/j**.", "Maximum 16 mg/j, mais effets extrapyramidaux marqués au-delà de 6 mg/j."],
+    indications: ["**Schizophrénie**", "**Manie** bipolaire", "Agressivité persistante de la maladie d'Alzheimer modérée à sévère : **6 semaines maximum**", "Trouble sévère du comportement de l'enfant (dès 5 ans) avec retard mental : **6 semaines maximum**"],
+    intro: ["Schizophrénie : **2 mg/j** au début, puis **4 mg/j** au 2e jour.", "Manie : **2 mg/j** en 1 prise, paliers de 1 mg/j espacés d'au moins 24 h.", "**0,5 mg × 2/j** chez le sujet âgé ou en cas d'insuffisance rénale ou hépatique."],
+    posologie: ["Schizophrénie : **4 à 6 mg/j** ; maximum **16 mg/j**, effets extrapyramidaux marqués au-delà de 6 mg/j.", "Manie : **1 à 6 mg/j**, maximum **6 mg/j**.", "Sujet âgé : **1 à 2 mg × 2/j**.", "Agressivité dans la maladie d'Alzheimer : 0,25 mg × 2/j au début, maximum **2 mg/j**."],
     ei: ["**Hyperprolactinémie** : galactorrhée, aménorrhée, gynécomastie, **troubles de l'érection**, baisse de la **libido**.", "**Prise de poids**.", "**Symptômes extrapyramidaux** (parkinsonisme, akathisie), dose-dépendants.", "Somnolence, insomnie, céphalées.", "Hypotension orthostatique, tachycardie, constipation."],
     bilan: ["Bilan commun aux antipsychotiques : poids, IMC, tour de taille, TA, glycémie à jeun, lipides, ECG.", "Prolactinémie si symptôme."],
     surveillance: ["Symptômes extrapyramidaux.", "Prolactine : galactorrhée, aménorrhée, troubles sexuels.", "Hypotension orthostatique à l'introduction.", "Surveillance métabolique."],
-    alertes: ["!!Hyperprolactinémie marquée : galactorrhée, aménorrhée, troubles sexuels, ostéoporose!!", "!!Symptômes extrapyramidaux dose-dépendants dès 6 mg/j!!", "!!Hypotension orthostatique à l'introduction!!", "!!Sujet âgé dément : risque d'AVC et surmortalité!!"],
+    alertes: ["!!Hyperprolactinémie marquée : galactorrhée, aménorrhée, troubles sexuels, ostéoporose!!", "!!Symptômes extrapyramidaux dose-dépendants dès 6 mg/j!!", "!!Hypotension orthostatique à l'introduction!!", "!!Neutropénie < 1 000/mm³ : arrêt!!", "!!Sujet âgé dément : risque d'AVC et surmortalité!!"],
     savoir: ["Une des formes **injectables à action prolongée** les plus utilisées (voir le sous-menu Formes injectables).", "Risque métabolique modéré."]
   },
   olanzapine: {
     nom: "Olanzapine", marques: "Zyprexa®, Zypadhera® (injectable)", famille: "2e génération", classe: "antipsychotiques",
     inj: ["olanzapine_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives bipolaires"],
-    intro: ["**10 mg/j** en 1 prise, le soir.", "**5 mg/j** chez le sujet âgé ou fragile."],
+    intro: ["Schizophrénie, prévention des récidives bipolaires : **10 mg/j** en 1 prise.", "Manie : **15 mg/j** en monothérapie, **10 mg/j** en association.", "**5 mg/j** chez le sujet âgé ou fragile."],
     posologie: ["**5 à 20 mg/j**, maximum 20 mg/j."],
     ei: ["**Prise de poids rapide et importante**, augmentation de l'appétit.", "**Sédation**, somnolence.", "Dyslipidémie, hyperglycémie, risque de diabète.", "Sécheresse buccale, constipation, hypotension orthostatique.", "Hyperprolactinémie modérée (libido, cycle).", "Élévation transitoire des transaminases."],
     bilan: ["Bilan commun aux antipsychotiques, avec **bilan métabolique complet** (glycémie, lipides, poids, tour de taille).", "ECG."],
     surveillance: ["**Poids mensuel** les 3 premiers mois.", "Glycémie et lipides à 3 mois, puis annuels.", "Sédation."],
-    alertes: ["!!Prise de poids rapide, syndrome métabolique, diabète!!", "!!Olanzapine IM avec benzodiazépine par voie parentérale : risque d'hypotension et de dépression cardiorespiratoire, à éviter!!", "!!Forme injectable LP : syndrome post-injection (sédation, confusion), surveillance de 3 heures!!", "!!Arrêt du tabac : augmentation de l'olanzapinémie (CYP1A2)!!"],
+    alertes: ["!!Prise de poids rapide, syndrome métabolique, diabète!!", "!!Contre-indiquée : risque de glaucome à angle fermé!!", "!!Olanzapine IM avec benzodiazépine par voie parentérale : risque d'hypotension et de dépression cardiorespiratoire, à éviter!!", "!!Forme injectable LP : syndrome post-injection (sédation, confusion), surveillance de 3 heures!!", "!!Arrêt du tabac : augmentation de l'olanzapinémie (CYP1A2)!!"],
     savoir: ["Très efficace dans la **manie** et la **schizophrénie**.", "Avec la clozapine, l'antipsychotique le plus **métabolique**."],
     soma: ["sm:tabac-psy"]
   },
@@ -847,58 +855,58 @@ const MOLS = {
     nom: "Aripiprazole", marques: "Abilify®, Abilify Maintena® (injectable)", famille: "2e génération", classe: "antipsychotiques",
     inj: ["aripiprazole_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives maniaques"],
-    intro: ["**10 à 15 mg/j** en 1 prise."],
-    posologie: ["**10 à 30 mg/j**."],
+    intro: ["Schizophrénie : **10 à 15 mg/j** en 1 prise.", "Manie : **15 mg/j** en 1 prise."],
+    posologie: ["Schizophrénie : **15 mg/j** habituellement (10 à 30 mg/j).", "Manie et prévention des récidives maniaques : **15 à 30 mg/j**.", "Maximum **30 mg/j**."],
     ei: ["**Akathisie** (agitation motrice), souvent prise pour de l'anxiété.", "Insomnie, agitation, anxiété.", "Nausées, céphalées, somnolence, tremblements.", "Prise de poids modérée.", "Peu d'effets sexuels et pas d'hyperprolactinémie."],
     bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG."],
     surveillance: ["**Akathisie** : agitation motrice, parfois prise pour de l'anxiété.", "Impulsivité (jeu, achats, hypersexualité).", "Surveillance métabolique."],
-    alertes: ["!!Akathisie fréquente!!", "!!Troubles du contrôle des impulsions : jeu pathologique, hypersexualité, achats compulsifs!!", "!!Inhibiteurs puissants du CYP2D6 ou du CYP3A4 (paroxétine, fluoxétine, kétoconazole) : réduire la dose de moitié!!"],
+    alertes: ["!!Akathisie fréquente!!", "!!Troubles du contrôle des impulsions : jeu pathologique, hypersexualité, achats compulsifs!!", "!!Inhibiteurs puissants du CYP2D6 ou du CYP3A4 (paroxétine, fluoxétine, kétoconazole) : réduire la dose de moitié ; inducteurs (carbamazépine) : doubler la dose (RCP)!!"],
     savoir: ["**Peu métabolique**, neutre ou favorable sur la prolactine.", "Peu sédatif."]
   },
   quetiapine: {
-    nom: "Quétiapine", marques: "Xeroquel®, Xeroquel® LP", famille: "2e génération", classe: "antipsychotiques",
-    indications: ["**Schizophrénie**", "**Manie** bipolaire", "**Dépression bipolaire**", "Traitement additif de l'épisode dépressif caractérisé (forme LP)"],
-    intro: ["Schizophrénie : **J1 50 mg, J2 100 mg, J3 200 mg, J4 300 mg/j**, en 2 prises ou 1 prise le soir (forme LP)."],
-    posologie: ["Schizophrénie : **300 à 450 mg/j**, maximum 750 mg/j.", "Dépression bipolaire : **300 mg/j** le soir.", "Traitement additif de la dépression (LP) : **150 à 300 mg/j**."],
-    ei: ["**Sédation**, somnolence, vertiges.", "**Hypotension orthostatique**, tachycardie.", "**Prise de poids**, dyslipidémie, hyperglycémie.", "Sécheresse buccale, constipation, céphalées."],
-    bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG.", "Examen du cristallin selon le RCP."],
+    nom: "Quétiapine", marques: "Xeroquel® LP (seule forme commercialisée en France)", famille: "2e génération", classe: "antipsychotiques",
+    indications: ["**Schizophrénie**", "**Manie** bipolaire modérée à sévère", "**Dépression bipolaire**", "**Prévention des récidives** bipolaires", "EDC : traitement **additif** de 2e intention"],
+    intro: ["Schizophrénie, manie : **J1 300 mg, J2 600 mg**, en 1 prise, au moins 1 h avant un repas.", "Dépression bipolaire : **J1 50, J2 100, J3 200, J4 300 mg**, au coucher.", "EDC (additif) : **50 mg** J1-J2, puis **150 mg** J3-J4, au coucher."],
+    posologie: ["Schizophrénie, manie : **400 à 800 mg/j**, maximum **800 mg/j**.", "Dépression bipolaire : **300 mg/j** (200 à 300), maximum **600 mg/j**.", "Prévention des récidives bipolaires : **300 à 800 mg/j** au coucher.", "EDC (additif) : **150 à 300 mg/j**."],
+    ei: ["**Sédation**, somnolence, vertiges.", "**Hypotension orthostatique**, tachycardie.", "**Prise de poids**, dyslipidémie, hyperglycémie.", "Sécheresse buccale, constipation, céphalées.", "Symptômes extrapyramidaux, syndrome de sevrage à l'arrêt brutal, baisse de l'hémoglobine."],
+    bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG."],
     surveillance: ["Sédation.", "Hypotension orthostatique.", "Poids et bilan métabolique.", "NFS en cas de fièvre ou d'infection."],
-    alertes: ["!!Sédation et hypotension orthostatique!!", "!!Syndrome métabolique, prise de poids!!", "!!Allongement du QT, surtout en surdosage ou en association!!", "!!Faibles doses prises pour dormir : hors AMM, bénéfice/risque défavorable!!"],
+    alertes: ["!!Sédation et hypotension orthostatique!!", "!!Syndrome métabolique, prise de poids!!", "!!Allongement du QT, surtout en surdosage ou en association!!", "!!Contre-indiquée avec les inhibiteurs puissants du CYP3A4 (kétoconazole, clarithromycine, ritonavir) ; carbamazépine et millepertuis déconseillés (efficacité effondrée)!!", "!!Faibles doses prises pour dormir : hors AMM, bénéfice/risque défavorable!!"],
     savoir: ["Très **peu d'effets extrapyramidaux** : option en cas de maladie de Parkinson.", "Faible hyperprolactinémie."]
   },
   amisulpride: {
     nom: "Amisulpride", marques: "Solian®", famille: "2e génération", classe: "antipsychotiques",
     indications: ["**Schizophrénie**"],
-    intro: ["Selon le profil : **400 à 800 mg/j** en phase productive, **50 à 300 mg/j** si symptômes négatifs prédominants."],
+    intro: ["Selon le profil : **400 à 800 mg/j** en phase productive, **50 à 300 mg/j** si symptômes négatifs prédominants.", "Au-delà de 400 mg/j : **2 prises**."],
     posologie: ["Phase productive : **400 à 800 mg/j**, maximum 1 200 mg/j.", "Symptômes négatifs : **50 à 300 mg/j** en 1 prise."],
-    ei: ["**Hyperprolactinémie importante** : galactorrhée, aménorrhée, gynécomastie, **troubles de l'érection**, baisse de la **libido**.", "Insomnie, anxiété, agitation.", "Symptômes extrapyramidaux à dose élevée.", "Prise de poids modérée, somnolence, constipation."],
+    ei: ["**Hyperprolactinémie importante** : galactorrhée, aménorrhée, gynécomastie, **troubles de l'érection**, baisse de la **libido**.", "Insomnie, anxiété, agitation.", "**Symptômes extrapyramidaux** (très fréquents), surtout à dose élevée.", "Prise de poids modérée, somnolence, constipation."],
     bilan: ["**ECG** et kaliémie.", "**Fonction rénale** (créatininémie, DFG).", "Bilan métabolique commun.", "Prolactinémie si symptôme."],
     surveillance: ["QT.", "Prolactine.", "Fonction rénale.", "Symptômes extrapyramidaux à dose élevée."],
-    alertes: ["!!Élimination rénale : réduire la dose en cas d'insuffisance rénale!!", "!!Hyperprolactinémie importante!!", "!!Allongement du QT : éviter les médicaments à risque de torsades!!", "!!Contre-indiquée : tumeur prolactino-dépendante, phéochromocytome!!"],
+    alertes: ["!!Élimination rénale : réduire la dose en cas d'insuffisance rénale!!", "!!Hyperprolactinémie importante!!", "!!Allongement du QT : éviter les médicaments à risque de torsades!!", "!!Contre-indiquée : tumeur prolactino-dépendante (prolactinome, cancer du sein), phéochromocytome, allaitement, enfant de moins de 15 ans ; association au citalopram, à l'escitalopram, à la dompéridone ou à l'hydroxyzine!!"],
     savoir: ["**Peu métabolique**, peu sédatif.", "À faible dose, intérêt dans les **symptômes négatifs**."]
   },
   clozapine: {
     nom: "Clozapine", marques: "Leponex®", famille: "Schizophrénie résistante", classe: "antipsychotiques",
-    indications: ["**Schizophrénie résistante** (échec d'au moins 2 antipsychotiques)", "Schizophrénie avec intolérance aux autres antipsychotiques", "Troubles psychotiques sévères de la **maladie de Parkinson**"],
-    intro: ["**12,5 mg**, 1 à 2 fois le 1er jour.", "Augmentation de **25 à 50 mg** par jour ou tous les 2 jours selon la tolérance.", "Titration **lente** : hypotension, sédation et convulsions."],
-    posologie: ["**300 à 450 mg/j**, en 2 prises (dose la plus forte le soir).", "Maximum **900 mg/j**.", "Clozapinémie : efficacité à partir d'environ **350 µg/L**."],
+    indications: ["**Schizophrénie résistante** (échec d'au moins 2 antipsychotiques), dès 16 ans", "Schizophrénie avec intolérance aux autres antipsychotiques", "Troubles psychotiques sévères de la **maladie de Parkinson**"],
+    intro: ["J1 : **12,5 mg**, 1 à 2 fois.", "J2 : **25 mg**, 1 à 2 fois.", "Puis paliers de **25 à 50 mg/j**, pour atteindre **300 mg/j** en 2 à 3 semaines.", "Titration **lente** : hypotension, sédation et convulsions."],
+    posologie: ["Entretien : **200 à 450 mg/j** en 1 à 2 prises (dose la plus forte au coucher), paliers de 50 à 100 mg toutes les 1 à 2 semaines.", "Réponse insuffisante : jusqu'à **900 mg/j** en 2 à 3 prises (paliers de 100 mg).", "Clozapinémie : efficacité à partir d'environ **350 µg/L**."],
     ei: ["**Hypersalivation**, surtout nocturne.", "**Sédation**, vertiges, **hypotension orthostatique**, tachycardie.", "**Constipation** (parfois sévère).", "**Prise de poids**, dyslipidémie, diabète.", "Hyperthermie transitoire, énurésie nocturne."],
     bilan: ["**NFS avec PNN avant l'introduction** : PNN ≥ 1 500/mm³ (≥ 1 000/mm³ en cas de neutropénie ethnique bénigne).", "ECG, TA, bilan métabolique complet.", "Bilan cardiaque initial selon le protocole du service (CRP, troponine)."],
-    surveillance: ["**NFS toutes les semaines pendant 18 semaines**, puis **tous les mois** tant que dure le traitement.", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
-    alertes: ["!!Agranulocytose : NFS hebdomadaire 18 semaines puis mensuelle ; arrêt selon les seuils de PNN du RCP!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent de neutropénie ou d'agranulocytose toxique, médicaments myélosuppresseurs, épilepsie non contrôlée, insuffisance cardiaque sévère!!"],
+    surveillance: ["**NFS toutes les semaines pendant 18 semaines**, puis **tous les mois** tant que dure le traitement, et **chaque semaine pendant 4 semaines après l'arrêt**.", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
+    alertes: ["!!Agranulocytose : NFS hebdomadaire 18 semaines puis mensuelle ; PNN < 1 500/mm³ : surveillance rapprochée ; PNN < 1 000/mm³ ou plaquettes < 50 000/mm³ : arrêt!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent d'agranulocytose, insuffisance médullaire, impossibilité de NFS régulières, épilepsie non contrôlée, cardiopathie sévère, iléus paralytique, hépatopathie aiguë, néphropathie sévère, psychose alcoolique ou toxique, coma ; millepertuis ; éviter les myélosuppresseurs!!"],
     savoir: ["**Seul antipsychotique** à l'efficacité démontrée dans la schizophrénie résistante.", "Hypersalivation nocturne fréquente ; hypotension orthostatique ; prise de poids et diabète.", "**Prescription initiale hospitalière** selon le RCP."],
     soma: ["sm:constipation-clozapine", "sm:tabac-psy"]
   },
   haloperidol: {
     nom: "Halopéridol", marques: "Haldol®, Haldol® décanoate (injectable)", famille: "1re génération", classe: "antipsychotiques",
     inj: ["haloperidol_dec"],
-    indications: ["**Schizophrénie**", "**Agitation** et états psychotiques aigus", "Syndrome de Gilles de la Tourette"],
+    indications: ["**Schizophrénie** et **trouble schizo-affectif**", "**Manie** (trouble bipolaire de type I) et **agitation psychomotrice aiguë** psychotique ou maniaque", "**Délire (confusion) aigu**, après échec des mesures non médicamenteuses", "Agressivité persistante dans la démence (Alzheimer, vasculaire)", "Tics sévères dont syndrome de Gilles de la Tourette ; chorée de Huntington"],
     intro: ["Voie orale : **1 à 5 mg/j** en 1 à 2 prises.", "IM en urgence : **5 mg**, à répéter si besoin selon le RCP."],
     posologie: ["Voie orale : **2 à 10 mg/j**, maximum usuel 20 mg/j."],
     ei: ["**Symptômes extrapyramidaux** fréquents : parkinsonisme, akathisie, dystonie aiguë.", "**Hyperprolactinémie** : galactorrhée, aménorrhée, **troubles de l'érection**, baisse de la **libido**.", "Somnolence ou insomnie, agitation.", "Sécheresse buccale, constipation, hypotension orthostatique.", "Prise de poids."],
-    bilan: ["**ECG** et kaliémie, magnésémie.", "Bilan métabolique commun."],
+    bilan: ["**ECG à l'initiation** (recommandé par le RCP).", "Kaliémie et magnésémie, à corriger avant le traitement.", "Bilan métabolique commun."],
     surveillance: ["Symptômes extrapyramidaux, dystonie aiguë, akathisie.", "ECG si association ou dose élevée.", "Prolactine.", "Dyskinésies tardives au long cours."],
-    alertes: ["!!Allongement du QT et torsades de pointes : voie IV non recommandée!!", "!!Symptômes extrapyramidaux fréquents, dystonie aiguë!!", "!!Syndrome malin des neuroleptiques!!", "!!Contre-indiqué : maladie de Parkinson, démence à corps de Lewy, QT long, coma!!"],
+    alertes: ["!!Allongement du QT et torsades de pointes : arrêt si QTc > 500 ms ; risque majoré par voie IV!!", "!!Symptômes extrapyramidaux fréquents, dystonie aiguë!!", "!!Syndrome malin des neuroleptiques!!", "!!Contre-indiqué : coma, dépression du SNC, maladie de Parkinson, démence à corps de Lewy, paralysie supranucléaire progressive, QT long, infarctus récent, insuffisance cardiaque décompensée, arythmie ventriculaire, hypokaliémie non corrigée ; association au citalopram, à l'escitalopram, à la dompéridone ou à l'hydroxyzine!!"],
     savoir: ["**Référence dans l'agitation aiguë**, éventuellement associé à une benzodiazépine.", "Antiparkinsoniens anticholinergiques seulement en cas de symptômes extrapyramidaux, pas systématiquement."]
   },
 
@@ -906,47 +914,47 @@ const MOLS = {
   lithium: {
     nom: "Lithium", marques: "Téralithe® LP 400 mg, Téralithe® 250 mg", famille: "Thymorégulateur", classe: "thymoregulateurs",
     indications: ["**Manie** et hypomanie", "**Prévention des récidives** du trouble bipolaire (traitement de référence)", "**Potentialisation** des antidépresseurs dans la dépression résistante", "Trouble schizo-affectif de type bipolaire"],
-    intro: ["**400 mg/j** en 1 prise le soir (forme LP), ou 250 mg × 1 à 2/j.", "Augmentation **progressive** selon la lithémie et la tolérance.", "**Lithémie à J5** (état d'équilibre), **12 h après la dernière prise**."],
-    posologie: ["Habituellement **400 à 1 200 mg/j**, ajustés sur la lithémie.", "Lithémie cible en entretien : **0,6 à 0,8 mmol/L**.", "Phase aiguë maniaque : **0,8 à 1,2 mmol/L**.", "Sujet âgé : **0,4 à 0,6 mmol/L**."],
+    intro: ["Téralithe® LP 400 : **1 à 2 cp/j** (400 à 800 mg) en **1 prise le soir** vers 20 h, au repas.", "Téralithe® 250 : **2 à 3 cp/j** en 3 prises, au cours des repas.", "Paliers d'**un demi-comprimé** selon la lithémie et la tolérance.", "**Lithémie à J7 et J14** (J21 si besoin), le matin, **12 h après la dernière prise**."],
+    posologie: ["Dose ajustée sur la lithémie (habituellement **400 à 1 200 mg/j**).", "**Téralithe® 250** (forme immédiate) : lithémie du matin (12 h) **0,5 à 0,8 mmol/L**.", "**Téralithe® LP 400** (prise unique le soir) : lithémie du matin (12 h) **0,8 à 1,2 mmol/L** ; le soir (24 h) 0,5 à 0,8 mmol/L (RCP).", "Sujet âgé : viser le bas de la fourchette (0,4 à 0,6 mmol/L selon les recommandations)."],
     ei: ["**Tremblement fin des extrémités**.", "**Polyuro-polydipsie** (diabète insipide néphrogénique).", "**Prise de poids**.", "Nausées, diarrhée en début de traitement.", "Ralentissement, troubles de mémoire, émoussement affectif.", "**Hypothyroïdie** (fréquente, surtout chez la femme).", "Acné, aggravation d'un psoriasis, goût métallique."],
-    bilan: ["**Créatininémie et DFG**, ionogramme sanguin (natrémie, kaliémie), **calcémie**.", "**TSH**.", "**ECG** (après 45 ans ou si cardiopathie).", "NFS, poids, glycémie.", "**Test de grossesse** chez la femme en âge de procréer."],
-    surveillance: ["**Lithémie 5 jours après chaque changement de dose**, puis tous les 3 à 6 mois.", "**Créatinine et DFG** tous les 6 mois.", "**TSH** tous les 6 mois.", "**Calcémie** annuelle.", "Poids, tremblement, polyurie à chaque consultation.", "Contraception et projet de grossesse."],
-    alertes: ["!!Marge thérapeutique étroite : intoxication dès 1,5 mmol/L!!", "!!Intoxication : vomissements, diarrhée, tremblement grossier, ataxie, dysarthrie, confusion, convulsions : lithémie en urgence, arrêt!!", "!!Interactions : AINS, IEC et ARA2, diurétiques (thiazidiques), régime sans sel : augmentent la lithémie!!", "!!Déshydratation (fièvre, vomissements, canicule) : suspendre et contrôler la lithémie!!", "!!Contre-indiqué : insuffisance rénale sévère, insuffisance cardiaque non contrôlée, maladie d'Addison!!", "!!Tératogène (malformation cardiaque d'Ebstein) : contraception, discuter en cas de grossesse!!", "!!Ne jamais arrêter brutalement : rebond maniaque et risque suicidaire!!"],
+    bilan: ["**Créatininémie et DFG**, ionogramme sanguin (natrémie, kaliémie), **calcémie**.", "**TSH**.", "**ECG** (troubles de conduction, syndrome de Brugada), surtout après 45 ans ou si cardiopathie.", "NFS, poids, glycémie.", "**Test de grossesse** chez la femme en âge de procréer."],
+    surveillance: ["**Lithémie** : J7, J14 (± J21), puis **chaque semaine le 1er mois**, **chaque mois le 1er trimestre**, puis **tous les 2 mois** (RCP) ; 5 à 7 jours après chaque changement de dose ou nouvelle interaction.", "**Créatinine et DFG** tous les 6 mois.", "**TSH** tous les 6 mois.", "**Calcémie** annuelle.", "Poids, tremblement, polyurie à chaque consultation.", "Contraception et projet de grossesse."],
+    alertes: ["!!Marge thérapeutique étroite : intoxication dès 1,5 mmol/L!!", "!!Intoxication : vomissements, diarrhée, tremblement grossier, ataxie, dysarthrie, confusion, convulsions : lithémie en urgence, arrêt!!", "!!Associations déconseillées : AINS, IEC, ARA2, diurétiques (thiazidiques et de l'anse), carbamazépine ; régime sans sel : hausse de la lithémie!!", "!!Déshydratation (fièvre, vomissements, canicule) : suspendre et contrôler la lithémie!!", "!!Contre-indiqué : insuffisance rénale sans surveillance très stricte possible, insuffisance cardiaque, maladie d'Addison, syndrome de Brugada (ou antécédent familial), allaitement!!", "!!Tératogène (malformation cardiaque d'Ebstein) : contraception, discuter en cas de grossesse!!", "!!Ne jamais arrêter brutalement : rebond maniaque et risque suicidaire!!"],
     savoir: ["**Seul thymorégulateur** avec effet **anti-suicide** démontré.", "Meilleure réponse dans les formes classiques (manie euphorique, épisodes bien délimités).", "Éducation du patient : hydratation, pas d'AINS, signes d'intoxication, régularité des prises.", "Atteinte rénale chronique et hyperparathyroïdie possibles au long cours."],
     soma: ["sm:ains"]
   },
   valproate: {
     nom: "Valproate", marques: "Dépakote® (divalproate), Dépamide® (valpromide)", famille: "Thymorégulateur", classe: "thymoregulateurs",
-    indications: ["**Manie** bipolaire, surtout **états mixtes** et **cycles rapides**", "Prévention des récidives bipolaires en 2e intention", "Épilepsie"],
+    indications: ["**Épisode maniaque** du trouble bipolaire, **en cas de contre-indication ou d'intolérance au lithium** (Dépakote®, Dépamide®)", "Poursuite possible après l'épisode chez le patient répondeur", "Épilepsie (valproate de sodium, Dépakine® : pas d'indication en psychiatrie)"],
     intro: ["Dépakote® : **750 mg/j** en 2 à 3 prises, puis augmentation rapide selon la tolérance.", "Après bilan hépatique et **exclusion d'une grossesse**."],
-    posologie: ["**1 000 à 2 000 mg/j** (≈ 20 mg/kg/j), maximum 60 mg/kg/j.", "Valproatémie cible : **50 à 100 mg/L**, jusqu'à 125 mg/L en phase maniaque."],
+    posologie: ["**1 000 à 2 000 mg/j** en moyenne ; au-delà de **45 mg/kg/j**, surveillance attentive (RCP).", "Sujet âgé : dose initiale réduite, augmentation très progressive (confusion).", "Valproatémie cible : **50 à 100 mg/L**, jusqu'à 125 mg/L en phase maniaque."],
     ei: ["**Prise de poids**.", "**Tremblement**.", "**Nausées**, troubles digestifs.", "**Chute de cheveux**.", "Somnolence.", "**Thrombopénie**, élévation des transaminases.", "Troubles du cycle et syndrome des ovaires polykystiques chez la femme."],
     bilan: ["**Bilan hépatique** (transaminases, TP).", "**NFS et plaquettes**.", "**Test de grossesse** et contraception efficace chez la femme en âge de procréer.", "Poids."],
     surveillance: ["**Bilan hépatique mensuel** pendant les 6 premiers mois, puis régulièrement.", "NFS, plaquettes.", "Poids.", "Valproatémie : efficacité, observance, interactions.", "Ammoniémie si confusion ou somnolence inexpliquée."],
-    alertes: ["!!Tératogène : malformations (≈ 10 %) et troubles neurodéveloppementaux (≈ 30 à 40 %)!!", "!!Contre-indiqué pendant la grossesse dans le trouble bipolaire, et chez la femme en âge de procréer sans programme de prévention de grossesse (contraception efficace, test de grossesse, accord de soins)!!", "!!Précautions également recommandées chez l'homme : à vérifier dans le RCP en vigueur!!", "!!Hépatotoxicité (hépatite fulminante) et pancréatite aiguë!!", "!!Hyperammoniémie, thrombopénie!!", "!!Lamotrigine : le valproate double sa concentration, donc réduire la dose de moitié et titrer plus lentement!!", "!!Carbapénèmes : contre-indiqués, chute de la valproatémie!!"],
+    alertes: ["!!Tératogène : malformations (≈ 10 %) et troubles neurodéveloppementaux (≈ 30 à 40 %)!!", "!!Contre-indiqué pendant la grossesse dans le trouble bipolaire, et chez la femme en âge de procréer sans programme de prévention de grossesse (contraception efficace, test de grossesse, attestation annuelle d'information partagée)!!", "!!Adolescent ou homme susceptible de procréer : initiation réservée au psychiatre, au neurologue ou au pédiatre, attestation annuelle d'information partagée (ANSM, 2025)!!", "!!Hépatotoxicité (hépatite fulminante) et pancréatite aiguë!!", "!!Contre-indiqué : hépatite aiguë ou chronique, antécédent d'hépatite sévère, porphyrie hépatique, troubles du cycle de l'urée, mutation POLG ; millepertuis!!", "!!Hyperammoniémie, thrombopénie!!", "!!Lamotrigine : le valproate double sa concentration, donc réduire la dose de moitié et titrer plus lentement!!", "!!Carbapénèmes : association déconseillée (chute de la valproatémie)!!"],
     savoir: ["Efficace dans la **manie**, les **états mixtes** et les **cycles rapides**.", "Peu efficace sur la prévention des épisodes dépressifs.", "En pratique, à éviter chez toute femme en âge de procréer."]
   },
   lamotrigine: {
     nom: "Lamotrigine", marques: "Lamictal®", famille: "Anticonvulsivant", classe: "thymoregulateurs",
-    indications: ["**Prévention des épisodes dépressifs** du trouble bipolaire (indication principale)", "Dépression bipolaire", "Épilepsie"],
-    intro: ["**Titration lente et obligatoire** (risque d'éruption cutanée grave).", "Seule : **25 mg/j** semaines 1-2, **50 mg/j** semaines 3-4, **100 mg/j** semaine 5, **200 mg/j** semaine 6.", "Avec **valproate** : **25 mg un jour sur deux** semaines 1-2, 25 mg/j semaines 3-4, 50 mg/j semaine 5, **100 mg/j** semaine 6.", "Avec **carbamazépine** : doses initiales plus élevées, selon le RCP."],
-    posologie: ["**100 à 200 mg/j** en entretien, maximum **400 mg/j**.", "Avec valproate : cible **100 mg/j**.", "!!Interruption de plus de 5 demi-vies (environ 5 jours) : reprendre la titration depuis le début!!"],
+    indications: ["**Prévention des épisodes dépressifs** du trouble bipolaire de type I à prédominance dépressive (adulte)", "Pas d'indication dans le traitement aigu des épisodes maniaques ou dépressifs (RCP)", "Épilepsie"],
+    intro: ["**Titration lente et obligatoire** (risque d'éruption cutanée grave).", "Seule : **25 mg/j** semaines 1-2, **50 mg/j** semaines 3-4, **100 mg/j** semaine 5, **200 mg/j** semaine 6.", "Avec **valproate** : **25 mg un jour sur deux** semaines 1-2, 25 mg/j semaines 3-4, 50 mg/j semaine 5, **100 mg/j** semaine 6.", "Avec un **inducteur** (carbamazépine) : **50 mg/j** semaines 1-2, **100 mg/j** en 2 prises semaines 3-4, **200 mg/j** semaine 5, puis paliers de 100 mg par semaine jusqu'à **300 à 400 mg/j**."],
+    posologie: ["**100 à 200 mg/j** en entretien, maximum **400 mg/j**.", "Avec valproate : cible **100 mg/j**, maximum **200 mg/j**.", "!!Interruption de plus de 5 demi-vies (environ 5 jours) : reprendre la titration depuis le début!!"],
     ei: ["Céphalées, nausées, vertiges.", "Somnolence ou insomnie.", "**Éruption cutanée bénigne** (fréquente).", "Diplopie, vision floue, tremblement, fatigue.", "Neutre sur le poids, peu de troubles sexuels."],
     bilan: ["Pas de bilan systématique.", "Contraception et projet de grossesse."],
     surveillance: ["**Peau** : éruption, en particulier pendant les **8 premières semaines**.", "Interactions (valproate, contraceptifs œstroprogestatifs).", "Efficacité : prévention des épisodes dépressifs, sur plusieurs mois."],
-    alertes: ["!!Éruption cutanée grave (Stevens-Johnson, Lyell, DRESS) : arrêt immédiat devant toute éruption, surtout les 8 premières semaines!!", "!!Facteurs de risque : dose initiale trop élevée, titration trop rapide, association au valproate!!", "!!Contraceptifs œstroprogestatifs : baissent la lamotriginémie (environ de moitié) ; elle remonte à leur arrêt!!", "!!Grossesse : la lamotriginémie baisse, adapter la dose!!"],
+    alertes: ["!!Éruption cutanée grave (Stevens-Johnson, Lyell, DRESS) : arrêt immédiat devant toute éruption, surtout les 8 premières semaines!!", "!!Contre-indiquée après une réaction cutanée grave à la lamotrigine : ne jamais la réintroduire!!", "!!Facteurs de risque : dose initiale trop élevée, titration trop rapide, association au valproate!!", "!!Contraceptifs œstroprogestatifs : baissent la lamotriginémie (environ de moitié) ; elle remonte à leur arrêt!!", "!!Grossesse : la lamotriginémie baisse, adapter la dose!!"],
     savoir: ["**Pas d'effet antimaniaque**.", "Très bien tolérée sur le plan **cognitif** et **métabolique**.", "Option de choix chez la **femme en âge de procréer**."]
   },
   carbamazepine: {
     nom: "Carbamazépine", marques: "Tégrétol® LP", famille: "Anticonvulsivant", classe: "thymoregulateurs",
-    indications: ["**Manie** bipolaire", "Prévention des récidives bipolaires en cas d'échec ou d'intolérance au lithium", "Épilepsie, névralgie du trijumeau"],
+    indications: ["**États d'excitation maniaque ou hypomaniaque**", "**Prévention des rechutes** bipolaires, notamment en cas de résistance relative, de contre-indication ou d'intolérance au lithium", "Épilepsie, névralgie du trijumeau"],
     intro: ["**200 à 400 mg/j** en 2 prises (forme LP), puis augmentation progressive.", "**Auto-induction** : réévaluer la dose après 3 à 4 semaines."],
     posologie: ["**400 à 1 200 mg/j** en 2 prises.", "Carbamazépinémie : **4 à 12 mg/L**."],
     ei: ["**Somnolence**, vertiges, **ataxie**.", "**Diplopie**, vision trouble.", "Nausées.", "Éruption cutanée.", "**Hyponatrémie**.", "Prise de poids."],
-    bilan: ["**NFS et plaquettes**.", "**Natrémie**.", "**Bilan hépatique**.", "**ECG** (blocs de conduction).", "Test de grossesse.", "**HLA-B*1502** si origine d'Asie du Sud-Est (risque de Stevens-Johnson)."],
-    surveillance: ["NFS, natrémie et bilan hépatique : réguliers, surtout les premiers mois.", "Carbamazépinémie.", "Peau.", "Interactions médicamenteuses à chaque nouvelle prescription."],
+    bilan: ["**NFS et plaquettes**.", "**Natrémie**.", "**Bilan hépatique**.", "**ECG** (blocs de conduction).", "Test de grossesse.", "**HLA-B*1502** chez les sujets d'origine chinoise Han ou thaïlandaise (risque de Stevens-Johnson) : ne pas instaurer si positif, sauf absence d'alternative."],
+    surveillance: ["**NFS** chaque mois pendant 5 mois, puis 2 à 4 fois par an.", "**Natrémie** avant, vers 2 semaines, puis chaque mois pendant 3 mois.", "**Bilan hépatique** chaque semaine le 1er mois.", "Carbamazépinémie.", "Peau.", "Interactions médicamenteuses à chaque nouvelle prescription."],
     alertes: ["!!Inducteur enzymatique puissant : baisse de la contraception orale, des AVK, des antipsychotiques, des antidépresseurs et de la lamotrigine!!", "!!Agranulocytose, aplasie médullaire : NFS en urgence si fièvre ou infection!!", "!!Hyponatrémie (SIADH)!!", "!!Éruptions graves (Stevens-Johnson, Lyell) : arrêt immédiat!!", "!!Tératogène (spina bifida)!!", "!!Association déconseillée avec la clozapine (toxicité hématologique) ; contre-indiquée : bloc auriculo-ventriculaire, porphyrie, IMAO!!"],
-    savoir: ["Réservée aux **2e ou 3e lignes**, en raison des interactions.", "Contraception efficace non œstroprogestative nécessaire."]
+    savoir: ["Réservée aux **2e ou 3e lignes**, en raison des interactions.", "Contraception efficace non hormonale (DIU) pendant le traitement et **2 semaines après l'arrêt** ; attestation annuelle d'information partagée chez la femme susceptible de procréer (ANSM, 2025)."]
   }
 };
 
@@ -968,7 +976,7 @@ const INJ = {
   risperidone_lp: {
     nom: "Rispéridone LP", marques: "Risperdal Consta®", famille: "2e génération", oral: "risperidone",
     alertes: ["!!Libération retardée : couverture orale de 3 semaines après la 1re injection!!", "!!Hyperprolactinémie, symptômes extrapyramidaux dose-dépendants!!", "!!Sujet âgé dément : risque d'AVC et surmortalité!!"],
-    indications: ["**Entretien de la schizophrénie** chez le patient stabilisé", "**Trouble bipolaire de type I** : entretien, en monothérapie ou en association"],
+    indications: ["**Entretien de la schizophrénie** chez le patient stabilisé par un antipsychotique oral (seule indication en France)"],
     intro: ["**Tester la rispéridone orale** avant.", "**Couverture orale pendant 3 semaines** après la 1re injection.", "Produit à conserver au froid (2 à 8 °C), reconstitution extemporanée."],
     surveillance: ["Symptômes extrapyramidaux, prolactine.", "Poids, glycémie, lipides.", "Hypotension orthostatique.", "Point d'injection."],
     rythme: ["**Toutes les 2 semaines**."],
@@ -978,7 +986,7 @@ const INJ = {
   },
   paliperidone_1m: {
     nom: "Palipéridone palmitate (mensuel)", marques: "Xeplion®", famille: "2e génération", oral: "",
-    alertes: ["!!Initiation obligatoire J1 puis J8, dans le deltoïde!!", "!!Insuffisance rénale : adapter la dose!!", "!!Hyperprolactinémie, symptômes extrapyramidaux!!"],
+    alertes: ["!!Initiation obligatoire J1 puis J8, dans le deltoïde!!", "!!Insuffisance rénale légère (clairance 50 à 80 mL/min) : J1 100 mg, J8 75 mg, puis 50 mg/mois ; non recommandé si clairance < 50 mL/min!!", "!!Hyperprolactinémie, symptômes extrapyramidaux!!"],
     indications: ["**Entretien de la schizophrénie** chez l'adulte stabilisé par palipéridone ou rispéridone orales"],
     intro: ["**J1 : 150 mg** en **deltoïde**.", "**J8 : 100 mg** en **deltoïde** (± 4 jours).", "Pas de couverture orale nécessaire.", "**Tester** palipéridone ou rispéridone orales avant."],
     surveillance: ["Symptômes extrapyramidaux, prolactine.", "Poids, glycémie, lipides.", "Fonction rénale.", "Point d'injection."],
@@ -996,7 +1004,7 @@ const INJ = {
     rythme: ["**Tous les 3 mois** (± 2 semaines)."],
     posologie: ["Dose = **3,5 × la dose mensuelle** de palipéridone :", "**50 mg** → **175 mg**", "**75 mg** → **263 mg**", "**100 mg** → **350 mg**", "**150 mg** → **525 mg**"],
     dosages: ["Seringues de **175, 263, 350 et 525 mg**.", "Deltoïde ou fessier."],
-    savoir: ["Intéressante en cas de bonne stabilité et de bonne tolérance sur plusieurs mois."]
+    savoir: ["Intéressante en cas de bonne stabilité et de bonne tolérance sur plusieurs mois.", "Forme semestrielle (Byannli® 700 ou 1 000 mg) possible chez le patient stabilisé sous Xeplion® 100 à 150 mg ou Trevicta® 350 à 525 mg."]
   },
   aripiprazole_lp: {
     nom: "Aripiprazole LP", marques: "Abilify Maintena®", famille: "2e génération", oral: "aripiprazole",
@@ -1007,7 +1015,7 @@ const INJ = {
     rythme: ["**Tous les mois**, intervalle d'au moins **26 jours**."],
     posologie: ["Dose standard : **400 mg par mois**.", "En cas d'effet indésirable : **300 mg par mois**.", "Mauvais métaboliseurs du CYP2D6 ou inhibiteurs puissants : **300 mg**, voire 200 mg, selon le RCP.", "Pas de table d'équivalence orale : patient stabilisé sous aripiprazole oral (au moins 10 mg/j)."],
     dosages: ["Flacons ou seringues de **300 et 400 mg**.", "Deltoïde ou fessier."],
-    savoir: ["Peu métabolique et peu sédatif.", "Il existe une forme tous les 2 mois (960 mg) : voir le RCP."]
+    savoir: ["Peu métabolique et peu sédatif.", "Forme tous les 2 mois : **960 mg** (720 mg si besoin), au moins 26 jours après une injection de 400 mg, puis tous les 56 jours."]
   },
   olanzapine_lp: {
     nom: "Olanzapine pamoate", marques: "Zypadhera®", famille: "2e génération", oral: "olanzapine",
@@ -1037,14 +1045,14 @@ const INJ = {
     indications: ["**Action prolongée (décanoate)** : entretien de la schizophrénie et des psychoses chroniques, surtout avec agitation ou agressivité", "**Action semi-prolongée (acétate)** : états psychotiques aigus et agitation, en début de traitement"],
     intro: ["Action prolongée : **dose test de 100 mg**, puis 200 à 400 mg selon le RCP.", "Action semi-prolongée : effet de **2 à 3 jours**, relais par une forme orale ou par l'action prolongée."],
     surveillance: ["Symptômes extrapyramidaux, sédation.", "ECG, prolactine.", "Poids, bilan métabolique.", "Point d'injection."],
-    rythme: ["Action prolongée : **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **toutes les 2 à 3 jours**, en cure courte."],
+    rythme: ["Action prolongée : **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **toutes les 2 à 3 jours**, cure courte de **6 jours maximum** (RCP)."],
     posologie: ["Action prolongée : **200 à 400 mg** par injection, **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **50 à 150 mg** par injection, cure courte.", "Pas d'équivalence orale simple et fiable : adapter sur la clinique (RCP)."],
     dosages: ["Action prolongée : **200 mg/mL**.", "Action semi-prolongée : **50 mg/mL**."],
     savoir: ["Intérêt dans les **psychoses avec agitation** ; sédation plus marquée que l'halopéridol."]
   },
   pipotiazine: {
-    nom: "Pipotiazine palmitate", marques: "Piportil® L4", famille: "1re génération", oral: "",
-    alertes: ["!!Hypotension orthostatique, sédation!!", "!!Symptômes extrapyramidaux!!", "!!Allongement du QT!!"],
+    nom: "Pipotiazine palmitate", marques: "Piportil® L4 (retiré du marché en août 2025)", famille: "1re génération", oral: "",
+    alertes: ["!!Plus commercialisé en France depuis le 30/08/2025 : relais par un autre antipsychotique d'action prolongée!!", "!!Hypotension orthostatique, sédation!!", "!!Symptômes extrapyramidaux!!", "!!Allongement du QT!!"],
     indications: ["**Entretien de la schizophrénie** et des psychoses chroniques"],
     intro: ["**Dose test** puis ajustement progressif selon le RCP."],
     surveillance: ["Symptômes extrapyramidaux.", "Pression artérielle.", "ECG.", "Point d'injection."],
@@ -3067,6 +3075,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-10", titre: "Thérapeutiques : Mise à jour", texte: ["Le Vidal a été choisi comme source principale d'information concernant les thérapeutiques. Lorsque les informations y sont manquantes ou incomplètes, la source principale devient le RCP officiel de l'ANSM.", "Les fiches traitements ont été relues et corrigées en conséquence : posologies, contre-indications, interactions et spécialités retirées du marché."] },
   { date: "2026-12-08", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : retour aux trois champs Traitement 1, 2 et 3, avec une liste déroulante qui se réduit au fil de la saisie."] },
   { date: "2026-12-08", titre: "Apparence : Mise à jour", texte: ["Nouveau thème clair de style iOS et nouveau thème sombre ardoise et turquoise, avec une couleur par rubrique."] },
   { date: "2026-12-06", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : saisie avec suggestions (DCI, nom commercial ou classe) et analyse affichée automatiquement dès 2 traitements."] },
@@ -3112,10 +3121,37 @@ const Store = {
    sur le lien de la fiche et sur les liens des rubriques qui la contiennent. */
 const NOUVEAU_J = 14;
 const MAJ = {
+  "#/therapeutiques/antidepresseurs/sertraline": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/escitalopram": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/paroxetine": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/fluoxetine": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/venlafaxine": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/duloxetine": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/mirtazapine": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/agomelatine": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/vortioxetine": "2026-12-10",
+  "#/therapeutiques/antidepresseurs/clomipramine": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/risperidone": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/olanzapine": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/aripiprazole": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/quetiapine": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/amisulpride": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/clozapine": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/haloperidol": "2026-12-10",
+  "#/therapeutiques/thymoregulateurs/lithium": "2026-12-10",
+  "#/therapeutiques/thymoregulateurs/valproate": "2026-12-10",
+  "#/therapeutiques/thymoregulateurs/lamotrigine": "2026-12-10",
+  "#/therapeutiques/thymoregulateurs/carbamazepine": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/injectables/risperidone_lp": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/injectables/paliperidone_1m": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/injectables/paliperidone_3m": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/injectables/aripiprazole_lp": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/injectables/zuclopenthixol": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/injectables/pipotiazine": "2026-12-10",
+  "#/switch": "2026-12-10",
   "#/associations/controle": "2026-12-08",
   "#/therapeutiques/somatique": "2026-12-06",
   "#/therapeutiques/syndromes": "2026-12-05",
-  "#/switch": "2026-12-05",
   "#/qtc": "2026-12-05",
   "#/urgences": "2026-12-05",
   "#/urgences/sevrage-alcool": "2026-12-05",
@@ -3212,6 +3248,20 @@ function pageMajs() {
   return '<p class="lead">Journal des mises à jour et correctifs de l\'appli.</p>' +
     listBlock(l.map(a => rowLink("#/actualites/maj/" + a.id, fmtDate(a.date) + " : " + a.titre, "")));
 }
+/* Bandeau jaune de l'accueil : dernière mise à jour publiée, refermable (mémorisé par appareil) */
+const majCle = a => a.date + "|" + a.titre;
+function majBanner() {
+  const a = majsTri()[0];
+  if (!a || Store.get("majFermee", "") === majCle(a)) return "";
+  const txt = String(a.texte[0] || "").replace(/\*\*|!!/g, "");
+  return '<div id="maj-ban" class="maj-ban">' + NEWS_IC + '<a href="#/actualites/maj/' + a.id + '"><span class="nl">Mise à jour · ' + fmtDate(a.date) + '</span>' +
+    '<span class="mt">' + a.titre + '</span><span class="mx">' + txt + '</span></a>' +
+    '<button type="button" id="maj-x" class="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+}
+function bindMajBanner() {
+  const b = document.getElementById("maj-x");
+  if (b) b.addEventListener("click", () => { Store.set("majFermee", majCle(majsTri()[0])); document.getElementById("maj-ban").remove(); });
+}
 function pageActu(a) {
   return '<article class="actu"><span class="ad">' + fmtDate(a.date) + "</span><h2>" + a.titre + "</h2>" +
     a.texte.map(p => Array.isArray(p) ? pts(p) : "<p>" + fmt(p) + "</p>").join("") + "</article>";
@@ -3263,6 +3313,7 @@ function pageHome() {
   if (garde) return pageGarde();
   return '<div class="home-ep"><h2 class="welcome">Bienvenue</h2>' +
     '<div class="home-online">' + onlineBadge() + "</div>" +
+    majBanner() +
     '<input id="q" class="search" type="search" placeholder="Rechercher dans l\'appli" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher une molécule ou une pathologie">' +
     '<div id="results"></div>' +
     quickIcons() +
@@ -4507,11 +4558,11 @@ function swAP(a, b) {
 
 /* Thymorégulateurs : règles par paire */
 const LI_INTRO = ["Bilan pré-lithium : **créatinine et DFG, TSH, calcémie, ionogramme, ECG**, βHCG.",
-  "Introduire le **lithium** : **400 mg/j** le soir (LP), puis adapter.",
-  "**Lithémie à J5**, 12 h après la dernière prise : cible **0,6 à 0,8 mmol/L** en entretien (0,8 à 1,2 en phase aiguë)."];
+  "Introduire le **lithium** : Téralithe® LP 400, **1 à 2 cp/j** en 1 prise le soir, puis paliers d'un demi-comprimé.",
+  "**Lithémie à J7 et J14**, le matin (12 h après la prise du soir) : cible **0,8 à 1,2 mmol/L** sous forme LP (RCP)."];
 const VPA_INTRO = ["Vérifier l'**absence de grossesse** et la contraception : !!valproate contre-indiqué chez la femme en âge de procréer hors programme de prévention de grossesse!!",
-  "Introduire le **valproate** (Dépakote®) : **750 mg/j** en 2 à 3 prises, puis vers **≈ 20 mg/kg/j** ; **valproatémie** cible **50 à 100 mg/L**."];
-const CBZ_INTRO = ["Bilan : **NFS, bilan hépatique, natrémie, ECG** ; **HLA-B*1502** si origine asiatique (Chine, Asie du Sud-Est).",
+  "Introduire le **valproate** (Dépakote®, seulement si lithium contre-indiqué ou mal toléré) : **750 mg/j** en 2 à 3 prises, puis augmentation rapide (1 000 à 2 000 mg/j) ; **valproatémie** cible **50 à 100 mg/L**."];
+const CBZ_INTRO = ["Bilan : **NFS, bilan hépatique, natrémie, ECG** ; **HLA-B*1502** si origine chinoise Han ou thaïlandaise.",
   "Introduire la **carbamazépine** : **200 à 400 mg/j** en 2 prises (LP), puis paliers de 200 mg ; **carbamazépinémie** cible **4 à 12 mg/L**, à recontrôler à 3 à 4 semaines (auto-induction)."];
 const LI_DEC = "Puis décroissance du **lithium** sur **au moins 4 semaines** (paliers de 200 à 400 mg/semaine).";
 const LTG_DEC = "Puis décroissance de la **lamotrigine** sur **au moins 2 semaines** (RCP).";
@@ -5370,7 +5421,7 @@ function route() {
   let html, title = "Ψ", parent = null, after = null;
   const [a, b, c, d] = parts;
 
-  if (!a) { html = pageHome(); after = garde ? () => $("#garde-off").addEventListener("click", () => setGarde(false)) : () => { bindSearch(); $("#garde-on").addEventListener("click", () => setGarde(true)); }; }
+  if (!a) { html = pageHome(); after = garde ? () => $("#garde-off").addEventListener("click", () => setGarde(false)) : () => { bindSearch(); bindMajBanner(); $("#garde-on").addEventListener("click", () => setGarde(true)); }; }
   else if (a === "therapeutiques" && !b) { html = pageTherapeutiques(); title = "Thérapeutiques"; parent = "#/"; }
   else if (a === "therapeutiques" && b === "psychiatrique" && !c) { html = pagePsy(); title = "Thérapeutiques psy"; parent = "#/therapeutiques"; }
   else if (a === "therapeutiques" && b === "somatique" && !c) { html = pageSomaList(); title = "Thérapeutiques somatiques"; parent = "#/therapeutiques"; }
