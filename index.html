@@ -101,7 +101,12 @@ main{max-width:640px;margin:0 auto;padding:20px 20px 48px}
 .news .chev{width:18px;height:18px;flex:none;stroke:var(--y);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .maj-ban{position:relative;display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:12px 44px 12px 14px;background:var(--ybg);border:1px solid var(--yline);border-left:5px solid var(--y);border-radius:0 14px 14px 0}
 .maj-ban .ni{width:22px;height:22px;flex:none;margin-top:2px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.maj-ban a{flex:1;min-width:0;color:inherit}
+.maj-ban .mb{flex:1;min-width:0}
+.maj-ban .mh{display:block;width:100%;padding:0;text-align:left;font:inherit;color:inherit;background:none;border:0;position:relative;padding-right:24px;-webkit-tap-highlight-color:transparent}
+.maj-ban .mh svg{position:absolute;right:0;top:50%;width:20px;height:20px;margin-top:-10px;stroke:var(--y);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.maj-ban .mh[aria-expanded="true"] svg{transform:rotate(180deg)}
+.maj-ban .mc[hidden]{display:none}
+.maj-ban .mlink{display:inline-block;margin-top:8px;font-weight:650;font-size:14px;color:var(--y);text-decoration:underline}
 .maj-ban .nl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--y)}
 .maj-ban .mt{display:block;font-weight:650;font-size:15px;line-height:1.3;margin-top:2px}
 .maj-ban .mx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;margin-top:4px}
@@ -4090,13 +4095,23 @@ const majCle = d => d.date + "|" + d.items.length;
 function majBanner() {
   const d = majJours()[0];
   if (!d || Store.get("majFermee", "") === majCle(d)) return "";
-  return '<div id="maj-ban" class="maj-ban">' + NEWS_IC + '<a href="#/actualites/maj/' + d.id + '"><span class="nl">Dernière MàJ du ' + fmtDate(d.date) + ' :</span>' +
-    (() => { let n = 0; return parType(d.items).map(g => '<span class="mg">' + g.nom + '</span><ol class="ml" start="' + (n + 1) + '">' + g.items.map(a => (n++, majItem(a))).join("") + "</ol>").join(""); })() + "</a>" +
+  const nb = d.items.length;
+  return '<div id="maj-ban" class="maj-ban">' + NEWS_IC + '<div class="mb">' +
+    '<button type="button" id="maj-t" class="mh" aria-expanded="false"><span class="nl">Dernière MàJ du ' + fmtDate(d.date) + ' :</span>' +
+    '<span class="mt">' + nb + " mise" + (nb > 1 ? "s" : "") + " à jour</span>" + CHEV_D + "</button>" +
+    '<div id="maj-c" class="mc" hidden>' +
+    (() => { let n = 0; return parType(d.items).map(g => '<span class="mg">' + g.nom + '</span><ol class="ml" start="' + (n + 1) + '">' + g.items.map(a => (n++, majItem(a))).join("") + "</ol>").join(""); })() +
+    '<a class="mlink" href="#/actualites/maj/' + d.id + '">Voir le détail</a></div></div>' +
     '<button type="button" id="maj-x" class="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
 }
 function bindMajBanner() {
   const b = document.getElementById("maj-x");
   if (b) b.addEventListener("click", () => { Store.set("majFermee", majCle(majJours()[0])); document.getElementById("maj-ban").remove(); });
+  const t = document.getElementById("maj-t");
+  if (t) t.addEventListener("click", () => {
+    const c = document.getElementById("maj-c"), ouvert = c.hidden;
+    c.hidden = !ouvert; t.setAttribute("aria-expanded", ouvert);
+  });
 }
 function pageActu(a) {
   return '<article class="actu"><span class="ad">' + fmtDate(a.date) + "</span><h2>" + a.titre + "</h2>" +
