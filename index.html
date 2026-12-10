@@ -3098,18 +3098,12 @@ const BILANS = {
         "Vérifier la mesure (calcul du QTc) et contrôler **kaliémie, magnésémie, calcémie** ; corriger.",
         "Revoir les **médicaments allongeant le QT** (antipsychotiques, citalopram, escitalopram, méthadone, hydroxyzine…).",
         "**> 450 ms** : surveillance rapprochée ; **> 500 ms** : pas d'antipsychotique, **avis cardiologique**."
-      ] },
-      { t: "Refus du bilan sanguin", items: [
-        "Tracer le refus dans le dossier et le **reproposer** à distance.",
-        "Réaliser au minimum les examens non invasifs : constantes, **glycémie capillaire**, poids, **ECG**.",
-        "Informer le médecin traitant, réévaluer à chaque changement clinique."
       ] }
     ],
     liens: ["s:metabolique", "s:qt"],
     sources: [
       "HAS : label des recommandations de la Fédération française de psychiatrie (FFP-CNPP) « Comment améliorer la prise en charge somatique des patients ayant une pathologie psychiatrique sévère et chronique » (2015) : examen d'admission, bilan biologique, ECG, seuils.",
-      "HAS : Flash sécurité patient « Vigilance somatique en psychiatrie » (2026) : évaluation somatique standardisée à l'admission.",
-      "Autre source (cas « Refus du bilan ») : conduite pratique proposée par l'appli, sans recommandation spécifique."
+      "HAS : Flash sécurité patient « Vigilance somatique en psychiatrie » (2026) : évaluation somatique standardisée à l'admission."
     ]
   },
 
@@ -3160,21 +3154,14 @@ const BILANS = {
       ] }
     ],
     cas: [
-      { t: "Suspicion d'encéphalite auto-immune", items: [
-        "Arguments : début **suraigu**, confusion, **crises**, mouvements anormaux, **dysautonomie**, **catatonie**, résistance aux antipsychotiques.",
-        "**IRM**, **EEG**, **ponction lombaire** : cytologie, protéines, glucose, bandes oligoclonales, **PCR HSV, VZV, CMV**, **anticorps antineuronaux** (dont anti-récepteur NMDA).",
-        "**Avis neurologique** rapide.",
-        "Prudence avec les antipsychotiques (catatonie, syndrome malin)."
+      { t: "Suspicion d'encéphalite", items: [
+        "Pathologie d'apparition **suraiguë** faisant craindre une encéphalite.",
+        "**EEG** (diagnostic différentiel des encéphalites auto-immunes) et **IRM cérébrale**.",
+        "**Ponction lombaire** : cytologie, glucose, protéines, bandes oligoclonales, **PCR HSV, VZV, CMV**, **anticorps antineuronaux** selon le contexte."
       ] },
       { t: "Céruléoplasmine basse", items: [
-        "Penser à une **maladie de Wilson** : **cuprurie des 24 h**, cuivre sérique.",
-        "IRM cérébrale (signes évocateurs, peu spécifiques), recherche d'un anneau de Kayser-Fleischer.",
-        "**Avis spécialisé** (neurologie, hépatologie)."
-      ] },
-      { t: "Toxiques urinaires positifs", items: [
-        "Ne dispense pas du **bilan organique complet**.",
-        "Évaluer la consommation (fréquence, quantité, sevrage) et proposer une prise en charge **addictologique**.",
-        "Réévaluer le tableau à distance de la consommation."
+        "Penser à une **maladie de Wilson** : **cuivre sérique**, **cuprurie des 24 h**.",
+        "**IRM cérébrale** : signes évocateurs possibles, mais moins spécifiques."
       ] }
     ],
     liens: ["schizophrenie", "bda", "b:antipsychotiques"],
@@ -3182,7 +3169,7 @@ const BILANS = {
       "Livret « Psychoses débutantes : pour une prise en charge précoce et intégrée » (C'JAAD, GHU Paris Sainte-Anne, 2017), diffusé par le PPPEP48 (CHU de Lille) : bilan clinique et paraclinique.",
       "HAS : note de cadrage « Repérage et prise en charge des personnes présentant un premier épisode psychotique ou un risque d'évolution vers une psychose » (juillet 2025), recommandations en cours.",
       "HAS : PNDS Syndrome catatonique (2021) : analyse du LCR, bilan de la maladie de Wilson.",
-      "Autres sources : Australian Clinical Guidelines for Early Psychosis (2016), sur lesquelles s'appuie le livret ; Collège national des universitaires de psychiatrie (CNUP) pour les arguments cliniques d'encéphalite et la conduite devant des toxiques positifs."
+      "Autre source : Australian Clinical Guidelines for Early Psychosis (2016), sur lesquelles s'appuie le livret."
     ]
   },
 
@@ -3247,11 +3234,6 @@ const BILANS = {
         "Bilan urgent : **CPK, myoglobine**, ionogramme (kaliémie, calcémie), fonction rénale, **NFS-plaquettes**, hémostase, gaz du sang.",
         "Orientation vers les **soins intensifs** ou la réanimation selon la gravité ; voir la fiche Urgences psy."
       ] },
-      { t: "CPK élevées", items: [
-        "Rechercher une **catatonie maligne** ou un **syndrome malin** (température, dysautonomie, rigidité).",
-        "Contrôler **créatinine, kaliémie**, myoglobine.",
-        "**Hydratation** et avis somatique ; surveillance rapprochée de la fonction rénale."
-      ] },
       { t: "Avant une ECT", items: [
         "**IRM** : éliminer une **hypertension intracrânienne** (contre-indication absolue).",
         "Avis spécialisé si : hémorragie intracérébrale récente, traumatisme crânien, décollement de rétine non traité, glaucome, infarctus récent, angor instable, fracture instable.",
@@ -3260,8 +3242,7 @@ const BILANS = {
     ],
     liens: ["u:catatonie", "u:smn"],
     sources: [
-      "HAS : Protocole national de diagnostic et de soins (PNDS) Syndrome catatonique, filière DéfiScience (2021) et sa synthèse pour le médecin traitant : bilans étiologique et pré-thérapeutique, surveillance, contre-indications de l'ECT.",
-      "Autre source (cas « CPK élevées ») : prise en charge de la rhabdomyolyse selon le Collège des enseignants de médecine d'urgence."
+      "HAS : Protocole national de diagnostic et de soins (PNDS) Syndrome catatonique, filière DéfiScience (2021) et sa synthèse pour le médecin traitant : bilans étiologique et pré-thérapeutique, surveillance, contre-indications de l'ECT."
     ]
   },
 
@@ -3386,11 +3367,6 @@ const BILANS = {
       ] }
     ],
     cas: [
-      { t: "Hypokaliémie", items: [
-        "Rechercher **vomissements**, prise de **laxatifs** ou de diurétiques.",
-        "**ECG** ; **< 3 mEq/L** : critère d'hospitalisation.",
-        "Correction avec avis somatique, contrôle de la magnésémie."
-      ] },
       { t: "Hypophosphorémie à la renutrition", items: [
         "**< 0,6 mmol/L** : **arrêt temporaire de l'alimentation** et correction de la phosphorémie.",
         "Reprise de la nutrition une fois la phosphorémie normalisée, plus progressive."
@@ -3399,8 +3375,7 @@ const BILANS = {
     liens: [],
     sources: [
       "HAS et AFDAS-TCA : Anorexie mentale, prise en charge (recommandations, juin 2010), fiches « Premiers soins spécialisés » et « Critères d'hospitalisation à temps plein ».",
-      "HAS : Boulimie et hyperphagie boulimique, fiche « Urgences » (2019) : bilan biologique et prévention de l'hypophosphorémie à la renutrition.",
-      "Autre source (cas « Hypokaliémie », contrôle de la magnésémie) : Collège national des universitaires de psychiatrie (CNUP)."
+      "HAS : Boulimie et hyperphagie boulimique, fiche « Urgences » (2019) : bilan biologique et prévention de l'hypophosphorémie à la renutrition."
     ]
   },
 
