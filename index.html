@@ -460,6 +460,17 @@ details.princ summary{cursor:pointer;font:600 17px/1.3 var(--serif);color:var(--
 .jump button.al{color:var(--red);border-color:var(--red);background:var(--redbg)}
 .jump button.on{background:var(--g);border-color:var(--g);color:var(--bg)}
 .jump button.al.on{background:var(--red);border-color:var(--red);color:var(--bg)}
+.jump button.ca{color:var(--orange);border-color:var(--orange);background:var(--orangebg)}
+.jump button.ca.on{background:var(--orange);border-color:var(--orange);color:var(--bg)}
+/* Bilans sanguins */
+.fiche-head h2.rouge{color:var(--red)}
+hr.bil-sep{border:0;border-top:1px solid var(--line);margin:34px 0 4px}
+.cas-lead{margin:30px 0 8px;font-size:14px;color:var(--muted)}
+.cas{margin:10px 0 0;padding:14px 16px 10px;background:var(--orangebg);border-left:5px solid var(--orange);border-radius:0 10px 10px 0}
+.cas h2.sec{color:var(--orange);margin:0 0 4px;font-size:17px}
+.cas ol.usteps li::before{background:var(--orange)}
+.cas.fold.closed>.fold-h{border:0;padding-bottom:0}
+.cas .fold-t svg{stroke:var(--orange)}
 .jump-t{scroll-margin-top:calc(110px / var(--z,1))}
 /* Lot 3 : notes perso */
 .notes{margin:30px 0 0;padding:14px 16px 12px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
@@ -519,11 +530,11 @@ html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:ma
 /* Couleur propre à chaque rubrique (pictogrammes) */
 .ic-pill{--c:#34C759}.ic-urg{--c:#FF3B30}.ic-book{--c:#FF9500}.ic-dict{--c:#AF52DE}.ic-tools{--c:#5856D6}
 .ic-combo{--c:#007AFF}.ic-swap{--c:#30B0C7}.ic-scale{--c:#FF2D55}.ic-ecg{--c:#E0383E}.ic-check{--c:#34C759}
-.ic-soma{--c:#FF9500}.ic-alert{--c:#FFB300}.ic-news{--c:#8E8E93}.ic-home{--c:#8E8E93}
+.ic-soma{--c:#FF9500}.ic-drop{--c:#D1293D}.ic-alert{--c:#FFB300}.ic-news{--c:#8E8E93}.ic-home{--c:#8E8E93}
 [data-theme="dark"] .ic-pill{--c:#4FD1C5}[data-theme="dark"] .ic-urg{--c:#FC8181}[data-theme="dark"] .ic-book{--c:#B794F4}
 [data-theme="dark"] .ic-dict{--c:#F6AD55}[data-theme="dark"] .ic-tools{--c:#90CDF4}[data-theme="dark"] .ic-combo{--c:#63B3ED}
 [data-theme="dark"] .ic-swap{--c:#A0AEC0}[data-theme="dark"] .ic-scale{--c:#F687B3}[data-theme="dark"] .ic-ecg{--c:#FC8181}
-[data-theme="dark"] .ic-check{--c:#68D391}[data-theme="dark"] .ic-soma{--c:#F6AD55}[data-theme="dark"] .ic-alert{--c:#F6E05E}
+[data-theme="dark"] .ic-drop{--c:#FEB2B2}[data-theme="dark"] .ic-check{--c:#68D391}[data-theme="dark"] .ic-soma{--c:#F6AD55}[data-theme="dark"] .ic-alert{--c:#F6E05E}
 [data-theme="dark"] .ic-news,[data-theme="dark"] .ic-home{--c:#A0AEC0}
 
 /* Titres : sans empattements, plus affirmés */
@@ -892,8 +903,8 @@ const MOLS = {
     posologie: ["Entretien : **200 à 450 mg/j** en 1 à 2 prises (dose la plus forte au coucher), paliers de 50 à 100 mg toutes les 1 à 2 semaines.", "Réponse insuffisante : jusqu'à **900 mg/j** en 2 à 3 prises (paliers de 100 mg).", "Clozapinémie : efficacité à partir d'environ **350 µg/L**."],
     ei: ["**Hypersalivation**, surtout nocturne.", "**Sédation**, vertiges, **hypotension orthostatique**, tachycardie.", "**Constipation** (parfois sévère).", "**Prise de poids**, dyslipidémie, diabète.", "Hyperthermie transitoire, énurésie nocturne."],
     bilan: ["**NFS avec PNN avant l'introduction** : PNN ≥ 1 500/mm³ (≥ 1 000/mm³ en cas de neutropénie ethnique bénigne).", "ECG, TA, bilan métabolique complet.", "Bilan cardiaque initial selon le protocole du service (CRP, troponine)."],
-    surveillance: ["**NFS toutes les semaines pendant 18 semaines**, puis **tous les mois** tant que dure le traitement, et **chaque semaine pendant 4 semaines après l'arrêt**.", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
-    alertes: ["!!Agranulocytose : NFS hebdomadaire 18 semaines puis mensuelle ; PNN < 1 500/mm³ : surveillance rapprochée ; PNN < 1 000/mm³ ou plaquettes < 50 000/mm³ : arrêt!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent d'agranulocytose, insuffisance médullaire, impossibilité de NFS régulières, épilepsie non contrôlée, cardiopathie sévère, iléus paralytique, hépatopathie aiguë, néphropathie sévère, psychose alcoolique ou toxique, coma ; millepertuis ; éviter les myélosuppresseurs!!"],
+    surveillance: ["**PNN toutes les semaines pendant 18 semaines**, puis **tous les mois** jusqu'à 1 an ; sans antécédent de neutropénie : **toutes les 12 semaines** après 1 an, puis **une fois par an** après 2 ans ; **chaque semaine pendant 4 semaines après l'arrêt** (ANSM, 2025).", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
+    alertes: ["!!Agranulocytose : surveillance des PNN (les leucocytes ne sont plus exigés depuis 2025) ; PNN 1 000 à 1 500/mm³ : surveillance rapprochée ; PNN < 1 000/mm³ (< 500/mm³ si neutropénie ethnique bénigne) : arrêt définitif!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent d'agranulocytose, insuffisance médullaire, impossibilité de NFS régulières, épilepsie non contrôlée, cardiopathie sévère, iléus paralytique, hépatopathie aiguë, néphropathie sévère, psychose alcoolique ou toxique, coma ; millepertuis ; éviter les myélosuppresseurs!!"],
     savoir: ["**Seul antipsychotique** à l'efficacité démontrée dans la schizophrénie résistante.", "Hypersalivation nocturne fréquente ; hypotension orthostatique ; prise de poids et diabète.", "**Prescription initiale hospitalière** selon le RCP."],
     soma: ["sm:constipation-clozapine", "sm:tabac-psy"]
   },
@@ -3012,6 +3023,855 @@ const SMOLS = {
     sources: ["RCP Zophren® et génériques d'ondansétron (ANSM).", "ANSM, lettres aux professionnels de santé 2012 et 2013 : allongement dose-dépendant du QT.", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : ondansétron."]
   }
 };
+/* ---------- Données : bilans sanguins ----------
+   Deux catégories : « diag » (bilans diagnostics ou de dépistage) et « ttt » (bilans thérapeutiques).
+   clés : nom, cat, famille, resume, rouge (nom en rouge), mols (fiches Thérapeutiques liées),
+          desc (le traitement), interet (intérêt du bilan) ou objectif (bilans diagnostics), alertes,
+          blocs [{ t, items, ol }], cas [{ t, items }] (cas de figure, repliés par défaut), liens, sources.
+   Sources : 1) Vidal 2) RCP de l'ANSM 3) HAS ; toute autre source est signalée « Autre source ». */
+const BILAN_GROUPES = [
+  { nom: "Bilans diagnostics ou dépistages", cat: "diag", ids: ["standard", "pep", "catatonie", "confusion", "tnc", "anorexie"] },
+  { nom: "Bilans thérapeutiques", cat: "ttt", ids: ["lithium", "antipsychotiques", "clozapine", "valproate", "carbamazepine", "agomelatine"] }
+];
+const BILANS = {
+  standard: {
+    nom: "Bilan standard de prise en charge", cat: "diag", famille: "Bilan de dépistage",
+    resume: "Bilan somatique à l'admission ou au début du suivi",
+    objectif: [
+      "Rechercher une **cause organique** aux symptômes psychiatriques.",
+      "**Dépister les comorbidités somatiques** (cardiovasculaires, métaboliques, infectieuses), fréquentes et sous-diagnostiquées en cas de trouble psychiatrique sévère.",
+      "Disposer d'un **état de référence** avant d'introduire un psychotrope."
+    ],
+    alertes: [
+      "!!Soins sans consentement : constantes et examen somatique dans les 24 premières heures!!",
+      "!!Agitation ou confusion : glycémie capillaire et constantes d'abord, une cause organique est à éliminer!!",
+      "!!QTc > 500 ms : contre-indication aux antipsychotiques!!",
+      "!!Femme en âge de procréer : β-HCG avant tout psychotrope!!"
+    ],
+    blocs: [
+      { t: "Examen à l'admission", items: [
+        "**Constantes** : vigilance, pouls, PA, température, fréquence respiratoire, **glycémie capillaire** ; **SpO2** en cas d'agitation.",
+        "**Poids, taille, IMC, périmètre abdominal** (debout, au niveau de l'ombilic).",
+        "**Examen clinique complet** tracé dans le dossier, y compris l'**état bucco-dentaire**.",
+        "Mode de vie : alimentation, activité physique, **tabac, alcool et autres substances**, transit.",
+        "Antécédents personnels et familiaux, **risque cardiovasculaire**."
+      ] },
+      { t: "Bilan biologique systématique", items: [
+        "**Glycémie à jeun**.",
+        "**Bilan lipidique** (EAL) : cholestérol total, HDL, LDL, triglycérides.",
+        "**NFS**, **CRP**.",
+        "**Ionogramme sanguin**, **urée, créatinine** et DFG.",
+        "**Bilan hépatique**.",
+        "**TSH**.",
+        "**β-HCG** chez la femme en âge de procréer."
+      ] },
+      { t: "Selon le contexte", items: [
+        "**Prolactinémie** si signe clinique (galactorrhée, troubles des règles ou de la sexualité).",
+        "**Sérologies VIH, VHB, VHC** selon les facteurs de risque ou les signes cliniques, avec l'accord du patient.",
+        "**Toxiques urinaires** selon les circonstances.",
+        "Bilan orienté par la clinique : voir les fiches **Premier épisode psychotique**, **Catatonie**, **Syndrome confusionnel**, **Trouble neurocognitif**."
+      ] },
+      { t: "ECG", items: [
+        "**ECG systématique** à l'admission (ECG de référence).",
+        "Contrôle selon les **facteurs de risque cardiovasculaire** et les traitements (homme > 50 ans, femme > 60 ans, facteur de risque, traitement allongeant le QT).",
+        "QTc **> 450 ms** : surveillance particulière ; **> 500 ms** : contre-indication aux antipsychotiques."
+      ] },
+      { t: "Repères d'interprétation", items: [
+        "**Diabète** : glycémie à jeun **≥ 1,26 g/L à 2 reprises**, ou ≥ 2 g/L à tout moment ; anomalie glycémique entre **1,00 et 1,26 g/L**.",
+        "**IMC** : surpoids ≥ 25 ; obésité ≥ 30 ; obésité morbide > 40 kg/m².",
+        "**Syndrome métabolique** : tour de taille ≥ 94 cm (homme) ou ≥ 80 cm (femme), triglycérides > 1,50 g/L, HDL < 0,40 g/L (homme) ou < 0,50 g/L (femme), PA ≥ 130/85 mmHg, glycémie à jeun > 1,00 g/L."
+      ] },
+      { t: "Surveillance", items: [
+        "Après l'introduction d'un traitement : suivi rapproché à **S4, S8 et S12**, puis **trimestriel**, puis **annuel**.",
+        "Paramètres : poids, IMC, périmètre abdominal, PA, glycémie à jeun, bilan lipidique, ECG selon les facteurs de risque.",
+        "Suivi spécifique d'un traitement : voir les **bilans thérapeutiques**."
+      ] }
+    ],
+    cas: [
+      { t: "Glycémie à jeun élevée", items: [
+        "Entre **1,00 et 1,26 g/L** : anomalie glycémique, règles hygiéno-diététiques, contrôle.",
+        "**≥ 1,26 g/L** : contrôler sur un **2e prélèvement à jeun** ; diabète si confirmé.",
+        "Polyurie, polydipsie, amaigrissement, troubles de conscience : **glycémie et cétonémie en urgence**.",
+        "Prise en charge avec le **médecin traitant** selon les recommandations HAS du diabète de type 2 ; réévaluer la responsabilité d'un antipsychotique."
+      ] },
+      { t: "QTc allongé à l'ECG", items: [
+        "Vérifier la mesure (calcul du QTc) et contrôler **kaliémie, magnésémie, calcémie** ; corriger.",
+        "Revoir les **médicaments allongeant le QT** (antipsychotiques, citalopram, escitalopram, méthadone, hydroxyzine…).",
+        "**> 450 ms** : surveillance rapprochée ; **> 500 ms** : pas d'antipsychotique, **avis cardiologique**."
+      ] },
+      { t: "Refus du bilan sanguin", items: [
+        "Tracer le refus dans le dossier et le **reproposer** à distance.",
+        "Réaliser au minimum les examens non invasifs : constantes, **glycémie capillaire**, poids, **ECG**.",
+        "Informer le médecin traitant, réévaluer à chaque changement clinique."
+      ] }
+    ],
+    liens: ["s:metabolique", "s:qt"],
+    sources: [
+      "HAS : label des recommandations de la Fédération française de psychiatrie (FFP-CNPP) « Comment améliorer la prise en charge somatique des patients ayant une pathologie psychiatrique sévère et chronique » (2015) : examen d'admission, bilan biologique, ECG, seuils.",
+      "HAS : Flash sécurité patient « Vigilance somatique en psychiatrie » (2026) : évaluation somatique standardisée à l'admission.",
+      "Autre source (cas « Refus du bilan ») : conduite pratique proposée par l'appli, sans recommandation spécifique."
+    ]
+  },
+
+  pep: {
+    nom: "Premier épisode psychotique (PEP48)", cat: "diag", famille: "Bilan diagnostic",
+    resume: "Bilan initial d'un premier épisode psychotique (PPPEP48)",
+    objectif: [
+      "Éliminer une **cause organique** (environ **3 %** des premiers épisodes) : neurologique, auto-immune, infectieuse, métabolique, endocrinienne, toxique.",
+      "Préparer l'**introduction de l'antipsychotique** : état métabolique et cardiaque de référence.",
+      "Bilan repris par le **PPPEP48** (Programme de prévention des pathologies émergentes en psychiatrie, CHU de Lille), en attendant les recommandations HAS (en cours)."
+    ],
+    alertes: [
+      "!!Consultation psychiatrique dès la suspicion, dans un délai ne dépassant pas une semaine!!",
+      "!!Éléments d'atypicité (début suraigu, confusion, signes neurologiques, crises, catatonie) : bilan élargi, penser à une encéphalite!!",
+      "!!Rechercher les consommations : cannabis, alcool, ecstasy et autres toxiques!!"
+    ],
+    blocs: [
+      { t: "Examen clinique", items: [
+        "**Examen neurologique** soigneux.",
+        "**Constantes** avec **ECG**, **taille, poids, tour de taille**.",
+        "Antécédents personnels et familiaux : psychiatriques, **suicidaires**, génétiques, métaboliques, cardiovasculaires.",
+        "Comorbidités, **consommations**, retentissement fonctionnel (études, emploi, relations)."
+      ] },
+      { t: "Bilan biologique systématique", items: [
+        "**NFS-plaquettes, CRP**.",
+        "**Ionogramme** avec **calcémie**.",
+        "**Urée, créatinine**, clairance.",
+        "**Bilan hépatique**.",
+        "**Glycémie à jeun**, **bilan lipidique**.",
+        "**Prolactine**.",
+        "**TSH**, T4.",
+        "**Vitamine B12, folates**.",
+        "**TPHA-VDRL** (syphilis).",
+        "**Cuivre sérique, céruléoplasmine** (maladie de Wilson).",
+        "**Anticorps antinucléaires**.",
+        "**Sérologie VIH** ; **VHC** si facteurs de risque.",
+        "**Toxiques urinaires**.",
+        "**β-HCG** chez la femme."
+      ] },
+      { t: "Imagerie et EEG", items: [
+        "**IRM cérébrale systématique**.",
+        "**EEG** non systématique : aide au diagnostic différentiel (encéphalite auto-immune), dépiste un seuil épileptogène abaissé."
+      ] },
+      { t: "Selon le contexte", items: [
+        "Homocystéinémie, génotypage MTHFR, **ammoniémie**, auto-anticorps plus spécifiques.",
+        "**Ponction lombaire** si un trouble métabolique ou inflammatoire est recherché, surtout en cas de début suraigu (encéphalite).",
+        "Caryotype, CGH-array si suspicion de trouble génétique ou du développement, de préférence après avis d'un généticien."
+      ] }
+    ],
+    cas: [
+      { t: "Suspicion d'encéphalite auto-immune", items: [
+        "Arguments : début **suraigu**, confusion, **crises**, mouvements anormaux, **dysautonomie**, **catatonie**, résistance aux antipsychotiques.",
+        "**IRM**, **EEG**, **ponction lombaire** : cytologie, protéines, glucose, bandes oligoclonales, **PCR HSV, VZV, CMV**, **anticorps antineuronaux** (dont anti-récepteur NMDA).",
+        "**Avis neurologique** rapide.",
+        "Prudence avec les antipsychotiques (catatonie, syndrome malin)."
+      ] },
+      { t: "Céruléoplasmine basse", items: [
+        "Penser à une **maladie de Wilson** : **cuprurie des 24 h**, cuivre sérique.",
+        "IRM cérébrale (signes évocateurs, peu spécifiques), recherche d'un anneau de Kayser-Fleischer.",
+        "**Avis spécialisé** (neurologie, hépatologie)."
+      ] },
+      { t: "Toxiques urinaires positifs", items: [
+        "Ne dispense pas du **bilan organique complet**.",
+        "Évaluer la consommation (fréquence, quantité, sevrage) et proposer une prise en charge **addictologique**.",
+        "Réévaluer le tableau à distance de la consommation."
+      ] }
+    ],
+    liens: ["schizophrenie", "bda", "b:antipsychotiques"],
+    sources: [
+      "Livret « Psychoses débutantes : pour une prise en charge précoce et intégrée » (C'JAAD, GHU Paris Sainte-Anne, 2017), diffusé par le PPPEP48 (CHU de Lille) : bilan clinique et paraclinique.",
+      "HAS : note de cadrage « Repérage et prise en charge des personnes présentant un premier épisode psychotique ou un risque d'évolution vers une psychose » (juillet 2025), recommandations en cours.",
+      "HAS : PNDS Syndrome catatonique (2021) : analyse du LCR, bilan de la maladie de Wilson.",
+      "Autres sources : Australian Clinical Guidelines for Early Psychosis (2016), sur lesquelles s'appuie le livret ; Collège national des universitaires de psychiatrie (CNUP) pour les arguments cliniques d'encéphalite et la conduite devant des toxiques positifs."
+    ]
+  },
+
+  catatonie: {
+    nom: "Catatonie", cat: "diag", famille: "Bilan diagnostic",
+    resume: "Bilan étiologique, pré-thérapeutique et de surveillance",
+    objectif: [
+      "Une catatonie a une cause **psychiatrique** (trouble de l'humeur, schizophrénie) **ou non psychiatrique** (neurologique, auto-immune, métabolique, toxique, génétique) : le **bilan étiologique** est systématique.",
+      "Rechercher les **complications** : déshydratation, dénutrition, rhabdomyolyse, escarres, thrombose.",
+      "Préparer le traitement : **benzodiazépines**, **ECT**."
+    ],
+    alertes: [
+      "!!Catatonie maligne (hyperthermie, dysautonomie) : urgence vitale, suspendre les antipsychotiques!!",
+      "!!Antipsychotiques de 1re génération à éviter ; 2e génération seulement sans signe de catatonie maligne, avec surveillance rapprochée!!",
+      "!!CPK et fonction rénale : rhabdomyolyse!!",
+      "!!Avant une ECT : éliminer une hypertension intracrânienne (IRM)!!"
+    ],
+    blocs: [
+      { t: "Bilan pré-thérapeutique", items: [
+        "**Hémogramme**, **hémostase** (TP, TCA).",
+        "**Ionogramme**, **urée, créatinine**, clairance.",
+        "**Bilan hépatique** : ASAT, ALAT, γGT, bilirubine (facteur V si atteinte hépatique suspectée).",
+        "**CPK**.",
+        "**Dosages plasmatiques** des médicaments en cours.",
+        "**Toxiques urinaires**."
+      ] },
+      { t: "Bilan étiologique de 1re intention", items: [
+        "**TSH**, **glycémie à jeun**.",
+        "**Bilan phosphocalcique** : calcémie corrigée, phosphore, vitamine D, **PTH**.",
+        "**Vitamines B9, B12, B1, B6**.",
+        "**Ammoniémie**, homocystéinémie.",
+        "**Bilan lipidique**.",
+        "**Cortisolémie à 8 h**, cortisolurie des 24 h."
+      ] },
+      { t: "Bilan inflammatoire et infectieux", items: [
+        "**CRP**, électrophorèse des protéines sériques.",
+        "**Sérologies VIH, VHB, VHC, syphilis** (tests tréponémique et non tréponémique).",
+        "**Anticorps antinucléaires** (puis anti-ADN natif ou anti-ENA selon le résultat).",
+        "Antistreptolysine O, antistreptodornase."
+      ] },
+      { t: "Selon le contexte", items: [
+        "Lactates et pyruvates, chromatographie des acides aminés et organiques (sang, urines).",
+        "**Céruléoplasmine, cuivre sérique, cuprurie des 24 h** (maladie de Wilson).",
+        "Bilan des maladies métaboliques rares : porphobilinogènes urinaires, acides gras à très longue chaîne, etc.",
+        "Génétique (CGH-array, X fragile) avec l'accord du patient, via un service de génétique."
+      ] },
+      { t: "Imagerie, EEG, ponction lombaire", items: [
+        "**IRM cérébrale** : examen de référence ; scanner si IRM impossible.",
+        "**EEG** si suspicion d'épilepsie, fluctuations rapides ou altération de la conscience, même transitoire.",
+        "**Ponction lombaire** si signes d'encéphalite, signes systémiques, tableau atypique ou résistant : cytologie, glucose, protéines, bandes oligoclonales, **PCR HSV, VZV, CMV**, anticorps antineuronaux selon le contexte."
+      ] },
+      { t: "Surveillance", items: [
+        "**Constantes pluriquotidiennes** : température, PA, FC, FR, sueurs.",
+        "**Chaque semaine** : **CPK**, ionogramme, créatinine, urée ; **NFS, CRP** ; albumine, préalbumine.",
+        "Poids, IMC, hydratation, apports alimentaires et hydriques."
+      ] }
+    ],
+    cas: [
+      { t: "Catatonie maligne", items: [
+        "Hyperthermie et dysautonomie (PA instable, tachycardie, tachypnée, sueurs) : **urgence**.",
+        "**Suspendre les antipsychotiques**.",
+        "Bilan urgent : **CPK, myoglobine**, ionogramme (kaliémie, calcémie), fonction rénale, **NFS-plaquettes**, hémostase, gaz du sang.",
+        "Orientation vers les **soins intensifs** ou la réanimation selon la gravité ; voir la fiche Urgences psy."
+      ] },
+      { t: "CPK élevées", items: [
+        "Rechercher une **catatonie maligne** ou un **syndrome malin** (température, dysautonomie, rigidité).",
+        "Contrôler **créatinine, kaliémie**, myoglobine.",
+        "**Hydratation** et avis somatique ; surveillance rapprochée de la fonction rénale."
+      ] },
+      { t: "Avant une ECT", items: [
+        "**IRM** : éliminer une **hypertension intracrânienne** (contre-indication absolue).",
+        "Avis spécialisé si : hémorragie intracérébrale récente, traumatisme crânien, décollement de rétine non traité, glaucome, infarctus récent, angor instable, fracture instable.",
+        "**Suspendre la benzodiazépine 8 à 12 h** avant la séance."
+      ] }
+    ],
+    liens: ["u:catatonie", "u:smn"],
+    sources: [
+      "HAS : Protocole national de diagnostic et de soins (PNDS) Syndrome catatonique, filière DéfiScience (2021) et sa synthèse pour le médecin traitant : bilans étiologique et pré-thérapeutique, surveillance, contre-indications de l'ECT.",
+      "Autre source (cas « CPK élevées ») : prise en charge de la rhabdomyolyse selon le Collège des enseignants de médecine d'urgence."
+    ]
+  },
+
+  confusion: {
+    nom: "Syndrome confusionnel", cat: "diag", famille: "Bilan diagnostic",
+    resume: "Bilan en urgence d'une confusion aiguë (sujet âgé)",
+    objectif: [
+      "La confusion aiguë est une **urgence médicale** : la cause, souvent **multifactorielle**, doit être recherchée rapidement.",
+      "Penser systématiquement à une **cause médicamenteuse** : changement de traitement, de posologie, automédication.",
+      "Éviter d'attribuer à tort une agitation du sujet âgé à un trouble psychiatrique."
+    ],
+    alertes: [
+      "!!Éliminer d'abord un globe vésical, un fécalome, une douleur même non verbalisée!!",
+      "!!Pas de sédation systématique : la plupart des causes se traitent sans elle!!"
+    ],
+    blocs: [
+      { t: "Bilan initial systématique", items: [
+        "**Ionogramme sanguin**, urée, protides totaux, **créatinine** avec clairance.",
+        "**Calcémie**.",
+        "**Glycémie capillaire**.",
+        "**Hémogramme**, **CRP**.",
+        "**Bandelette urinaire** (leucocytes, nitrites).",
+        "**Saturation en oxygène**.",
+        "**ECG**."
+      ] },
+      { t: "Selon l'orientation", items: [
+        "**Scanner cérébral** d'emblée si signe de localisation, suspicion d'hémorragie méningée ou **traumatisme crânien**, même mineur ; en 2e intention si le bilan initial est négatif (AVC, hématome sous-dural, surtout sous anticoagulant ou antiagrégant).",
+        "**EEG** : état de mal épileptique non convulsif, crise partielle complexe.",
+        "**Ponction lombaire** : fièvre sans cause infectieuse rapidement identifiée, signes méningés.",
+        "**MMSE** dès que l'état du patient le permet."
+      ] }
+    ],
+    cas: [
+      { t: "Bilan initial normal", items: [
+        "Reprendre l'**enquête médicamenteuse** (anticholinergiques, benzodiazépines, opiacés, introduction ou arrêt récent).",
+        "Penser au **sevrage** (alcool, benzodiazépines) et aux toxiques.",
+        "**Scanner cérébral** en 2e intention, **EEG**."
+      ] }
+    ],
+    liens: ["u:agitation", "s:anticholinergique", "u:sevrage-alcool"],
+    sources: [
+      "HAS : Confusion aiguë chez la personne âgée, prise en charge initiale de l'agitation (recommandations, mai 2009) : bilan initial, examens selon l'orientation."
+    ]
+  },
+
+  tnc: {
+    nom: "Trouble neurocognitif", cat: "diag", famille: "Bilan diagnostic",
+    resume: "Bilan de troubles cognitifs récents (démence)",
+    objectif: [
+      "Rechercher une **cause curable ou associée** : hypothyroïdie, carence, trouble métabolique, infection, iatrogénie.",
+      "Le diagnostic de la maladie (Alzheimer ou apparentée) repose aussi sur le **bilan neuropsychologique** et l'**imagerie**."
+    ],
+    alertes: [
+      "!!Début brutal, fluctuations, trouble de la vigilance : penser confusion (urgence)!!",
+      "!!Avant un inhibiteur de la cholinestérase : ECG si antécédent cardiaque, bradycardie ou traitement bradycardisant!!"
+    ],
+    blocs: [
+      { t: "Bilan biologique systématique", items: [
+        "**TSH**.",
+        "**Hémogramme**, **CRP**.",
+        "**Natrémie**, **calcémie**, **glycémie**.",
+        "**Albuminémie**.",
+        "**Créatinine** et clairance."
+      ] },
+      { t: "Selon le contexte", items: [
+        "**Vitamine B12, folates**.",
+        "**Bilan hépatique** (transaminases, γGT).",
+        "**Sérologies** syphilis, VIH, maladie de Lyme."
+      ] },
+      { t: "Imagerie et ponction lombaire", items: [
+        "**Imagerie cérébrale systématique** devant un trouble cognitif récent : **IRM** (T1, T2, T2*, FLAIR, coupes coronales des hippocampes), scanner à défaut.",
+        "**Ponction lombaire** si présentation atypique ou rapidement évolutive : analyse standard ; **Tau, P-Tau, Aβ42** en cas de doute diagnostique, surtout chez le sujet jeune."
+      ] }
+    ],
+    cas: [
+      { t: "Évolution rapide ou tableau atypique", items: [
+        "**Ponction lombaire** (cause inflammatoire, infectieuse, paranéoplasique, Creutzfeldt-Jakob).",
+        "Avis **neurologique** ou centre mémoire (CMRR)."
+      ] }
+    ],
+    liens: [],
+    sources: [
+      "HAS : Maladie d'Alzheimer et maladies apparentées, diagnostic et prise en charge (recommandations, décembre 2011) : bilan biologique, imagerie, ponction lombaire, ECG."
+    ]
+  },
+
+  anorexie: {
+    nom: "Anorexie mentale", cat: "diag", famille: "Bilan de dépistage",
+    resume: "Gravité somatique, critères d'hospitalisation, renutrition",
+    objectif: [
+      "Évaluer la **gravité somatique** de la dénutrition.",
+      "Repérer les **critères d'hospitalisation**, qui reposent sur leur **association** et leur évolution, pas sur le seul poids.",
+      "Prévenir le **syndrome de renutrition inappropriée** (hypophosphorémie)."
+    ],
+    alertes: [
+      "!!Kaliémie < 3 mmol/L, phosphorémie < 0,5 mmol/L, natrémie < 125 ou > 150 mmol/L : hospitalisation!!",
+      "!!Début de renutrition : phosphorémie et ionogramme rapprochés!!"
+    ],
+    blocs: [
+      { t: "Bilan initial", items: [
+        "**NFS-plaquettes**, **neutrophiles**.",
+        "**Ionogramme** : natrémie, **kaliémie**, chlorémie, réserve alcaline.",
+        "**Phosphorémie**.",
+        "**Créatinine** et clairance.",
+        "**Glycémie**.",
+        "**Transaminases**, TP.",
+        "**ECG**."
+      ] },
+      { t: "Critères somatiques d'hospitalisation (adulte)", items: [
+        "Perte de **20 % du poids en 3 mois** ; malaises, chutes ; vomissements incoercibles ; échec de la renutrition ambulatoire.",
+        "**IMC < 14** kg/m² ; amyotrophie importante ; **température < 35 °C** ; **PA < 90/60** mmHg ; déshydratation.",
+        "**FC < 40/min**, ou tachycardie de repos > 60/min si IMC < 13.",
+        "**ECG** anormal en dehors de la fréquence.",
+        "**Glycémie < 0,6 g/L** symptomatique (ou < 0,3 g/L sans symptôme).",
+        "**Clairance < 40 mL/min** ; **cytolyse > 10 N**.",
+        "**Kaliémie < 3 mEq/L**, **phosphorémie < 0,5 mmol/L**, **natrémie < 125 ou > 150 mmol/L**.",
+        "**Leucocytes < 1 000/mm³** ou **neutrophiles < 500/mm³**."
+      ] },
+      { t: "Renutrition", items: [
+        "Surveillance du **bilan hydroélectrolytique**, dont la **phosphorémie**, en début de renutrition.",
+        "Phosphorémie normale : **0,6 à 1,2 mmol/L**."
+      ] }
+    ],
+    cas: [
+      { t: "Hypokaliémie", items: [
+        "Rechercher **vomissements**, prise de **laxatifs** ou de diurétiques.",
+        "**ECG** ; **< 3 mEq/L** : critère d'hospitalisation.",
+        "Correction avec avis somatique, contrôle de la magnésémie."
+      ] },
+      { t: "Hypophosphorémie à la renutrition", items: [
+        "**< 0,6 mmol/L** : **arrêt temporaire de l'alimentation** et correction de la phosphorémie.",
+        "Reprise de la nutrition une fois la phosphorémie normalisée, plus progressive."
+      ] }
+    ],
+    liens: [],
+    sources: [
+      "HAS et AFDAS-TCA : Anorexie mentale, prise en charge (recommandations, juin 2010), fiches « Premiers soins spécialisés » et « Critères d'hospitalisation à temps plein ».",
+      "HAS : Boulimie et hyperphagie boulimique, fiche « Urgences » (2019) : bilan biologique et prévention de l'hypophosphorémie à la renutrition.",
+      "Autre source (cas « Hypokaliémie », contrôle de la magnésémie) : Collège national des universitaires de psychiatrie (CNUP)."
+    ]
+  },
+
+  lithium: {
+    nom: "Lithium", cat: "ttt", famille: "Thymorégulateur", mols: ["lithium"],
+    resume: "Téralithe® : rein, thyroïde, calcémie, lithémie",
+    desc: [
+      "Thymorégulateur de référence du **trouble bipolaire** (manie, prévention des récidives), seul à avoir un effet **anti-suicide** démontré.",
+      "**Marge thérapeutique étroite** : élimination **rénale**, modifiée par l'hydratation, les apports en sel et de nombreux médicaments.",
+      "Au long cours : atteinte **rénale** (polyurie, insuffisance rénale), **thyroïdienne** (hypothyroïdie) et **calcique** (hypercalcémie)."
+    ],
+    interet: [
+      "**Pré-thérapeutique** : rechercher une contre-indication (rein, cœur, grossesse) et disposer d'un état de référence.",
+      "**Contrôle** : atteindre la lithémie efficace sans surdosage.",
+      "**Suivi** : dépister l'atteinte rénale, thyroïdienne, calcique et le surdosage."
+    ],
+    alertes: [
+      "!!Insuffisance rénale : contre-indication sauf surveillance très stricte et régulière de la lithémie et de la créatinine!!",
+      "!!Clairance ≤ 40 mL/min ou dégradation rapide : arrêt à envisager après concertation psychiatre-néphrologue!!",
+      "!!AINS, IEC, sartans, diurétiques, régime sans sel, déshydratation : risque de surdosage!!",
+      "!!Lithémie toujours au même horaire par rapport à la dernière prise!!"
+    ],
+    blocs: [
+      { t: "Bilan pré-thérapeutique", items: [
+        "**Créatininémie** et **clairance** (Cockcroft-Gault selon le RCP).",
+        "**Protéinurie**.",
+        "**Ionogramme sanguin**.",
+        "**Calcémie**.",
+        "**TSH** et hormone thyroïdienne : une hypothyroïdie est à **corriger avant** de débuter.",
+        "**NFS**, **glycémie à jeun**.",
+        "**ECG**.",
+        "**EEG** en cas d'antécédent comitial.",
+        "**Test de grossesse** chez la femme en âge de procréer, contraception efficace."
+      ] },
+      { t: "Bilan de contrôle", items: [
+        "**Lithémie à J7 et J14** (± J21), adaptation par paliers d'un **demi-comprimé**.",
+        "**Téralithe® LP 400** (prise unique le soir) : lithémie le matin, **12 h** après la prise : **0,8 à 1,2 mmol/L** ; ou le soir, 24 h après : 0,5 à 0,8 mmol/L.",
+        "**Téralithe® 250** (libération immédiate) : lithémie du matin **0,5 à 0,8 mmol/L**.",
+        "Après **chaque changement de dose** ou nouvelle interaction : lithémie **5 à 7 jours** plus tard.",
+        "Sujet âgé : doses plus basses, paliers plus lents."
+      ] },
+      { t: "Bilan de suivi", items: [
+        "**Lithémie** : chaque semaine le **1er mois**, chaque mois le **1er trimestre**, puis **tous les 2 mois**.",
+        "**Créatinine et DFG** : tous les **6 mois**, plus souvent en cas d'altération.",
+        "**TSH** : tous les **6 mois**.",
+        "**Calcémie** : chaque année.",
+        "À chaque consultation : poids, tremblement, polyurie, signes de surdosage, hydratation.",
+        "**ECG** selon l'âge, la lithémie et les facteurs de risque."
+      ] }
+    ],
+    cas: [
+      { t: "Bilan rénal pré-thérapeutique perturbé", items: [
+        "Contrôler la créatinine, estimer le DFG, rechercher une **protéinurie** et une cause réversible (déshydratation, médicament néphrotoxique, obstacle).",
+        "Insuffisance rénale : lithium **contre-indiqué**, sauf si une surveillance **très stricte** de la lithémie et de la créatinine est possible.",
+        "Clairance **≤ 40 mL/min** : préférer une **alternative** ; si le lithium reste indispensable, décision **psychiatre-néphrologue**.",
+        "Si le traitement est débuté : doses réduites, paliers lents, **lithémies et créatinine rapprochées**."
+      ] },
+      { t: "Perturbation de la fonction rénale au cours du traitement", items: [
+        "Recontrôler rapidement **créatinine, DFG, ionogramme et lithémie**.",
+        "Rechercher un facteur favorisant : **déshydratation**, fièvre, diarrhée, **AINS, IEC, sartans, diurétiques**, lithémie trop haute.",
+        "Viser la lithémie efficace la plus basse et **rapprocher les contrôles**.",
+        "Clairance **≤ 40 mL/min** ou **aggravation rapide** : **envisager l'arrêt** après concertation psychiatre-néphrologue.",
+        "Arrêt **progressif** (rebond maniaque) avec relais par un autre thymorégulateur."
+      ] },
+      { t: "Perturbation de la fonction thyroïdienne", items: [
+        "**Avant traitement** : une hypothyroïdie doit être **corrigée avant** de débuter.",
+        "**Sous traitement** : TSH élevée = hypothyroïdie induite, fréquente (surtout chez la femme) ; contrôler TSH et T4.",
+        "L'hypothyroïdie ne justifie **pas l'arrêt** du lithium : **lévothyroxine** et suivi de la TSH, avec le médecin traitant.",
+        "La traiter même infraclinique si dépression ou cycles rapides."
+      ] },
+      { t: "Hypercalcémie", items: [
+        "Contrôler la **calcémie corrigée** et doser la **PTH** : hyperparathyroïdie induite par le lithium.",
+        "**Avis endocrinologique** ; l'arrêt du lithium n'est pas systématique."
+      ] },
+      { t: "Surdosage", items: [
+        "Signes : troubles digestifs, **tremblement grossier**, **syndrome cérébelleux** (ataxie, dysarthrie), **troubles de la vigilance**, hyperréflexie, myoclonies, convulsions, **troubles de la conduction** cardiaque.",
+        "**Arrêt immédiat**, **lithémie en urgence**, créatinine, ionogramme, **ECG**.",
+        "Apport de **chlorure de sodium** et hydratation ; arrêter les médicaments en cause.",
+        "**Épuration extrarénale** si insuffisance rénale ou intoxication grave (coma) ; selon EXTRIP : recommandée si **lithémie > 4,0 mmol/L avec atteinte rénale**, troubles de conscience, convulsions ou arythmie grave ; suggérée si **lithémie > 5,0 mmol/L** ou confusion importante.",
+        "Avis du **centre antipoison** ; voir la fiche Urgences psy."
+      ] },
+      { t: "Introduction d'un AINS, d'un IEC, d'un sartan ou d'un diurétique", items: [
+        "Associations **déconseillées** : préférer une alternative (paracétamol pour la douleur).",
+        "Si indispensable : **surveillance stricte** de la lithémie pendant l'association et **après l'arrêt** du médicament, avec la créatinine."
+      ] }
+    ],
+    liens: ["lithium", "u:lithium", "s:lithium-intox", "sm:ains"],
+    sources: [
+      "Vidal : Téralithe® 250 mg et LP 400 mg (monographie, mise à jour décembre 2024).",
+      "RCP ANSM Téralithe® 250 mg et LP 400 mg (rubriques 4.2, 4.3, 4.4, 4.5 et 4.9) : bilan avant traitement, lithémies, insuffisance rénale, thyroïde, calcémie, interactions, surdosage.",
+      "Autres sources : EXTRIP Workgroup, recommandations sur l'épuration extrarénale de l'intoxication au lithium (Decker et al., Clin J Am Soc Nephrol, 2015) ; CANMAT/ISBD 2018 pour la conduite devant une hypothyroïdie, une hypercalcémie ou une altération rénale sous lithium."
+    ]
+  },
+
+  antipsychotiques: {
+    nom: "Antipsychotiques", cat: "ttt", famille: "Antipsychotiques (hors clozapine)",
+    mols: ["risperidone", "olanzapine", "aripiprazole", "quetiapine", "amisulpride", "haloperidol"],
+    resume: "Suivi cardio-métabolique, QTc, prolactine",
+    desc: [
+      "Traitement des **troubles psychotiques** et de la **manie** : antagonistes des récepteurs dopaminergiques D2 (± sérotoninergiques).",
+      "Effets surveillés par le bilan : **prise de poids**, **diabète**, **dyslipidémie**, **allongement du QT**, **hyperprolactinémie**, rarement **neutropénie**.",
+      "Risque de diabète plus marqué avec l'**olanzapine** (et la clozapine)."
+    ],
+    interet: [
+      "**Pré-thérapeutique** : état cardio-métabolique de référence, QTc, grossesse.",
+      "**Contrôle** : dépister tôt la prise de poids et les troubles glycémiques (3 premiers mois).",
+      "**Suivi** : réduire la surmortalité cardiovasculaire (espérance de vie réduite d'environ **20 %** en cas de maladie mentale sévère)."
+    ],
+    alertes: [
+      "!!QTc > 500 ms : contre-indication aux antipsychotiques ; > 450 ms : surveillance particulière!!",
+      "!!Polyurie, polydipsie, amaigrissement : glycémie en urgence (diabète, acidocétose)!!",
+      "!!Fièvre, rigidité, troubles de conscience : CPK (syndrome malin)!!",
+      "!!Fièvre ou angine : NFS (neutropénie, agranulocytose)!!"
+    ],
+    blocs: [
+      { t: "Bilan pré-thérapeutique", items: [
+        "Facteurs de risque : antécédents personnels et familiaux, traitements, tabac, sédentarité.",
+        "**Poids, IMC, périmètre ombilical**, **PA**.",
+        "**Glycémie à jeun**.",
+        "**Bilan lipidique** : cholestérol total, HDL, LDL, triglycérides.",
+        "**ECG** (QTc) ; **kaliémie** et magnésémie, à corriger avant le traitement.",
+        "**β-HCG** chez la femme en âge de procréer.",
+        "**Prolactinémie** si signe clinique."
+      ] },
+      { t: "Bilan de contrôle", items: [
+        "**Poids et IMC à M1 et M3**.",
+        "**Glycémie à jeun, bilan lipidique et PA à M3**.",
+        "**ECG** après l'instauration ou une augmentation de dose en cas de facteur de risque de QT long ou d'association allongeant le QT.",
+        "**Changement d'antipsychotique** : refaire le bilan comme à l'instauration."
+      ] },
+      { t: "Bilan de suivi", items: [
+        "**Poids et IMC** : chaque **trimestre**.",
+        "**Glycémie à jeun** et **PA** : chaque **année**.",
+        "**Bilan lipidique** : tous les **5 ans** si normal, plus souvent en cas d'anomalie.",
+        "**Périmètre ombilical** et **ECG** selon les facteurs de risque.",
+        "**Prolactine** si galactorrhée, troubles des règles, troubles sexuels, gynécomastie.",
+        "La FFP-CNPP propose un suivi plus rapproché à **S4, S8, S12**, puis trimestriel, puis annuel."
+      ] }
+    ],
+    cas: [
+      { t: "Bilan cardio-métabolique pré-thérapeutique perturbé", items: [
+        "Ne retarde pas le traitement d'un épisode aigu, mais **oriente le choix** vers une molécule au profil métabolique plus favorable (éviter l'olanzapine si possible).",
+        "Prise en charge conjointe avec le **médecin traitant** (HTA, diabète, dyslipidémie selon les recommandations HAS).",
+        "**Surveillance rapprochée** du poids, de la glycémie et des lipides."
+      ] },
+      { t: "Prise de poids", items: [
+        "Règles **hygiéno-diététiques**, activité physique, avis **diététique**.",
+        "Prise de poids **≥ 5 %** du poids initial : envisager un **changement** d'antipsychotique.",
+        "Contrôler la glycémie à jeun et le bilan lipidique."
+      ] },
+      { t: "Glycémie anormale ou diabète", items: [
+        "**1,00 à 1,26 g/L** : anomalie glycémique ; **≥ 1,26 g/L à 2 reprises** : **diabète**.",
+        "Prise en charge avec le médecin traitant ou un endocrinologue ; discuter le **changement** de molécule.",
+        "Polyurie, polydipsie, amaigrissement, troubles de conscience : **urgence** (acidocétose, coma hyperosmolaire)."
+      ] },
+      { t: "Allongement du QTc", items: [
+        "**Kaliémie, magnésémie, calcémie** : corriger.",
+        "Revoir la **dose** et les **associations** allongeant le QT.",
+        "**> 450 ms** : surveillance ECG rapprochée ; **> 500 ms** : **arrêt** ou non-introduction de l'antipsychotique, **avis cardiologique**."
+      ] },
+      { t: "Hyperprolactinémie", items: [
+        "Doser la prolactine devant des **signes cliniques** (galactorrhée, aménorrhée, troubles sexuels, gynécomastie).",
+        "Molécules les plus en cause : **rispéridone, amisulpride, halopéridol**.",
+        "Conduite détaillée : voir la fiche **Hyperprolactinémie**."
+      ] },
+      { t: "Suspicion de syndrome malin", items: [
+        "Fièvre, rigidité, troubles de conscience, dysautonomie : **arrêt de l'antipsychotique**.",
+        "**CPK**, myoglobine, ionogramme, créatinine, **NFS**, bilan hépatique.",
+        "Voir la fiche **Urgences psy**."
+      ] }
+    ],
+    liens: ["s:metabolique", "s:qt", "s:prolactine", "u:smn", "b:clozapine"],
+    sources: [
+      "Vidal : monographies de la rispéridone, de l'olanzapine, de l'aripiprazole, de la quétiapine, de l'amisulpride et de l'halopéridol (mises en garde, effets indésirables).",
+      "RCP ANSM des mêmes spécialités (rubriques 4.4 et 4.8).",
+      "ANSM (Afssaps) : mise au point « Suivi cardio-métabolique des patients traités par antipsychotiques » (avril 2010), rappel en 2018.",
+      "HAS : label des recommandations FFP-CNPP « Comment améliorer la prise en charge somatique des patients ayant une pathologie psychiatrique sévère et chronique » (2015) : seuils de QTc, rythme du suivi.",
+      "Autre source : consensus ADA/APA (Diabetes Care, 2004) pour le seuil de prise de poids de 5 %."
+    ]
+  },
+
+  clozapine: {
+    nom: "Clozapine", cat: "ttt", famille: "Antipsychotique · schizophrénie résistante", rouge: true, mols: ["clozapine"],
+    resume: "Leponex® : PNN, myocardite, clozapinémie",
+    desc: [
+      "Antipsychotique réservé à la **schizophrénie résistante** (ou intolérante) et aux troubles psychotiques de la **maladie de Parkinson**.",
+      "Risque de **neutropénie** et d'**agranulocytose** : surveillance des **PNN** obligatoire, notée dans le **carnet de suivi**.",
+      "Autres risques : **myocardite** (premières semaines), **constipation sévère** (iléus), convulsions, troubles **métaboliques** marqués."
+    ],
+    interet: [
+      "**Pré-thérapeutique** : vérifier que les PNN permettent l'initiation ; état cardiaque et métabolique de référence.",
+      "**Contrôle** : PNN chaque semaine les 18 premières semaines, dépistage de la myocardite.",
+      "**Suivi** : PNN tout au long du traitement selon un rythme dégressif, bilan métabolique, clozapinémie."
+    ],
+    alertes: [
+      "!!Depuis septembre 2025 (ANSM) : surveillance des PNN seuls, la numération des leucocytes n'est plus exigée!!",
+      "!!PNN < 1 000/mm³ (< 500/mm³ si neutropénie ethnique bénigne confirmée) : arrêt immédiat, sans réexposition!!",
+      "!!Fièvre, angine, signe infectieux : PNN en urgence!!",
+      "!!Arrêt du tabac, infection, fluvoxamine, ciprofloxacine : hausse de la clozapinémie!!",
+      "!!Interruption de plus de 48 h : reprendre la titration à 12,5 mg!!"
+    ],
+    blocs: [
+      { t: "Bilan pré-thérapeutique", items: [
+        "**PNN** : initiation si **≥ 1 500/mm³** (≥ 1,5 G/L), ou **≥ 1 000/mm³** en cas de **neutropénie ethnique bénigne** confirmée.",
+        "Contre-indiquée en cas d'antécédent d'agranulocytose ou de neutropénie toxique.",
+        "**ECG**, **PA, FC**.",
+        "Bilan cardiaque initial selon le protocole du service (**CRP, troponine**).",
+        "**Poids, IMC, périmètre ombilical**, **glycémie à jeun**, **bilan lipidique**.",
+        "**Bilan hépatique**.",
+        "**β-HCG** chez la femme en âge de procréer.",
+        "Transit : rechercher une constipation."
+      ] },
+      { t: "Bilan de contrôle", items: [
+        "**PNN chaque semaine pendant les 18 premières semaines** (ordonnance de 7 jours).",
+        "Pendant la titration : **PA couché-debout, FC, température**.",
+        "**Myocardite** : vigilance les **4 à 8 premières semaines** (fièvre, tachycardie, douleur thoracique, dyspnée) ; beaucoup de protocoles dosent **CRP et troponine chaque semaine** pendant 4 semaines.",
+        "**Clozapinémie** après stabilisation (efficacité à partir d'environ **350 µg/L**), et à chaque changement de dose, de tabagisme ou d'interaction."
+      ] },
+      { t: "Bilan de suivi", items: [
+        "**Semaines 19 à 52** : PNN **chaque mois**.",
+        "Après **1 an** sans antécédent de neutropénie : PNN possibles **toutes les 12 semaines**.",
+        "Après **2 ans** sans antécédent de neutropénie : PNN **une fois par an**.",
+        "Neutropénie légère stabilisée : PNN **chaque mois** pendant tout le traitement.",
+        "Surveillance renforcée possible chez le **sujet âgé** ou avec le **valproate**, surtout au début.",
+        "**À l'arrêt** : PNN chaque semaine pendant **4 semaines**.",
+        "Bilan **métabolique** comme pour les autres antipsychotiques ; **transit** à chaque consultation."
+      ] }
+    ],
+    cas: [
+      { t: "PNN bas avant l'initiation", items: [
+        "PNN **< 1 500/mm³** : **ne pas débuter**.",
+        "Contrôler et rechercher une cause : infection, médicament, carence.",
+        "**Neutropénie ethnique bénigne** suspectée : la faire **confirmer** (avis hématologique) avant d'appliquer le seuil de 1 000/mm³."
+      ] },
+      { t: "Neutropénie au cours du traitement", items: [
+        "**1 000 à 1 500/mm³** (neutropénie légère) : poursuivre avec **contrôles rapprochés** ; si elle se stabilise ou disparaît : PNN **mensuels** pendant tout le traitement.",
+        "**< 1 000/mm³** : **arrêt immédiat**, **pas de réexposition**, PNN chaque semaine pendant 4 semaines, avis hématologique.",
+        "Neutropénie ethnique bénigne : poursuite entre **500 et 1 000/mm³**, arrêt **< 500/mm³**.",
+        "Fièvre et neutropénie : **urgence** (neutropénie fébrile)."
+      ] },
+      { t: "Suspicion de myocardite", items: [
+        "Fièvre, **tachycardie de repos**, douleur thoracique, dyspnée, surtout les **2 premiers mois**.",
+        "**Troponine, CRP, ECG**, échographie cardiaque ; **avis cardiologique** en urgence.",
+        "Myocardite ou cardiomyopathie : **arrêt**, réintroduction contre-indiquée."
+      ] },
+      { t: "Clozapinémie élevée ou signes de surdosage", items: [
+        "Signes : sédation, hypersalivation, myoclonies, **convulsions**, hypotension, tachycardie.",
+        "Rechercher : **arrêt du tabac**, **infection ou inflammation**, inhibiteur du **CYP1A2** (fluvoxamine, ciprofloxacine), erreur de prise.",
+        "Réduire la dose et **recontrôler** la clozapinémie."
+      ] },
+      { t: "Constipation", items: [
+        "Risque d'**iléus paralytique**, potentiellement mortel : la rechercher à chaque consultation.",
+        "Conduite : voir la fiche somatique **Constipation sous clozapine**."
+      ] },
+      { t: "Reprise après une interruption", items: [
+        "Interruption de **plus de 48 h** : reprendre la **titration** à 12,5 mg.",
+        "Patient traité **≥ 2 ans** sans neutropénie : reprendre le rythme de surveillance antérieur, quelle que soit la durée de l'interruption.",
+        "Antécédent de neutropénie, ou traitement de **18 semaines à 2 ans** : interruption de **3 jours à moins de 4 semaines** : surveillance plus étroite ; **≥ 4 semaines** : PNN **chaque semaine** et nouvelle titration."
+      ] }
+    ],
+    liens: ["clozapine", "s:neutropenie", "s:myocardite", "sm:constipation-clozapine", "sm:tabac-psy"],
+    sources: [
+      "Vidal : Leponex® (monographie) et actualité Vidal « Surveillance des patients sous clozapine : l'ANSM détaille les nouvelles modalités » (2025).",
+      "RCP ANSM Leponex® et génériques : contre-indications, titration, reprise après interruption, myocardite.",
+      "ANSM : lettre aux professionnels de santé du 8 septembre 2025 (seuils et rythme de surveillance des PNN) et carnet de suivi patient (version 6, août 2025).",
+      "Autre source : protocole de surveillance de la myocardite par CRP et troponine hebdomadaires (Ronaldson et al., Aust N Z J Psychiatry, 2011)."
+    ]
+  },
+
+  valproate: {
+    nom: "Valproate", cat: "ttt", famille: "Thymorégulateur", mols: ["valproate"],
+    resume: "Dépakote®, Dépamide® : foie, hémostase, grossesse",
+    desc: [
+      "Thymorégulateur indiqué dans l'**épisode maniaque** en cas de contre-indication ou d'intolérance au lithium.",
+      "**Tératogène majeur** : programme de prévention de la grossesse.",
+      "Risques surveillés par le bilan : **hépatite** (parfois grave, surtout les 6 premiers mois), **pancréatite**, **thrombopénie** et troubles de l'hémostase, **hyperammoniémie**."
+    ],
+    interet: [
+      "**Pré-thérapeutique** : éliminer une grossesse, une hépatopathie, un trouble de l'hémostase, un déficit du cycle de l'urée.",
+      "**Contrôle** : dépister une atteinte hépatique ou hématologique précoce.",
+      "**Suivi** : foie, hémostase, grossesse, réévaluation annuelle."
+    ],
+    alertes: [
+      "!!Femme en âge de procréer : test de grossesse plasmatique négatif avant l'instauration, puis répété ; contraception efficace sans interruption!!",
+      "!!TP anormalement bas (surtout avec baisse du fibrinogène, hausse de la bilirubine ou des transaminases) : arrêt du traitement!!",
+      "!!Douleur abdominale aiguë : penser pancréatite ; enzymes pancréatiques élevées : arrêt!!",
+      "!!Somnolence, confusion, vomissements : ammoniémie!!",
+      "!!Déficit du cycle de l'urée : contre-indication!!"
+    ],
+    blocs: [
+      { t: "Bilan pré-thérapeutique", items: [
+        "**Bilan hépatique** avec **TP** (le paramètre le plus pertinent).",
+        "**NFS avec plaquettes**, **bilan de coagulation**, temps de saignement.",
+        "**Test de grossesse plasmatique** (sensibilité ≥ 25 mUI/mL) chez toute patiente en âge de procréer.",
+        "Suspicion de **déficit du cycle de l'urée** : bilan métabolique avant le traitement.",
+        "Poids."
+      ] },
+      { t: "Bilan de contrôle", items: [
+        "**NFS-plaquettes et coagulation à J15**.",
+        "**Bilan hépatique avec TP** régulier pendant les **6 premiers mois**.",
+        "**Valproatémie** : efficacité, observance, toxicité (cible **50 à 100 mg/L**).",
+        "Surveillance clinique de la **vigilance** pendant l'adaptation de la dose."
+      ] },
+      { t: "Bilan de suivi", items: [
+        "**Bilan hépatique** et **bilan hématologique** pendant le traitement.",
+        "**NFS-plaquettes et coagulation** avant une **chirurgie**, en cas d'hématomes ou de saignements, et en fin de traitement.",
+        "**Test de grossesse** répété, contraception ; **réévaluation au moins annuelle** par un spécialiste.",
+        "Poids."
+      ] }
+    ],
+    cas: [
+      { t: "Bilan hépatique pré-thérapeutique perturbé", items: [
+        "**Hépatite aiguë ou chronique**, antécédent personnel ou familial d'**hépatite sévère** (notamment médicamenteuse) : **contre-indication**.",
+        "Anomalie modérée : rechercher une cause et préférer une **alternative** (lithium, antipsychotique).",
+        "Si le valproate est maintenu : bilan hépatique avec TP **rapproché**."
+      ] },
+      { t: "Élévation des transaminases au cours du traitement", items: [
+        "Hausse **modérée et transitoire** possible en début de traitement : **bilan complet avec TP**, sans arrêt systématique ; recontrôler.",
+        "**TP anormalement bas**, surtout avec baisse du fibrinogène ou des facteurs de coagulation, hausse de la bilirubine ou des transaminases : **arrêt** (et des salicylés associés).",
+        "Asthénie, anorexie, vomissements, douleurs abdominales, somnolence : **bilan hépatique immédiat**."
+      ] },
+      { t: "Thrombopénie ou saignement", items: [
+        "Contrôler **NFS-plaquettes** et **coagulation**.",
+        "Saignement ou chirurgie prévue : bilan d'hémostase systématique.",
+        "Thrombopénie marquée ou saignement : réduire ou arrêter, **avis hématologique**."
+      ] },
+      { t: "Hyperammoniémie", items: [
+        "Somnolence, confusion, vomissements, ataxie, surtout en début de traitement ou en association : **ammoniémie**, bilan hépatique, valproatémie.",
+        "Encéphalopathie : **arrêt** ; la **carnitine IV** peut être administrée.",
+        "Voir la fiche **Hyperammoniémie**."
+      ] },
+      { t: "Test de grossesse positif", items: [
+        "**Avis spécialisé en urgence** pour réévaluer le traitement et les alternatives.",
+        "Orientation pour le suivi de la grossesse ; avis du **CRAT** (Centre de référence sur les agents tératogènes)."
+      ] },
+      { t: "Surdosage", items: [
+        "Signes : **coma calme**, hypotonie, hyporéflexie, myosis, détresse respiratoire, **acidose métabolique**, hypotension ; parfois œdème cérébral.",
+        "Hospitalisation : diurèse efficace, surveillance cardiorespiratoire ; **épuration extrarénale** si très grave.",
+        "Hyperammoniémie : **carnitine IV** ; avis du **centre antipoison**."
+      ] }
+    ],
+    liens: ["valproate", "s:hyperammoniemie"],
+    sources: [
+      "Vidal : Dépakote® 250 et 500 mg (monographie, RCP du 30/10/2025) : mises en garde (hépatopathies, pancréatite, hémostase, cycle de l'urée, prévention de la grossesse), surdosage.",
+      "RCP ANSM Dépakote® et Dépamide® (rubriques 4.3, 4.4 et 4.9).",
+      "ANSM : programme de prévention de la grossesse et attestation annuelle d'information partagée (2025).",
+      "Autre source : Centre de référence sur les agents tératogènes (CRAT) pour l'exposition pendant la grossesse."
+    ]
+  },
+
+  carbamazepine: {
+    nom: "Carbamazépine", cat: "ttt", famille: "Thymorégulateur (anticonvulsivant)", mols: ["carbamazepine"],
+    resume: "Tégrétol® : hémogramme, natrémie, foie",
+    desc: [
+      "Thymorégulateur de **2e ou 3e ligne** (manie, prévention des rechutes), **inducteur enzymatique** puissant.",
+      "Risques surveillés par le bilan : **leucopénie, thrombopénie**, rarement aplasie ; **hyponatrémie** ; **atteinte hépatique**.",
+      "Réactions cutanées graves : risque accru chez les porteurs de **HLA-B*1502** (origine chinoise Han ou thaïlandaise)."
+    ],
+    interet: [
+      "**Pré-thérapeutique** : état hématologique, hépatique et sodé de référence ; HLA-B*1502 selon l'origine.",
+      "**Contrôle** : natrémie, bilan hépatique et hémogramme rapprochés les premiers mois ; carbamazépinémie (auto-induction).",
+      "**Suivi** : hémogramme, natrémie et interactions au long cours."
+    ],
+    alertes: [
+      "!!Fièvre, mal de gorge, ulcérations buccales, ecchymoses, purpura : hémogramme immédiat!!",
+      "!!Leucopénie sévère, thrombopénie avec signes cliniques ou dépression médullaire : arrêt!!",
+      "!!Inducteur enzymatique : contraception hormonale inefficace, baisse des autres psychotropes!!",
+      "!!Bloc auriculo-ventriculaire : contre-indication!!"
+    ],
+    blocs: [
+      { t: "Bilan pré-thérapeutique", items: [
+        "**Hémogramme** et **plaquettes**, bilan biologique avec fer et électrolytes.",
+        "**Bilan hépatique**.",
+        "**Natrémie**.",
+        "**ECG** (troubles de conduction).",
+        "**HLA-B*1502** chez les patients d'origine **chinoise Han ou thaïlandaise** : ne pas instaurer si positif, sauf absence d'alternative.",
+        "**Test de grossesse**, contraception non hormonale."
+      ] },
+      { t: "Bilan de contrôle", items: [
+        "**Natrémie** vers **2 semaines**, puis chaque mois pendant **3 mois**.",
+        "**Bilan hépatique** chaque semaine le **1er mois**.",
+        "**Hémogramme** chaque mois pendant les **5 premiers mois**.",
+        "**Carbamazépinémie** (4 à 12 mg/L) après 3 à 4 semaines (auto-induction), en cas d'effet indésirable neurologique ou d'interaction."
+      ] },
+      { t: "Bilan de suivi", items: [
+        "**Hémogramme** 2 à 4 fois par an après le 5e mois.",
+        "**Natrémie** selon la clinique (sujet âgé, diurétique, atteinte rénale).",
+        "Bilan hépatique, peau et **interactions** à chaque nouvelle prescription."
+      ] }
+    ],
+    cas: [
+      { t: "Leucopénie ou thrombopénie", items: [
+        "Baisses **transitoires** fréquentes et souvent sans gravité : contrôler.",
+        "**Leucopénie sévère** (surtout neutropénie), **thrombopénie avec manifestations cliniques** ou dépression médullaire : **arrêt**.",
+        "Signes infectieux ou hémorragiques : **hémogramme immédiat**."
+      ] },
+      { t: "Hyponatrémie", items: [
+        "Plus fréquente chez le **sujet âgé**, en cas d'atteinte rénale ou de médicament hyponatrémiant (diurétique, ISRS).",
+        "**Restriction hydrique** si la clinique le justifie ; réduire ou arrêter selon la sévérité.",
+        "Confusion, convulsions, natrémie très basse : **urgence**. Voir la fiche **Hyponatrémie**."
+      ] },
+      { t: "Perturbation du bilan hépatique", items: [
+        "Altération de la fonction hépatique : **arrêt**.",
+        "Ictère, hépatomégalie : consulter et contrôler le bilan immédiatement."
+      ] },
+      { t: "Surdosage", items: [
+        "Troubles de la conscience pouvant évoluer à bas bruit vers le **coma**, convulsions, dystonies, dépression respiratoire ; tachycardie ou bradycardie, **troubles de conduction**, **QT long** ; rhabdomyolyse ; hypokaliémie, hyponatrémie, acidose.",
+        "Pas d'antidote : soins intensifs, **surveillance cardiaque**, correction des troubles ioniques ; **charbon activé** répété ; l'**hémodialyse** est efficace.",
+        "Surveillance **prolongée** : aggravation retardée possible avec la forme LP."
+      ] }
+    ],
+    liens: ["carbamazepine", "s:hyponatremie", "s:neutropenie", "s:cutane"],
+    sources: [
+      "Vidal : Tégrétol® et Tégrétol® LP (monographie, RCP du 06/02/2026) : bilan avant traitement, surveillance hématologique, hépatique et de la natrémie, HLA, surdosage.",
+      "RCP ANSM Tégrétol® (rubriques 4.3, 4.4 et 4.9)."
+    ]
+  },
+
+  agomelatine: {
+    nom: "Agomélatine", cat: "ttt", famille: "Antidépresseur", mols: ["agomelatine"],
+    resume: "Valdoxan® : transaminases",
+    desc: [
+      "Antidépresseur **mélatoninergique** (agoniste MT1/MT2, antagoniste 5-HT2C), indiqué dans l'épisode dépressif caractérisé de l'adulte.",
+      "Risque d'**hépatotoxicité** (élévation des transaminases, hépatites) : surveillance hépatique obligatoire."
+    ],
+    interet: [
+      "**Pré-thérapeutique** : éliminer une contre-indication hépatique.",
+      "**Contrôle** : calendrier des transaminases à l'instauration et à chaque augmentation de dose.",
+      "**Suivi** : bilan hépatique si signe clinique."
+    ],
+    alertes: [
+      "!!Insuffisance hépatique ou transaminases > 3 × la normale : contre-indication!!",
+      "!!Transaminases > 3 × la normale ou signes d'hépatite : arrêt immédiat!!",
+      "!!Inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine) : contre-indiqués!!"
+    ],
+    blocs: [
+      { t: "Bilan pré-thérapeutique", items: [
+        "**Transaminases (ALAT, ASAT)** chez tous les patients.",
+        "Prudence si facteur de risque hépatique : obésité, stéatose, diabète, consommation d'alcool, médicament hépatotoxique.",
+        "Pas d'utilisation à partir de **75 ans**."
+      ] },
+      { t: "Bilan de contrôle", items: [
+        "**Transaminases** à environ **3 semaines**, **6 semaines**, **12 semaines** et **24 semaines**.",
+        "**Augmentation de dose** (50 mg) : reprendre le **même calendrier** qu'à l'instauration."
+      ] },
+      { t: "Bilan de suivi", items: [
+        "Transaminases ensuite **si cliniquement justifié**.",
+        "Signes d'atteinte hépatique : urines foncées, selles décolorées, ictère, douleur de l'hypochondre droit, fatigue prolongée inexpliquée."
+      ] }
+    ],
+    cas: [
+      { t: "Transaminases élevées avant traitement", items: [
+        "**> 3 × la normale** : **contre-indication**.",
+        "Entre **1 et 3 × la normale** : prudence, bénéfice-risque, surveillance rapprochée, ou autre antidépresseur."
+      ] },
+      { t: "Élévation des transaminases au cours du traitement", items: [
+        "**≤ 3 × la normale** : **recontrôler dans les 48 h**.",
+        "**> 3 × la normale** : **arrêt immédiat**, puis contrôles réguliers jusqu'à normalisation.",
+        "Signes cliniques d'atteinte hépatique : **arrêt immédiat**."
+      ] }
+    ],
+    liens: ["agomelatine"],
+    sources: [
+      "Vidal : Valdoxan® 25 mg (monographie) et actualité Vidal sur la contre-indication hépatique (ANSM, 2013).",
+      "RCP ANSM Valdoxan® et génériques (rubriques 4.2, 4.3 et 4.4) : calendrier des dosages hépatiques.",
+      "ANSM : guide d'information destiné aux professionnels de santé sur Valdoxan® (surveillance de la fonction hépatique)."
+    ]
+  }
+};
+const bilansDe = id => Object.keys(BILANS).filter(k => (BILANS[k].mols || []).includes(id));
+
 const soma = id => SOMA_CLASSES.find(c => c.id === id);
 
 
@@ -3042,6 +3902,7 @@ function linkRow(id) {
   if (id.startsWith("u:")) { const u = URGS[id.slice(2)]; return rowLink("#/urgences/" + id.slice(2), u.nom, u.resume, "Urgence"); }
   if (id.startsWith("sm:")) { const k = id.slice(3), x = SMOLS[k]; return rowLink("#/therapeutiques/somatique/" + x.classe + "/" + k, x.nom, x.famille, "Somatique"); }
   if (id.startsWith("s:")) { const y = SYNDS[id.slice(2)]; return rowLink("#/therapeutiques/syndromes/" + id.slice(2), y.nom, y.resume, "Syndrome"); }
+  if (id.startsWith("b:")) { const k = id.slice(2); return rowLink("#/bilans/" + k, bilanNom(k, true), BILANS[k].resume, "Bilan"); }
   if (MEMOS[id]) return rowLink("#/memo/" + id, MEMOS[id].nom, MEMOS[id].tag, "Mémo");
   if (INJ[id]) return rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, INJ[id].nom, INJ[id].marques, "Injectable");
   const m = MOLS[id];
@@ -3061,6 +3922,7 @@ const ICONS = {
   urg: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2.5 12h2M19.5 12h2"/>',
   tools: '<path d="M3.5 7.5h17v12h-17z"/><path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3"/><path d="M3.5 12.5h17"/><path d="M10.5 12.5v2h3v-2"/>',
   soma: '<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-1"/><circle cx="21" cy="13" r="2"/>',
+  drop: '<path d="M12 3.2c3.4 4.3 6 7.6 6 10.9a6 6 0 0 1-12 0c0-3.3 2.6-6.6 6-10.9z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.4 2.6"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
 };
 function homeCard(href, icon, nom, desc, tag) {
@@ -3075,6 +3937,8 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-10", titre: "Bilans sanguins : Mise à jour", texte: ["Ajout d'une rubrique Bilans sanguins regroupant les bilans diagnostics et de dépistage et les bilans des traitements, avec une conduite à tenir selon les situations."] },
+  { date: "2026-12-10", titre: "Thérapeutiques : Correctif", texte: ["Clozapine : surveillance des neutrophiles alignée sur les recommandations de l'ANSM de septembre 2025."] },
   { date: "2026-12-10", titre: "Thérapeutiques : Mise à jour", texte: ["Le Vidal a été choisi comme source principale d'information concernant les thérapeutiques. Lorsque les informations y sont manquantes ou incomplètes, la source principale devient le RCP officiel de l'ANSM.", "Les fiches traitements ont été relues et corrigées en conséquence : posologies, contre-indications, interactions et spécialités retirées du marché."] },
   { date: "2026-12-08", titre: "Associations médicamenteuses : Mise à jour", texte: ["Contrôle d'association : retour aux trois champs Traitement 1, 2 et 3, avec une liste déroulante qui se réduit au fil de la saisie."] },
   { date: "2026-12-08", titre: "Apparence : Mise à jour", texte: ["Nouveau thème clair de style iOS et nouveau thème sombre ardoise et turquoise, avec une couleur par rubrique."] },
@@ -3121,6 +3985,7 @@ const Store = {
    sur le lien de la fiche et sur les liens des rubriques qui la contiennent. */
 const NOUVEAU_J = 14;
 const MAJ = {
+  "#/bilans": "2026-12-10",
   "#/therapeutiques/antidepresseurs/sertraline": "2026-12-10",
   "#/therapeutiques/antidepresseurs/escitalopram": "2026-12-10",
   "#/therapeutiques/antidepresseurs/paroxetine": "2026-12-10",
@@ -3179,6 +4044,7 @@ function ficheMeta(parts) {
   if (a === "therapeutiques" && classe(b) && MOLS[c] && !d) return m("#/therapeutiques/" + b + "/" + c, MOLS[c].nom, classe(b).nom);
   if (a === "urgences" && URGS[b]) return m("#/urgences/" + b, URGS[b].nom, "Urgence");
   if (a === "memo" && MEMOS[b]) return m("#/memo/" + b, MEMOS[b].nom, "Fiche mémo");
+  if (a === "bilans" && BILANS[b] && !c) return m("#/bilans/" + b, BILANS[b].nom, "Bilan sanguin");
   if (a === "outils" && SCORES[b]) return m("#/outils/" + b, SCORES[b].nom, "Score");
   if (a === "semio") return m("#/semio", "Sémiologie Ψ", "Dictionnaire");
   if (a === "associations" && b === "therapeutiques") return m("#/associations/therapeutiques", "Associations thérapeutiques", "Associations");
@@ -3291,6 +4157,7 @@ function setGarde(on) {
 const RUBRIQUES = [
   ["#/therapeutiques", "pill", "Thérapeutiques"],
   ["#/urgences", "urg", "Urgences psy"],
+  ["#/bilans", "drop", "Bilans sanguins"],
   ["#/memo", "book", "Fiches mémo"],
   ["#/semio", "dict", "Sémiologie Ψ"],
   ["#/outils", "tools", "Boîte à outils"],
@@ -3480,6 +4347,7 @@ function pageFiche(id) {
     section("À savoir", m.savoir) +
     (m.inj ? '<h2 class="sec">Forme injectable</h2>' + listBlock(m.inj.map(linkRow)) : "") +
     (m.soma ? '<h2 class="sec">Fiches somatiques liées</h2>' + listBlock(m.soma.map(linkRow)) : "") +
+    (bilansDe(id).length ? '<h2 class="sec">Bilans sanguins</h2>' + listBlock(bilansDe(id).map(k => linkRow("b:" + k))) : "") +
     '<p class="mention">' + MENTION + "</p>";
 }
 
@@ -3568,6 +4436,34 @@ function pageMemo(id) {
     section("Comorbidités", p.comorb) +
     section("Évolution", p.evol) +
     (p.liens && p.liens.length ? '<h2 class="sec">Fiches thérapeutiques liées</h2>' + listBlock(p.liens.map(linkRow)) : "") +
+    '<p class="mention">' + MENTION + "</p>";
+}
+
+
+/* Bilans sanguins */
+const bilanNom = (id, html) => html && BILANS[id].rouge ? '<span class="r">' + BILANS[id].nom + "</span>" : BILANS[id].nom;
+function pageBilanList() {
+  let h = '<p class="lead">Bilans diagnostics et de dépistage, puis bilans des traitements avec la conduite à tenir selon les situations.</p>';
+  BILAN_GROUPES.forEach((g, i) => {
+    if (i) h += '<hr class="bil-sep">';
+    h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => rowLink("#/bilans/" + id, bilanNom(id, true), BILANS[id].resume)));
+  });
+  return h + '<p class="mention">Sources : Vidal en priorité, puis RCP officiel de l\'ANSM, puis recommandations de la HAS ; toute autre source est précisée en bas de fiche. ' + MENTION + "</p>";
+}
+function pageBilan(id) {
+  const p = BILANS[id], ttt = p.cat === "ttt";
+  const intro = ttt
+    ? '<div class="retenir causes"><h2 class="sec">Le traitement</h2>' + pts(p.desc) + '<h2 class="sec">Intérêt du bilan</h2>' + pts(p.interet) + "</div>"
+    : '<div class="retenir"><h2 class="sec">Objectif du bilan</h2>' + pts(p.objectif) + "</div>";
+  return '<div class="fiche-head"><h2' + (p.rouge ? ' class="rouge"' : "") + ">" + p.nom + '</h2><span class="famille">' +
+    (ttt ? "Bilan thérapeutique · " : "") + p.famille + "</span></div>" +
+    intro +
+    '<section class="alertes"><h2 class="sec">À ne pas manquer</h2>' + pts(p.alertes) + "</section>" +
+    p.blocs.map(b => section(b.t, b.items)).join("") +
+    (p.cas && p.cas.length ? '<p class="cas-lead">Cas de figure : touchez une situation pour afficher un début de prise en charge.</p>' +
+      p.cas.map(c => '<section class="cas"><h2 class="sec">Cas : ' + c.t + '</h2><ol class="usteps">' + c.items.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol></section>").join("") : "") +
+    (p.liens && p.liens.length ? '<h2 class="sec">Fiches liées</h2>' + listBlock(p.liens.map(linkRow)) : "") +
+    '<section class="sources"><h2 class="sec">Sources</h2>' + pts(p.sources) + "</section>" +
     '<p class="mention">' + MENTION + "</p>";
 }
 
@@ -4743,6 +5639,11 @@ function bindSearch() {
       if (norm(m.nom + " " + m.marques + " " + m.famille + " injectable injection lp retard action prolongee").includes(t))
         rows.push(rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, m.nom, m.marques + " · injectable", "Injectable"));
     });
+    if (norm("bilans sanguins bilan biologique biologie prise de sang surveillance").includes(t)) rows.push(rowLink("#/bilans", "Bilans sanguins", "Bilans diagnostics et bilans des traitements", "Bilan"));
+    Object.keys(BILANS).forEach(id => {
+      const p = BILANS[id];
+      if (norm(p.nom + " " + p.resume + " bilan").includes(t)) rows.push(rowLink("#/bilans/" + id, bilanNom(id, true), p.resume, "Bilan"));
+    });
     if (norm("urgences psy urgence").includes(t)) rows.push(rowLink("#/urgences", "Urgences psy", "Conduites à tenir en urgence", "Urgence"));
     Object.keys(URGS).forEach(id => {
       const p = URGS[id];
@@ -5244,8 +6145,9 @@ function bindScore(id) {
    L'état fermé est retenu par titre de section, sur toutes les fiches (ex. « Bilan pré-thérapeutique »). */
 const CHEV_D = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const getReplies = () => Store.get("replies", []);
+const getCasOuverts = () => Store.get("casOuverts", []);
 function rendFold(wrap, h, body) {
-  const t = h.textContent.trim(), ferme = getReplies().includes(t);
+  const t = h.textContent.trim(), ferme = wrap.classList.contains("cas") ? !getCasOuverts().includes(t) : getReplies().includes(t);
   wrap.classList.add("fold");
   h.classList.add("fold-h");
   h.innerHTML = '<button type="button" class="fold-t" aria-expanded="' + !ferme + '"><span>' + h.innerHTML + "</span>" + CHEV_D + "</button>";
@@ -5254,7 +6156,7 @@ function rendFold(wrap, h, body) {
   body.hidden = ferme;
 }
 function foldify(root) {
-  const stop = el => el.matches("h2.sec, section, .retenir, .fiche-head, .mention, ul.cards");
+  const stop = el => el.matches("h2.sec, section, .retenir, .fiche-head, .mention, ul.cards, .cas-lead");
   Array.from(root.children).forEach(el => {
     if (el.parentNode !== root) return;
     if (el.matches("h2.sec")) {
@@ -5265,7 +6167,7 @@ function foldify(root) {
       const wrap = document.createElement("div");
       root.insertBefore(wrap, el); wrap.appendChild(el); wrap.appendChild(body);
       rendFold(wrap, el, body);
-    } else if (el.matches("section.legal, section.sources")) {
+    } else if (el.matches("section.legal, section.sources, section.cas")) {
       const h = el.querySelector(":scope > h2.sec");
       if (!h) return;
       const body = document.createElement("div"); body.className = "fold-b";
@@ -5281,7 +6183,9 @@ app.addEventListener("click", e => {
   const wrap = b.closest(".fold"), h = b.parentNode, body = wrap.querySelector(":scope > .fold-b");
   const ferme = !wrap.classList.contains("closed");
   wrap.classList.toggle("closed", ferme); body.hidden = ferme; b.setAttribute("aria-expanded", !ferme);
-  const t = h.dataset.t, l = getReplies().filter(x => x !== t);
+  const t = h.dataset.t;
+  if (wrap.classList.contains("cas")) { const o = getCasOuverts().filter(x => x !== t); Store.set("casOuverts", ferme ? o : o.concat(t)); return; }
+  const l = getReplies().filter(x => x !== t);
   Store.set("replies", ferme ? l.concat(t) : l);
 });
 
@@ -5308,12 +6212,12 @@ function ficheSommaire(root) {
     const el = h.closest(".fold, section") || h;
     if (!t || cibles.some(c => c.el === el)) return;
     el.classList.add("jump-t");
-    cibles.push({ t: t, el: el, al: !!h.closest(".alertes") });
+    cibles.push({ t: t, el: el, al: !!h.closest(".alertes"), ca: !!h.closest(".cas") });
   });
   if (cibles.length < 3) return;
   const nav = document.createElement("nav");
   nav.className = "jump"; nav.setAttribute("aria-label", "Sections de la fiche");
-  nav.innerHTML = cibles.map((c, i) => '<button type="button" data-j="' + i + '"' + (c.al ? ' class="al"' : "") + ">" + jumpLabel(c.t) + "</button>").join("");
+  nav.innerHTML = cibles.map((c, i) => '<button type="button" data-j="' + i + '"' + (c.al ? ' class="al"' : c.ca ? ' class="ca"' : "") + ">" + jumpLabel(c.t) + "</button>").join("");
   head.after(nav);
   const btns = Array.from(nav.children);
   const actif = i => btns.forEach((b, k) => {
@@ -5346,7 +6250,7 @@ function ficheSommaire(root) {
 }
 
 /* ---------- Lot 3 : notes perso (en bas de chaque fiche, enregistrées automatiquement sur l'appareil) ---------- */
-const estFiche = h => /^#\/(therapeutiques|urgences|memo)\/./.test(h) && h !== "#/therapeutiques/syndromes";
+const estFiche = h => /^#\/(therapeutiques|urgences|memo|bilans)\/./.test(h) && h !== "#/therapeutiques/syndromes";
 const getNotes = () => Store.get("notes", {});
 function notesBloc(h) {
   const sec = document.createElement("section");
@@ -5439,6 +6343,8 @@ function route() {
   else if (a === "actualites" && b === "maj" && !c) { html = pageMajs(); title = "Mise à jour"; parent = "#/actualites"; }
   else if (a === "actualites" && b === "maj" && maj(c)) { html = pageActu(maj(c)); title = "Mise à jour"; parent = "#/actualites/maj"; }
   else if (a === "actualites" && actu(b)) { html = pageActu(actu(b)); title = "Actualités"; parent = "#/actualites"; }
+  else if (a === "bilans" && !b) { html = pageBilanList(); title = "Bilans sanguins"; parent = "#/"; }
+  else if (a === "bilans" && BILANS[b] && !c) { html = pageBilan(b); title = BILANS[b].nom; parent = "#/bilans"; }
   else if (a === "memo" && !b) { html = pageMemoList(); title = "Fiches mémo"; parent = "#/"; }
   else if (a === "memo" && MEMOS[b]) { html = pageMemo(b); title = MEMOS[b].nom; parent = "#/memo"; }
   else if (a === "semio" && (!b || semioCadre(b))) {
