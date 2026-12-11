@@ -983,7 +983,7 @@ const MOLS = {
 };
 
 /* ---------- Données : formes injectables des antipsychotiques ---------- */
-/* clés : nom, marques, famille, oral, alertes, indications, intro, surveillance, rythme, posologie, dosages, savoir */
+/* clés : nom, marques, famille, oral, alertes, indications, intro, surveillance, rythme, posologie, dosages, oubli, sources, savoir */
 const INJ_GROUPES = [
   { nom: "2e génération", ids: ["risperidone_lp", "paliperidone_1m", "paliperidone_3m", "aripiprazole_lp", "olanzapine_lp"] },
   { nom: "1re génération", ids: ["haloperidol_dec", "zuclopenthixol", "pipotiazine"] }
@@ -994,7 +994,8 @@ const INJ_RETENIR = [
   "Les **équivalences** orale vers injectable sont **indicatives** : l'état clinique prime.",
   "Injection IM profonde, **rotation des sites** ; ne pas masser.",
   "!!Effets indésirables prolongés après l'arrêt (plusieurs semaines à plusieurs mois selon la forme)!!",
-  "!!Surveillance identique à la forme orale : extrapyramidale, prolactine, métabolique, ECG!!"
+  "!!Surveillance identique à la forme orale : extrapyramidale, prolactine, métabolique, ECG!!",
+  "**Oubli ou injection non réalisée** : conduite propre à chaque molécule, selon le RCP (rubrique « Oubli ou injection non réalisée » de chaque fiche)."
 ];
 const INJ = {
   risperidone_lp: {
@@ -1006,6 +1007,8 @@ const INJ = {
     rythme: ["**Toutes les 2 semaines**."],
     posologie: ["Rispéridone orale **≤ 4 mg/j** : **25 mg** toutes les 2 semaines.", "Rispéridone orale **> 4 mg/j** : **37,5 mg** toutes les 2 semaines (voire 50 mg).", "Maximum : **50 mg toutes les 2 semaines**.", "Ajustement de dose pas plus d'une fois toutes les 4 semaines."],
     dosages: ["Flacons de **25, 37,5 et 50 mg**.", "IM profonde, fessier ou deltoïde."],
+    oubli: ["!!Le RCP ne prévoit pas de conduite à tenir spécifique en cas d'oubli ou de retard d'injection.!!", "Repères du RCP : après une injection, **latence de 3 semaines** (libération initiale < 1 %), libération principale de la 3e à la 7e semaine ; concentrations stables **4 à 6 semaines** après la dernière injection, élimination terminée **7 à 8 semaines** après.", "À l'instauration, le RCP impose une **couverture antipsychotique orale pendant 3 semaines** du fait de cette latence.", "Notice : ne pas arrêter le traitement sans avis médical ; prévenir le médecin en cas de rendez-vous manqué."],
+    sources: ["RCP Risperdal Consta® L.P. (ANSM, base de données publique des médicaments) : rubriques 4.2 et 5.2."],
     savoir: ["Existe en forme mensuelle et à plus longue durée d'action chez le même principe actif (palipéridone)."]
   },
   paliperidone_1m: {
@@ -1017,6 +1020,8 @@ const INJ = {
     rythme: ["**Tous les mois**, 1 mois après la 2e injection d'initiation (± 7 jours)."],
     posologie: ["Entretien : **75 mg par mois** par défaut, ajusté de **25 à 150 mg** selon l'efficacité et la tolérance.", "Pas de table d'équivalence orale stricte : initiation fixe puis ajustement.", "Relais depuis la **rispéridone LP** : Xeplion à la date de la prochaine injection prévue."],
     dosages: ["Seringues de **25, 50, 75, 100 et 150 mg**.", "Entretien : deltoïde ou fessier."],
+    oubli: ["**Fenêtres d'administration** : 2e dose d'initiation à J8 **± 4 jours** ; injections mensuelles **± 7 jours**.", "**Oubli de la 2e dose d'initiation** (temps écoulé depuis la 1re injection) :", "**< 4 semaines** : **100 mg** en **deltoïde** dès que possible, puis **75 mg** (deltoïde ou fessier) **5 semaines après la 1re injection**, puis reprise mensuelle (25 à 150 mg).", "**4 à 7 semaines** : **100 mg** en deltoïde dès que possible, **100 mg** en deltoïde **1 semaine plus tard**, puis reprise mensuelle.", "**> 7 semaines** : !!reprendre le schéma d'initiation complet (150 mg J1, 100 mg J8, en deltoïde)!!", "**Oubli d'une dose d'entretien** (temps écoulé depuis la dernière injection) :", "**1 mois à 6 semaines** : injecter la dose habituelle **dès que possible**, puis reprise mensuelle.", "**> 6 semaines à 6 mois**, patient stabilisé à **25 à 100 mg** : même dose en **deltoïde** dès que possible, même dose en deltoïde **1 semaine plus tard**, puis reprise mensuelle.", "**> 6 semaines à 6 mois**, patient stabilisé à **150 mg** : **100 mg** en deltoïde dès que possible, **100 mg** en deltoïde 1 semaine plus tard, puis reprise de **150 mg** mensuels.", "**> 6 mois** : !!reprendre le schéma d'initiation complet!!"],
+    sources: ["RCP Xeplion® (EMA, information produit en français) : rubrique 4.2, « Oubli de doses »."],
     savoir: ["Forme de départ pour la palipéridone à 3 mois."]
   },
   paliperidone_3m: {
@@ -1028,6 +1033,8 @@ const INJ = {
     rythme: ["**Tous les 3 mois** (± 2 semaines)."],
     posologie: ["Dose = **3,5 × la dose mensuelle** de palipéridone :", "**50 mg** → **175 mg**", "**75 mg** → **263 mg**", "**100 mg** → **350 mg**", "**150 mg** → **525 mg**"],
     dosages: ["Seringues de **175, 263, 350 et 525 mg**.", "Deltoïde ou fessier."],
+    oubli: ["Fenêtre d'administration : **± 2 semaines** autour de l'échéance des 3 mois.", "**3,5 à 4 mois** depuis la dernière injection : injecter la dose habituelle de Trevicta® **dès que possible**, puis reprise tous les 3 mois.", "**4 à 9 mois** : réinitiation par palipéridone **mensuelle en deltoïde** à J1 et J8, puis Trevicta® **1 mois après J8** (deltoïde ou fessier) :", "Trevicta® **175 mg** → **50 mg** J1 et **50 mg** J8, puis **175 mg**", "Trevicta® **263 mg** → **75 mg** J1 et **75 mg** J8, puis **263 mg**", "Trevicta® **350 mg** → **100 mg** J1 et **100 mg** J8, puis **350 mg**", "Trevicta® **525 mg** → **100 mg** J1 et **100 mg** J8, puis **525 mg**", "**> 9 mois** : !!réinitier par palipéridone mensuelle selon son RCP (150 mg J1, 100 mg J8)!! ; Trevicta® peut être repris après une stabilisation suffisante, **de préférence ≥ 4 mois**."],
+    sources: ["RCP Trevicta® (EMA, information produit en français) : rubrique 4.2, « Oubli de doses »."],
     savoir: ["Intéressante en cas de bonne stabilité et de bonne tolérance sur plusieurs mois.", "Forme semestrielle (Byannli® 700 ou 1 000 mg) possible chez le patient stabilisé sous Xeplion® 100 à 150 mg ou Trevicta® 350 à 525 mg."]
   },
   aripiprazole_lp: {
@@ -1039,6 +1046,8 @@ const INJ = {
     rythme: ["**Tous les mois**, intervalle d'au moins **26 jours**."],
     posologie: ["Dose standard : **400 mg par mois**.", "En cas d'effet indésirable : **300 mg par mois**.", "Mauvais métaboliseurs du CYP2D6 ou inhibiteurs puissants : **300 mg**, voire 200 mg, selon le RCP.", "Pas de table d'équivalence orale : patient stabilisé sous aripiprazole oral (au moins 10 mg/j)."],
     dosages: ["Flacons ou seringues de **300 et 400 mg**.", "Deltoïde ou fessier."],
+    oubli: ["**Forme mensuelle (300 ou 400 mg) : oubli de la 2e ou de la 3e injection** (temps écoulé depuis la dernière injection) :", "**> 4 et < 5 semaines** : injection **dès que possible**, puis reprise mensuelle.", "**> 5 semaines** : !!réintroduire l'aripiprazole oral pendant 14 jours!! à partir de l'injection suivante, **ou** faire **2 injections distinctes le même jour** (2 sites) avec **20 mg d'aripiprazole oral** en dose unique ; puis reprise mensuelle.", "**Forme mensuelle : oubli de la 4e injection ou des suivantes** (état d'équilibre atteint) :", "**> 4 et < 6 semaines** : injection **dès que possible**, puis reprise mensuelle.", "**> 6 semaines** : !!même conduite : aripiprazole oral 14 jours, ou 2 injections le même jour + 20 mg oral!!, puis reprise mensuelle.", "**Forme tous les 2 mois (720 ou 960 mg)** :", "**> 8 et < 14 semaines** depuis la dernière injection : injection **dès que possible**, puis reprise tous les 2 mois.", "**> 14 semaines** : !!injection avec aripiprazole oral pendant 14 jours, ou 2 injections séparées le même jour (960 + 400 mg, ou 720 + 300 mg) avec 20 mg d'aripiprazole oral!!, puis reprise tous les 2 mois."],
+    sources: ["RCP Abilify Maintena® 300/400 mg et 720/960 mg (EMA, information produit en français) : rubrique 4.2, « Oubli de doses »."],
     savoir: ["Peu métabolique et peu sédatif.", "Forme tous les 2 mois : **960 mg** (720 mg si besoin), au moins 26 jours après une injection de 400 mg, puis tous les 56 jours."]
   },
   olanzapine_lp: {
@@ -1050,6 +1059,8 @@ const INJ = {
     rythme: ["**Toutes les 2 semaines** ou **toutes les 4 semaines**."],
     posologie: ["Olanzapine orale **10 mg/j** : **210 mg/2 sem** ou **405 mg/4 sem** pendant 8 semaines, puis **150 mg/2 sem** ou **300 mg/4 sem**.", "Olanzapine orale **15 mg/j** : **300 mg/2 sem** pendant 8 semaines, puis **210 mg/2 sem** ou **405 mg/4 sem**.", "Olanzapine orale **20 mg/j** : **300 mg/2 sem**, en entretien également.", "Maximum : **300 mg/2 sem** ou **405 mg/4 sem**."],
     dosages: ["Flacons de **210, 300 et 405 mg**."],
+    oubli: ["!!Le RCP ne prévoit aucune conduite à tenir spécifique en cas d'oubli : aucun délai seuil (par exemple au-delà de 2 mois) n'est défini par le RCP, l'ANSM ou la HAS.!! La reprise relève de l'évaluation clinique.", "Notice : en cas d'injection manquée, **programmer la prochaine injection dès que possible**.", "Repère du RCP : le pamoate libère l'olanzapine de façon lente et continue pendant **environ 6 à 8 mois** après la dernière injection ; surveillance clinique, **surtout les 2 premiers mois** après l'arrêt.", "Si une **supplémentation par olanzapine orale** est cliniquement indiquée : dose totale des 2 formes **≤ l'équivalent de 20 mg/j** d'olanzapine orale (RCP).", "**Injection impossible** (ANSM, tension d'approvisionnement 2025) : relais par **olanzapine orale à très faible dose** débutée **à la date prévue de l'injection suivante**, surveillance clinique attentive **les 2 premiers mois**, puis titration progressive selon la réponse et la tolérance.", "Relais vers un autre antipsychotique d'action prolongée (ANSM 2025) : passer d'abord par la **forme orale** du nouvel antipsychotique (tolérance, efficacité), débutée à très faible dose à la date prévue de l'injection.", "Toute nouvelle injection reste soumise à la **surveillance post-injection de 3 heures**."],
+    sources: ["RCP et notice Zypadhera® (EMA, information produit en français) : rubriques 4.2 et 4.4, notice rubrique 3.", "ANSM, « Tensions en Zypadhera (olanzapine) : conduites à tenir et mesures pour limiter l'impact » (10/07/2025, mis à jour le 13/08/2025 et le 04/12/2026 : mesures levées)."],
     savoir: ["Efficace, mais très **métabolique**.", "Nécessite une organisation de la surveillance post-injection."]
   },
   haloperidol_dec: {
@@ -1061,6 +1072,8 @@ const INJ = {
     rythme: ["**Toutes les 4 semaines**."],
     posologie: ["Dose du décanoate (mg/4 semaines) ≈ **10 à 15 × la dose orale quotidienne** (mg/j).", "Exemple : **10 mg/j** par voie orale → **100 à 150 mg toutes les 4 semaines**.", "Plafond usuel : environ **300 mg par mois**, selon le RCP."],
     dosages: ["Ampoule à **50 mg/mL**.", "IM profonde, fessier ; volume limité par site (fractionner au-delà de 3 mL)."],
+    oubli: ["!!Le RCP ne prévoit pas de conduite à tenir spécifique en cas d'oubli ou de retard d'injection.!!", "Notice : en cas de rendez-vous manqué, **contacter immédiatement le médecin** pour fixer un nouveau rendez-vous ; ne pas arrêter sans avis médical.", "Repères du RCP : injections habituellement espacées de **4 semaines** ; demi-vie d'élimination terminale moyenne de **3 semaines** ; pic plasmatique **3 à 9 jours** après l'injection ; état d'équilibre en **2 à 4 mois**.", "Le RCP autorise un **complément par halopéridol oral** (transition, ajustement de dose, exacerbation) : dose orale totale **≤ 20 mg/j** chez l'adulte (**5 mg/j** chez le sujet âgé)."],
+    sources: ["RCP et notice Haldol Decanoas® (ANSM, base de données publique des médicaments) : rubriques 4.2 et 5.2."],
     savoir: ["Forme la plus ancienne et la moins chère ; effets extrapyramidaux plus fréquents que les 2e générations."]
   },
   zuclopenthixol: {
@@ -1072,6 +1085,8 @@ const INJ = {
     rythme: ["Action prolongée : **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **toutes les 2 à 3 jours**, cure courte de **6 jours maximum** (RCP)."],
     posologie: ["Action prolongée : **200 à 400 mg** par injection, **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **50 à 150 mg** par injection, cure courte.", "Pas d'équivalence orale simple et fiable : adapter sur la clinique (RCP)."],
     dosages: ["Action prolongée : **200 mg/mL**.", "Action semi-prolongée : **50 mg/mL**."],
+    oubli: ["!!Le RCP ne prévoit pas de conduite à tenir en cas d'oubli ou de retard d'injection!! (notice : « Sans objet »).", "Repères du RCP (action prolongée) : **200 à 400 mg toutes les 2 à 4 semaines** ; pic sérique **environ 1 semaine** après l'injection ; demi-vie de libération du dépôt estimée à **19 jours**."],
+    sources: ["RCP et notice Clopixol® Action prolongée (ANSM, base de données publique des médicaments) : rubriques 4.2 et 5.2."],
     savoir: ["Intérêt dans les **psychoses avec agitation** ; sédation plus marquée que l'halopéridol."]
   },
   pipotiazine: {
@@ -3925,6 +3940,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-11", titre: "Formes injectables : Mise à jour", type: "info", texte: ["Ajout, sur chaque fiche de forme injectable, de la conduite à tenir en cas d'oubli ou d'injection non réalisée, d'après les RCP et l'ANSM."] },
   { date: "2026-12-10", titre: "Bilans sanguins : Mise à jour", type: "fonc", texte: ["Ajout d'une rubrique Bilans sanguins regroupant les bilans diagnostics et de dépistage et les bilans des traitements, avec une conduite à tenir selon les situations."] },
   { date: "2026-12-10", titre: "Thérapeutiques : Correctif", type: "info", texte: ["Clozapine : surveillance des neutrophiles alignée sur les recommandations de l'ANSM de septembre 2025."] },
   { date: "2026-12-10", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Le Vidal a été choisi comme source principale d'information concernant les thérapeutiques. Lorsque les informations y sont manquantes ou incomplètes, la source principale devient le RCP officiel de l'ANSM.", "Les fiches traitements ont été relues et corrigées en conséquence : posologies, contre-indications, interactions et spécialités retirées du marché."] },
@@ -3950,6 +3966,8 @@ const Store = {
    sur le lien de la fiche et sur les liens des rubriques qui la contiennent. */
 const NOUVEAU_J = 14;
 const MAJ = {
+  "#/therapeutiques/antipsychotiques/injectables/olanzapine_lp": "2026-12-11",
+  "#/therapeutiques/antipsychotiques/injectables/haloperidol_dec": "2026-12-11",
   "#/bilans": "2026-12-10",
   "#/therapeutiques/antidepresseurs/sertraline": "2026-12-10",
   "#/therapeutiques/antidepresseurs/escitalopram": "2026-12-10",
@@ -3972,11 +3990,11 @@ const MAJ = {
   "#/therapeutiques/thymoregulateurs/valproate": "2026-12-10",
   "#/therapeutiques/thymoregulateurs/lamotrigine": "2026-12-10",
   "#/therapeutiques/thymoregulateurs/carbamazepine": "2026-12-10",
-  "#/therapeutiques/antipsychotiques/injectables/risperidone_lp": "2026-12-10",
-  "#/therapeutiques/antipsychotiques/injectables/paliperidone_1m": "2026-12-10",
-  "#/therapeutiques/antipsychotiques/injectables/paliperidone_3m": "2026-12-10",
-  "#/therapeutiques/antipsychotiques/injectables/aripiprazole_lp": "2026-12-10",
-  "#/therapeutiques/antipsychotiques/injectables/zuclopenthixol": "2026-12-10",
+  "#/therapeutiques/antipsychotiques/injectables/risperidone_lp": "2026-12-11",
+  "#/therapeutiques/antipsychotiques/injectables/paliperidone_1m": "2026-12-11",
+  "#/therapeutiques/antipsychotiques/injectables/paliperidone_3m": "2026-12-11",
+  "#/therapeutiques/antipsychotiques/injectables/aripiprazole_lp": "2026-12-11",
+  "#/therapeutiques/antipsychotiques/injectables/zuclopenthixol": "2026-12-11",
   "#/therapeutiques/antipsychotiques/injectables/pipotiazine": "2026-12-10",
   "#/switch": "2026-12-10",
   "#/associations/controle": "2026-12-08",
@@ -4359,7 +4377,9 @@ function pageInj(id) {
     section("Rythme", m.rythme) +
     section("Posologie", m.posologie) +
     section("Dosages", m.dosages) +
+    section("Oubli ou injection non réalisée", m.oubli) +
     section("À savoir", m.savoir) +
+    (m.sources ? '<section class="sources"><h2 class="sec">Sources</h2>' + pts(m.sources) + "</section>" : "") +
     (m.oral ? '<h2 class="sec">Forme orale</h2>' + listBlock([linkRow(m.oral)]) : "") +
     '<p class="mention">' + fmt("!!Équivalences indicatives!! : la conversion dépend du patient, de la molécule et de la tolérance. Se référer au RCP du produit.") + " " + MENTION + "</p>";
 }
