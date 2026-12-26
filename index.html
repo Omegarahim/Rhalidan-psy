@@ -667,7 +667,7 @@ const fmt = s => String(s)
   .replace(/\*\*(.+?)\*\*/g, '<b class="k">$1</b>');
 
 const MENTION = "Aide-mémoire pédagogique rédigé à partir des RCP et des recommandations usuelles (Collège de psychiatrie, HAS, DSM-5, CANMAT). À recouper avec le RCP et les recommandations en vigueur avant toute décision clinique.";
-const SOURCES_ACCUEIL = "Sources : Vidal (source principale pour les thérapeutiques), à défaut RCP officiel de l'ANSM ; Collège national des universitaires de psychiatrie (CNUP), HAS, Thésaurus des interactions de l'ANSM, DSM-5, CANMAT et CANMAT/ISBD, NICE, SPS (NHS), Psychopharmacology Institute, SFMU.";
+const SOURCES_ACCUEIL = "Sources : base de données publique des médicaments (RCP officiels de l'ANSM), complétée ponctuellement par le Vidal ; Collège national des universitaires de psychiatrie (CNUP), HAS, Thésaurus des interactions de l'ANSM, DSM-5, CANMAT et CANMAT/ISBD, NICE, SPS (NHS), Psychopharmacology Institute, SFMU.";
 
 /* ---------- Données : classes ---------- */
 const CLASSES = [
@@ -827,12 +827,13 @@ const MOLS = {
     nom: "Duloxétine", marques: "Génériques (Cymbalta® retiré du marché fin 2025)", famille: "IRSNa", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**Trouble anxieux généralisé**", "**Douleur neuropathique diabétique**"],
     intro: ["EDC : **60 mg/j** en 1 prise (30 mg/j la 1re semaine possible pour la tolérance digestive).", "TAG : **30 mg/j** (60 mg/j si EDC associé)."],
-    posologie: ["EDC : **60 à 120 mg/j** en 1 à 2 prises ; bénéfice non démontré au-delà de 60 mg/j.", "TAG : **30 à 120 mg/j**.", "Douleur neuropathique diabétique : **60 mg/j**, réévaluer à 2 mois.", "Maximum **120 mg/j** (60 mg par prise)."],
+    posologie: ["EDC : **60 à 120 mg/j** en 1 à 2 prises ; bénéfice non démontré au-delà de 60 mg/j.", "TAG : **30 à 120 mg/j**.", "Douleur neuropathique diabétique : **60 mg/j** ; si réponse insuffisante, jusqu'à **120 mg/j** en prises fractionnées ; réévaluer à 2 mois.", "Maximum **120 mg/j** (60 mg par prise)."],
     ei: ["**Nausées**, sécheresse buccale, constipation, perte d'appétit.", "Céphalées, vertiges, somnolence ou insomnie, fatigue, **sueurs**.", "**Troubles sexuels fréquents** : baisse de la **libido**, **troubles de l'érection**, retard d'éjaculation, anorgasmie.", "Élévation modérée de la TA."],
     bilan: ["**Tension artérielle**.", "Bilan hépatique si antécédent hépatique ou consommation d'alcool."],
     surveillance: ["TA.", "Transaminases si symptôme ou facteur de risque.", "Nausées en début de traitement."],
-    alertes: ["!!Contre-indiquée : insuffisance hépatique, insuffisance rénale sévère (clairance < 30 mL/min), HTA non contrôlée!!", "!!Hépatotoxicité : éviter la consommation excessive d'alcool!!", "!!Syndrome de discontinuation!!", "!!Contre-indiquée avec les IMAO irréversibles, la fluvoxamine et l'énoxacine ; ciprofloxacine déconseillée (CYP1A2)!!"],
-    savoir: ["Utile en cas de **douleurs physiques associées** à la dépression."]
+    alertes: ["!!Contre-indiquée : insuffisance hépatique, insuffisance rénale sévère (clairance < 30 mL/min), HTA non contrôlée!!", "!!Hépatotoxicité : éviter la consommation excessive d'alcool!!", "!!Syndrome de discontinuation!!", "!!Contre-indiquée avec les IMAO irréversibles, la fluvoxamine, la ciprofloxacine et l'énoxacine (inhibiteurs puissants du CYP1A2)!!"],
+    savoir: ["**Tabac** : concentrations réduites de moitié environ chez le fumeur (RCP).", "Utile en cas de **douleurs physiques associées** à la dépression."],
+    sources: ["RCP Duloxétine Accord® 60 mg, base de données publique des médicaments (ANSM, 10/06/2025)."]
   },
   mirtazapine: {
     nom: "Mirtazapine", marques: "Norset®", famille: "Autre mécanisme", classe: "antidepresseurs",
@@ -871,12 +872,13 @@ const MOLS = {
     nom: "Clomipramine", marques: "Anafranil®", famille: "Tricyclique", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**TOC** (dès 15 ans pour cette forme)", "**Prévention des attaques de panique**", "Épisodes dépressifs de la schizophrénie, en association au neuroleptique", "Douleur neuropathique de l'adulte"],
     intro: ["**25 à 75 mg/j** au début, en 1 à 3 prises.", "Augmentation **progressive** selon la tolérance."],
-    posologie: ["Dépression : **75 à 150 mg/j**, réévaluer à 3 semaines.", "TOC : début **25 mg/j**, paliers progressifs, **25 à 150 mg/j**, maximum **250 mg/j**.", "Trouble panique : **20 à 150 mg/j**, instauration progressive."],
+    posologie: ["Dépression : **75 à 150 mg/j**, réévaluer à 3 semaines.", "TOC : début **25 mg/j**, paliers progressifs, **25 à 150 mg/j**, maximum **250 mg/j**.", "TOC de 10 à 15 ans : début **25 mg/j**, puis 25 à 100 mg/j, sans dépasser **3 mg/kg/j**.", "Trouble panique : **20 à 150 mg/j**, instauration progressive.", "Douleur neuropathique : **10 à 25 mg/j** la 1re semaine, paliers hebdomadaires de 10 à 25 mg, jusqu'à **150 mg/j**."],
     ei: ["**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire, vision floue.", "**Somnolence**, vertiges, **hypotension orthostatique**, tachycardie.", "**Sueurs**, tremblements, prise de poids.", "**Troubles sexuels très fréquents** : baisse de la **libido**, **troubles de l'érection**, retard d'éjaculation, anorgasmie."],
     bilan: ["**ECG** avant l'introduction (conduction, QT), surtout après 50 ans ou si cardiopathie.", "Kaliémie.", "TA couché et debout."],
     surveillance: ["ECG pendant le traitement.", "Hypotension orthostatique.", "Effets anticholinergiques : constipation, rétention urinaire, confusion.", "Poids."],
     alertes: ["!!Toxicité cardiaque en cas de surdosage : limiter les quantités délivrées si risque suicidaire!!", "!!Contre-indiquée : infarctus du myocarde récent, glaucome à angle fermé, risque de rétention urinaire (obstacle urétroprostatique)!!", "!!Troubles du rythme ou de la conduction, QT long : prudence et ECG!!", "!!Agranulocytose (rare) : NFS si fièvre ou angine!!", "!!Abaisse le seuil épileptogène!!", "!!Contre-indiquée avec les IMAO!!"],
-    savoir: ["**Référence dans les TOC** résistants.", "Réservée aux formes sévères ou résistantes, après essai d'un ISRS."]
+    savoir: ["**Référence dans les TOC** résistants.", "Réservée aux formes sévères ou résistantes, après essai d'un ISRS."],
+    sources: ["Posologies de l'enfant et de la douleur neuropathique : Vidal, fiche clomipramine."]
   },
 
   /* ---- Antipsychotiques ---- */
@@ -903,19 +905,28 @@ const MOLS = {
     surveillance: ["**Poids mensuel** les 3 premiers mois.", "Glycémie et lipides à 3 mois, puis annuels.", "Sédation."],
     alertes: ["!!Prise de poids rapide, syndrome métabolique, diabète!!", "!!Contre-indiquée : risque de glaucome à angle fermé!!", "!!Olanzapine IM avec benzodiazépine par voie parentérale : risque d'hypotension et de dépression cardiorespiratoire, à éviter!!", "!!Forme injectable LP : syndrome post-injection (sédation, confusion), surveillance de 3 heures!!", "!!Arrêt du tabac : augmentation de l'olanzapinémie (CYP1A2)!!"],
     savoir: ["Très efficace dans la **manie** et la **schizophrénie**.", "Avec la clozapine, l'antipsychotique le plus **métabolique**."],
-    soma: ["sm:tabac-psy"]
+    soma: ["sm:tabac-psy"],
+    ij: {
+      forme: ["Flacon de **10 mg** de poudre à reconstituer (Zyprexa® IM, action rapide, usage hospitalier) : **5 mg/mL** après reconstitution.", "!!À ne pas confondre avec Zypadhera® (action prolongée)!!"],
+      ind: ["**Agitation** de la schizophrénie ou de l'épisode maniaque, quand la voie orale n'est pas adaptée"],
+      poso: ["**10 mg IM** (5 à 7,5 mg si besoin), 2e injection de **5 à 10 mg** possible après **2 heures**.", "Au plus **3 injections par 24 h**, **20 mg/j** toutes formes comprises, pendant **3 jours**.", "Après 60 ans : **2,5 à 5 mg** par injection. Insuffisance rénale ou hépatique : débuter à **5 mg**."],
+      mode: ["Voie **intramusculaire** ; !!ni IV, ni sous-cutanée!!."],
+      prec: ["!!Benzodiazépine injectable : pas en même temps ; attendre au moins 1 heure après l'olanzapine IM!!", "Pression artérielle, pouls, respiration et vigilance surveillés de près pendant **4 heures**.", "!!À éviter : infarctus ou angor instable, hypotension sévère, bradycardie!!"]
+    },
+    sources: ["Forme IM : Vidal, monographie Zyprexa® 10 mg injectable (RCP du 08/02/2024) ; la base publique n'en affiche pas le RCP."]
   },
   aripiprazole: {
     nom: "Aripiprazole", marques: "Abilify®, Abilify Maintena® (injectable)", famille: "2e génération", classe: "antipsychotiques",
     inj: ["aripiprazole_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives maniaques"],
-    intro: ["Schizophrénie : **10 à 15 mg/j** en 1 prise.", "Manie : **15 mg/j** en 1 prise."],
+    intro: ["Schizophrénie : **10 à 15 mg/j** en 1 prise.", "Manie : **15 mg/j** en 1 prise.", "Adolescent (manie dès 13 ans, 12 semaines au plus) : **2 mg/j** 2 jours, **5 mg/j** 2 jours, puis **10 mg/j**."],
     posologie: ["Schizophrénie : **15 mg/j** habituellement (10 à 30 mg/j).", "Manie et prévention des récidives maniaques : **15 à 30 mg/j**.", "Maximum **30 mg/j**."],
     ei: ["**Akathisie** (agitation motrice), souvent prise pour de l'anxiété.", "Insomnie, agitation, anxiété.", "Nausées, céphalées, somnolence, tremblements.", "Prise de poids modérée.", "Peu d'effets sexuels et pas d'hyperprolactinémie."],
     bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG."],
     surveillance: ["**Akathisie** : agitation motrice, parfois prise pour de l'anxiété.", "Impulsivité (jeu, achats, hypersexualité).", "Surveillance métabolique."],
     alertes: ["!!Akathisie fréquente!!", "!!Troubles du contrôle des impulsions : jeu pathologique, hypersexualité, achats compulsifs!!", "!!Inhibiteurs puissants du CYP2D6 ou du CYP3A4 (paroxétine, fluoxétine, kétoconazole) : réduire la dose de moitié ; inducteurs (carbamazépine) : doubler la dose (RCP)!!"],
-    savoir: ["**Peu métabolique**, neutre ou favorable sur la prolactine.", "Peu sédatif."]
+    savoir: ["**Peu métabolique**, neutre ou favorable sur la prolactine.", "Peu sédatif."],
+    sources: ["Posologie de l'adolescent : Vidal, fiche aripiprazole."]
   },
   quetiapine: {
     nom: "Quétiapine", marques: "Xeroquel® LP (seule forme commercialisée en France)", famille: "2e génération", classe: "antipsychotiques",
@@ -942,26 +953,35 @@ const MOLS = {
   clozapine: {
     nom: "Clozapine", marques: "Leponex®", famille: "Schizophrénie résistante", classe: "antipsychotiques",
     indications: ["**Schizophrénie résistante** (échec d'au moins 2 antipsychotiques), dès 16 ans", "Schizophrénie avec intolérance aux autres antipsychotiques", "Troubles psychotiques sévères de la **maladie de Parkinson**"],
-    intro: ["J1 : **12,5 mg**, 1 à 2 fois.", "J2 : **25 mg**, 1 à 2 fois.", "Puis paliers de **25 à 50 mg/j**, pour atteindre **300 mg/j** en 2 à 3 semaines.", "Titration **lente** : hypotension, sédation et convulsions."],
-    posologie: ["Entretien : **200 à 450 mg/j** en 1 à 2 prises (dose la plus forte au coucher), paliers de 50 à 100 mg toutes les 1 à 2 semaines.", "Réponse insuffisante : jusqu'à **900 mg/j** en 2 à 3 prises (paliers de 100 mg).", "Clozapinémie : efficacité à partir d'environ **350 µg/L**."],
+    intro: ["J1 : **12,5 mg**, 1 à 2 fois.", "J2 : **25 mg**, 1 à 2 fois.", "Puis paliers de **25 à 50 mg/j**, pour atteindre **300 mg/j** en 2 à 3 semaines.", "Dès 60 ans : **12,5 mg** à J1, puis paliers de **25 mg/j** au plus.", "Psychose de la maladie de Parkinson : **12,5 mg/j** au plus le soir, paliers de 12,5 mg, **2 fois par semaine** au plus.", "Titration **lente** : hypotension, sédation et convulsions."],
+    posologie: ["Entretien : **200 à 450 mg/j** en 1 à 2 prises (dose la plus forte au coucher), paliers de 50 à 100 mg toutes les 1 à 2 semaines.", "Réponse insuffisante : jusqu'à **900 mg/j** en 2 à 3 prises (paliers de 100 mg).", "Psychose de la maladie de Parkinson : **25 à 37,5 mg/j** en général ; 50 mg/j à ne pas atteindre avant la fin de la 2e semaine ; !!jamais plus de 100 mg/j!!.", "Clozapinémie : efficacité à partir d'environ **350 µg/L**."],
     ei: ["**Hypersalivation**, surtout nocturne.", "**Sédation**, vertiges, **hypotension orthostatique**, tachycardie.", "**Constipation** (parfois sévère).", "**Prise de poids**, dyslipidémie, diabète.", "Hyperthermie transitoire, énurésie nocturne."],
     bilan: ["**NFS avec PNN avant l'introduction** : PNN ≥ 1 500/mm³ (≥ 1 000/mm³ en cas de neutropénie ethnique bénigne).", "ECG, TA, bilan métabolique complet.", "Bilan cardiaque initial selon le protocole du service (CRP, troponine)."],
-    surveillance: ["**PNN toutes les semaines pendant 18 semaines**, puis **tous les mois** jusqu'à 1 an ; sans antécédent de neutropénie : **toutes les 12 semaines** après 1 an, puis **une fois par an** après 2 ans ; **chaque semaine pendant 4 semaines après l'arrêt** (ANSM, 2025).", "Clozapinémie.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
-    alertes: ["!!Agranulocytose : surveillance des PNN (les leucocytes ne sont plus exigés depuis 2025) ; PNN 1 000 à 1 500/mm³ : surveillance rapprochée ; PNN < 1 000/mm³ (< 500/mm³ si neutropénie ethnique bénigne) : arrêt définitif!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent d'agranulocytose, insuffisance médullaire, impossibilité de NFS régulières, épilepsie non contrôlée, cardiopathie sévère, iléus paralytique, hépatopathie aiguë, néphropathie sévère, psychose alcoolique ou toxique, coma ; millepertuis ; éviter les myélosuppresseurs!!"],
+    surveillance: ["**PNN toutes les semaines pendant 18 semaines**, puis **tous les mois** jusqu'à 1 an ; sans antécédent de neutropénie : **toutes les 12 semaines** après 1 an, puis **une fois par an** après 2 ans ; **chaque semaine pendant 4 semaines après l'arrêt** (ANSM, 2025).", "Clozapinémie.", "Avec le **valproate** : risque majoré de neutropénie et de myocardite, surveillance rapprochée.", "Constipation : à rechercher à chaque consultation.", "Myocardite : surveillance rapprochée les **4 à 8 premières semaines**."],
+    alertes: ["!!Agranulocytose : surveillance des PNN (les leucocytes ne sont plus exigés depuis 2025) ; PNN 1 000 à 1 500/mm³ : NFS 2 fois par semaine jusqu'à stabilisation ; PNN < 1 000/mm³ (< 500/mm³ si neutropénie ethnique bénigne) : arrêt définitif!!", "!!Myocardite, cardiomyopathie : fièvre, douleur thoracique, tachycardie!!", "!!Constipation sévère, iléus paralytique : potentiellement mortel!!", "!!Arrêt aussi si plaquettes < 50 000/mm³ ou éosinophiles > 3 000/mm³!!", "!!Benzodiazépines : collapsus, arrêt respiratoire ou cardiaque, surtout à l'instauration!!", "!!Convulsions dose-dépendantes!!", "!!Arrêt du tabac ou inhibiteur du CYP1A2 (fluvoxamine, ciprofloxacine) : clozapinémie augmentée!!", "!!Interruption de plus de 48 h : réintroduire à 12,5 mg et retitrer!!", "!!Contre-indiquée : antécédent d'agranulocytose, insuffisance médullaire, impossibilité de NFS régulières, épilepsie non contrôlée, cardiopathie sévère, iléus paralytique, hépatopathie aiguë, néphropathie sévère, psychose alcoolique ou toxique, coma ; millepertuis ; éviter les myélosuppresseurs!!"],
     savoir: ["**Seul antipsychotique** à l'efficacité démontrée dans la schizophrénie résistante.", "Hypersalivation nocturne fréquente ; hypotension orthostatique ; prise de poids et diabète.", "**Prescription initiale hospitalière** selon le RCP."],
-    soma: ["sm:constipation-clozapine", "sm:tabac-psy"]
+    soma: ["sm:constipation-clozapine", "sm:tabac-psy"],
+    sources: ["RCP Leponex® 100 mg, base de données publique des médicaments (ANSM, 31/08/2026)."]
   },
   haloperidol: {
     nom: "Halopéridol", marques: "Haldol®, Haldol® décanoate (injectable)", famille: "1re génération", classe: "antipsychotiques",
     inj: ["haloperidol_dec"],
     indications: ["**Schizophrénie** et **trouble schizo-affectif**", "**Manie** (trouble bipolaire de type I) et **agitation psychomotrice aiguë** psychotique ou maniaque", "**Délire (confusion) aigu**, après échec des mesures non médicamenteuses", "Agressivité persistante dans la démence (Alzheimer, vasculaire)", "Tics sévères dont syndrome de Gilles de la Tourette ; chorée de Huntington"],
-    intro: ["Voie orale : **1 à 5 mg/j** en 1 à 2 prises.", "IM en urgence : **5 mg**, à répéter si besoin selon le RCP."],
-    posologie: ["Voie orale : **2 à 10 mg/j**, maximum usuel 20 mg/j."],
+    intro: ["Voie orale : **1 à 5 mg/j** en 1 à 2 prises.", "Agitation aiguë, voie orale : **5 à 10 mg**, à renouveler après 12 h si besoin, maximum **20 mg/j**.", "IM en urgence : voir Traitement injectable."],
+    posologie: ["Voie orale : **2 à 10 mg/j** ; premier épisode : souvent **2 à 4 mg/j**.", "Sujet âgé : moitié de la plus faible dose adulte au début, maximum **5 mg/j**."],
     ei: ["**Symptômes extrapyramidaux** fréquents : parkinsonisme, akathisie, dystonie aiguë.", "**Hyperprolactinémie** : galactorrhée, aménorrhée, **troubles de l'érection**, baisse de la **libido**.", "Somnolence ou insomnie, agitation.", "Sécheresse buccale, constipation, hypotension orthostatique.", "Prise de poids."],
     bilan: ["**ECG à l'initiation** (recommandé par le RCP).", "Kaliémie et magnésémie, à corriger avant le traitement.", "Bilan métabolique commun."],
     surveillance: ["Symptômes extrapyramidaux, dystonie aiguë, akathisie.", "ECG si association ou dose élevée.", "Prolactine.", "Dyskinésies tardives au long cours."],
-    alertes: ["!!Allongement du QT et torsades de pointes : arrêt si QTc > 500 ms ; risque majoré par voie IV!!", "!!Symptômes extrapyramidaux fréquents, dystonie aiguë!!", "!!Syndrome malin des neuroleptiques!!", "!!Contre-indiqué : coma, dépression du SNC, maladie de Parkinson, démence à corps de Lewy, paralysie supranucléaire progressive, QT long, infarctus récent, insuffisance cardiaque décompensée, arythmie ventriculaire, hypokaliémie non corrigée ; association au citalopram, à l'escitalopram, à la dompéridone ou à l'hydroxyzine!!"],
-    savoir: ["**Référence dans l'agitation aiguë**, éventuellement associé à une benzodiazépine.", "Antiparkinsoniens anticholinergiques seulement en cas de symptômes extrapyramidaux, pas systématiquement."]
+    alertes: ["!!Allongement du QT et torsades de pointes : arrêt si QTc > 500 ms ; risque majoré par voie IV!!", "!!Symptômes extrapyramidaux fréquents, dystonie aiguë!!", "!!Syndrome malin des neuroleptiques!!", "!!Contre-indiqué : coma, dépression du SNC, maladie de Parkinson, démence à corps de Lewy, paralysie supranucléaire progressive, QT long, infarctus récent, insuffisance cardiaque décompensée, arythmie ventriculaire, hypokaliémie non corrigée ; association aux médicaments allongeant le QT : citalopram, escitalopram, méthadone, hydroxyzine, dompéridone, phénothiazines, moxifloxacine…!!"],
+    savoir: ["**Référence dans l'agitation aiguë**, éventuellement associé à une benzodiazépine.", "Antiparkinsoniens anticholinergiques seulement en cas de symptômes extrapyramidaux, pas systématiquement."],
+    ij: {
+      forme: ["Ampoule de **5 mg/1 mL** (Haldol® 5 mg/mL, action immédiate)."],
+      ind: ["**Agitation psychomotrice aiguë sévère** (trouble psychotique ou épisode maniaque), quand la voie orale n'est pas adaptée", "**Délire (confusion) aigu**, après échec des mesures non médicamenteuses", "Chorée de Huntington légère à modérée, en dernier recours", "Nausées et vomissements postopératoires, en dernier recours"],
+      poso: ["Agitation : **5 mg IM**, renouvelable **toutes les heures** ; 15 mg/j suffisent le plus souvent, maximum **20 mg/j**.", "Délire (confusion) : **1 à 10 mg IM**, en commençant au plus bas, paliers toutes les 2 à 4 h, maximum **10 mg/j**.", "Sujet âgé : moitié de la plus faible dose adulte, maximum **5 mg/j**.", "Insuffisance hépatique : dose initiale **réduite de moitié**.", "Relais oral dès que possible, à **dose égale (1/1)**."],
+      mode: ["Voie **intramusculaire uniquement**.", "!!Voie IV non recommandée ; si elle est utilisée malgré tout : ECG en continu!!"],
+      prec: ["**ECG** avant l'injection, kaliémie et magnésémie corrigées.", "!!Arrêt si QTc > 500 ms!!", "!!Avec le lorazépam injectable : apnées et arrêts cardiaques rapportés!!"]
+    },
+    sources: ["RCP Haldol® 5 mg/mL injectable (ANSM, 08/04/2026) et Haldol® 5 mg comprimé, base de données publique des médicaments."]
   },
 
   /* ---- Thymorégulateurs ---- */
@@ -981,12 +1001,13 @@ const MOLS = {
     nom: "Valproate", marques: "Dépakote® (divalproate), Dépamide® (valpromide)", famille: "Thymorégulateur", classe: "thymoregulateurs",
     indications: ["**Épisode maniaque** du trouble bipolaire, **en cas de contre-indication ou d'intolérance au lithium** (Dépakote®, Dépamide®)", "Poursuite possible après l'épisode chez le patient répondeur", "Épilepsie (valproate de sodium, Dépakine® : pas d'indication en psychiatrie)"],
     intro: ["Dépakote® : **750 mg/j** en 2 à 3 prises, puis augmentation rapide selon la tolérance.", "Après bilan hépatique et **exclusion d'une grossesse**."],
-    posologie: ["**1 000 à 2 000 mg/j** en moyenne ; au-delà de **45 mg/kg/j**, surveillance attentive (RCP).", "Sujet âgé : dose initiale réduite, augmentation très progressive (confusion).", "Valproatémie cible : **50 à 100 mg/L**, jusqu'à 125 mg/L en phase maniaque."],
+    posologie: ["Dépamide® : début **900 mg/j**, puis **1 200 à 2 400 mg/j**, en 2 à 3 prises.", "Dépakote® : **1 000 à 2 000 mg/j** en moyenne ; au-delà de **45 mg/kg/j**, surveillance attentive (RCP).", "Sujet âgé : dose initiale réduite, augmentation très progressive (confusion).", "Valproatémie cible : **50 à 100 mg/L**, jusqu'à 125 mg/L en phase maniaque."],
     ei: ["**Prise de poids**.", "**Tremblement**.", "**Nausées**, troubles digestifs.", "**Chute de cheveux**.", "Somnolence.", "**Thrombopénie**, élévation des transaminases.", "Troubles du cycle et syndrome des ovaires polykystiques chez la femme."],
     bilan: ["**Bilan hépatique** (transaminases, TP).", "**NFS et plaquettes**.", "**Test de grossesse** et contraception efficace chez la femme en âge de procréer.", "Poids."],
     surveillance: ["**Bilan hépatique mensuel** pendant les 6 premiers mois, puis régulièrement.", "NFS, plaquettes.", "Poids.", "Valproatémie : efficacité, observance, interactions.", "Ammoniémie si confusion ou somnolence inexpliquée."],
     alertes: ["!!Tératogène : malformations (≈ 10 %) et troubles neurodéveloppementaux (≈ 30 à 40 %)!!", "!!Contre-indiqué pendant la grossesse dans le trouble bipolaire, et chez la femme en âge de procréer sans programme de prévention de grossesse (contraception efficace, test de grossesse, attestation annuelle d'information partagée)!!", "!!Adolescent ou homme susceptible de procréer : initiation réservée au psychiatre, au neurologue ou au pédiatre, attestation annuelle d'information partagée (ANSM, 2025)!!", "!!Hépatotoxicité (hépatite fulminante) et pancréatite aiguë!!", "!!Contre-indiqué : hépatite aiguë ou chronique, antécédent d'hépatite sévère, porphyrie hépatique, troubles du cycle de l'urée, mutation POLG ; millepertuis!!", "!!Hyperammoniémie, thrombopénie!!", "!!Lamotrigine : le valproate double sa concentration, donc réduire la dose de moitié et titrer plus lentement!!", "!!Carbapénèmes : association déconseillée (chute de la valproatémie)!!"],
-    savoir: ["Efficace dans la **manie**, les **états mixtes** et les **cycles rapides**.", "Peu efficace sur la prévention des épisodes dépressifs.", "En pratique, à éviter chez toute femme en âge de procréer."]
+    savoir: ["Efficace dans la **manie**, les **états mixtes** et les **cycles rapides**.", "Peu efficace sur la prévention des épisodes dépressifs.", "En pratique, à éviter chez toute femme en âge de procréer."],
+    sources: ["Posologie du Dépamide® : Vidal, fiche valpromide."]
   },
   lamotrigine: {
     nom: "Lamotrigine", marques: "Lamictal®", famille: "Anticonvulsivant", classe: "thymoregulateurs",
@@ -1003,12 +1024,13 @@ const MOLS = {
     nom: "Carbamazépine", marques: "Tégrétol® LP", famille: "Anticonvulsivant", classe: "thymoregulateurs",
     indications: ["**États d'excitation maniaque ou hypomaniaque**", "**Prévention des rechutes** bipolaires, notamment en cas de résistance relative, de contre-indication ou d'intolérance au lithium", "Épilepsie, névralgie du trijumeau"],
     intro: ["**200 à 400 mg/j** en 2 prises (forme LP), puis augmentation progressive.", "**Auto-induction** : réévaluer la dose après 3 à 4 semaines."],
-    posologie: ["**400 à 1 200 mg/j** en 2 prises.", "Carbamazépinémie : **4 à 12 mg/L**."],
+    posologie: ["Prévention des rechutes bipolaires : **400 à 800 mg/j** en 2 prises.", "Manie ou hypomanie : **600 à 1 200 mg/j** en 2 à 3 prises.", "Névralgie du trijumeau : début **200 à 400 mg/j**, maximum **1 200 mg/j**.", "Carbamazépinémie : **4 à 12 mg/L**."],
     ei: ["**Somnolence**, vertiges, **ataxie**.", "**Diplopie**, vision trouble.", "Nausées.", "Éruption cutanée.", "**Hyponatrémie**.", "Prise de poids."],
     bilan: ["**NFS et plaquettes**.", "**Natrémie**.", "**Bilan hépatique**.", "**ECG** (blocs de conduction).", "Test de grossesse.", "**HLA-B*1502** chez les sujets d'origine chinoise Han ou thaïlandaise (risque de Stevens-Johnson) : ne pas instaurer si positif, sauf absence d'alternative."],
     surveillance: ["**NFS** chaque mois pendant 5 mois, puis 2 à 4 fois par an.", "**Natrémie** avant, vers 2 semaines, puis chaque mois pendant 3 mois.", "**Bilan hépatique** chaque semaine le 1er mois.", "Carbamazépinémie.", "Peau.", "Interactions médicamenteuses à chaque nouvelle prescription."],
-    alertes: ["!!Inducteur enzymatique puissant : baisse de la contraception orale, des AVK, des antipsychotiques, des antidépresseurs et de la lamotrigine!!", "!!Agranulocytose, aplasie médullaire : NFS en urgence si fièvre ou infection!!", "!!Hyponatrémie (SIADH)!!", "!!Éruptions graves (Stevens-Johnson, Lyell) : arrêt immédiat!!", "!!Tératogène (spina bifida)!!", "!!Association déconseillée avec la clozapine (toxicité hématologique) ; contre-indiquée : bloc auriculo-ventriculaire, porphyrie, IMAO!!"],
-    savoir: ["Réservée aux **2e ou 3e lignes**, en raison des interactions.", "Contraception efficace non hormonale (DIU) pendant le traitement et **2 semaines après l'arrêt** ; attestation annuelle d'information partagée chez la femme susceptible de procréer (ANSM, 2025)."]
+    alertes: ["!!Inducteur enzymatique puissant : baisse de la contraception orale, des AVK, des antipsychotiques, des antidépresseurs et de la lamotrigine!!", "!!Agranulocytose, aplasie médullaire : NFS en urgence si fièvre ou infection!!", "!!Hyponatrémie (SIADH)!!", "!!Éruptions graves (Stevens-Johnson, Lyell) : arrêt immédiat!!", "!!Tératogène (spina bifida)!!", "!!Associations déconseillées : clozapine (toxicité hématologique), lithium, quétiapine, sertraline, miansérine, tramadol, oxycodone, fentanyl, contraceptifs hormonaux, anticoagulants oraux directs!!", "!!Contre-indiquée : bloc auriculo-ventriculaire, antécédent d'hypoplasie médullaire, porphyrie hépatique ; association à la lurasidone, au voriconazole et à certains antiviraux!!"],
+    savoir: ["Réservée aux **2e ou 3e lignes**, en raison des interactions.", "Contraception efficace non hormonale (DIU) pendant le traitement et **2 semaines après l'arrêt** ; attestation annuelle d'information partagée chez la femme susceptible de procréer (ANSM, 2025)."],
+    sources: ["RCP Tégrétol® LP 400 mg, base de données publique des médicaments (ANSM, 14/08/2026)."]
   },
 
   /* ---- Anxiolytiques et hypnotiques ---- */
@@ -1308,13 +1330,13 @@ const INJ = {
     nom: "Halopéridol décanoate", marques: "Haldol® décanoate", famille: "1re génération", oral: "haloperidol",
     alertes: ["!!Allongement du QT : ECG, éviter les associations à risque!!", "!!Symptômes extrapyramidaux, dystonie aiguë, akathisie!!", "!!Syndrome malin des neuroleptiques!!", "!!Effets indésirables persistant plusieurs semaines après l'arrêt!!"],
     indications: ["**Entretien de la schizophrénie** et des psychoses chroniques, après stabilisation par halopéridol oral"],
-    intro: ["**Tester l'halopéridol oral** avant.", "1re injection : **≤ 100 mg**, complément 3 à 7 jours plus tard si nécessaire (selon le RCP).", "Poursuivre l'oral transitoirement au début, selon la clinique."],
+    intro: ["**Tester l'halopéridol oral** avant.", "1re injection : **10 à 15 fois la dose orale quotidienne**, soit **25 à 150 mg** le plus souvent.", "Sujet âgé : **12,5 à 25 mg**. Insuffisance hépatique : dose initiale **réduite de moitié**.", "Poursuivre l'oral transitoirement au début, selon la clinique."],
     surveillance: ["Symptômes extrapyramidaux, dyskinésies tardives.", "ECG, kaliémie.", "Prolactine, bilan métabolique.", "Point d'injection."],
     rythme: ["**Toutes les 4 semaines**."],
-    posologie: ["Dose du décanoate (mg/4 semaines) ≈ **10 à 15 × la dose orale quotidienne** (mg/j).", "Exemple : **10 mg/j** par voie orale → **100 à 150 mg toutes les 4 semaines**.", "Plafond usuel : environ **300 mg par mois**, selon le RCP."],
-    dosages: ["Ampoule à **50 mg/mL**.", "IM profonde, fessier ; volume limité par site (fractionner au-delà de 3 mL)."],
+    posologie: ["Dose du décanoate (mg/4 semaines) ≈ **10 à 15 × la dose orale quotidienne** (mg/j).", "Exemple : **10 mg/j** par voie orale → **100 à 150 mg toutes les 4 semaines**.", "Entretien : **50 à 200 mg toutes les 4 semaines**, paliers de **50 mg** au plus, toutes les 4 semaines.", "Maximum **300 mg toutes les 4 semaines**.", "Sujet âgé : **25 à 75 mg** toutes les 4 semaines."],
+    dosages: ["Ampoule à **50 mg/mL**.", "IM profonde, muscle **fessier**, en alternant les côtés ; **3 mL au plus** par site ; !!jamais en IV!!."],
     oubli: ["!!Le RCP ne prévoit pas de conduite à tenir spécifique en cas d'oubli ou de retard d'injection.!!", "Notice : en cas de rendez-vous manqué, **contacter immédiatement le médecin** pour fixer un nouveau rendez-vous ; ne pas arrêter sans avis médical.", "Repères du RCP : injections habituellement espacées de **4 semaines** ; demi-vie d'élimination terminale moyenne de **3 semaines** ; pic plasmatique **3 à 9 jours** après l'injection ; état d'équilibre en **2 à 4 mois**.", "Le RCP autorise un **complément par halopéridol oral** (transition, ajustement de dose, exacerbation) : dose orale totale **≤ 20 mg/j** chez l'adulte (**5 mg/j** chez le sujet âgé)."],
-    sources: ["RCP et notice Haldol Decanoas® (ANSM, base de données publique des médicaments) : rubriques 4.2 et 5.2."],
+    sources: ["RCP et notice Haldol Decanoas® (ANSM, base de données publique des médicaments, 17/09/2026) : rubriques 4.2, 4.3 et 5.2."],
     savoir: ["Forme la plus ancienne et la moins chère ; effets extrapyramidaux plus fréquents que les 2e générations."]
   },
   zuclopenthixol: {
@@ -2453,8 +2475,77 @@ const IA = {
   daridorexant: { t: "dari", sed: 1 },
   melatonine:   { t: "mela", sed: 1 },
   hydroxyzine:  { t: "hyd", qt: 2, sed: 1, ach: 1 },
-  buspirone:    { t: "busp", sero: 1 }
+  buspirone:    { t: "busp", sero: 1 },
+  /* x : molécules traitées par regleX (autres psychotropes, addictologie, somatique) */
+  citalopram:   { t: "isrs", sero: 1, hyponat: 1, qt: 2 },
+  fluvoxamine:  { t: "isrs", sero: 1, hyponat: 1 },
+  paliperidone: { x: 1, t: "apx", lp: 1, qt: 1, prl: 1, poids: 1, hta: 1 },
+  zuclopenthixol: { x: 1, t: "apx", lp: 1, qt: 2, sed: 1, prl: 1, ach: 1 },
+  pipotiazine:  { x: 1, t: "apx", lp: 1, qt: 2, sed: 1, prl: 1, ach: 1, hta: 1, phe: 1 },
+  loxapine:     { x: 1, t: "apx", sed: 1, prl: 1, ach: 1, hta: 1, conv: 1 },
+  cyamemazine:  { x: 1, t: "apx", qt: 2, sed: 1, prl: 1, ach: 1, hta: 1, conv: 1, phe: 1 },
+  chlorpromazine: { x: 1, t: "apx", qt: 2, sed: 1, prl: 1, ach: 1, hta: 1, conv: 1, phe: 1 },
+  levomepromazine: { x: 1, t: "apx", qt: 2, sed: 1, prl: 1, ach: 1, hta: 1, conv: 1, phe: 1 },
+  tiapride:     { x: 1, t: "apx", qt: 2, sed: 1, prl: 1 },
+  sulpiride:    { x: 1, t: "apx", qt: 2, prl: 1 },
+  tropatepine:  { x: 1, t: "corr", ach: 1 },
+  trihexyphenidyle: { x: 1, t: "corr", ach: 1 },
+  propranolol:  { x: 1, t: "bb", hta: 1 },
+  pregabaline:  { x: 1, t: "gaba", sed: 1 },
+  methadone:    { x: 1, t: "opio", qt: 2, sed: 1, sero: 1, cst: 1 },
+  buprenorphine: { x: 1, t: "opio", sed: 1, sero: 1, cst: 1 },
+  naltrexone:   { x: 1, t: "anta" },
+  nalmefene:    { x: 1, t: "anta" },
+  acamprosate:  { x: 1, t: "aca" },
+  baclofene:    { x: 1, t: "bacl", sed: 1, conv: 1 },
+  tsn:          { x: 1, t: "tabac" },
+  varenicline:  { x: 1, t: "tabac" },
+  bupropion:    { x: 1, t: "tabac", conv: 1 },
+  paracetamol:  { x: 1, t: "para" },
+  ains:         { x: 1, t: "ains" },
+  nefopam:      { x: 1, t: "nef", sed: 1, ach: 1, conv: 1 },
+  tramadol:     { x: 1, t: "opio", sed: 1, sero: 1, conv: 1, hyponat: 1, cst: 1 },
+  codeine:      { x: 1, t: "opio", sed: 1, cst: 1 },
+  morphine:     { x: 1, t: "opio", sed: 1, cst: 1 },
+  macrogol:     { x: 1, t: "osmo" },
+  lactulose:    { x: 1, t: "osmo" },
+  stimulants:   { x: 1, t: "stim" },
+  lest:         { x: 1, t: "lest" },
+  rectaux:      { x: 1, t: "rect" },
+  enoxaparine:  { x: 1, t: "hbpm" },
+  fondaparinux: { x: 1, t: "hbpm" },
+  domperidone:  { x: 1, t: "dom", qt: 2, prl: 1 },
+  metoclopramide: { x: 1, t: "meto", prl: 1, sed: 1, conv: 1 },
+  ondansetron:  { x: 1, t: "onda", qt: 1, sero: 1, cst: 1 }
 };
+
+/* Molécules citées dans l'application sans fiche de molécule propre : nom, marques, lien éventuel */
+const CMX = {
+  citalopram:   { nom: "Citalopram", marques: "Seropram®", grp: "Autres antidépresseurs" },
+  fluvoxamine:  { nom: "Fluvoxamine", marques: "Floxyfral®", grp: "Autres antidépresseurs" },
+  paliperidone: { nom: "Palipéridone", marques: "Xeplion®, Trevicta®, Byannli®", grp: "Autres antipsychotiques", lien: "paliperidone_1m" },
+  zuclopenthixol: { nom: "Zuclopenthixol", marques: "Clopixol®", grp: "Autres antipsychotiques", lien: "zuclopenthixol" },
+  pipotiazine:  { nom: "Pipotiazine", marques: "Piportil® (retiré du marché)", grp: "Autres antipsychotiques", lien: "pipotiazine" },
+  loxapine:     { nom: "Loxapine", marques: "Loxapac®", grp: "Autres antipsychotiques" },
+  cyamemazine:  { nom: "Cyamémazine", marques: "Tercian®", grp: "Autres antipsychotiques" },
+  chlorpromazine: { nom: "Chlorpromazine", marques: "Largactil®", grp: "Autres antipsychotiques" },
+  levomepromazine: { nom: "Lévomépromazine", marques: "Nozinan®", grp: "Autres antipsychotiques" },
+  tiapride:     { nom: "Tiapride", marques: "Tiapridal®", grp: "Autres antipsychotiques" },
+  sulpiride:    { nom: "Sulpiride", marques: "Dogmatil®", grp: "Autres antipsychotiques" },
+  tropatepine:  { nom: "Tropatépine", marques: "Lepticur®", grp: "Correcteurs et akathisie" },
+  trihexyphenidyle: { nom: "Trihexyphénidyle", marques: "Artane®, Parkinane®", grp: "Correcteurs et akathisie" },
+  propranolol:  { nom: "Propranolol", marques: "Avlocardyl®", grp: "Correcteurs et akathisie" },
+  pregabaline:  { nom: "Prégabaline", marques: "Lyrica®", grp: "Autres anxiolytiques" },
+  methadone:    { nom: "Méthadone", marques: "Méthadone AP-HP®", grp: "Addictologie" },
+  buprenorphine: { nom: "Buprénorphine", marques: "Subutex®, Suboxone®", grp: "Addictologie" },
+  naltrexone:   { nom: "Naltrexone", marques: "Revia®", grp: "Addictologie" },
+  nalmefene:    { nom: "Nalméfène", marques: "Selincro®", grp: "Addictologie" },
+  acamprosate:  { nom: "Acamprosate", marques: "Aotal®", grp: "Addictologie" },
+  baclofene:    { nom: "Baclofène", marques: "Baclocur®, Liorésal®", grp: "Addictologie" }
+};
+const SOMA_GRP = { douleur: "Douleur", laxatifs: "Laxatifs", thromboprophylaxie: "Thromboprophylaxie", tabac: "Tabac", antiemetiques: "Antiémétiques" };
+const cmInfo = id => MOLS[id] || SMOLS[id] || CMX[id];
+const cmLien = id => MOLS[id] ? linkRow(id) : SMOLS[id] ? linkRow("sm:" + id) : CMX[id].lien ? linkRow(CMX[id].lien) : "";
 
 const NIV = [
   { lab: "Association conseillée", sub: "Association validée par les recommandations, dans le cadre précisé." },
@@ -2466,7 +2557,7 @@ const NIV = [
 
 const ADT = ["isrs", "irsna", "vortio", "mirta", "agom", "tca"];
 const SEROT = ["isrs", "irsna", "vortio"];
-const nomM = id => MOLS[id].nom;
+const nomM = id => cmInfo(id).nom.replace(/ \(.*\)$/, "");
 
 /* ---------- Données : sémiologie, par grand cadre nosographique ---------- */
 /* Chaque cadre : id, nom, desc, termes [terme, définition]. Les termes sont triés par ordre alphabétique à l'affichage. */
@@ -2901,7 +2992,7 @@ const SMOLS = {
     alertes: [
       "!!Syndrome sérotoninergique : le tramadol associé à un ISRS en est la cause la plus fréquente!!",
       "!!Convulsions, même aux doses recommandées, surtout si seuil abaissé (antidépresseurs, antipsychotiques, bupropion)!!",
-      "!!Contre-indiqué avec les IMAO irréversibles!!",
+      "!!Contre-indiqué avec les IMAO irréversibles ; déconseillé avec la carbamazépine (moindre efficacité)!!",
       "!!Dépression respiratoire avec benzodiazépines et autres sédatifs ; trouble de l'usage!!"
     ],
     ipsy: [
@@ -4197,6 +4288,8 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-26", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout des traitements somatiques et des autres molécules citées : antipsychotiques sans fiche, correcteurs, addictologie, antalgiques, laxatifs, anticoagulants, sevrage tabagique, antiémétiques."] },
+  { date: "2026-12-26", titre: "Thérapeutiques : Correctif", type: "info", texte: ["Relecture de fiches sur la base de données publique des médicaments : halopéridol, halopéridol décanoate, clozapine, carbamazépine, duloxétine. Ajout de l'halopéridol et de l'olanzapine en IM d'urgence."] },
   { date: "2026-12-26", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout des 16 anxiolytiques et hypnotiques : associations entre eux et avec les antidépresseurs, antipsychotiques et thymorégulateurs."] },
   { date: "2026-12-26", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Ajout de la classe Anxiolytiques et hypnotiques, avec indications, posologies et mode d'injection des formes injectables."] },
   { date: "2026-12-26", titre: "Urgences psy : Correctif", type: "info", texte: ["Catatonie et syndrome malin : le lorazépam injectable est désormais commercialisé en France, à l'hôpital."] },
@@ -4745,7 +4838,7 @@ function pageBilanList() {
     if (i) h += '<hr class="bil-sep">';
     h += '<h2 class="grp">' + g.nom + "</h2>" + listBlock(g.ids.map(id => rowLink("#/bilans/" + id, bilanNom(id, true), BILANS[id].resume)));
   });
-  return h + '<p class="mention">Sources : Vidal en priorité, puis RCP officiel de l\'ANSM, puis recommandations de la HAS ; toute autre source est précisée en bas de fiche. ' + MENTION + "</p>";
+  return h + '<p class="mention">Sources : RCP officiels de l\'ANSM (base de données publique des médicaments), Vidal en complément ponctuel, puis recommandations de la HAS ; toute autre source est précisée en bas de fiche. ' + MENTION + "</p>";
 }
 function pageBilan(id) {
   const p = BILANS[id], ttt = p.cat === "ttt";
@@ -5042,7 +5135,7 @@ function regleAnxio(a, b) {
       ["Seulement si nécessaire : dose minimale, durée brève."]);
     if (tx === "dari") return R(2, [DEP], [VIG], ["Dose de daridorexant à adapter si besoin (RCP)."]);
     if (tx === "hyd") return R(2, ["Cumul **sédatif et anticholinergique** (!!constipation, iléus!!)."], ["Transit, vigilance, ECG."]);
-    if (tx === "busp") return R(1, ["Pas d'interaction décrite dans le Vidal."], ["!!Buspirone contre-indiquée en cas d'épilepsie!! ; la clozapine abaisse le seuil épileptogène."]);
+    if (tx === "busp") return R(1, ["Pas d'interaction majeure retrouvée."], ["!!Buspirone contre-indiquée en cas d'épilepsie!! ; la clozapine abaisse le seuil épileptogène."]);
     return R(1, ["Effets sédatifs additifs possibles."], ["Somnolence."]);
   }
 
@@ -5058,7 +5151,7 @@ function regleAnxio(a, b) {
     }
     if (tx === "dari") return R(IA[o].sed ? 2 : 1, ["Sédation additive ; prudence avec les dépresseurs du système nerveux central (RCP)."], [VIG]);
     if (tx === "hyd") return R(1, ["Sédation additive ; !!risque cardiaque de l'hydroxyzine!!."], ["ECG, kaliémie, vigilance."].concat(IA[o].ach ? ["Effets anticholinergiques cumulés."] : []));
-    if (tx === "busp") return R(1, ["Pas d'interaction décrite dans le Vidal."], ["Vertiges, somnolence, akathisie."]);
+    if (tx === "busp") return o === "haloperidol" ? R(2, ["Buspirone : **concentrations d'halopéridol** parfois augmentées (RCP de l'halopéridol)."], ["ECG, effets extrapyramidaux ; réduire l'halopéridol si besoin."]) : R(1, ["Pas d'interaction majeure retrouvée."], ["Vertiges, somnolence, akathisie."]);
     return R(1, ["Effets sédatifs additifs possibles."], ["Somnolence."]);
   }
 
@@ -5075,7 +5168,7 @@ function regleAnxio(a, b) {
       if (SEROT.includes(to) || to === "tca") return R(2,
         ["Deux médicaments sérotoninergiques : !!risque de syndrome sérotoninergique!! (Vidal : précaution d'emploi)."],
         ["Surveillance en début de traitement et à chaque augmentation de dose : agitation, sueurs, tremblements, myoclonies, diarrhée, hyperthermie."]);
-      return R(1, ["Pas d'interaction majeure décrite dans le Vidal."], ["Vertiges, somnolence."]);
+      return R(1, ["Pas d'interaction majeure retrouvée."], ["Vertiges, somnolence."]);
     }
     if (tx === "mela") {
       if (to === "agom") return R(2,
@@ -5099,7 +5192,7 @@ function regleAnxio(a, b) {
     ["Le valproate inhibe la glucuronoconjugaison du lorazépam : **augmentation des concentrations**, somnolence (RCP)."],
     [VIG, "Utiliser la dose minimale efficace de lorazépam."]);
   if (tx === "busp") {
-    const r = R(1, ["Pas d'interaction décrite dans le Vidal."], []);
+    const r = R(1, ["Pas d'interaction majeure retrouvée."], []);
     if (to === "li") r.surv.push("Syndrome sérotoninergique : vigilance (lithium et buspirone sont tous deux sérotoninergiques).");
     else r.surv.push("!!Buspirone contre-indiquée en cas d'épilepsie!! : vérifier l'indication de l'anticonvulsivant.");
     return r;
@@ -5108,6 +5201,114 @@ function regleAnxio(a, b) {
     [IA[o].sed ? "**Sédation additive** ; pas d'autre interaction majeure attendue." : "Pas d'interaction majeure attendue."],
     [bz || tx === "dari" ? VIG : "Somnolence."].concat(tx === "hyd" ? ["ECG et kaliémie si facteur de risque de QT long."] : []),
     bz && x !== "clonazepam" && (to === "li" || to === "vpa") ? ["**Épisode maniaque** : agitation ou insomnie, sur une durée brève, en attendant l'effet du thymorégulateur."] : []);
+}
+
+/* Autres psychotropes, addictologie et traitements somatiques : règles par propriété, le niveau le plus élevé l'emporte */
+function regleX(a, b) {
+  const r = R(1), T = id => IA[id].t, nm = id => nomM(id).toLowerCase();
+  const est = (...l) => id => l.includes(id) || l.includes(IA[id].t);
+  const flag = k => id => !!IA[id][k];
+  const duo = (f, g) => (f(a) && g(b)) ? [a, b] : (f(b) && g(a)) ? [b, a] : null;
+  const both = k => IA[a][k] && IA[b][k];
+  const add = (n, why, surv, cadre) => {
+    if (n > r.n) r.n = n;
+    if (why) r.why.push(why);
+    (surv || []).forEach(x => { if (!r.surv.includes(x)) r.surv.push(x); });
+    (cadre || []).forEach(x => r.cadre.push(x));
+  };
+  const APS = est("ap", "apx", "clz"), OPIO = est("opio"), BZ = est("bzd", "zd"), AE = est("vpa", "ltg", "cbz");
+  const SERO = est("isrs", "irsna", "vortio", "tca");
+  const VIG = "Vigilance, **fréquence respiratoire**, chutes ; conduite automobile.";
+  let p;
+
+  /* --- Opioïdes --- */
+  if ((p = duo(est("anta"), OPIO))) { add(4, "!!Contre-indication!! : antagoniste des opioïdes, **syndrome de sevrage** aigu et perte d'effet de l'opioïde (RCP).", ["Vérifier l'arrêt complet des opioïdes avant toute introduction de " + nm(p[0]) + "."]); return r; }
+  if (OPIO(a) && OPIO(b)) {
+    if ((p = duo(est("buprenorphine"), est("methadone")))) add(4, "!!Contre-indication!! (RCP de la méthadone) : la buprénorphine bloque les récepteurs et peut déclencher un **sevrage**.", [], ["Relais de l'une à l'autre : méthadone ≤ 30 mg/j, puis au moins **24 heures** d'intervalle et signes de sevrage (RCP de la buprénorphine)."]);
+    else if ((p = duo(est("buprenorphine"), OPIO))) add(3, "!!Déconseillé!! : diminution de l'effet antalgique par blocage des récepteurs, risque de **sevrage**.", ["Antalgie d'un patient sous buprénorphine : avis spécialisé, ne pas arrêter la substitution sans avis."]);
+    else add(2, "Deux opioïdes : !!dépression respiratoire majorée!!, sans bénéfice à associer deux antalgiques opioïdes.", [VIG]);
+  }
+  if ((p = duo(OPIO, BZ))) add(3, "!!Sédation profonde, dépression respiratoire, coma, décès!! : réservé aux patients **sans alternative** (RCP).", [VIG, "Doses minimales, durée la plus courte ; naloxone disponible."]);
+  else if ((p = duo(OPIO, flag("sed"))) && !(OPIO(a) && OPIO(b))) add(2, "!!Sédation et dépression respiratoire majorées!! (deux dépresseurs du système nerveux central).", [VIG]);
+  else if ((p = duo(est("gaba"), BZ))) add(2, "Dépression centrale majorée : somnolence, chutes, !!dépression respiratoire!!.", [VIG]);
+  else if (both("sed") && !(OPIO(a) && OPIO(b))) add(1, "**Sédation additive**.", ["Vigilance, chutes ; conduite automobile."]);
+  if ((p = duo(est("fluoxetine", "paroxetine", "duloxetine", "bupropion"), est("tramadol", "codeine")))) add(3, "!!Déconseillé!! : inhibition du CYP2D6, l'opioïde devient **peu ou pas efficace**.", ["Choisir un autre antalgique."]);
+  if ((p = duo(OPIO, est("clz")))) add(2, "**Constipation cumulée** : !!risque d'iléus sous clozapine!!.", ["Transit chaque jour, laxatif systématique."]);
+  else if ((p = duo(flag("cst"), flag("ach")))) add(p[1] === "clozapine" ? 2 : 1, "**Constipation cumulée**" + (p[1] === "clozapine" ? " : !!risque d'iléus!!." : "."), ["Transit, rétention urinaire."]);
+
+  /* --- Carbamazépine --- */
+  if ((p = duo(est("cbz"), est("tramadol")))) add(3, "!!Déconseillé!! (RCP de la carbamazépine) : **baisse des concentrations de tramadol**, efficacité réduite.");
+  else if ((p = duo(est("cbz"), est("morphine")))) add(2, "**Oxycodone et fentanyl** : association !!déconseillée!! avec la carbamazépine (RCP), concentrations diminuées. La morphine n'est pas citée.", ["Efficacité antalgique, sédation."]);
+  else if ((p = duo(est("cbz"), est("methadone", "buprenorphine")))) add(2, "Induction enzymatique : **baisse des concentrations** de " + nm(p[1]) + ", risque de **sevrage**.", ["Signes de sevrage ; méthadone en 2 à 3 prises par jour si besoin (RCP).", "!!À l'arrêt de la carbamazépine : risque de surdosage!!."]);
+  else if ((p = duo(est("cbz"), est("apx")))) add(2, "Carbamazépine, inducteur enzymatique : **baisse possible des concentrations** de l'antipsychotique.", ["Efficacité ; réajuster à l'arrêt de la carbamazépine."]);
+  else if ((p = duo(est("cbz"), est("bupropion")))) add(2, "Induction enzymatique : baisse des concentrations de bupropion.");
+
+  /* --- Sérotonine, seuil épileptogène, atropiniques --- */
+  if (both("sero")) add(2, "!!Risque de syndrome sérotoninergique!!" + (duo(est("tramadol"), SERO) ? ", et **convulsions** (tramadol + antidépresseur)." : "."), ["Agitation, sueurs, tremblements, myoclonies, diarrhée, hyperthermie."]);
+  if ((p = duo(est("tramadol"), est("ondansetron")))) add(2, "Ondansétron : **diminution de l'effet antalgique** du tramadol.");
+  if ((p = duo(est("bupropion"), id => ADT.includes(T(id)) || APS(id) || id === "tramadol"))) add(2, "**Seuil épileptogène abaissé** : risque de convulsions majoré avec le bupropion.", ["Antécédent de convulsions : !!bupropion contre-indiqué!!."]);
+  else if (both("conv")) add(2, "**Seuil épileptogène abaissé** de façon cumulée.", ["Rechercher un antécédent de convulsions."]);
+  if ((p = duo(est("bupropion"), est("li", "vpa", "ltg", "cbz")))) add(3, "!!Bupropion contre-indiqué en cas d'antécédent de trouble bipolaire ou de convulsions!! : vérifier l'indication de " + nm(p[1]) + ".", ["Préférer les substituts nicotiniques ou la varénicline."]);
+  if ((p = duo(est("bupropion"), BZ))) add(1, "!!Bupropion contre-indiqué pendant un sevrage en benzodiazépines!!.");
+  if ((p = duo(est("nef", "tramadol", "meto"), AE))) add(1, "Vérifier l'indication de l'anticonvulsivant : " + (p[0] === "tramadol" ? "!!tramadol contre-indiqué si épilepsie non contrôlée!!." : "!!" + nm(p[0]) + " contre-indiqué en cas d'épilepsie ou de convulsions!!."));
+  if (both("ach")) {
+    if ((p = duo(est("corr"), id => APS(id) && id !== "clozapine"))) add(2, "Effets **atropiniques cumulés** avec cet antipsychotique.", ["Transit, rétention urinaire, confusion."]);
+    else add(2, "Effets **atropiniques cumulés** : constipation" + (duo(est("clz"), flag("ach")) ? " (!!iléus sous clozapine!!)" : "") + ", rétention urinaire, confusion.", ["Transit, diurèse, confusion du sujet âgé."]);
+  }
+  if ((p = duo(est("corr"), id => APS(id) && id !== "clozapine"))) add(1, null, ["Réévaluer régulièrement le correcteur."], ["**Symptômes extrapyramidaux avérés** sous antipsychotique : cure brève, jamais en systématique."]);
+
+  /* --- Antipsychotiques --- */
+  if (APS(a) && APS(b)) {
+    if ((p = duo(est("paliperidone"), est("risperidone")))) add(3, "**Redondance** : la palipéridone est le métabolite actif de la rispéridone.", [], ["Seulement en transition : test de tolérance ou relais."]);
+    else if ((p = duo(est("clz"), flag("lp")))) add(3, "!!Antipsychotique d'action prolongée non recommandé avec la clozapine!! (RCP Leponex®) : impossible à éliminer vite en cas de neutropénie.");
+    else add(2, "Bithérapie antipsychotique **non recommandée en routine** ; cumul des effets indésirables.", ["ECG, sédation, effets extrapyramidaux."], ["Transitoire, lors d'un **relais** ou d'un épisode aigu."]);
+    if ((p = duo(est("haloperidol"), flag("phe")))) add(4, "!!Contre-indication selon le RCP de l'halopéridol!! (phénothiazines : allongement du QT). Les RCP des phénothiazines la classent « déconseillée ».");
+  }
+  if ((p = duo(est("haloperidol"), est("methadone")))) add(4, "!!Contre-indication selon le RCP de l'halopéridol!! (allongement du QT). Le RCP de la méthadone déconseille l'association.");
+  if ((p = duo(est("meto"), APS))) add(3, "Deux antagonistes dopaminergiques : !!effets extrapyramidaux, dyskinésies tardives et syndrome malin!! additifs, à éviter.", ["Dystonie aiguë, rigidité, température."], ["Nausées sous antipsychotique : chercher une autre option, avec ECG."]);
+  if ((p = duo(est("meto"), est("dom")))) add(3, "Deux antagonistes dopaminergiques : association sans intérêt, hyperprolactinémie.");
+  if ((p = duo(est("dom"), flag("prl")))) add(1, "**Hyperprolactinémie** additive.");
+  if ((p = duo(est("apx"), est("li")))) add(2, "Risque de **neurotoxicité**, de syndrome malin ou d'intoxication au lithium.", ["Lithémie, examen neurologique, température, surtout au début."]);
+  if ((p = duo(est("apx"), id => ADT.includes(T(id))))) add(1, p[0] === "cyamemazine" ? null : "Pas d'interaction pharmacocinétique majeure attendue.", ["Sédation, pression artérielle, ECG selon la molécule."], p[0] === "cyamemazine" ? ["Certaines formes sévères d'**épisode dépressif caractérisé** : cyamémazine en début de traitement, **4 à 6 semaines** au plus (RCP)."] : []);
+  if (duo(est("loxapine"), est("fluvoxamine", "propranolol"))) add(2, "Inhibition du CYP1A2 : **concentrations de loxapine augmentées**, à éviter si possible (RCP).");
+
+  /* --- Bêtabloquant --- */
+  if ((p = duo(est("bb"), flag("hta")))) add(p[1] === "clozapine" ? 2 : 1, "**Hypotension** et bradycardie additives.", ["Pression artérielle couché puis debout, fréquence cardiaque."]);
+  if ((p = duo(est("bb"), APS)) && p[1] !== "clozapine") add(1, null, ["Asthme, bradycardie, bloc : !!propranolol contre-indiqué!!."], ["**Akathisie** sous antipsychotique, hors AMM."]);
+  if ((p = duo(est("bb"), id => IA[id].qt === 2))) add(2, "Bradycardisant : **risque de torsades de pointes** majoré avec un médicament torsadogène.", ["ECG, fréquence cardiaque, kaliémie."]);
+  if ((p = duo(est("bb"), est("fluoxetine", "paroxetine", "duloxetine", "bupropion", "fluvoxamine")))) add(p[1] === "fluvoxamine" ? 2 : 1, "Inhibition enzymatique : **concentrations de propranolol augmentées**.", ["Fréquence cardiaque, pression artérielle."]);
+
+  /* --- Saignement, lithium --- */
+  if ((p = duo(est("ains"), est("li")))) add(3, "!!Déconseillé!! : **hausse de la lithémie**, risque d'intoxication.", ["Si inévitable : lithémie rapprochée pendant l'association et après l'arrêt de l'AINS, créatinine."], ["Préférer le **paracétamol**."]);
+  if ((p = duo(est("ains", "hbpm"), SERO))) add(2, "**Risque hémorragique majoré** avec l'antidépresseur (effet sur l'agrégation plaquettaire).", ["Saignement digestif ou cutané ; IPP à discuter si AINS et autre facteur de risque."]);
+  if ((p = duo(est("ains", "hbpm"), est("vpa")))) add(2, "Valproate : **thrombopénie** et troubles de l'hémostase possibles, saignement favorisé.", ["Plaquettes, TP."]);
+  if ((p = duo(est("hbpm"), est("ains")))) add(2, "**Risque hémorragique majoré** ; déconseillé à dose curative d'anticoagulant ou chez le sujet âgé.", ["Saignement, hémoglobine, fonction rénale."], ["Préférer le **paracétamol**."]);
+  if (T(a) === "hbpm" && T(b) === "hbpm") add(3, "Deux anticoagulants : !!ne pas associer!!, risque hémorragique.");
+  if ((p = duo(est("hbpm"), est("clz", "cbz")))) add(1, "Pas d'interaction directe.", ["Plaquettes à suivre avec la NFS déjà programmée."]);
+
+  /* --- Laxatifs --- */
+  if ((p = duo(est("stim"), id => IA[id].qt >= 1 && id !== "clozapine"))) add(2, "Laxatif stimulant : l'**hypokaliémie** favorise les torsades de pointes avec un médicament allongeant le QT.", ["**Kaliémie**, ECG ; cure courte."], ["Préférer un laxatif osmotique."]);
+  if ((p = duo(est("stim"), est("clz")))) add(1, "**1er choix** dès 2 jours sans selles sous clozapine (recommandations britanniques SPS).", ["Kaliémie si usage prolongé ; éliminer une occlusion."]);
+  if ((p = duo(est("stim"), est("li")))) add(1, "Diarrhée ou déshydratation : !!hausse de la lithémie!!.", ["Hydratation, lithémie si diarrhée."]);
+  if ((p = duo(est("lest"), est("clz")))) add(3, "!!À éviter!! : la constipation sous clozapine vient d'une hypomotilité, risque d'**obstruction**.", [], ["Préférer un laxatif stimulant ou osmotique."]);
+  else if ((p = duo(est("lest"), id => IA[id].cst || IA[id].ach))) add(2, "Transit ralenti par " + nm(p[1]) + " : risque de **fécalome** ou d'obstruction.", ["Boissons suffisantes."], ["Préférer un laxatif osmotique."]);
+  if ((p = duo(est("osmo", "rect"), id => id === "clozapine" || IA[id].t === "opio"))) {
+    if (p[0] !== "rectaux") r.n = 0;
+    add(r.n, p[0] === "rectaux" ? "Pas d'interaction ; utile en cas de **fécalome**." : "Laxatif **osmotique** : traitement de fond adapté à la constipation induite.", ["Transit ; éliminer une occlusion en cas de douleur ou de vomissements."], p[0] === "rectaux" ? [] : ["**Prévention et traitement** de la constipation sous clozapine ou opioïde."]);
+  }
+  if ((p = duo(est("macrogol"), () => true)) && !est("osmo", "rect", "hbpm")(p[1])) add(r.n, null, ["Espacer d'au moins **2 heures** la prise des autres médicaments oraux."]);
+
+  /* --- Tabac, alcool --- */
+  if ((p = duo(est("tabac"), est("clozapine", "olanzapine")))) add(2, "Pas d'interaction directe, mais l'**arrêt de la fumée** augmente les concentrations de " + nm(p[1]) + ".", [p[1] === "clozapine" ? "**Clozapinémie** avant l'arrêt puis à 1 semaine ; baisse de dose de 25 à 30 % à discuter." : "Sédation, effets extrapyramidaux ; baisse de dose d'environ 25 % à discuter."]);
+  else if ((p = duo(est("tabac"), est("haloperidol", "duloxetine", "fluvoxamine", "agomelatine", "loxapine")))) add(1, "L'**arrêt de la fumée** peut augmenter les concentrations de " + nm(p[1]) + ".", ["Tolérance dans les jours suivant l'arrêt du tabac."]);
+  if ((p = duo(est("varenicline"), id => !IA[id].x))) add(1, "Pas d'interaction pharmacocinétique notable.", ["Humeur, idées suicidaires, agitation."]);
+  if ((p = duo(est("bupropion"), est("tsn")))) add(1, "Association possible.", ["**Pression artérielle** chaque semaine."]);
+
+  /* --- Paracétamol --- */
+  if ((p = duo(est("para"), est("tramadol", "codeine")))) add(1, "Association **validée** ; !!attention aux doublons de paracétamol!! dans les spécialités combinées.", ["Dose totale de paracétamol ≤ 3 g/j."]);
+
+  if (!r.why.length) r.why.push("Pas d'interaction majeure attendue.");
+  return r;
 }
 
 function regleBase(a, b) {
@@ -5120,13 +5321,14 @@ function regleBase(a, b) {
   const AP = typ("ap"), CLZ = typ("clz"), LI = typ("li"), VPA = typ("vpa"), LTG = typ("ltg");
   let p;
 
+  if (IA[a].x || IA[b].x) return regleX(a, b);
   if (one(typ(...ANXIO))) return regleAnxio(a, b);
 
   /* ----- Carbamazépine : inducteur enzymatique puissant ----- */
   if ((p = one(typ("cbz")))) {
     const o = p[1], to = IA[o].t;
-    if (to === "li") return R(2,
-      ["!!Neurotoxicité!! : confusion, somnolence, ataxie, tremblements, parfois à lithémie normale."],
+    if (to === "li") return R(3,
+      ["!!Association déconseillée!! (RCP de la carbamazépine).", "!!Neurotoxicité!! : confusion, somnolence, ataxie, tremblements, parfois à lithémie normale."],
       ["Examen neurologique, lithémie, NFS, natrémie."],
       ["Trouble bipolaire résistant, en 2e ou 3e intention."]);
     if (to === "vpa") return R(2,
@@ -5151,8 +5353,9 @@ function regleBase(a, b) {
     /* antidépresseurs */
     const w = ["Induction enzymatique (CYP3A4, 1A2, 2C19) : **baisse des concentrations de l'antidépresseur**, perte d'efficacité possible."];
     if (o === "mirtazapine") w.push("Mirtazapine : concentrations divisées par 2 à 3 environ (RCP).");
-    if (o === "fluoxetine") w.push("Fluoxétine : peut **augmenter** la carbamazépinémie.");
-    return R(2, w,
+    if (["fluoxetine", "fluvoxamine", "paroxetine"].includes(o)) w.push(nomM(o) + " : peut **augmenter** la carbamazépinémie, dosage (RCP).");
+    if (o === "sertraline") w.unshift("!!Association déconseillée!! (RCP de la carbamazépine).");
+    return R(o === "sertraline" ? 3 : 2, w,
       ["Efficacité de l'antidépresseur ; natrémie (hyponatrémie cumulée)."],
       ["Si l'association est indispensable : adapter la posologie ; sinon préférer un autre thymorégulateur."]);
   }
@@ -5351,27 +5554,34 @@ function regleBase(a, b) {
 function ajuste(a, b, r) {
   const up = n => { if (n > r.n) r.n = n; };
   const qa = IA[a].qt || 0, qb = IA[b].qt || 0;
-  const esc = a === "escitalopram" ? b : b === "escitalopram" ? a : null;
+  const ESC = a === "escitalopram" || (a === "citalopram" && b !== "escitalopram") ? a : ["escitalopram", "citalopram"].includes(b) ? b : null;
+  const esc = ESC === a && ESC ? b : ESC ? a : null, dESC = ESC === "citalopram" ? "du citalopram" : "de l'escitalopram";
+  const dom = a === "domperidone" ? b : b === "domperidone" ? a : null;
   const hyd = a === "hydroxyzine" ? b : b === "hydroxyzine" ? a : null;
-  if (hyd) {
+  if (dom && (IA[dom].qt || 0) >= 0.5) {
+    const q = IA[dom].qt;
+    if (q === 2) { up(4); r.why.unshift("!!Contre-indication : dompéridone + " + nomM(dom).toLowerCase() + "!!, risque de torsades de pointes (RCP)."); }
+    else if (q === 1) { up(3); r.why.unshift("!!Allongement du QT!! : la dompéridone est contre-indiquée avec les médicaments allongeant le QT ; à éviter."); }
+    else { up(2); r.why.push("Olanzapine : effet QT faible ; **ECG** avant la dompéridone."); }
+  } else if (hyd) {
     const q = IA[hyd].qt || 0;
     if (q === 2) {
-      up(4); r.cadre = []; r.why.unshift("!!Contre-indication : hydroxyzine + " + nomM(hyd).toLowerCase() + "!!, risque de torsades de pointes (Vidal). Choisir un autre anxiolytique.");
+      up(4); r.cadre = []; r.why.unshift("!!Contre-indication : hydroxyzine + " + nomM(hyd).toLowerCase() + "!!, risque de torsades de pointes (RCP). Choisir une autre option.");
     } else if (q === 1) {
-      up(3); r.why.unshift("!!Allongement du QT!! : le RCP de l'hydroxyzine contre-indique l'association aux médicaments connus pour allonger le QT. " + nomM(hyd) + " ne figure pas nommément dans la liste du Vidal : à éviter ; si indispensable, ECG avant et après, kaliémie et magnésémie.");
+      up(3); r.why.unshift("!!Allongement du QT!! : le RCP de l'hydroxyzine contre-indique l'association aux médicaments connus pour allonger le QT. " + nomM(hyd) + " : à éviter ; si indispensable, ECG avant et après, kaliémie et magnésémie.");
     } else if (q === 0.5) {
       up(2); r.why.push("Olanzapine : effet QT faible, mais RCP de l'hydroxyzine restrictif : **ECG**.");
     }
   } else if (esc) {
     const q = IA[esc].qt || 0;
     if (q === 2 || esc === "clomipramine") {
-      up(4); r.why.unshift("!!Contre-indication : escitalopram + médicament torsadogène ou tricyclique!! (RCP escitalopram ; Thésaurus ANSM : citalopram et escitalopram restent contre-indiqués avec tous les torsadogènes).");
+      up(4); r.why.unshift("!!Contre-indication : " + nomM(ESC).toLowerCase() + " + médicament torsadogène ou tricyclique!! (RCP ; Thésaurus ANSM : citalopram et escitalopram restent contre-indiqués avec tous les torsadogènes).");
     } else if (q === 1) {
-      up(3); r.why.unshift("!!Allongement du QT!! : le RCP de l'escitalopram contre-indique l'association aux médicaments allongeant le QT. À éviter ; si indispensable : ECG avant et après, escitalopram ≤ 10 mg/j, kaliémie et magnésémie.");
+      up(3); r.why.unshift("!!Allongement du QT!! : le RCP " + dESC + " contre-indique l'association aux médicaments allongeant le QT. À éviter ; si indispensable : ECG avant et après, dose minimale, kaliémie et magnésémie.");
     } else if (q === 0.5) {
-      up(2); r.why.push("Olanzapine : effet QT faible, mais RCP de l'escitalopram restrictif : **ECG**.");
+      up(2); r.why.push("Olanzapine : effet QT faible, mais RCP " + dESC + " restrictif : **ECG**.");
     } else if (esc === "aripiprazole") {
-      r.why.push("Aripiprazole sans effet QT notable : antipsychotique le plus sûr à associer à l'escitalopram.");
+      r.why.push("Aripiprazole sans effet QT notable : antipsychotique le plus sûr à associer ici.");
     }
   } else if (qa === 2 && qb === 2) {
     up(3); r.why.unshift("!!Deux médicaments torsadogènes!! : association déconseillée (Thésaurus ANSM : neuroleptiques torsadogènes déconseillés entre eux).");
@@ -5388,7 +5598,22 @@ function ajuste(a, b, r) {
     venlafaxine: "augmentation des concentrations de venlafaxine.",
     clozapine: "augmentation de la **clozapinémie** (RCP clozapine) : dosage, signes de surdosage."
   };
-  ["fluoxetine", "paroxetine"].forEach(inh => {
+  /* Fluvoxamine : inhibiteur puissant du CYP1A2 */
+  const FX = {
+    duloxetine: [4, "!!contre-indiquée!! avec la duloxétine, exposition multipliée par 6 environ (RCP)."],
+    agomelatine: [4, "!!contre-indiquée!! avec l'agomélatine, concentrations très augmentées (RCP)."],
+    melatonine: [3, "concentrations de mélatonine très augmentées, association à éviter (RCP)."],
+    zolpidem: [3, "concentrations de zolpidem augmentées, association déconseillée (RCP)."],
+    clozapine: [2, "!!forte hausse de la clozapinémie!!, réduction de dose et dosage (RCP)."],
+    olanzapine: [2, "concentrations d'olanzapine augmentées, dose initiale plus faible (RCP)."],
+    clomipramine: [2, "concentrations de clomipramine augmentées : dosage, ECG."],
+    haloperidol: [2, "concentrations d'halopéridol augmentées (RCP) : ECG, effets extrapyramidaux."],
+    methadone: [2, "concentrations de méthadone augmentées (RCP) : sédation, ECG, adaptation de dose."]
+  };
+  const flx = a === "fluvoxamine" ? b : b === "fluvoxamine" ? a : null;
+  if (flx && FX[flx]) { up(FX[flx][0]); r.why.unshift("**Fluvoxamine**, inhibiteur enzymatique puissant : " + FX[flx][1]); }
+
+  ["fluoxetine", "paroxetine", "bupropion"].forEach(inh => {
     const o = a === inh ? b : b === inh ? a : null;
     if (o && D6[o]) { up(2); r.why.push("**" + nomM(inh) + "**, inhibiteur puissant du CYP2D6 : " + D6[o]); }
   });
@@ -5399,7 +5624,14 @@ function ajuste(a, b, r) {
   return r;
 }
 
-function controlePaire(a, b) { return ajuste(a, b, regleBase(a, b)); }
+function controlePaire(a, b) {
+  const r = ajuste(a, b, regleBase(a, b));
+  /* la phrase par défaut disparaît dès qu'un risque est signalé */
+  if (r.n > 1 && r.why.length > 1) r.why = r.why.filter(x => x !== "Pas d'interaction majeure attendue.");
+  /* association contre-indiquée : pas de cadre d'utilisation, sauf modalités de relais entre opioïdes */
+  if (r.n === 4 && !(IA[a].t === "opio" && IA[b].t === "opio")) r.cadre = [];
+  return r;
+}
 
 /* Effets cumulés sur l'ensemble des molécules */
 const CUMUL = [
@@ -5413,7 +5645,8 @@ const CUMUL = [
   ["hep", "**Hépatotoxicité** : bilan hépatique."],
   ["prl", "**Hyperprolactinémie** : prolactine si troubles sexuels, galactorrhée, aménorrhée."],
   ["hta", "**Hypotension orthostatique** : pression artérielle couché puis debout."],
-  ["hema", "!!Toxicité hématologique cumulée!! : NFS."]
+  ["hema", "!!Toxicité hématologique cumulée!! : NFS."],
+  ["cst", "**Constipation** cumulée : laxatif osmotique, transit surveillé."]
 ];
 function effetsCumules(ids) {
   const out = [];
@@ -5422,7 +5655,7 @@ function effetsCumules(ids) {
     if (k === "qt" && who.reduce((x, id) => x + IA[id].qt, 0) < 2) return;
     if (who.length >= 2) out.push(txt + ' <span class="who">' + who.map(nomM).join(", ") + "</span>");
   });
-  const aps = ids.filter(id => ["ap", "clz"].includes(IA[id].t));
+  const aps = ids.filter(id => ["ap", "apx", "clz"].includes(IA[id].t));
   if (aps.length >= 2) out.push("**Plusieurs antipsychotiques** : justifier l'association et la réévaluer régulièrement.");
   if (ids.length === 3) out.push("**Trithérapie** : vérifier l'indication de chaque molécule et chercher à simplifier dès que possible.");
   return out;
@@ -5488,6 +5721,9 @@ function molsControle() {
         mots: norm(m.nom + " " + m.marques).split(/[^a-z0-9]+/).filter(Boolean) });
     }
   })));
+  const plus = (id, grp) => { const m = cmInfo(id); out.push({ id: id, nom: m.nom, marque: m.marques.split(",")[0].trim(), grp: grp, mots: norm(m.nom + " " + m.marques).split(/[^a-z0-9]+/).filter(Boolean) }); };
+  Object.keys(CMX).forEach(id => plus(id, CMX[id].grp));
+  Object.keys(SMOLS).filter(id => IA[id]).forEach(id => plus(id, "Somatique · " + SOMA_GRP[SMOLS[id].classe]));
   return out;
 }
 
@@ -5505,7 +5741,7 @@ function pageControle() {
     '<p id="cm-msg" class="cm-msg" hidden></p>' +
     '<div class="btns"><button id="cm-go" class="btn">Contrôler</button><button id="cm-reset" class="btn ghost">Effacer</button></div>' +
     '<div id="cm-out"></div>' +
-    '<p class="mention">' + fmt("!!Analyse indicative!!, limitée aux interactions et associations les plus pertinentes en psychiatrie, d'après le Vidal, les RCP, le Thésaurus ANSM des interactions médicamenteuses (dernière version 2023, informations reprises dans les RCP) et les recommandations HAS, CANMAT et CANMAT/ISBD. Ne tient compte ni des autres traitements du patient, ni de la dose, de l'âge, des fonctions rénale et hépatique. À vérifier dans le Vidal ou une base agréée.") + "</p>";
+    '<p class="mention">' + fmt("!!Analyse indicative!!, limitée aux interactions et associations les plus pertinentes en psychiatrie, d'après les RCP (base de données publique des médicaments), ponctuellement le Vidal, le Thésaurus ANSM des interactions médicamenteuses (dernière version 2023, informations reprises dans les RCP) et les recommandations HAS, CANMAT et CANMAT/ISBD. Ne tient compte ni des autres traitements du patient, ni de la dose, de l'âge, des fonctions rénale et hépatique. À vérifier dans le Vidal ou une base agréée.") + "</p>";
 }
 
 function blocListe(titre, arr) { return arr.length ? '<h3 class="ph">' + titre + "</h3>" + pts(arr) : ""; }
@@ -5527,7 +5763,7 @@ function controleRun(ids) {
   });
   const cum = effetsCumules(ids);
   if (cum.length) h += '<div class="pair cumul"><div class="phead"><span class="pn">Effets cumulés de l\'association</span></div>' + pts(cum) + "</div>";
-  h += '<h2 class="sec">Fiches</h2>' + listBlock(ids.map(linkRow));
+  h += '<h2 class="sec">Fiches</h2>' + listBlock(ids.map(cmLien).filter(Boolean));
   out.innerHTML = h;
 }
 
@@ -5640,7 +5876,7 @@ function bindControle(pre) {
   });
 
   if (pre) {
-    pre.split("+").filter((id, k, a) => MOLS[id] && IA[id] && a.indexOf(id) === k).slice(0, 3).forEach((id, k) => { sel[k + 1] = id; majChamp(k + 1); });
+    pre.split("+").filter((id, k, a) => cmInfo(id) && IA[id] && a.indexOf(id) === k).slice(0, 3).forEach((id, k) => { sel[k + 1] = id; majChamp(k + 1); });
     if (N.filter(i => sel[i]).length >= 2) lancer(false);
   }
 }
