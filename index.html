@@ -729,14 +729,44 @@ const CLASSES = [
     ]
   },
   {
-    id: "anxiolytiques", nom: "Anxiolytiques et hypnotiques", bientot: true,
-    resume: "Benzodiazépines, hydroxyzine, hypnotiques",
-    prevu: ["Benzodiazépines", "Hydroxyzine", "Hypnotiques"]
+    id: "anxiolytiques", nom: "Anxiolytiques et hypnotiques",
+    resume: "Benzodiazépines, hydroxyzine, buspirone, hypnotiques, formes injectables",
+    retenir: [
+      "Traitement **symptomatique** et **bref**, à la dose minimale efficace : anxiolytiques **8 à 12 semaines**, hypnotiques **4 semaines** au maximum, réduction de dose comprise.",
+      "Hypnotiques : **2 à 5 jours** si insomnie occasionnelle, **2 à 3 semaines** si insomnie transitoire ; rechercher et traiter d'abord la cause de l'insomnie.",
+      "Sujet âgé, insuffisance rénale ou hépatique : réduire la dose des benzodiazépines, **de moitié** par exemple.",
+      "**Formes injectables** : diazépam, clorazépate, lorazépam, clonazépam (épilepsie seulement), hydroxyzine. Détail sur chaque fiche.",
+      "Arrêt **progressif**, en prévenant le patient du risque de **rebond**.",
+      "!!Ne pas associer deux benzodiazépines : risque accru de dépendance!!",
+      "!!Contre-indications communes aux benzodiazépines et apparentés : insuffisance respiratoire sévère, apnée du sommeil, insuffisance hépatique sévère, myasthénie!!",
+      "!!Opioïdes, buprénorphine, alcool : dépression respiratoire, coma, décès. Clozapine : collapsus avec arrêt respiratoire ou cardiaque!!",
+      "!!Épisode dépressif caractérisé : jamais de benzodiazépine seule (risque suicidaire)!!"
+    ],
+    groupes: [
+      { nom: "Benzodiazépines anxiolytiques", mols: ["diazepam", "clorazepate", "lorazepam", "oxazepam", "alprazolam", "bromazepam", "prazepam", "clobazam"] },
+      { nom: "Anxiolytiques non benzodiazépiniques", mols: ["hydroxyzine", "buspirone"] },
+      { nom: "Hypnotiques", mols: ["zopiclone", "zolpidem", "lormetazepam", "daridorexant", "melatonine"] },
+      { nom: "Benzodiazépine antiépileptique", mols: ["clonazepam"] }
+    ]
   }
 ];
 
+/* ---------- Mentions communes aux benzodiazépines et apparentés (Vidal) ---------- */
+const BZ = {
+  ci: "!!Contre-indiqué : insuffisance respiratoire sévère, syndrome d'apnée du sommeil, insuffisance hépatique sévère, myasthénie!!",
+  sed: "!!Opioïdes, buprénorphine, alcool, autres sédatifs : dépression respiratoire, coma, décès!!",
+  clz: "!!Clozapine : risque accru de collapsus avec arrêt respiratoire ou cardiaque!!",
+  dep: "!!Dépendance possible même à dose thérapeutique : sevrage (jusqu'aux convulsions) et rebond à l'arrêt!!",
+  bilan: ["Rechercher : insuffisance respiratoire, **apnée du sommeil**, insuffisance hépatique ou rénale, **antécédent d'addiction**, épisode dépressif.", "Traitements associés : opioïdes, clozapine, autres sédatifs.", "Grossesse et allaitement : déconseillé."],
+  surv: ["**Sédation**, vigilance, fréquence respiratoire en cas d'association.", "**Chutes** et confusion chez le sujet âgé.", "Réaction **paradoxale** (agitation, agressivité, désinhibition) : arrêt du traitement.", "Réévaluer l'indication régulièrement ; décroissance progressive."],
+  ei: ["**Somnolence**, baisse de vigilance, sensation d'ébriété, ataxie.", "**Amnésie antérograde**, dans les heures suivant la prise.", "Hypotonie musculaire, asthénie, **chutes**.", "Confusion, irritabilité, agressivité, cauchemars ; modification de la libido."],
+  duree: "Durée : **8 à 12 semaines** au maximum, décroissance comprise.",
+  age: "Sujet âgé, insuffisance rénale ou hépatique : réduire la dose, **de moitié** par exemple."
+};
+
 /* ---------- Données : molécules ---------- */
-/* clés : nom, marques, famille, classe, indications, intro, posologie, ei, bilan, surveillance, alertes, savoir, inj */
+/* clés : nom, marques, famille, classe, indications, intro, posologie, ei, bilan, surveillance, alertes, savoir, inj,
+   ij (forme injectable d'action immédiate : forme, ind, poso, mode, prec), liens, sources */
 const MOLS = {
   sertraline: {
     nom: "Sertraline", marques: "Zoloft®", famille: "ISRS", classe: "antidepresseurs",
@@ -979,6 +1009,217 @@ const MOLS = {
     surveillance: ["**NFS** chaque mois pendant 5 mois, puis 2 à 4 fois par an.", "**Natrémie** avant, vers 2 semaines, puis chaque mois pendant 3 mois.", "**Bilan hépatique** chaque semaine le 1er mois.", "Carbamazépinémie.", "Peau.", "Interactions médicamenteuses à chaque nouvelle prescription."],
     alertes: ["!!Inducteur enzymatique puissant : baisse de la contraception orale, des AVK, des antipsychotiques, des antidépresseurs et de la lamotrigine!!", "!!Agranulocytose, aplasie médullaire : NFS en urgence si fièvre ou infection!!", "!!Hyponatrémie (SIADH)!!", "!!Éruptions graves (Stevens-Johnson, Lyell) : arrêt immédiat!!", "!!Tératogène (spina bifida)!!", "!!Association déconseillée avec la clozapine (toxicité hématologique) ; contre-indiquée : bloc auriculo-ventriculaire, porphyrie, IMAO!!"],
     savoir: ["Réservée aux **2e ou 3e lignes**, en raison des interactions.", "Contraception efficace non hormonale (DIU) pendant le traitement et **2 semaines après l'arrêt** ; attestation annuelle d'information partagée chez la femme susceptible de procréer (ANSM, 2025)."]
+  },
+
+  /* ---- Anxiolytiques et hypnotiques ---- */
+  diazepam: {
+    nom: "Diazépam", marques: "Valium®", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
+    intro: ["Débuter à la dose efficace la plus faible, prise de préférence le **soir**."],
+    posologie: ["Anxiété : **5 à 20 mg/j** en 1 à 2 prises.", "Sevrage alcoolique, delirium tremens : **20 à 40 mg/j** en 1 à 2 prises, pendant **8 à 10 jours**. Schémas guidés par les scores : voir la fiche d'urgence.", BZ.age, BZ.duree],
+    ij: {
+      forme: ["Ampoule de **10 mg/2 mL** (Valium®)."],
+      ind: ["**Crise d'angoisse paroxystique**, crise d'**agitation**, **delirium tremens**", "**État de mal épileptique** (adulte et enfant)", "Tétanos ; prémédication, induction et potentialisation de l'anesthésie", "Voie **rectale** : convulsions du nourrisson et de l'enfant"],
+      poso: ["Adulte : **0,1 à 0,2 mg/kg par injection**, soit d'emblée **1 à 2 ampoules (10 à 20 mg)** IM ou IV lente.", "Renouvelable jusqu'à **4 fois par 24 h**, davantage en milieu hospitalier.", "État de mal, adulte : perfusion IV rapide à **2 mg/min** jusqu'à **20 mg**, puis perfusion lente de **100 mg dans 500 mL** de glucosé à **40 mL/h**.", "Convulsions de l'enfant, voie rectale : **0,5 mg/kg**, maximum **10 mg**.", "Sujet âgé, insuffisance rénale ou hépatique : par exemple la **moitié** de la dose."],
+      mode: ["**IV lente**, dans une veine de gros calibre.", "**IM profonde** : ne convient pas aux convulsions ni à l'état de mal ; déconseillée chez l'enfant.", "Perfusion ; voie rectale avec une canule.", "Ne pas mélanger à d'autres produits dans la même seringue."],
+      prec: ["!!Injection IV rapide : risque d'apnée. Matériel de réanimation disponible!!", "!!Contre-indiqué chez le nouveau-né (alcool benzylique)!!"]
+    },
+    ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep, "!!Accumulation chez le sujet âgé et en cas d'insuffisance rénale ou hépatique!!"],
+    savoir: ["**Phénytoïne**, **stiripentol**, cimétidine (≥ 800 mg/j) : précautions d'emploi."],
+    liens: ["u:sevrage-alcool", "u:agitation"],
+    sources: ["Vidal : fiche DCI diazépam 10 mg comprimé.", "Forme injectable : RCP Valium® 10 mg/2 mL, ANSM, 19/01/2024 (le Vidal n'en publie qu'une fiche abrégée)."]
+  },
+  clorazepate: {
+    nom: "Clorazépate", marques: "Tranxène®", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["Manifestations **anxieuses sévères** et/ou invalidantes", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
+    intro: ["Débuter à la dose efficace la plus faible."],
+    posologie: ["Gélule à 20 mg, réservée à l'adulte : **25 à 90 mg/j**, maximum **90 mg/j**.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
+    ij: {
+      forme: ["Flacon de **20 mg** de poudre + ampoule de solvant de **2 mL** (Tranxène® 20 mg/2 mL).", "Statut au Vidal en novembre 2026 : commercialisé, !!rupture signalée par l'ANSM!!."],
+      ind: ["**Crise d'angoisse paroxystique**, crise d'**agitation**", "**Sevrage alcoolique** et prévention du delirium tremens, seulement si la **voie orale est impossible**", "Traitement du **delirium tremens**, en soins intensifs, réanimation ou structure équipée", "Prémédication à certaines explorations fonctionnelles"],
+      poso: ["Agitation, angoisse paroxystique : **20 à 200 mg/j** IM ou IV, puis relais oral si besoin.", "Prévention du delirium tremens, sevrage alcoolique : **50 à 100 mg sur 24 h**, si possible à la seringue électrique.", "Traitement du delirium tremens : **50 à 100 mg toutes les 3 à 4 h**, maximum **800 mg/j**, sous surveillance continue.", "Prémédication : **20 à 50 mg** IM ou IV, 15 à 30 minutes avant l'examen.", "Sujet âgé, insuffisance rénale ou hépatique : dose initiale réduite, **de moitié** par exemple."],
+      mode: ["**IM profonde**, **IV lente** dans une grosse veine, ou perfusion.", "Reconstituer avec le **solvant spécifique** et utiliser **immédiatement**.", "Ne pas mélanger à d'autres médicaments."],
+      prec: ["!!Injection IV rapide : risque d'apnée. Matériel de réanimation respiratoire nécessaire!!", "Réservé à l'adulte. Douleur possible au point d'injection.", "Potassium : **17 mg par flacon**, à prendre en compte au-delà de 40 mg chez l'insuffisant rénal."]
+    },
+    ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
+    savoir: ["Gélule à 20 mg : **ordonnance sécurisée**, en toutes lettres, **28 jours** au maximum. Ne s'applique pas aux prescriptions exécutées pendant une hospitalisation.", "Longue demi-vie : pas de symptômes de sevrage entre deux prises."],
+    liens: ["u:sevrage-alcool", "u:agitation"],
+    sources: ["Vidal : Tranxène® 20 mg gélule (monographie, RCP du 18/09/2025).", "Vidal : Tranxène® 20 mg/2 mL injectable (monographie, RCP du 22/10/2025)."]
+  },
+  lorazepam: {
+    nom: "Lorazépam", marques: "Témesta®, Lorazépam Xilmac® (injectable)", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["Manifestations **anxieuses sévères** et/ou invalidantes", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
+    intro: ["Premiers jours : **0,5 mg matin, 0,5 mg midi, 1 mg soir**."],
+    posologie: ["Dose moyenne : **2 à 4 mg/j**, la plus forte dose le soir.", "États sévères, en psychiatrie : **5 à 10 mg/j** en 2 à 3 prises (comprimés à 2,5 mg), maximum **10 mg/j**.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
+    ij: {
+      forme: ["Ampoule de **4 mg/1 mL** (Lorazépam Xilmac®).", "**Usage hospitalier** ; à conserver au **réfrigérateur** (2 à 8 °C), à l'abri de la lumière."],
+      ind: ["**Agitation**, **crise d'angoisse**", "**État de mal épileptique**", "Prémédication (intervention, explorations fonctionnelles)", "Prévention du delirium tremens : **hors AMM** en France"],
+      poso: ["Agitation, crise d'angoisse, **18 à 50 ans** : IV **2 à 4 mg** ; IM **0,05 mg/kg**. À renouveler après **2 heures** si besoin.", "Agitation, crise d'angoisse, **à partir de 50 ans** : IV **1 à 2 mg** ; IM **0,025 mg/kg**. À renouveler après 2 heures si besoin.", "État de mal, 18 à 50 ans : IV **4 mg**, à renouveler après 10 à 15 minutes si besoin, maximum **8 mg**. À partir de 50 ans : IV **2 mg**, renouvelable de même selon la tolérance.", "Prémédication, 18 à 50 ans : IV **0,044 à 0,05 mg/kg**, 15 à 20 minutes avant ; IM **0,05 mg/kg**, 2 à 3 heures avant une intervention ou 2 heures avant un examen ; maximum **4 mg**. À partir de 50 ans : moitié de ces doses.", "Insuffisance rénale ou hépatique : adapter la dose."],
+      mode: ["**IV lente** : à **diluer** avant injection, sans dépasser **2 mg/min**.", "**IM** : solution pure ou diluée.", "Relais **oral** dès que possible.", "Ne pas mélanger à d'autres médicaments."],
+      prec: ["!!Ne jamais injecter par voie intra-artérielle!!", "!!Risque d'apnée, d'hypotension et d'arrêt cardiaque : matériel de réanimation disponible!!", "Pas d'alcool pendant au moins **48 h** après l'injection."]
+    },
+    ei: ["**Sédation**, somnolence, fatigue, baisse de vigilance (très fréquentes).", "Asthénie, ataxie, vertiges, hypotonie musculaire, état confusionnel, dépression.", "**Amnésie antérograde**.", "Baisse de la libido, troubles de l'érection (moins fréquents).", "Forme injectable : douleur, brûlure ou phlébite au point d'injection."],
+    bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
+    savoir: ["Utilisé pour le **test diagnostique** et le traitement de la **catatonie** (voir la fiche d'urgence) : indication non listée au Vidal."],
+    liens: ["u:catatonie", "u:agitation", "u:sevrage-alcool"],
+    sources: ["Vidal : Témesta® 1 mg (monographie, RCP du 04/08/2026) et fiche DCI lorazépam.", "Vidal : Lorazépam Xilmac® 4 mg/mL, fiche DCI de la solution injectable (11/07/2025)."]
+  },
+  oxazepam: {
+    nom: "Oxazépam", marques: "Séresta®", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
+    intro: ["Débuter à la dose efficace la plus faible, augmentation par **paliers**."],
+    posologie: ["Comprimé à 10 mg : **20 à 60 mg/j** en 2 à 3 prises, la plus forte le soir.", "Comprimé à 50 mg, réservé à l'adulte : **25 à 150 mg/j** en 3 à 4 prises.", "Sevrage alcoolique, delirium tremens : **15 à 30 mg, 3 à 4 fois/j**, pendant **8 à 10 jours** (Vidal). Schémas hospitaliers à doses plus élevées : voir la fiche d'urgence.", "Sujet âgé, insuffisance rénale ou hépatique : adapter la dose.", "Durée : **12 semaines** au maximum."],
+    ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
+    liens: ["u:sevrage-alcool"],
+    sources: ["Vidal : fiches DCI oxazépam 10 mg et 50 mg comprimé."]
+  },
+  alprazolam: {
+    nom: "Alprazolam", marques: "Xanax®", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
+    intro: ["**0,75 à 1 mg/j** en 3 prises, la plus forte le soir ; ou **0,25 mg, 1 à 4 fois/j**.", "À partir de 65 ans : **0,25 mg, 1 à 3 fois/j**."],
+    posologie: ["**1 à 2 mg/j** en 2 à 3 prises, augmentation progressive ; maximum **4 mg/j**.", "À partir de 65 ans : **0,5 à 2 mg/j** en 2 à 4 prises.", "Insuffisance rénale ou hépatique : adapter la dose.", "Durée : **12 semaines** au maximum ; **8 à 10 jours** dans le sevrage alcoolique."],
+    ei: ["**Sédation**, somnolence, fatigue, vertiges, ataxie, dysarthrie (très fréquentes).", "**Troubles de la mémoire**, céphalées, irritabilité, dépression, constipation (très fréquents).", "Confusion, baisse de concentration, insomnie, tremblement, nausées.", "Troubles sexuels, variations du poids, vision floue."],
+    bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep, "!!Inhibiteurs puissants du CYP3A4 (dont ritonavir) : concentrations et sédation augmentées!!"],
+    savoir: ["Réservé à l'adulte de plus de 18 ans."],
+    sources: ["Vidal : fiche DCI alprazolam 0,5 mg comprimé (17/10/2025)."]
+  },
+  bromazepam: {
+    nom: "Bromazépam", marques: "Lexomil®", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
+    intro: ["**1,5 mg, 1 à 4 fois/j**."],
+    posologie: ["Anxiété : **6 à 18 mg/j** en 3 prises, la plus forte le soir.", "En hospitalisation : **18 à 36 mg/j** en 3 prises.", "Sevrage alcoolique : **6 mg/j** en 3 prises, **6 à 18 mg/j** si état sévère, **18 à 36 mg/j** en hospitalisation, pendant **8 à 10 jours**.", "Sujet âgé, insuffisance rénale ou hépatique : adapter la dose.", "Durée : **12 semaines** au maximum."],
+    ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
+    sources: ["Vidal : fiche DCI bromazépam 6 mg comprimé."]
+  },
+  prazepam: {
+    nom: "Prazépam", marques: "Lysanxia®", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["Manifestations **anxieuses sévères** et/ou invalidantes", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
+    intro: ["Débuter à la dose efficace la plus faible."],
+    posologie: ["**10 à 30 mg/j** en plusieurs prises, soit **20 à 60 gouttes/j**.", "Gouttes à 15 mg/mL : **30 gouttes = 1 mL = 15 mg**.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
+    ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.dep, "!!Gouttes : dérivés terpéniques, convulsions possibles à dose excessive ; agitation et confusion chez le sujet âgé!!"],
+    savoir: ["**Longue demi-vie** : pas de symptômes de sevrage attendus entre deux prises.", "Non recommandé chez l'enfant."],
+    sources: ["Vidal : Lysanxia® 15 mg/mL gouttes (monographie, RCP du 06/03/2026)."]
+  },
+  clobazam: {
+    nom: "Clobazam", marques: "Urbanyl®", famille: "Benzodiazépine", classe: "anxiolytiques",
+    indications: ["**Anxiété sévère**", "Sevrage alcoolique : prévention et traitement du delirium tremens", "**Épilepsie** généralisée ou partielle, en association"],
+    intro: ["Débuter à la dose efficace la plus faible."],
+    posologie: ["Anxiété, sevrage alcoolique : **5 à 30 mg/j** en 1 à 3 prises.", "État sévère, en ambulatoire : **40 à 60 mg/j** en 1 à 3 prises.", "État très sévère, en hospitalisation : **60 à 120 mg/j** en 3 prises.", "Épilepsie : **0,5 mg/kg/j** en 1 prise, à réévaluer dans les 4 premières semaines.", "Sujet âgé, insuffisance rénale ou hépatique : adapter la dose."],
+    ei: ["**Asthénie** (très fréquente), sensation d'ébriété, vertiges.", "Irritabilité, agressivité, agitation, trouble de l'attention, dépression.", "Sécheresse buccale, baisse de l'appétit.", "Chutes, confusion, diplopie (peu fréquentes)."],
+    bilan: BZ.bilan, surveillance: BZ.surv.concat(["**Peau** : arrêt en cas de réaction cutanée sévère."]),
+    alertes: [BZ.ci, "!!Contre-indiqué aussi : allaitement, antécédent d'alcoolisme ou de toxicomanie, intoxication aiguë par l'alcool ou un sédatif (fiche DCI Vidal)!!", BZ.sed, BZ.dep, "!!Réactions cutanées graves (Stevens-Johnson, Lyell)!!"],
+    savoir: ["Métaboliseur lent du **CYP2C19** : prudence."],
+    sources: ["Vidal : Urbanyl® 10 mg, fiche DCI clobazam (11/05/2022)."]
+  },
+  hydroxyzine: {
+    nom: "Hydroxyzine", marques: "Atarax®, Hydroxyzine Renaudin® (injectable)", famille: "Antihistaminique H1", classe: "anxiolytiques",
+    indications: ["Manifestations **mineures de l'anxiété** de l'adulte", "Prémédication avant anesthésie", "Prurit, urticaire", "Insomnie d'endormissement de l'enfant, en 2e intention"],
+    intro: ["Dose la plus faible et durée la plus courte possibles."],
+    posologie: ["Anxiété, adulte : **50 mg/j** en 3 prises, la plus forte le soir ; maximum **100 mg/j**.", "Sujet âgé : **non recommandé** ; si nécessaire, maximum **50 mg/j**.", "Insuffisance rénale ou hépatique : réduire la dose."],
+    ij: {
+      forme: ["Ampoule de **100 mg/2 mL** (Hydroxyzine Renaudin®). Réservée à l'**adulte**."],
+      ind: ["Manifestations **mineures de l'anxiété**", "Prémédication avant anesthésie générale"],
+      poso: ["Adulte : **1 ampoule par jour**, maximum **100 mg/j**.", "Sujet âgé : maximum **50 mg/j**.", "Insuffisance hépatique ou rénale sévère : dose réduite **de moitié**.", "Traitement de courte durée."],
+      mode: ["**IM** de préférence.", "**IV stricte** possible : diluer dans **au moins 10 mL** de sérum physiologique, injection **très lente** ; ou perfusion dans 100 mL.", "Voie sous-cutanée déconseillée.", "Incompatible avec le thiopental et les solutions de pH > 7."],
+      prec: ["!!Voie intra-artérielle contre-indiquée!!", "!!Mêmes contre-indications que la forme orale (QT)!!", "Douleur au point d'injection très fréquente ; thrombophlébite et nécrose tissulaire rapportées."]
+    },
+    ei: ["**Somnolence**, sédation.", "**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire, troubles de l'accommodation, confusion.", "Allongement du QT, torsades de pointes.", "Réactions cutanées, parfois graves."],
+    bilan: ["**ECG** et **kaliémie, magnésémie** : corriger toute hypokaliémie avant le traitement.", "Rechercher : cardiopathie, bradycardie, antécédent familial de mort subite, autres médicaments allongeant le QT."],
+    surveillance: ["Signe d'**arythmie** (palpitations, syncope) : arrêt du traitement.", "Sédation, confusion, rétention urinaire, constipation."],
+    alertes: ["!!Contre-indiquée : QT long congénital ou acquis, ou facteur de risque de QT long (cardiopathie, bradycardie, hypokaliémie, hypomagnésémie, antécédent familial de mort subite)!!", "!!Contre-indiquée avec les médicaments allongeant le QT : citalopram, escitalopram, halopéridol, chlorpromazine, tiapride, pimozide, méthadone, amiodarone, sotalol, moxifloxacine…!!", "!!Contre-indiquée : glaucome à angle fermé, rétention urinaire d'origine urétroprostatique, porphyrie, allaitement!!", "!!Sujet âgé : non recommandée ; à éviter en cas de confusion ou de trouble cognitif!!"],
+    savoir: ["N'est pas une benzodiazépine : contre-indications et risques différents, surtout **cardiaques**."],
+    liens: ["s:qt"],
+    sources: ["Vidal : fiche DCI hydroxyzine 25 mg comprimé et page Hydroxyzine Renaudin®.", "Forme injectable : RCP Hydroxyzine Renaudin® 100 mg/2 mL, ANSM, 05/11/2021."]
+  },
+  buspirone: {
+    nom: "Buspirone", marques: "Génériques (Buspirone Sandoz, Viatris)", famille: "Azapirone", classe: "anxiolytiques",
+    indications: ["**Trouble anxieux généralisé**", "**Anxiété**"],
+    intro: ["**5 mg × 3/j**."],
+    posologie: ["Paliers de **5 mg** tous les 2 à 3 jours.", "Dose usuelle : **15 à 20 mg/j** en 2 à 3 prises, maximum **60 mg/j**.", "Anxiété (hors TAG) : **6 semaines** au maximum.", "Prendre chaque jour à la même heure."],
+    ei: ["**Vertiges**, céphalées, **somnolence**, sueurs, malaise (très fréquents).", "Nausées, douleurs abdominales, constipation ou diarrhée, sécheresse buccale.", "Insomnie, nervosité, irritabilité, trouble de l'attention, confusion.", "Tachycardie, douleur thoracique, tremblement, paresthésies, vision floue."],
+    bilan: ["**Fonction rénale** et **hépatique**.", "Rechercher un antécédent d'**épilepsie**.", "Femme en âge de procréer : contraception efficace avant le traitement."],
+    surveillance: ["Vertiges, sédation.", "Syndrome sérotoninergique (très rare)."],
+    alertes: ["!!Contre-indiquée : épilepsie, insuffisance hépatique sévère, insuffisance rénale sévère (clairance < 20 mL/min), intoxication par un dépresseur du SNC!!", "!!Millepertuis : association contre-indiquée!!", "!!Érythromycine et itraconazole par voie générale : associations déconseillées ; éviter le jus de pamplemousse!!"],
+    savoir: ["Agoniste partiel **5-HT1A** : ni sédatif, ni myorelaxant, ni anticonvulsivant de par son mécanisme.", "N'agit pas sur les récepteurs aux benzodiazépines."],
+    sources: ["Vidal : fiche DCI buspirone 10 mg comprimé (16/02/2026)."]
+  },
+  zopiclone: {
+    nom: "Zopiclone", marques: "Imovane®", famille: "Apparenté aux benzodiazépines", classe: "anxiolytiques",
+    indications: ["Insomnie **occasionnelle**", "Insomnie **transitoire**"],
+    intro: ["Prise **immédiatement avant le coucher**."],
+    posologie: ["Adulte : **7,5 mg/j**, maximum **7,5 mg/j**.", "À partir de 65 ans, ou insuffisance rénale : **3,75 à 7,5 mg/j**.", "Insuffisance hépatique : adapter la dose.", "Durée : **2 à 5 jours** (occasionnelle), **2 à 3 semaines** (transitoire), maximum **4 semaines**."],
+    ei: ["**Goût amer** (dysgueusie), sécheresse buccale.", "**Somnolence**, baisse de vigilance.", "Asthénie, céphalées, vertiges, nausées, cauchemars, agitation (peu fréquents)."],
+    bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, "!!Comportement complexe du sommeil (somnambulisme) : arrêt ; contre-indiquée en cas d'antécédent!!", BZ.sed, "!!Clozapine : dépression centrale majorée, association à évaluer au cas par cas!!", BZ.dep],
+    savoir: ["**Rifampicine** : concentrations diminuées. Inhibiteurs puissants du CYP3A4 : concentrations augmentées.", "Réservée à l'adulte de plus de 18 ans."],
+    sources: ["Vidal : fiche DCI zopiclone 7,5 mg comprimé (28/04/2026)."]
+  },
+  zolpidem: {
+    nom: "Zolpidem", marques: "Stilnox®", famille: "Apparenté aux benzodiazépines", classe: "anxiolytiques",
+    indications: ["Troubles **sévères** du sommeil de l'adulte : insomnie **occasionnelle** ou **transitoire**"],
+    intro: ["Débuter à la dose efficace la plus faible, **1 seule prise immédiatement au coucher**."],
+    posologie: ["Adulte : **10 mg/j**, maximum **10 mg/j**. Ne pas reprendre dans la même nuit.", "Sujet âgé ou fragilisé, insuffisance hépatique : **5 mg/j**.", "Durée : **2 à 5 jours** (occasionnelle), **2 à 3 semaines** (transitoire), maximum **4 semaines**."],
+    ei: ["Céphalées, vertiges, fatigue, baisse de vigilance.", "**Hallucinations**, agitation, cauchemars, insomnie aggravée, dépression.", "**Amnésie antérograde**.", "Nausées, vomissements, diarrhée, douleurs abdominales."],
+    bilan: BZ.bilan, surveillance: BZ.surv.concat(["Mésusage et **abus** : risque accru avec la dose, la durée et les antécédents psychiatriques ou addictifs."]),
+    alertes: [BZ.ci, "!!Comportements complexes du sommeil (somnambulisme, conduite, repas) avec amnésie : arrêt immédiat ; contre-indiqué en cas d'antécédent!!", BZ.sed, "!!Clozapine : dépression centrale majorée, association à évaluer au cas par cas!!", "!!Abus et dépendance, surtout au-delà de 4 semaines!!"],
+    savoir: ["**Ordonnance sécurisée**, en toutes lettres, **28 jours** au maximum ; chevauchement interdit sauf mention expresse.", "Prévoir **8 heures** de sommeil ininterrompu avant toute activité demandant de la vigilance."],
+    liens: ["u:catatonie"],
+    sources: ["Vidal : Stilnox® 10 mg (monographie, RCP du 08/02/2024) et fiche DCI zolpidem."]
+  },
+  lormetazepam: {
+    nom: "Lormétazépam", marques: "Noctamide®", famille: "Benzodiazépine hypnotique", classe: "anxiolytiques",
+    indications: ["Insomnie **occasionnelle**", "Insomnie **transitoire**"],
+    intro: ["Prise au **coucher**, à la dose minimale efficace."],
+    posologie: ["Adulte de moins de 60 ans : **1 à 2 mg/j**, maximum **2 mg/j**.", "À partir de 60 ans : **0,5 à 1 mg/j**.", "Insuffisance rénale ou hépatique : adapter la dose.", "Durée : **2 à 5 jours** (occasionnelle), **2 à 3 semaines** (transitoire), maximum **4 semaines**."],
+    ei: ["**Sédation**, vertiges, trouble de l'attention, ralentissement.", "**Amnésie**, anxiété, baisse de la libido.", "Nausées, vomissements, constipation, dysgueusie, sécheresse buccale.", "Tachycardie, troubles de la vision, sueurs, prurit."],
+    bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, "!!Contre-indiqué aussi : BPCO sévère, intoxication aiguë par l'alcool ou un dépresseur du SNC!!", BZ.sed, BZ.clz, BZ.dep],
+    sources: ["Vidal : fiche DCI lormétazépam 1 mg et 2 mg comprimé."]
+  },
+  daridorexant: {
+    nom: "Daridorexant", marques: "Quviviq®", famille: "Antagoniste des récepteurs de l'orexine", classe: "anxiolytiques",
+    indications: ["**Insomnie chronique** de l'adulte"],
+    intro: ["Prise **30 minutes avant le coucher**. En cas d'oubli : ne pas prendre la dose."],
+    posologie: ["**25 à 50 mg/j** en 1 prise, maximum **50 mg/j**.", "Avec un inhibiteur **modéré** du CYP3A4 : **25 mg/j**.", "Insuffisance hépatique : adapter la dose ; prudence si modérée à sévère.", "Après 75 ans : prudence.", "Traitement de courte durée, à réévaluer."],
+    ei: ["Céphalées, **somnolence**, vertiges, fatigue, nausées.", "Paralysie du sommeil, hallucinations, rêves anormaux, somnambulisme (peu fréquents)."],
+    bilan: ["Rechercher : **narcolepsie**, apnée du sommeil, BPCO sévère, dépression, antécédent d'addiction.", "Traitements associés : inhibiteurs ou inducteurs du **CYP3A4**."],
+    surveillance: ["Somnolence et conduite.", "Paralysie du sommeil, hallucinations.", "Humeur, en cas de trouble psychiatrique associé."],
+    alertes: ["!!Contre-indiqué : narcolepsie!!", "!!Inhibiteurs puissants du CYP3A4 (dont ritonavir) : concentrations augmentées, association à éviter!!", "!!Alcool et autres sédatifs : à éviter!!"],
+    savoir: ["**Inducteurs** du CYP3A4, dont le millepertuis : efficacité réduite.", "N'est pas une benzodiazépine."],
+    sources: ["Vidal : fiche DCI daridorexant 25 mg comprimé (révision du 23/04/2026)."]
+  },
+  melatonine: {
+    nom: "Mélatonine LP", marques: "Circadin® LP 2 mg", famille: "Mélatonine", classe: "anxiolytiques",
+    indications: ["**Insomnie** d'endormissement à partir de **55 ans**"],
+    intro: ["**2 mg**, **1 à 2 heures avant le coucher**, après le repas."],
+    posologie: ["**2 mg/j** en 1 prise ; avaler le comprimé **entier**.", "Durée : **13 semaines** au maximum."],
+    ei: ["Effets **peu fréquents** : sueurs nocturnes, éruption, prurit, sécheresse cutanée, anomalie du bilan hépatique."],
+    alertes: ["!!Forme LP : ne pas écraser ni croquer!!", "!!Avant 55 ans : hors AMM pour cette forme dans l'insomnie!!"],
+    savoir: ["Participe à la régulation du **rythme circadien** et facilite l'endormissement."],
+    sources: ["Vidal : fiche DCI mélatonine 2 mg comprimé LP."]
+  },
+  clonazepam: {
+    nom: "Clonazépam", marques: "Rivotril®", famille: "Benzodiazépine antiépileptique", classe: "anxiolytiques",
+    indications: ["**Épilepsie** de l'adulte et de l'enfant", "!!Pas d'indication anxiolytique ni hypnotique!!"],
+    ij: {
+      forme: ["Ampoule de **1 mg/1 mL**, à diluer, + ampoule de solvant de **1 mL** (Rivotril®)."],
+      ind: ["Traitement d'urgence de l'**état de mal épileptique**, adulte et enfant"],
+      poso: ["Adulte et enfant dès 15 ans : **1 mg** (1 ampoule) en IV lente.", "Renouvelable en IV ou en IM, **4 à 6 fois par 24 h** (RCP) ; maximum **10 mg/j** (Vidal).", "Enfant de 1 à 15 ans : **0,25 à 0,5 mg** en IV très lente.", "Sujet âgé, insuffisance rénale ou hépatique : dose efficace la plus faible."],
+      mode: ["**Diluer** l'ampoule avec son solvant, puis **IV lente** dans une veine de bon calibre.", "**IM** exceptionnellement, en relais de l'IV.", "Perfusion : **1 mg dans au moins 85 mL** (ex. 3 ampoules dans 250 mL) de NaCl 0,9 % ou de glucosé 5 % ou 10 %.", "Préférer verre, polyéthylène ou polypropylène ; avec du **PVC**, perfuser aussitôt, en moins de 4 heures (adsorption)."],
+      prec: ["!!Surveillance continue de la respiration et de la pression artérielle!!", "!!Contre-indiqué chez le nouveau-né (alcool benzylique)!!"]
+    },
+    ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
+    alertes: [BZ.ci, BZ.sed, BZ.clz, "!!Ne jamais arrêter brutalement : dépendance et crises de rebond!!", "!!Idées et comportements suicidaires rapportés avec les antiépileptiques!!"],
+    savoir: ["Avec la **carbamazépine** ou la **phénytoïne** : surveillance clinique et dosages."],
+    liens: ["u:sevrage-alcool"],
+    sources: ["Vidal : Rivotril® 1 mg/1 mL et fiche DCI clonazépam (06/06/2023).", "RCP Rivotril® 1 mg/1 mL injectable, ANSM, 22/04/2025."]
   }
 };
 
@@ -1644,7 +1885,7 @@ const URGS = {
       "Échec ou composante catatonique : **sismothérapie**."
     ],
     poso: [
-      { m: "Lorazépam (Témesta®)", d: "1 à 2,5 mg PO, 3 à 4 fois/j", n: "Ou diazépam IV si la voie orale est impossible (lorazépam injectable non commercialisé en France)." },
+      { m: "Lorazépam (Témesta®)", d: "1 à 2,5 mg PO, 3 à 4 fois/j", n: "Voie orale impossible : diazépam IV, ou lorazépam injectable (Lorazépam Xilmac® 4 mg/mL, réservé à l'hôpital, sans indication spécifique ici au Vidal)." },
       { m: "Diazépam (Valium®)", d: "10 mg IV lente", n: "À renouveler selon la réponse, en milieu surveillé." },
       { m: "Dantrolène (Dantrium® IV)", d: "1 à 2,5 mg/kg IV", n: "Renouvelable, jusqu'à 10 mg/kg/j. Hépatotoxicité. Ne pas associer au vérapamil ni au diltiazem." },
       { m: "Bromocriptine (Parlodel®)", d: "2,5 mg × 2 à 3/j PO ou par sonde", n: "Augmenter progressivement jusqu'à 30 à 45 mg/j. Risque d'aggravation psychotique et d'hypotension." }
@@ -1748,7 +1989,7 @@ const URGS = {
       { m: "Lorazépam (Témesta®) : test", d: "1 à 2,5 mg PO", n: "Réévaluation BFCRS 30 à 60 minutes après." },
       { m: "Zolpidem (Stilnox®) : test", d: "10 mg PO", n: "Alternative de pratique française ; effet bref." },
       { m: "Lorazépam (Témesta®) : traitement", d: "2,5 mg × 3/j, puis paliers", n: "Souvent jusqu'à 10 à 15 mg/j, parfois plus : dose généralement bien tolérée dans la catatonie ; réduire si sédation excessive. Décroissance très lente après la résolution." },
-      { m: "Diazépam (Valium®) IV", d: "10 mg IV lente", n: "Si la voie orale est impossible (lorazépam injectable non commercialisé en France)." }
+      { m: "Diazépam (Valium®) IV", d: "10 mg IV lente", n: "Si la voie orale est impossible. Lorazépam injectable (Lorazépam Xilmac® 4 mg/mL) disponible à l'hôpital, sans indication dans la catatonie au Vidal." }
     ],
     surveillance: [
       "**BFCRS** quotidienne.",
@@ -3940,6 +4181,8 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-26", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Ajout de la classe Anxiolytiques et hypnotiques, avec indications, posologies et mode d'injection des formes injectables."] },
+  { date: "2026-12-26", titre: "Urgences psy : Correctif", type: "info", texte: ["Catatonie et syndrome malin : le lorazépam injectable est désormais commercialisé en France, à l'hôpital."] },
   { date: "2026-12-11", titre: "Formes injectables : Mise à jour", type: "info", texte: ["Ajout, sur chaque fiche de forme injectable, de la conduite à tenir en cas d'oubli ou d'injection non réalisée, d'après les RCP et l'ANSM."] },
   { date: "2026-12-10", titre: "Bilans sanguins : Mise à jour", type: "fonc", texte: ["Ajout d'une rubrique Bilans sanguins regroupant les bilans diagnostics et de dépistage et les bilans des traitements, avec une conduite à tenir selon les situations."] },
   { date: "2026-12-10", titre: "Thérapeutiques : Correctif", type: "info", texte: ["Clozapine : surveillance des neutrophiles alignée sur les recommandations de l'ANSM de septembre 2025."] },
@@ -3966,6 +4209,22 @@ const Store = {
    sur le lien de la fiche et sur les liens des rubriques qui la contiennent. */
 const NOUVEAU_J = 14;
 const MAJ = {
+  "#/therapeutiques/anxiolytiques/diazepam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/clorazepate": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/lorazepam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/oxazepam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/alprazolam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/bromazepam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/prazepam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/clobazam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/hydroxyzine": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/buspirone": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/zopiclone": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/zolpidem": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/lormetazepam": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/daridorexant": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/melatonine": "2026-12-26",
+  "#/therapeutiques/anxiolytiques/clonazepam": "2026-12-26",
   "#/therapeutiques/antipsychotiques/injectables/olanzapine_lp": "2026-12-11",
   "#/therapeutiques/antipsychotiques/injectables/haloperidol_dec": "2026-12-11",
   "#/bilans": "2026-12-10",
@@ -4236,7 +4495,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(
 function pageTherapeutiques() {
   return '<p class="lead">Deux rubriques : les traitements psychiatriques, et les traitements somatiques courants en psychiatrie avec leurs interactions.</p>' +
     '<ul class="cards">' +
-    homeCard("#/therapeutiques/psychiatrique", "pill", "Psychiatrique", "Antidépresseurs, antipsychotiques, thymorégulateurs, rappels des syndromes") +
+    homeCard("#/therapeutiques/psychiatrique", "pill", "Psychiatrique", "Antidépresseurs, antipsychotiques, thymorégulateurs, anxiolytiques et hypnotiques, rappels des syndromes") +
     homeCard("#/therapeutiques/somatique", "soma", "Somatique", "Douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques : interactions avec les traitements psy") +
     "</ul>" + '<p class="mention">' + MENTION + "</p>";
 }
@@ -4339,6 +4598,15 @@ function pageClasse(c) {
   return h;
 }
 
+const BZDS = Object.keys(MOLS).filter(id => /benzodiazépine/i.test(MOLS[id].famille));
+/* Forme injectable d'action immédiate, dans la fiche de la molécule */
+function ijHtml(x) {
+  if (!x) return "";
+  const b = (t, l) => l ? '<h3 class="psub">' + t + "</h3>" + pts(l) : "";
+  return '<h2 class="sec">Traitement injectable</h2>' + b("Présentation", x.forme) + b("Indications", x.ind) + b("Posologie", x.poso) +
+    b("Mode d'injection", x.mode) + b("Précautions", x.prec);
+}
+
 function pageFiche(id) {
   const m = MOLS[id];
   return '<div class="fiche-head"><h2>' + m.nom + '</h2><p class="marques">' + m.marques +
@@ -4347,6 +4615,7 @@ function pageFiche(id) {
     section("Indications", m.indications) +
     section("Introduction", m.intro) +
     section("Posologie", m.posologie) +
+    ijHtml(m.ij) +
     section("Effets indésirables fréquents", m.ei) +
     section("Bilan pré-thérapeutique", m.bilan) +
     section("Surveillance", m.surveillance) +
@@ -4354,6 +4623,9 @@ function pageFiche(id) {
     (m.inj ? '<h2 class="sec">Forme injectable</h2>' + listBlock(m.inj.map(linkRow)) : "") +
     (m.soma ? '<h2 class="sec">Fiches somatiques liées</h2>' + listBlock(m.soma.map(linkRow)) : "") +
     (bilansDe(id).length ? '<h2 class="sec">Bilans sanguins</h2>' + listBlock(bilansDe(id).map(k => linkRow("b:" + k))) : "") +
+    (m.liens || BZDS.includes(id) ? '<h2 class="sec">Fiches liées</h2>' + listBlock((m.liens || []).concat(BZDS.includes(id) ? ["s:sevrage-bzd"] : []).map(linkRow).concat(
+      BZD.some(b => b.id === id) ? [rowLink("#/equivalences", "Équivalences benzodiazépines", "Conversion en équivalent diazépam", "Outil")] : [])) : "") +
+    (m.sources ? '<section class="sources"><h2 class="sec">Sources</h2>' + pts(m.sources) + "</section>" : "") +
     '<p class="mention">' + MENTION + "</p>";
 }
 
