@@ -1,4 +1,4 @@
-const CACHE = "psy-memo-v61";
+const CACHE = "psy-memo-v62";
 const FILES = ["./", "./index.html", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
