@@ -730,9 +730,9 @@ const CLASSES = [
   },
   {
     id: "anxiolytiques", nom: "Anxiolytiques et hypnotiques",
-    resume: "Benzodiazépines, hydroxyzine, buspirone, hypnotiques, formes injectables",
+    resume: "Benzodiazépines, hydroxyzine, buspirone, hypnotiques, mélatonine, formes injectables",
     retenir: [
-      "Traitement **symptomatique** et **bref**, à la dose minimale efficace : anxiolytiques **8 à 12 semaines**, hypnotiques **4 semaines** au maximum, réduction de dose comprise.",
+      "Traitement **symptomatique** et **bref**, à la dose minimale efficace : anxiolytiques **8 à 12 semaines** (alprazolam : **2 à 4 semaines**), hypnotiques **4 semaines** au maximum, réduction de dose comprise.",
       "Hypnotiques : **2 à 5 jours** si insomnie occasionnelle, **2 à 3 semaines** si insomnie transitoire ; rechercher et traiter d'abord la cause de l'insomnie.",
       "Sujet âgé, insuffisance rénale ou hépatique : réduire la dose des benzodiazépines, **de moitié** par exemple.",
       "**Formes injectables** : diazépam, clorazépate, lorazépam, clonazépam (épilepsie seulement), hydroxyzine. Détail sur chaque fiche.",
@@ -745,7 +745,8 @@ const CLASSES = [
     groupes: [
       { nom: "Benzodiazépines anxiolytiques", mols: ["diazepam", "clorazepate", "lorazepam", "oxazepam", "alprazolam", "bromazepam", "prazepam", "clobazam"] },
       { nom: "Anxiolytiques non benzodiazépiniques", mols: ["hydroxyzine", "buspirone"] },
-      { nom: "Hypnotiques", mols: ["zopiclone", "zolpidem", "lormetazepam", "daridorexant", "melatonine"] },
+      { nom: "Hypnotiques", mols: ["zopiclone", "zolpidem", "lormetazepam", "daridorexant"] },
+      { nom: "Régulateur du rythme veille-sommeil", mols: ["melatonine"] },
       { nom: "Benzodiazépine antiépileptique", mols: ["clonazepam"] }
     ]
   }
@@ -771,13 +772,14 @@ const MOLS = {
   sertraline: {
     nom: "Sertraline", marques: "Zoloft®", famille: "ISRS", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé et **prévention des récidives**", "**TOC** (adulte, et enfant dès 6 ans)", "**Trouble panique**", "**Anxiété sociale**", "**État de stress post-traumatique**"],
-    intro: ["EDC, TOC : **50 mg/j** en 1 prise, pendant un repas.", "Trouble panique, ESPT, anxiété sociale : **25 mg/j** pendant 1 semaine, puis 50 mg/j."],
+    intro: ["EDC, TOC : **50 mg/j** en 1 prise, pendant un repas.", "Trouble panique, ESPT, anxiété sociale : **25 mg/j** pendant 1 semaine, puis 50 mg/j.", "TOC de l'enfant : **25 mg/j** de 6 à 12 ans (50 mg/j après 1 semaine), **50 mg/j** de 13 à 17 ans ; maximum 200 mg/j."],
     posologie: ["**50 à 200 mg/j**, maximum **200 mg/j**.", "Paliers de **50 mg**, à au moins 1 semaine d'intervalle.", "TOC : doses souvent plus élevées (150 à 200 mg/j)."],
     ei: ["**Troubles sexuels très fréquents** : baisse de la **libido**, retard d'éjaculation ou anéjaculation, **troubles de l'érection** chez l'homme, anorgasmie chez la femme.", "**Nausées, diarrhée** en début de traitement, le plus souvent transitoires.", "Céphalées, insomnie ou somnolence, **sueurs**, tremblements, sécheresse buccale.", "Activation anxieuse initiale possible."],
     bilan: ["Pas de bilan systématique.", "Natrémie si **âge > 65 ans**, diurétiques ou autre facteur d'hyponatrémie."],
     surveillance: ["Efficacité à **4 à 6 semaines**.", "Natrémie chez le sujet âgé.", "Saignements en cas d'association aux AINS, antiagrégants ou anticoagulants.", "Troubles digestifs et sexuels."],
     alertes: ["!!Contre-indiquée avec les IMAO irréversibles (2 semaines après l'arrêt de l'IMAO ; 1 semaine après l'arrêt de la sertraline avant un IMAO) et avec le pimozide!!", "!!Syndrome sérotoninergique : agitation, hyperthermie, myoclonies, diarrhée, tachycardie!!", "!!Hyponatrémie (SIADH) chez le sujet âgé!!", "!!Virage maniaque chez le patient bipolaire!!"],
-    savoir: ["Souvent de **première intention** : bien toléré, peu d'interactions.", "ISRS de référence en **cardiologie** (post-infarctus, insuffisance cardiaque)."]
+    savoir: ["Souvent de **première intention** : bien toléré, peu d'interactions.", "ISRS de référence en **cardiologie** (post-infarctus, insuffisance cardiaque)."],
+    sources: ["RCP Zoloft® 50 mg, base de données publique des médicaments (ANSM, 18/12/2025)."]
   },
   escitalopram: {
     nom: "Escitalopram", marques: "Seroplex®", famille: "ISRS", classe: "antidepresseurs",
@@ -787,19 +789,21 @@ const MOLS = {
     ei: ["**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie.", "**Nausées** en début de traitement.", "Insomnie ou somnolence, **sueurs**, céphalées, sécheresse buccale, fatigue.", "Prise de poids modérée au long cours."],
     bilan: ["**ECG** si facteur de risque d'allongement du QT (bradycardie, cardiopathie, hypokaliémie, âge).", "Kaliémie et magnésémie si facteur de risque.", "Natrémie chez le sujet âgé."],
     surveillance: ["QT en cas d'association ou de facteur de risque.", "Natrémie chez le sujet âgé.", "Efficacité à **4 à 6 semaines**."],
-    alertes: ["!!Allongement du QT dose-dépendant : ne pas dépasser 20 mg/j (10 mg/j après 65 ans)!!", "!!Contre-indiqué : QT long congénital ou acquis, association aux médicaments torsadogènes (halopéridol, amisulpride, cyamémazine, citalopram, dompéridone, hydroxyzine, méthadone…)!!", "!!Contre-indiqué avec les IMAO!!"],
-    savoir: ["Métabolisme par le **CYP2C19** : l'oméprazole augmente les taux.", "Bonne tolérance globale ; ISRS fréquent dans les **troubles anxieux**."]
+    alertes: ["!!Allongement du QT dose-dépendant : ne pas dépasser 20 mg/j (10 mg/j après 65 ans)!!", "!!Contre-indiqué : QT long congénital ou acquis, association aux médicaments torsadogènes (halopéridol, amisulpride, cyamémazine, citalopram, dompéridone, hydroxyzine, méthadone…)!!", "!!Contre-indiqué avec tous les IMAO, y compris le moclobémide et le linézolide!!"],
+    savoir: ["Métabolisme par le **CYP2C19** : l'oméprazole augmente les taux.", "Bonne tolérance globale ; ISRS fréquent dans les **troubles anxieux**."],
+    sources: ["RCP Séroplex® 10 mg, base de données publique des médicaments (ANSM, 15/01/2026)."]
   },
   paroxetine: {
     nom: "Paroxétine", marques: "Deroxat®", famille: "ISRS", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**TOC**", "**Trouble panique**", "**Anxiété sociale**", "**Trouble anxieux généralisé**", "**État de stress post-traumatique**"],
     intro: ["**20 mg/j** le matin, au cours du repas.", "**10 mg/j** au début si trouble panique."],
-    posologie: ["EDC, TAG, ESPT, anxiété sociale : **20 à 50 mg/j**, paliers de 10 mg, maximum **50 mg/j**.", "TOC et trouble panique : jusqu'à **60 mg/j**."],
+    posologie: ["EDC, TAG, ESPT, anxiété sociale : **20 à 50 mg/j**, paliers de 10 mg, maximum **50 mg/j**.", "TOC et trouble panique : dose recommandée **40 mg/j**, paliers de 10 mg, maximum **60 mg/j**."],
     ei: ["**Troubles sexuels très fréquents** : **troubles de l'érection** chez l'homme, baisse de la **libido**, retard d'éjaculation, anorgasmie.", "**Prise de poids**, plus marquée qu'avec les autres ISRS.", "**Sédation**, somnolence, vertiges, tremblements.", "**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire.", "Sueurs, nausées.", "Syndrome de discontinuation fréquent à l'arrêt."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["Poids.", "Effets anticholinergiques : sécheresse buccale, constipation, rétention urinaire.", "Symptômes de sevrage à l'arrêt."],
-    alertes: ["!!Syndrome de discontinuation fréquent et marqué : arrêt très progressif!!", "!!Grossesse, 1er trimestre : risque de malformations cardiaques, à éviter!!", "!!Inhibiteur puissant du CYP2D6 : éviter avec le tamoxifène ; interactions avec métoprolol, antipsychotiques, tramadol, codéine!!", "!!Contre-indiquée avec les IMAO irréversibles, le pimozide et la tétrabénazine!!"],
-    savoir: ["ISRS le plus **anticholinergique**, avec prise de poids plus marquée.", "Rarement de première intention."]
+    alertes: ["!!Syndrome de discontinuation fréquent et marqué : arrêt très progressif!!", "!!Grossesse, 1er trimestre : risque de malformations cardiaques, à éviter!!", "!!Inhibiteur puissant du CYP2D6 : éviter avec le tamoxifène ; interactions avec métoprolol, antipsychotiques, tramadol, codéine!!", "!!Contre-indiquée avec les IMAO irréversibles, le pimozide et la thioridazine!!"],
+    savoir: ["ISRS le plus **anticholinergique**, avec prise de poids plus marquée.", "Rarement de première intention."],
+    sources: ["RCP Déroxat® 20 mg, base de données publique des médicaments (ANSM, 25/11/2025)."]
   },
   fluoxetine: {
     nom: "Fluoxétine", marques: "Génériques (Prozac® retiré du marché fin 2025)", famille: "ISRS", classe: "antidepresseurs",
@@ -809,8 +813,9 @@ const MOLS = {
     ei: ["**Nausées**, diarrhée, perte d'appétit en début de traitement.", "**Anxiété, agitation, insomnie** initiales (effet activateur).", "**Troubles sexuels fréquents** : baisse de la **libido**, retard d'éjaculation, **troubles de l'érection**, anorgasmie.", "Céphalées, tremblements, sueurs."],
     bilan: ["Pas de bilan systématique.", "Natrémie chez le sujet âgé."],
     surveillance: ["Anxiété ou agitation en début de traitement.", "Insomnie.", "Natrémie chez le sujet âgé."],
-    alertes: ["!!IMAO : respecter un délai de 5 semaines après l'arrêt de la fluoxétine (2 semaines pour les autres ISRS)!!", "!!Inhibiteur puissant du CYP2D6 ; contre-indiquée avec le pimozide et la tétrabénazine!!", "!!Activation anxieuse possible en début de traitement!!"],
-    savoir: ["**Demi-vie très longue** (norfluoxétine) : syndrome de discontinuation rare, mais effets et interactions prolongés après l'arrêt.", "ISRS de référence chez l'**enfant et l'adolescent**."]
+    alertes: ["!!IMAO : respecter un délai de 5 semaines après l'arrêt de la fluoxétine (2 semaines pour les autres ISRS)!!", "!!Inhibiteur puissant du CYP2D6 ; contre-indiquée avec les IMAO irréversibles et avec le métoprolol de l'insuffisance cardiaque (RCP), avec le pimozide et la tétrabénazine (Vidal)!!", "!!Activation anxieuse possible en début de traitement!!"],
+    savoir: ["**Demi-vie très longue** (norfluoxétine) : syndrome de discontinuation rare, mais effets et interactions prolongés après l'arrêt.", "ISRS de référence chez l'**enfant et l'adolescent**."],
+    sources: ["RCP Fluoxétine Accord® 20 mg, base de données publique des médicaments (ANSM, 29/01/2024)."]
   },
   venlafaxine: {
     nom: "Venlafaxine", marques: "Effexor® LP", famille: "IRSNa", classe: "antidepresseurs",
@@ -821,7 +826,8 @@ const MOLS = {
     bilan: ["**Tension artérielle** avant l'introduction.", "ECG si cardiopathie ou autre facteur de risque."],
     surveillance: ["**TA à chaque palier** et régulièrement ensuite.", "Fréquence cardiaque.", "Natrémie chez le sujet âgé."],
     alertes: ["!!Élévation dose-dépendante de la TA, surtout à partir de 150 mg/j!!", "!!HTA : TA avant et pendant le traitement, arrêt en cas d'HTA sévère (mise en garde du RCP)!!", "!!Toxicité cardiaque en cas de surdosage!!", "!!Syndrome de discontinuation sévère : arrêt très progressif!!", "!!Contre-indiquée avec les IMAO irréversibles ; déconseillée avec le linézolide, le bleu de méthylène et les sympathomimétiques IM ou IV!!"],
-    savoir: ["Effet **noradrénergique** à partir de 150 mg/j : intérêt dans les dépressions sévères ou résistantes.", "À éviter en cas d'HTA."]
+    savoir: ["Effet **noradrénergique** à partir de 150 mg/j : intérêt dans les dépressions sévères ou résistantes.", "À éviter en cas d'HTA."],
+    sources: ["RCP Effexor® LP 75 mg, base de données publique des médicaments (ANSM, 12/03/2026)."]
   },
   duloxetine: {
     nom: "Duloxétine", marques: "Génériques (Cymbalta® retiré du marché fin 2025)", famille: "IRSNa", classe: "antidepresseurs",
@@ -839,12 +845,13 @@ const MOLS = {
     nom: "Mirtazapine", marques: "Norset®", famille: "Autre mécanisme", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé"],
     intro: ["**15 à 30 mg/j**, de préférence en 1 prise le soir au coucher."],
-    posologie: ["**15 à 45 mg/j**, en 1 prise le soir ou en 2 prises.", "Sans amélioration au bout de **2 mois** : arrêter et changer de traitement."],
+    posologie: ["**15 à 45 mg/j**, en 1 prise le soir ou en 2 prises.", "Réponse attendue en **2 à 4 semaines** ; si insuffisante, augmenter jusqu'à 45 mg/j ; sans réponse après **2 à 4 semaines de plus** : arrêter.", "Insuffisance rénale modérée à sévère, insuffisance hépatique : élimination ralentie, prudence."],
     ei: ["**Somnolence, sédation**, surtout à faible dose.", "**Prise de poids** et augmentation de l'appétit.", "Sécheresse buccale, constipation, vertiges, céphalées.", "Œdèmes des membres inférieurs.", "Troubles sexuels peu fréquents."],
     bilan: ["Pas de bilan systématique.", "Poids ; glycémie et lipides si facteur de risque métabolique."],
     surveillance: ["Poids et appétit.", "Sédation.", "NFS en cas de fièvre, angine ou signe infectieux."],
     alertes: ["!!Agranulocytose (rare) : NFS en urgence si fièvre, angine ou signe infectieux!!", "!!Prise de poids et sédation!!", "!!Réactions cutanées graves (Stevens-Johnson, Lyell, DRESS) : arrêt!!", "!!Contre-indiquée avec les IMAO (RCP)!!"],
-    savoir: ["**Plus sédatif à faible dose** (effet antihistaminique) : utile si insomnie, anorexie ou anxiété.", "Peu de **dysfonction sexuelle**.", "Souvent bien tolérée chez le sujet âgé."]
+    savoir: ["**Plus sédatif à faible dose** (effet antihistaminique) : utile si insomnie, anorexie ou anxiété.", "Peu de **dysfonction sexuelle**.", "Souvent bien tolérée chez le sujet âgé."],
+    sources: ["RCP Norset® 15 mg, base de données publique des médicaments (ANSM, 17/04/2025)."]
   },
   agomelatine: {
     nom: "Agomélatine", marques: "Valdoxan®", famille: "Autre mécanisme", classe: "antidepresseurs",
@@ -854,8 +861,9 @@ const MOLS = {
     ei: ["Nausées, diarrhée ou constipation, douleurs abdominales.", "Céphalées, vertiges, somnolence ou insomnie, anxiété.", "Sueurs, lombalgies.", "**Élévation des transaminases**.", "Troubles sexuels et prise de poids peu fréquents."],
     bilan: ["**Transaminases (ASAT, ALAT) avant l'introduction**.", "Facteurs de risque hépatique : obésité, stéatose, diabète, consommation d'alcool."],
     surveillance: ["**Transaminases à 3, 6, 12 et 24 semaines**, puis si indiqué cliniquement.", "Même contrôle **après chaque augmentation de dose**."],
-    alertes: ["!!Hépatotoxicité : arrêt si transaminases > 3 fois la normale, ou si ictère, urines foncées, douleur de l'hypochondre droit!!", "!!Contre-indiquée : insuffisance hépatique, transaminases > 3 fois la normale ; pas d'utilisation après 75 ans!!", "!!Contre-indiquée avec la fluvoxamine ; ciprofloxacine à éviter (inhibiteurs puissants du CYP1A2)!!"],
-    savoir: ["Bonne tolérance **sexuelle** et **pondérale**.", "Peu de syndrome de discontinuation.", "Agit sur le **rythme circadien** et le sommeil."]
+    alertes: ["!!Hépatotoxicité : arrêt si transaminases > 3 fois la normale, ou si ictère, urines foncées, douleur de l'hypochondre droit!!", "!!Contre-indiquée : insuffisance hépatique, transaminases > 3 fois la normale ; pas d'utilisation après 75 ans!!", "!!Contre-indiquée avec la fluvoxamine et la ciprofloxacine (inhibiteurs puissants du CYP1A2)!!"],
+    savoir: ["Bonne tolérance **sexuelle** et **pondérale**.", "Peu de syndrome de discontinuation.", "Agit sur le **rythme circadien** et le sommeil.", "Relais d'un ISRS ou IRSNa : agomélatine débutée **d'emblée**, pendant la décroissance de l'autre. Arrêt sans décroissance."],
+    sources: ["RCP Agomélatine Biogaran® 25 mg, base de données publique des médicaments (ANSM, 19/06/2025)."]
   },
   vortioxetine: {
     nom: "Vortioxétine", marques: "Brintellix®", famille: "Autre mécanisme", classe: "antidepresseurs",
@@ -872,13 +880,20 @@ const MOLS = {
     nom: "Clomipramine", marques: "Anafranil®", famille: "Tricyclique", classe: "antidepresseurs",
     indications: ["Épisode dépressif caractérisé", "**TOC** (dès 15 ans pour cette forme)", "**Prévention des attaques de panique**", "Épisodes dépressifs de la schizophrénie, en association au neuroleptique", "Douleur neuropathique de l'adulte"],
     intro: ["**25 à 75 mg/j** au début, en 1 à 3 prises.", "Augmentation **progressive** selon la tolérance."],
-    posologie: ["Dépression : **75 à 150 mg/j**, réévaluer à 3 semaines.", "TOC : début **25 mg/j**, paliers progressifs, **25 à 150 mg/j**, maximum **250 mg/j**.", "TOC de 10 à 15 ans : début **25 mg/j**, puis 25 à 100 mg/j, sans dépasser **3 mg/kg/j**.", "Trouble panique : **20 à 150 mg/j**, instauration progressive.", "Douleur neuropathique : **10 à 25 mg/j** la 1re semaine, paliers hebdomadaires de 10 à 25 mg, jusqu'à **150 mg/j**."],
+    posologie: ["Dépression : **75 à 150 mg/j**, réévaluer à 3 semaines.", "TOC : début **25 mg/j**, paliers progressifs, **25 à 150 mg/j**, maximum **250 mg/j**.", "TOC de 10 à 15 ans : début **25 mg/j**, puis 25 à 100 mg/j, sans dépasser **3 mg/kg/j** (100 mg/j les 2 premières semaines).", "Trouble panique : **20 à 150 mg/j**, instauration progressive.", "Douleur neuropathique : **10 à 25 mg/j** la 1re semaine, paliers hebdomadaires de 10 à 25 mg, jusqu'à **150 mg/j**."],
     ei: ["**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire, vision floue.", "**Somnolence**, vertiges, **hypotension orthostatique**, tachycardie.", "**Sueurs**, tremblements, prise de poids.", "**Troubles sexuels très fréquents** : baisse de la **libido**, **troubles de l'érection**, retard d'éjaculation, anorgasmie."],
     bilan: ["**ECG** avant l'introduction (conduction, QT), surtout après 50 ans ou si cardiopathie.", "Kaliémie.", "TA couché et debout."],
     surveillance: ["ECG pendant le traitement.", "Hypotension orthostatique.", "Effets anticholinergiques : constipation, rétention urinaire, confusion.", "Poids."],
-    alertes: ["!!Toxicité cardiaque en cas de surdosage : limiter les quantités délivrées si risque suicidaire!!", "!!Contre-indiquée : infarctus du myocarde récent, glaucome à angle fermé, risque de rétention urinaire (obstacle urétroprostatique)!!", "!!Troubles du rythme ou de la conduction, QT long : prudence et ECG!!", "!!Agranulocytose (rare) : NFS si fièvre ou angine!!", "!!Abaisse le seuil épileptogène!!", "!!Contre-indiquée avec les IMAO!!"],
+    alertes: ["!!Toxicité cardiaque en cas de surdosage : limiter les quantités délivrées si risque suicidaire!!", "!!Contre-indiquée : infarctus du myocarde récent, glaucome à angle fermé, risque de rétention urinaire (obstacle urétroprostatique)!!", "!!Troubles du rythme ou de la conduction, QT long : prudence et ECG!!", "!!Agranulocytose (rare) : NFS si fièvre ou angine!!", "!!Abaisse le seuil épileptogène!!", "!!Contre-indiquée avec les IMAO irréversibles et la dapoxétine!!"],
     savoir: ["**Référence dans les TOC** résistants.", "Réservée aux formes sévères ou résistantes, après essai d'un ISRS."],
-    sources: ["Posologies de l'enfant et de la douleur neuropathique : Vidal, fiche clomipramine."]
+    ij: {
+      forme: ["Ampoule de **25 mg/2 mL** (Anafranil®)."],
+      ind: ["**Épisode dépressif caractérisé**, traitement d'attaque", "**TOC**", "Douleur neuropathique de l'adulte"],
+      poso: ["Dépression, IM : début **25 à 50 mg**, puis **+ 25 mg/j** jusqu'à **100 à 150 mg/j**.", "Dépression, perfusion : **50 à 75 mg, 1 fois par jour** ; à poursuivre 3 à 5 jours après une nette amélioration.", "Douleur neuropathique, perfusion : **10 mg** la 1re semaine, paliers de 10 à 25 mg par semaine, **10 à 75 mg/j**."],
+      mode: ["**IM**, ou **perfusion IV lente** débutée à l'hôpital.", "Dépression : diluer dans **250 à 500 mL** de salé ou de glucosé isotonique, en **1 h 30 à 3 heures**.", "Relais **oral** progressif dès l'amélioration."],
+      prec: ["!!Hypotension orthostatique : pression artérielle surveillée, patient allongé 1 heure après la perfusion!!", "!!Mêmes contre-indications que la forme orale!!"]
+    },
+    sources: ["RCP Anafranil® 25 mg comprimé (ANSM, 09/11/2026) et Anafranil® 25 mg/2 mL injectable (ANSM, 05/11/2026), base de données publique des médicaments."]
   },
 
   /* ---- Antipsychotiques ---- */
@@ -887,19 +902,20 @@ const MOLS = {
     inj: ["risperidone_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Agressivité persistante de la maladie d'Alzheimer modérée à sévère : **6 semaines maximum**", "Trouble sévère du comportement de l'enfant (dès 5 ans) avec retard mental : **6 semaines maximum**"],
     intro: ["Schizophrénie : **2 mg/j** au début, puis **4 mg/j** au 2e jour.", "Manie : **2 mg/j** en 1 prise, paliers de 1 mg/j espacés d'au moins 24 h.", "**0,5 mg × 2/j** chez le sujet âgé ou en cas d'insuffisance rénale ou hépatique."],
-    posologie: ["Schizophrénie : **4 à 6 mg/j** ; maximum **16 mg/j**, effets extrapyramidaux marqués au-delà de 6 mg/j.", "Manie : **1 à 6 mg/j**, maximum **6 mg/j**.", "Sujet âgé : **1 à 2 mg × 2/j**.", "Agressivité dans la maladie d'Alzheimer : 0,25 mg × 2/j au début, maximum **2 mg/j**."],
+    posologie: ["Schizophrénie : **4 à 6 mg/j** ; maximum **16 mg/j**, effets extrapyramidaux marqués au-delà de 6 mg/j.", "Manie : **1 à 6 mg/j**, maximum **6 mg/j**.", "Sujet âgé : **1 à 2 mg × 2/j**.", "Agressivité dans la maladie d'Alzheimer : 0,25 mg × 2/j au début, maximum **2 mg/j**.", "Trouble des conduites, 5 à 18 ans, 50 kg et plus : début **0,5 mg/j**, dose optimale **1 mg/j** (0,5 à 1,5 mg/j).", "Insuffisance rénale ou hépatique : doses **divisées par 2**, augmentation plus lente."],
     ei: ["**Hyperprolactinémie** : galactorrhée, aménorrhée, gynécomastie, **troubles de l'érection**, baisse de la **libido**.", "**Prise de poids**.", "**Symptômes extrapyramidaux** (parkinsonisme, akathisie), dose-dépendants.", "Somnolence, insomnie, céphalées.", "Hypotension orthostatique, tachycardie, constipation."],
     bilan: ["Bilan commun aux antipsychotiques : poids, IMC, tour de taille, TA, glycémie à jeun, lipides, ECG.", "Prolactinémie si symptôme."],
     surveillance: ["Symptômes extrapyramidaux.", "Prolactine : galactorrhée, aménorrhée, troubles sexuels.", "Hypotension orthostatique à l'introduction.", "Surveillance métabolique."],
     alertes: ["!!Hyperprolactinémie marquée : galactorrhée, aménorrhée, troubles sexuels, ostéoporose!!", "!!Symptômes extrapyramidaux dose-dépendants dès 6 mg/j!!", "!!Hypotension orthostatique à l'introduction!!", "!!Neutropénie < 1 000/mm³ : arrêt!!", "!!Sujet âgé dément : risque d'AVC et surmortalité!!"],
-    savoir: ["Une des formes **injectables à action prolongée** les plus utilisées (voir le sous-menu Formes injectables).", "Risque métabolique modéré."]
+    savoir: ["Une des formes **injectables à action prolongée** les plus utilisées (voir le sous-menu Formes injectables).", "Risque métabolique modéré."],
+    sources: ["RCP Risperdal® 1 mg, base de données publique des médicaments (ANSM, 17/01/2025)."]
   },
   olanzapine: {
     nom: "Olanzapine", marques: "Zyprexa®, Zypadhera® (injectable)", famille: "2e génération", classe: "antipsychotiques",
     inj: ["olanzapine_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives bipolaires"],
     intro: ["Schizophrénie, prévention des récidives bipolaires : **10 mg/j** en 1 prise.", "Manie : **15 mg/j** en monothérapie, **10 mg/j** en association.", "**5 mg/j** chez le sujet âgé ou fragile."],
-    posologie: ["**5 à 20 mg/j**, maximum 20 mg/j."],
+    posologie: ["**5 à 20 mg/j**, maximum 20 mg/j.", "Insuffisance rénale ou hépatique : débuter à **5 mg/j**."],
     ei: ["**Prise de poids rapide et importante**, augmentation de l'appétit.", "**Sédation**, somnolence.", "Dyslipidémie, hyperglycémie, risque de diabète.", "Sécheresse buccale, constipation, hypotension orthostatique.", "Hyperprolactinémie modérée (libido, cycle).", "Élévation transitoire des transaminases."],
     bilan: ["Bilan commun aux antipsychotiques, avec **bilan métabolique complet** (glycémie, lipides, poids, tour de taille).", "ECG."],
     surveillance: ["**Poids mensuel** les 3 premiers mois.", "Glycémie et lipides à 3 mois, puis annuels.", "Sédation."],
@@ -913,42 +929,44 @@ const MOLS = {
       mode: ["Voie **intramusculaire** ; !!ni IV, ni sous-cutanée!!."],
       prec: ["!!Benzodiazépine injectable : pas en même temps ; attendre au moins 1 heure après l'olanzapine IM!!", "Pression artérielle, pouls, respiration et vigilance surveillés de près pendant **4 heures**.", "!!À éviter : infarctus ou angor instable, hypotension sévère, bradycardie!!"]
     },
-    sources: ["Forme IM : Vidal, monographie Zyprexa® 10 mg injectable (RCP du 08/02/2024) ; la base publique n'en affiche pas le RCP."]
+    sources: ["RCP Olanzapine Accord® 10 mg, base de données publique des médicaments (ANSM, 20/03/2025).", "Forme IM : Vidal, monographie Zyprexa® 10 mg injectable (RCP du 08/02/2024) ; la base publique n'en affiche pas le RCP."]
   },
   aripiprazole: {
     nom: "Aripiprazole", marques: "Abilify®, Abilify Maintena® (injectable)", famille: "2e génération", classe: "antipsychotiques",
     inj: ["aripiprazole_lp"],
     indications: ["**Schizophrénie**", "**Manie** bipolaire", "Prévention des récidives maniaques"],
-    intro: ["Schizophrénie : **10 à 15 mg/j** en 1 prise.", "Manie : **15 mg/j** en 1 prise.", "Adolescent (manie dès 13 ans, 12 semaines au plus) : **2 mg/j** 2 jours, **5 mg/j** 2 jours, puis **10 mg/j**."],
+    intro: ["Schizophrénie : **10 à 15 mg/j** en 1 prise.", "Manie : **15 mg/j** en 1 prise.", "Adolescent (schizophrénie dès 15 ans ; manie dès 13 ans, 12 semaines au plus) : **2 mg/j** 2 jours, **5 mg/j** 2 jours, puis **10 mg/j**."],
     posologie: ["Schizophrénie : **15 mg/j** habituellement (10 à 30 mg/j).", "Manie et prévention des récidives maniaques : **15 à 30 mg/j**.", "Maximum **30 mg/j**."],
     ei: ["**Akathisie** (agitation motrice), souvent prise pour de l'anxiété.", "Insomnie, agitation, anxiété.", "Nausées, céphalées, somnolence, tremblements.", "Prise de poids modérée.", "Peu d'effets sexuels et pas d'hyperprolactinémie."],
     bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG."],
     surveillance: ["**Akathisie** : agitation motrice, parfois prise pour de l'anxiété.", "Impulsivité (jeu, achats, hypersexualité).", "Surveillance métabolique."],
     alertes: ["!!Akathisie fréquente!!", "!!Troubles du contrôle des impulsions : jeu pathologique, hypersexualité, achats compulsifs!!", "!!Inhibiteurs puissants du CYP2D6 ou du CYP3A4 (paroxétine, fluoxétine, kétoconazole) : réduire la dose de moitié ; inducteurs (carbamazépine) : doubler la dose (RCP)!!"],
     savoir: ["**Peu métabolique**, neutre ou favorable sur la prolactine.", "Peu sédatif."],
-    sources: ["Posologie de l'adolescent : Vidal, fiche aripiprazole."]
+    sources: ["RCP Aripiprazole Almus® 10 mg, base de données publique des médicaments (ANSM, 26/10/2026)."]
   },
   quetiapine: {
     nom: "Quétiapine", marques: "Xeroquel® LP (seule forme commercialisée en France)", famille: "2e génération", classe: "antipsychotiques",
     indications: ["**Schizophrénie**", "**Manie** bipolaire modérée à sévère", "**Dépression bipolaire**", "**Prévention des récidives** bipolaires", "EDC : traitement **additif** de 2e intention"],
-    intro: ["Schizophrénie, manie : **J1 300 mg, J2 600 mg**, en 1 prise, au moins 1 h avant un repas.", "Dépression bipolaire : **J1 50, J2 100, J3 200, J4 300 mg**, au coucher.", "EDC (additif) : **50 mg** J1-J2, puis **150 mg** J3-J4, au coucher."],
+    intro: ["Schizophrénie, manie : **J1 300 mg, J2 600 mg**, en 1 prise, au moins 1 h avant un repas.", "Dépression bipolaire : **J1 50, J2 100, J3 200, J4 300 mg**, au coucher.", "EDC (additif) : **50 mg** J1-J2, puis **150 mg** J3-J4, au coucher.", "Sujet âgé ou insuffisance hépatique : début **50 mg/j**, paliers de **50 mg/j**."],
     posologie: ["Schizophrénie, manie : **400 à 800 mg/j**, maximum **800 mg/j**.", "Dépression bipolaire : **300 mg/j** (200 à 300), maximum **600 mg/j**.", "Prévention des récidives bipolaires : **300 à 800 mg/j** au coucher.", "EDC (additif) : **150 à 300 mg/j**."],
     ei: ["**Sédation**, somnolence, vertiges.", "**Hypotension orthostatique**, tachycardie.", "**Prise de poids**, dyslipidémie, hyperglycémie.", "Sécheresse buccale, constipation, céphalées.", "Symptômes extrapyramidaux, syndrome de sevrage à l'arrêt brutal, baisse de l'hémoglobine."],
     bilan: ["Bilan commun aux antipsychotiques : poids, TA, glycémie, lipides, ECG."],
     surveillance: ["Sédation.", "Hypotension orthostatique.", "Poids et bilan métabolique.", "NFS en cas de fièvre ou d'infection."],
     alertes: ["!!Sédation et hypotension orthostatique!!", "!!Syndrome métabolique, prise de poids!!", "!!Allongement du QT, surtout en surdosage ou en association!!", "!!Contre-indiquée avec les inhibiteurs puissants du CYP3A4 (kétoconazole, clarithromycine, ritonavir) ; carbamazépine et millepertuis déconseillés (efficacité effondrée)!!", "!!Faibles doses prises pour dormir : hors AMM, bénéfice/risque défavorable!!"],
-    savoir: ["Très **peu d'effets extrapyramidaux** : option en cas de maladie de Parkinson.", "Faible hyperprolactinémie."]
+    savoir: ["Très **peu d'effets extrapyramidaux** : option en cas de maladie de Parkinson.", "Faible hyperprolactinémie."],
+    sources: ["RCP Xeroquel® LP 300 mg, base de données publique des médicaments (ANSM, 22/04/2025)."]
   },
   amisulpride: {
     nom: "Amisulpride", marques: "Solian®", famille: "2e génération", classe: "antipsychotiques",
     indications: ["**Schizophrénie**"],
     intro: ["Selon le profil : **400 à 800 mg/j** en phase productive, **50 à 300 mg/j** si symptômes négatifs prédominants.", "Au-delà de 400 mg/j : **2 prises**."],
-    posologie: ["Phase productive : **400 à 800 mg/j**, maximum 1 200 mg/j.", "Symptômes négatifs : **50 à 300 mg/j** en 1 prise."],
+    posologie: ["Phase productive : **400 à 800 mg/j**, maximum 1 200 mg/j.", "Symptômes négatifs : **50 à 300 mg/j** en 1 prise, optimum vers **100 mg/j**.", "Insuffisance rénale : **moitié** de la dose si clairance de 30 à 60 mL/min, **un tiers** de 10 à 30 mL/min."],
     ei: ["**Hyperprolactinémie importante** : galactorrhée, aménorrhée, gynécomastie, **troubles de l'érection**, baisse de la **libido**.", "Insomnie, anxiété, agitation.", "**Symptômes extrapyramidaux** (très fréquents), surtout à dose élevée.", "Prise de poids modérée, somnolence, constipation."],
     bilan: ["**ECG** et kaliémie.", "**Fonction rénale** (créatininémie, DFG).", "Bilan métabolique commun.", "Prolactinémie si symptôme."],
     surveillance: ["QT.", "Prolactine.", "Fonction rénale.", "Symptômes extrapyramidaux à dose élevée."],
     alertes: ["!!Élimination rénale : réduire la dose en cas d'insuffisance rénale!!", "!!Hyperprolactinémie importante!!", "!!Allongement du QT : éviter les médicaments à risque de torsades!!", "!!Contre-indiquée : tumeur prolactino-dépendante (prolactinome, cancer du sein), phéochromocytome, allaitement, enfant de moins de 15 ans ; association au citalopram, à l'escitalopram, à la dompéridone ou à l'hydroxyzine!!"],
-    savoir: ["**Peu métabolique**, peu sédatif.", "À faible dose, intérêt dans les **symptômes négatifs**."]
+    savoir: ["**Peu métabolique**, peu sédatif.", "À faible dose, intérêt dans les **symptômes négatifs**."],
+    sources: ["RCP Solian® 200 mg, base de données publique des médicaments (ANSM, 01/07/2023)."]
   },
   clozapine: {
     nom: "Clozapine", marques: "Leponex®", famille: "Schizophrénie résistante", classe: "antipsychotiques",
@@ -989,13 +1007,14 @@ const MOLS = {
     nom: "Lithium", marques: "Téralithe® LP 400 mg, Téralithe® 250 mg", famille: "Thymorégulateur", classe: "thymoregulateurs",
     indications: ["**Manie** et hypomanie", "**Prévention des récidives** du trouble bipolaire (traitement de référence)", "**Potentialisation** des antidépresseurs dans la dépression résistante", "Trouble schizo-affectif de type bipolaire"],
     intro: ["Téralithe® LP 400 : **1 à 2 cp/j** (400 à 800 mg) en **1 prise le soir** vers 20 h, au repas.", "Téralithe® 250 : **2 à 3 cp/j** en 3 prises, au cours des repas.", "Paliers d'**un demi-comprimé** selon la lithémie et la tolérance.", "**Lithémie à J7 et J14** (J21 si besoin), le matin, **12 h après la dernière prise**."],
-    posologie: ["Dose ajustée sur la lithémie (habituellement **400 à 1 200 mg/j**).", "**Téralithe® 250** (forme immédiate) : lithémie du matin (12 h) **0,5 à 0,8 mmol/L**.", "**Téralithe® LP 400** (prise unique le soir) : lithémie du matin (12 h) **0,8 à 1,2 mmol/L** ; le soir (24 h) 0,5 à 0,8 mmol/L (RCP).", "Sujet âgé : viser le bas de la fourchette (0,4 à 0,6 mmol/L selon les recommandations)."],
+    posologie: ["Dose ajustée sur la lithémie (habituellement **400 à 1 200 mg/j**).", "**Téralithe® 250** (forme immédiate) : lithémie du matin (12 h) **0,5 à 0,8 mmol/L**.", "**Téralithe® LP 400** (prise unique le soir) : lithémie du matin (12 h) **0,8 à 1,2 mmol/L** ; le soir (24 h) 0,5 à 0,8 mmol/L (RCP).", "Sujet âgé : viser le bas de la fourchette (0,4 à 0,6 mmol/L selon les recommandations).", "Passage de Téralithe® 250 à LP 400 : **500 → 600 mg**, **750 → 800 ou 1 000 mg**, **1 000 → 1 200 mg**, **1 250 → 1 400 mg**."],
     ei: ["**Tremblement fin des extrémités**.", "**Polyuro-polydipsie** (diabète insipide néphrogénique).", "**Prise de poids**.", "Nausées, diarrhée en début de traitement.", "Ralentissement, troubles de mémoire, émoussement affectif.", "**Hypothyroïdie** (fréquente, surtout chez la femme).", "Acné, aggravation d'un psoriasis, goût métallique."],
     bilan: ["**Créatininémie et DFG**, ionogramme sanguin (natrémie, kaliémie), **calcémie**.", "**TSH**.", "**ECG** (troubles de conduction, syndrome de Brugada), surtout après 45 ans ou si cardiopathie.", "NFS, poids, glycémie.", "**Test de grossesse** chez la femme en âge de procréer."],
     surveillance: ["**Lithémie** : J7, J14 (± J21), puis **chaque semaine le 1er mois**, **chaque mois le 1er trimestre**, puis **tous les 2 mois** (RCP) ; 5 à 7 jours après chaque changement de dose ou nouvelle interaction.", "**Créatinine et DFG** tous les 6 mois.", "**TSH** tous les 6 mois.", "**Calcémie** annuelle.", "Poids, tremblement, polyurie à chaque consultation.", "Contraception et projet de grossesse."],
     alertes: ["!!Marge thérapeutique étroite : intoxication dès 1,5 mmol/L!!", "!!Intoxication : vomissements, diarrhée, tremblement grossier, ataxie, dysarthrie, confusion, convulsions : lithémie en urgence, arrêt!!", "!!Associations déconseillées : AINS, IEC, ARA2, diurétiques (thiazidiques et de l'anse), carbamazépine ; régime sans sel : hausse de la lithémie!!", "!!Déshydratation (fièvre, vomissements, canicule) : suspendre et contrôler la lithémie!!", "!!Contre-indiqué : insuffisance rénale sans surveillance très stricte possible, insuffisance cardiaque, maladie d'Addison, syndrome de Brugada (ou antécédent familial), allaitement!!", "!!Tératogène (malformation cardiaque d'Ebstein) : contraception, discuter en cas de grossesse!!", "!!Ne jamais arrêter brutalement : rebond maniaque et risque suicidaire!!"],
     savoir: ["**Seul thymorégulateur** avec effet **anti-suicide** démontré.", "Meilleure réponse dans les formes classiques (manie euphorique, épisodes bien délimités).", "Éducation du patient : hydratation, pas d'AINS, signes d'intoxication, régularité des prises.", "Atteinte rénale chronique et hyperparathyroïdie possibles au long cours."],
-    soma: ["sm:ains"]
+    soma: ["sm:ains"],
+    sources: ["RCP Téralithe® 250 mg et Téralithe® LP 400 mg, base de données publique des médicaments (ANSM, 27 et 28/07/2026)."]
   },
   valproate: {
     nom: "Valproate", marques: "Dépakote® (divalproate), Dépamide® (valpromide)", famille: "Thymorégulateur", classe: "thymoregulateurs",
@@ -1005,20 +1024,21 @@ const MOLS = {
     ei: ["**Prise de poids**.", "**Tremblement**.", "**Nausées**, troubles digestifs.", "**Chute de cheveux**.", "Somnolence.", "**Thrombopénie**, élévation des transaminases.", "Troubles du cycle et syndrome des ovaires polykystiques chez la femme."],
     bilan: ["**Bilan hépatique** (transaminases, TP).", "**NFS et plaquettes**.", "**Test de grossesse** et contraception efficace chez la femme en âge de procréer.", "Poids."],
     surveillance: ["**Bilan hépatique mensuel** pendant les 6 premiers mois, puis régulièrement.", "NFS, plaquettes.", "Poids.", "Valproatémie : efficacité, observance, interactions.", "Ammoniémie si confusion ou somnolence inexpliquée."],
-    alertes: ["!!Tératogène : malformations (≈ 10 %) et troubles neurodéveloppementaux (≈ 30 à 40 %)!!", "!!Contre-indiqué pendant la grossesse dans le trouble bipolaire, et chez la femme en âge de procréer sans programme de prévention de grossesse (contraception efficace, test de grossesse, attestation annuelle d'information partagée)!!", "!!Adolescent ou homme susceptible de procréer : initiation réservée au psychiatre, au neurologue ou au pédiatre, attestation annuelle d'information partagée (ANSM, 2025)!!", "!!Hépatotoxicité (hépatite fulminante) et pancréatite aiguë!!", "!!Contre-indiqué : hépatite aiguë ou chronique, antécédent d'hépatite sévère, porphyrie hépatique, troubles du cycle de l'urée, mutation POLG ; millepertuis!!", "!!Hyperammoniémie, thrombopénie!!", "!!Lamotrigine : le valproate double sa concentration, donc réduire la dose de moitié et titrer plus lentement!!", "!!Carbapénèmes : association déconseillée (chute de la valproatémie)!!"],
+    alertes: ["!!Tératogène : malformations (≈ 10 %) et troubles neurodéveloppementaux (≈ 30 à 40 %)!!", "!!Contre-indiqué pendant la grossesse dans le trouble bipolaire, et chez la femme en âge de procréer sans programme de prévention de grossesse (contraception efficace, test de grossesse, attestation annuelle d'information partagée)!!", "!!Adolescent ou homme susceptible de procréer : initiation réservée au psychiatre, au neurologue ou au pédiatre, attestation annuelle d'information partagée (ANSM, 2025)!!", "!!Hépatotoxicité (hépatite fulminante) et pancréatite aiguë!!", "!!Contre-indiqué : hépatite aiguë ou chronique, antécédent d'hépatite sévère, porphyrie hépatique, troubles du cycle de l'urée, déficit en carnitine non corrigé, mutation POLG ; millepertuis!!", "!!Hyperammoniémie, thrombopénie!!", "!!Lamotrigine : le valproate double sa concentration, donc réduire la dose de moitié et titrer plus lentement!!", "!!Carbapénèmes : association déconseillée (chute de la valproatémie)!!"],
     savoir: ["Efficace dans la **manie**, les **états mixtes** et les **cycles rapides**.", "Peu efficace sur la prévention des épisodes dépressifs.", "En pratique, à éviter chez toute femme en âge de procréer."],
-    sources: ["Posologie du Dépamide® : Vidal, fiche valpromide."]
+    sources: ["RCP Dépakote® 500 mg (ANSM, 03/11/2026) et Dépamide® 300 mg (ANSM, 01/10/2026), base de données publique des médicaments."]
   },
   lamotrigine: {
     nom: "Lamotrigine", marques: "Lamictal®", famille: "Anticonvulsivant", classe: "thymoregulateurs",
     indications: ["**Prévention des épisodes dépressifs** du trouble bipolaire de type I à prédominance dépressive (adulte)", "Pas d'indication dans le traitement aigu des épisodes maniaques ou dépressifs (RCP)", "Épilepsie"],
     intro: ["**Titration lente et obligatoire** (risque d'éruption cutanée grave).", "Seule : **25 mg/j** semaines 1-2, **50 mg/j** semaines 3-4, **100 mg/j** semaine 5, **200 mg/j** semaine 6.", "Avec **valproate** : **25 mg un jour sur deux** semaines 1-2, 25 mg/j semaines 3-4, 50 mg/j semaine 5, **100 mg/j** semaine 6.", "Avec un **inducteur** (carbamazépine) : **50 mg/j** semaines 1-2, **100 mg/j** en 2 prises semaines 3-4, **200 mg/j** semaine 5, puis paliers de 100 mg par semaine jusqu'à **300 à 400 mg/j**."],
-    posologie: ["**100 à 200 mg/j** en entretien, maximum **400 mg/j**.", "Avec valproate : cible **100 mg/j**, maximum **200 mg/j**.", "!!Interruption de plus de 5 demi-vies (environ 5 jours) : reprendre la titration depuis le début!!"],
+    posologie: ["**100 à 200 mg/j** en entretien, maximum **400 mg/j**.", "Avec valproate : cible **100 mg/j**, maximum **200 mg/j**.", "!!Interruption de plus de 5 demi-vies (environ 5 jours) : reprendre la titration depuis le début!!", "À l'**arrêt du valproate** : doubler la dose de lamotrigine, sans augmenter de plus de **100 mg par semaine**. À l'arrêt d'un inducteur : la réduire de moitié par étapes, sur 3 semaines."],
     ei: ["Céphalées, nausées, vertiges.", "Somnolence ou insomnie.", "**Éruption cutanée bénigne** (fréquente).", "Diplopie, vision floue, tremblement, fatigue.", "Neutre sur le poids, peu de troubles sexuels."],
     bilan: ["Pas de bilan systématique.", "Contraception et projet de grossesse."],
     surveillance: ["**Peau** : éruption, en particulier pendant les **8 premières semaines**.", "Interactions (valproate, contraceptifs œstroprogestatifs).", "Efficacité : prévention des épisodes dépressifs, sur plusieurs mois."],
     alertes: ["!!Éruption cutanée grave (Stevens-Johnson, Lyell, DRESS) : arrêt immédiat devant toute éruption, surtout les 8 premières semaines!!", "!!Contre-indiquée après une réaction cutanée grave à la lamotrigine : ne jamais la réintroduire!!", "!!Facteurs de risque : dose initiale trop élevée, titration trop rapide, association au valproate!!", "!!Contraceptifs œstroprogestatifs : baissent la lamotriginémie (environ de moitié) ; elle remonte à leur arrêt!!", "!!Grossesse : la lamotriginémie baisse, adapter la dose!!"],
-    savoir: ["**Pas d'effet antimaniaque**.", "Très bien tolérée sur le plan **cognitif** et **métabolique**.", "Option de choix chez la **femme en âge de procréer**."]
+    savoir: ["**Pas d'effet antimaniaque**.", "Très bien tolérée sur le plan **cognitif** et **métabolique**.", "Option de choix chez la **femme en âge de procréer**."],
+    sources: ["RCP Lamictal® 100 mg, base de données publique des médicaments (ANSM, 24/06/2025)."]
   },
   carbamazepine: {
     nom: "Carbamazépine", marques: "Tégrétol® LP", famille: "Anticonvulsivant", classe: "thymoregulateurs",
@@ -1038,11 +1058,11 @@ const MOLS = {
     nom: "Diazépam", marques: "Valium®", famille: "Benzodiazépine", classe: "anxiolytiques",
     indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
     intro: ["Débuter à la dose efficace la plus faible, prise de préférence le **soir**."],
-    posologie: ["Anxiété : **5 à 20 mg/j** en 1 à 2 prises.", "Sevrage alcoolique, delirium tremens : **20 à 40 mg/j** en 1 à 2 prises, pendant **8 à 10 jours**. Schémas guidés par les scores : voir la fiche d'urgence.", BZ.age, BZ.duree],
+    posologie: ["Anxiété : **5 à 20 mg/j** en 1 à 2 prises.", "En psychiatrie : **20 à 40 mg/j**.", "Sevrage alcoolique, delirium tremens : traitement bref, **8 à 10 jours** (le RCP ne chiffre pas de dose propre). Schémas guidés par les scores : voir la fiche d'urgence.", BZ.age, BZ.duree],
     ij: {
       forme: ["Ampoule de **10 mg/2 mL** (Valium®)."],
       ind: ["**Crise d'angoisse paroxystique**, crise d'**agitation**, **delirium tremens**", "**État de mal épileptique** (adulte et enfant)", "Tétanos ; prémédication, induction et potentialisation de l'anesthésie", "Voie **rectale** : convulsions du nourrisson et de l'enfant"],
-      poso: ["Adulte : **0,1 à 0,2 mg/kg par injection**, soit d'emblée **1 à 2 ampoules (10 à 20 mg)** IM ou IV lente.", "Renouvelable jusqu'à **4 fois par 24 h**, davantage en milieu hospitalier.", "État de mal, adulte : perfusion IV rapide à **2 mg/min** jusqu'à **20 mg**, puis perfusion lente de **100 mg dans 500 mL** de glucosé à **40 mL/h**.", "Convulsions de l'enfant, voie rectale : **0,5 mg/kg**, maximum **10 mg**.", "Sujet âgé, insuffisance rénale ou hépatique : par exemple la **moitié** de la dose."],
+      poso: ["Adulte : **0,1 à 0,2 mg/kg par injection**, soit d'emblée **1 à 2 ampoules (10 à 20 mg)** IM ou IV lente.", "Renouvelable jusqu'à **4 fois par 24 h**, davantage en milieu hospitalier.", "État de mal, adulte : perfusion IV rapide à **2 mg/min** jusqu'à **20 mg**, puis perfusion lente de **100 mg dans 500 mL** de glucosé à **40 mL/h**.", "État de mal, IV lente : enfant **0,2 à 0,3 mg/kg**, nourrisson **0,5 mg/kg**, renouvelable après 10 à 20 minutes.", "Convulsions de l'enfant, voie rectale : **0,5 mg/kg**, maximum **10 mg**.", "Sujet âgé, insuffisance rénale ou hépatique : par exemple la **moitié** de la dose."],
       mode: ["**IV lente**, dans une veine de gros calibre.", "**IM profonde** : ne convient pas aux convulsions ni à l'état de mal ; déconseillée chez l'enfant.", "Perfusion ; voie rectale avec une canule.", "Ne pas mélanger à d'autres produits dans la même seringue."],
       prec: ["!!Injection IV rapide : risque d'apnée. Matériel de réanimation disponible!!", "!!Contre-indiqué chez le nouveau-né (alcool benzylique)!!"]
     },
@@ -1050,7 +1070,7 @@ const MOLS = {
     alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep, "!!Accumulation chez le sujet âgé et en cas d'insuffisance rénale ou hépatique!!"],
     savoir: ["**Phénytoïne**, **stiripentol**, cimétidine (≥ 800 mg/j) : précautions d'emploi."],
     liens: ["u:sevrage-alcool", "u:agitation"],
-    sources: ["Vidal : fiche DCI diazépam 10 mg comprimé.", "Forme injectable : RCP Valium® 10 mg/2 mL, ANSM, 19/01/2024 (le Vidal n'en publie qu'une fiche abrégée)."]
+    sources: ["RCP Valium® 10 mg comprimé et Valium® 10 mg/2 mL injectable, base de données publique des médicaments (ANSM, 19/01/2024)."]
   },
   clorazepate: {
     nom: "Clorazépate", marques: "Tranxène®", famille: "Benzodiazépine", classe: "anxiolytiques",
@@ -1058,7 +1078,7 @@ const MOLS = {
     intro: ["Débuter à la dose efficace la plus faible."],
     posologie: ["Gélule à 20 mg, réservée à l'adulte : **25 à 90 mg/j**, maximum **90 mg/j**.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
     ij: {
-      forme: ["Flacon de **20 mg** de poudre + ampoule de solvant de **2 mL** (Tranxène® 20 mg/2 mL).", "Statut au Vidal en novembre 2026 : commercialisé, !!rupture signalée par l'ANSM!!."],
+      forme: ["Flacon de **20 mg** de poudre + ampoule de solvant de **2 mL** (Tranxène® 20 mg/2 mL).", "!!Rupture signalée en novembre 2026!! : vérifier la disponibilité auprès de la pharmacie."],
       ind: ["**Crise d'angoisse paroxystique**, crise d'**agitation**", "**Sevrage alcoolique** et prévention du delirium tremens, seulement si la **voie orale est impossible**", "Traitement du **delirium tremens**, en soins intensifs, réanimation ou structure équipée", "Prémédication à certaines explorations fonctionnelles"],
       poso: ["Agitation, angoisse paroxystique : **20 à 200 mg/j** IM ou IV, puis relais oral si besoin.", "Prévention du delirium tremens, sevrage alcoolique : **50 à 100 mg sur 24 h**, si possible à la seringue électrique.", "Traitement du delirium tremens : **50 à 100 mg toutes les 3 à 4 h**, maximum **800 mg/j**, sous surveillance continue.", "Prémédication : **20 à 50 mg** IM ou IV, 15 à 30 minutes avant l'examen.", "Sujet âgé, insuffisance rénale ou hépatique : dose initiale réduite, **de moitié** par exemple."],
       mode: ["**IM profonde**, **IV lente** dans une grosse veine, ou perfusion.", "Reconstituer avec le **solvant spécifique** et utiliser **immédiatement**.", "Ne pas mélanger à d'autres médicaments."],
@@ -1068,17 +1088,17 @@ const MOLS = {
     alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
     savoir: ["Gélule à 20 mg : **ordonnance sécurisée**, en toutes lettres, **28 jours** au maximum. Ne s'applique pas aux prescriptions exécutées pendant une hospitalisation.", "Longue demi-vie : pas de symptômes de sevrage entre deux prises."],
     liens: ["u:sevrage-alcool", "u:agitation"],
-    sources: ["Vidal : Tranxène® 20 mg gélule (monographie, RCP du 18/09/2025).", "Vidal : Tranxène® 20 mg/2 mL injectable (monographie, RCP du 22/10/2025)."]
+    sources: ["RCP Tranxène® 10 mg gélule (ANSM, 18/09/2025) et Tranxène® 20 mg/2 mL injectable (ANSM, 22/10/2025), base de données publique des médicaments."]
   },
   lorazepam: {
     nom: "Lorazépam", marques: "Témesta®, Lorazépam Xilmac® (injectable)", famille: "Benzodiazépine", classe: "anxiolytiques",
     indications: ["Manifestations **anxieuses sévères** et/ou invalidantes", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
     intro: ["Premiers jours : **0,5 mg matin, 0,5 mg midi, 1 mg soir**."],
-    posologie: ["Dose moyenne : **2 à 4 mg/j**, la plus forte dose le soir.", "États sévères, en psychiatrie : **5 à 10 mg/j** en 2 à 3 prises (comprimés à 2,5 mg), maximum **10 mg/j**.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
+    posologie: ["Dose moyenne : **2 à 4 mg/j**, la plus forte dose le soir.", "États sévères, en psychiatrie (comprimés à 2,5 mg) : début **1,25 mg matin et midi, 2,5 mg le soir**, puis **5 à 7,5 mg/j** en moyenne.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
     ij: {
       forme: ["Ampoule de **4 mg/1 mL** (Lorazépam Xilmac®).", "**Usage hospitalier** ; à conserver au **réfrigérateur** (2 à 8 °C), à l'abri de la lumière."],
-      ind: ["**Agitation**, **crise d'angoisse**", "**État de mal épileptique**", "Prémédication (intervention, explorations fonctionnelles)", "Prévention du delirium tremens : **hors AMM** en France"],
-      poso: ["Agitation, crise d'angoisse, **18 à 50 ans** : IV **2 à 4 mg** ; IM **0,05 mg/kg**. À renouveler après **2 heures** si besoin.", "Agitation, crise d'angoisse, **à partir de 50 ans** : IV **1 à 2 mg** ; IM **0,025 mg/kg**. À renouveler après 2 heures si besoin.", "État de mal, 18 à 50 ans : IV **4 mg**, à renouveler après 10 à 15 minutes si besoin, maximum **8 mg**. À partir de 50 ans : IV **2 mg**, renouvelable de même selon la tolérance.", "Prémédication, 18 à 50 ans : IV **0,044 à 0,05 mg/kg**, 15 à 20 minutes avant ; IM **0,05 mg/kg**, 2 à 3 heures avant une intervention ou 2 heures avant un examen ; maximum **4 mg**. À partir de 50 ans : moitié de ces doses.", "Insuffisance rénale ou hépatique : adapter la dose."],
+      ind: ["**Agitation**, **crise d'angoisse**", "**État de mal épileptique**", "Prémédication (intervention, explorations fonctionnelles)", "À partir de **12 ans**, sauf l'état de mal épileptique (dès **1 mois**)"],
+      poso: ["Agitation, anxiété aiguë (voie orale impossible) : **2 à 4 mg IV** (voie préférée) ou **0,05 mg/kg IM**, à renouveler après **2 heures** si besoin.", "**État de mal épileptique**, adulte : **4 mg IV** ; 2e dose possible après 10 à 15 minutes, **2 doses au plus**.", "État de mal, dès 1 mois : **0,1 mg/kg IV**, maximum **4 mg par dose**.", "Prémédication : **0,044 mg/kg IV** (2 mg au plus en général) 15 à 20 minutes avant ; ou **0,05 mg/kg IM** (4 mg au plus) au moins 2 heures avant.", "**Sujet âgé ou affaibli : dose initiale réduite de moitié**. Après 50 ans : sédation IV plus profonde et prolongée, **2 mg** suffisent en général.", "Insuffisance rénale ou hépatique, autre dépresseur du système nerveux central : réduire la dose."],
       mode: ["**IV lente** : à **diluer** avant injection, sans dépasser **2 mg/min**.", "**IM** : solution pure ou diluée.", "Relais **oral** dès que possible.", "Ne pas mélanger à d'autres médicaments."],
       prec: ["!!Ne jamais injecter par voie intra-artérielle!!", "!!Risque d'apnée, d'hypotension et d'arrêt cardiaque : matériel de réanimation disponible!!", "Pas d'alcool pendant au moins **48 h** après l'injection."]
     },
@@ -1087,64 +1107,64 @@ const MOLS = {
     alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
     savoir: ["Utilisé pour le **test diagnostique** et le traitement de la **catatonie** (voir la fiche d'urgence) : indication non listée au Vidal."],
     liens: ["u:catatonie", "u:agitation", "u:sevrage-alcool"],
-    sources: ["Vidal : Témesta® 1 mg (monographie, RCP du 04/08/2026) et fiche DCI lorazépam.", "Vidal : Lorazépam Xilmac® 4 mg/mL, fiche DCI de la solution injectable (11/07/2025)."]
+    sources: ["RCP Témesta® 1 mg et 2,5 mg (ANSM, 04/08/2026) et Lorazépam Xilmac® 4 mg/mL (ANSM, 06/06/2025), base de données publique des médicaments."]
   },
   oxazepam: {
     nom: "Oxazépam", marques: "Séresta®", famille: "Benzodiazépine", classe: "anxiolytiques",
     indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
     intro: ["Débuter à la dose efficace la plus faible, augmentation par **paliers**."],
-    posologie: ["Comprimé à 10 mg : **20 à 60 mg/j** en 2 à 3 prises, la plus forte le soir.", "Comprimé à 50 mg, réservé à l'adulte : **25 à 150 mg/j** en 3 à 4 prises.", "Sevrage alcoolique, delirium tremens : **15 à 30 mg, 3 à 4 fois/j**, pendant **8 à 10 jours** (Vidal). Schémas hospitaliers à doses plus élevées : voir la fiche d'urgence.", "Sujet âgé, insuffisance rénale ou hépatique : adapter la dose.", "Durée : **12 semaines** au maximum."],
+    posologie: ["Comprimé à 10 mg : **20 à 60 mg/j** en 2 à 3 prises, la plus forte le soir.", "Comprimé à 50 mg, réservé à l'adulte : **25 à 150 mg/j** en 3 à 4 prises.", "Sevrage alcoolique, delirium tremens : **15 à 30 mg, 3 à 4 fois/j**, pendant **8 à 10 jours** (RCP). Schémas hospitaliers à doses plus élevées : voir la fiche d'urgence.", "Paliers de **25 à 50 mg** avec le comprimé à 50 mg.", "Sujet âgé, insuffisance rénale : réduire la dose, **de moitié** par exemple.", "Durée : **8 à 12 semaines** au maximum, décroissance comprise."],
     ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
     alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
     liens: ["u:sevrage-alcool"],
-    sources: ["Vidal : fiches DCI oxazépam 10 mg et 50 mg comprimé."]
+    sources: ["RCP Séresta® 10 mg et 50 mg, base de données publique des médicaments (ANSM, 11/08/2026)."]
   },
   alprazolam: {
     nom: "Alprazolam", marques: "Xanax®", famille: "Benzodiazépine", classe: "anxiolytiques",
-    indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
-    intro: ["**0,75 à 1 mg/j** en 3 prises, la plus forte le soir ; ou **0,25 mg, 1 à 4 fois/j**.", "À partir de 65 ans : **0,25 mg, 1 à 3 fois/j**."],
-    posologie: ["**1 à 2 mg/j** en 2 à 3 prises, augmentation progressive ; maximum **4 mg/j**.", "À partir de 65 ans : **0,5 à 2 mg/j** en 2 à 4 prises.", "Insuffisance rénale ou hépatique : adapter la dose.", "Durée : **12 semaines** au maximum ; **8 à 10 jours** dans le sevrage alcoolique."],
+    indications: ["**Anxiété** de l'adulte, seulement si symptômes **sévères et handicapants** : traitement de **courte durée**", "Sevrage alcoolique : ne figure plus dans les indications du RCP (Xanax®, novembre 2026)"],
+    intro: ["**0,75 à 1 mg/j** en 3 prises : **0,25 mg** matin et midi, **0,25 à 0,5 mg** le soir."],
+    posologie: ["**1 à 2 mg/j** en 2 à 3 prises, augmentation progressive ; maximum **4 mg/j**.", "Sujet âgé, insuffisance rénale ou hépatique : réduire la dose, **de moitié** par exemple (comprimé à 0,25 mg).", "!!Durée : 2 à 4 semaines au maximum!!."],
     ei: ["**Sédation**, somnolence, fatigue, vertiges, ataxie, dysarthrie (très fréquentes).", "**Troubles de la mémoire**, céphalées, irritabilité, dépression, constipation (très fréquents).", "Confusion, baisse de concentration, insomnie, tremblement, nausées.", "Troubles sexuels, variations du poids, vision floue."],
     bilan: BZ.bilan, surveillance: BZ.surv,
     alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep, "!!Inhibiteurs puissants du CYP3A4 (dont ritonavir) : concentrations et sédation augmentées!!"],
     savoir: ["Réservé à l'adulte de plus de 18 ans."],
-    sources: ["Vidal : fiche DCI alprazolam 0,5 mg comprimé (17/10/2025)."]
+    sources: ["RCP Xanax® 0,50 mg, base de données publique des médicaments (ANSM, 25/11/2026)."]
   },
   bromazepam: {
     nom: "Bromazépam", marques: "Lexomil®", famille: "Benzodiazépine", classe: "anxiolytiques",
     indications: ["**Anxiété**, crise d'angoisse", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
-    intro: ["**1,5 mg, 1 à 4 fois/j**."],
-    posologie: ["Anxiété : **6 à 18 mg/j** en 3 prises, la plus forte le soir.", "En hospitalisation : **18 à 36 mg/j** en 3 prises.", "Sevrage alcoolique : **6 mg/j** en 3 prises, **6 à 18 mg/j** si état sévère, **18 à 36 mg/j** en hospitalisation, pendant **8 à 10 jours**.", "Sujet âgé, insuffisance rénale ou hépatique : adapter la dose.", "Durée : **12 semaines** au maximum."],
+    intro: ["**6 mg/j** en moyenne : **1,5 mg** matin et midi, **3 mg** le soir."],
+    posologie: ["En psychiatrie, ambulatoire : **6 à 18 mg/j**.", "En hospitalisation, anxiété sévère : **24 voire 36 mg/j**.", "Sevrage alcoolique : traitement bref, **8 à 10 jours**.", "Sujet âgé, insuffisance rénale ou hépatique : réduire la dose, **de moitié** par exemple.", "Durée : **8 à 12 semaines** au maximum, décroissance comprise."],
     ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
     alertes: [BZ.ci, BZ.sed, BZ.clz, BZ.dep],
-    sources: ["Vidal : fiche DCI bromazépam 6 mg comprimé."]
+    sources: ["RCP Lexomil® 6 mg, base de données publique des médicaments (ANSM, 28/11/2025)."]
   },
   prazepam: {
     nom: "Prazépam", marques: "Lysanxia®", famille: "Benzodiazépine", classe: "anxiolytiques",
     indications: ["Manifestations **anxieuses sévères** et/ou invalidantes", "**Sevrage alcoolique** : prévention et traitement du delirium tremens"],
     intro: ["Débuter à la dose efficace la plus faible."],
-    posologie: ["**10 à 30 mg/j** en plusieurs prises, soit **20 à 60 gouttes/j**.", "Gouttes à 15 mg/mL : **30 gouttes = 1 mL = 15 mg**.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
+    posologie: ["**10 à 30 mg/j** en plusieurs prises, soit **20 à 60 gouttes/j**.", "En psychiatrie : **20 à 60 mg/j**.", "Gouttes à 15 mg/mL : **30 gouttes = 1 mL = 15 mg**.", BZ.age, BZ.duree, "Sevrage alcoolique : traitement bref, **8 à 10 jours**."],
     ei: BZ.ei, bilan: BZ.bilan, surveillance: BZ.surv,
     alertes: [BZ.ci, BZ.sed, BZ.dep, "!!Gouttes : dérivés terpéniques, convulsions possibles à dose excessive ; agitation et confusion chez le sujet âgé!!"],
     savoir: ["**Longue demi-vie** : pas de symptômes de sevrage attendus entre deux prises.", "Non recommandé chez l'enfant."],
-    sources: ["Vidal : Lysanxia® 15 mg/mL gouttes (monographie, RCP du 06/03/2026)."]
+    sources: ["RCP Lysanxia® 10 mg, base de données publique des médicaments (ANSM, 06/03/2026).", "Correspondance des gouttes : Vidal, monographie Lysanxia® 15 mg/mL."]
   },
   clobazam: {
     nom: "Clobazam", marques: "Urbanyl®", famille: "Benzodiazépine", classe: "anxiolytiques",
     indications: ["**Anxiété sévère**", "Sevrage alcoolique : prévention et traitement du delirium tremens", "**Épilepsie** généralisée ou partielle, en association"],
     intro: ["Débuter à la dose efficace la plus faible."],
-    posologie: ["Anxiété, sevrage alcoolique : **5 à 30 mg/j** en 1 à 3 prises.", "État sévère, en ambulatoire : **40 à 60 mg/j** en 1 à 3 prises.", "État très sévère, en hospitalisation : **60 à 120 mg/j** en 3 prises.", "Épilepsie : **0,5 mg/kg/j** en 1 prise, à réévaluer dans les 4 premières semaines.", "Sujet âgé, insuffisance rénale ou hépatique : adapter la dose."],
+    posologie: ["Anxiété, sevrage alcoolique : **5 à 30 mg/j** en 1 à 3 prises.", "État sévère, en ambulatoire : **40 à 60 mg/j** en 1 à 3 prises.", "Anxiété grave, en hospitalisation : parfois **80 à 120 mg/j**.", "Épilepsie : **0,5 mg/kg/j** en 1 prise, à réévaluer dans les 4 premières semaines.", "Épilepsie de l'enfant de plus de 6 ans : début **5 mg/j**, entretien **0,3 à 1 mg/kg/j**.", "Sujet âgé, insuffisance rénale ou hépatique : début bas, réduire **de moitié** par exemple."],
     ei: ["**Asthénie** (très fréquente), sensation d'ébriété, vertiges.", "Irritabilité, agressivité, agitation, trouble de l'attention, dépression.", "Sécheresse buccale, baisse de l'appétit.", "Chutes, confusion, diplopie (peu fréquentes)."],
     bilan: BZ.bilan, surveillance: BZ.surv.concat(["**Peau** : arrêt en cas de réaction cutanée sévère."]),
-    alertes: [BZ.ci, "!!Contre-indiqué aussi : allaitement, antécédent d'alcoolisme ou de toxicomanie, intoxication aiguë par l'alcool ou un sédatif (fiche DCI Vidal)!!", BZ.sed, BZ.dep, "!!Réactions cutanées graves (Stevens-Johnson, Lyell)!!"],
+    alertes: [BZ.ci, "!!Contre-indiqué aussi : allaitement!!", BZ.sed, BZ.dep, "!!Réactions cutanées graves (Stevens-Johnson, Lyell)!!"],
     savoir: ["Métaboliseur lent du **CYP2C19** : prudence."],
-    sources: ["Vidal : Urbanyl® 10 mg, fiche DCI clobazam (11/05/2022)."]
+    sources: ["RCP Urbanyl® 10 mg et 20 mg, base de données publique des médicaments (ANSM, 03/05/2024)."]
   },
   hydroxyzine: {
     nom: "Hydroxyzine", marques: "Atarax®, Hydroxyzine Renaudin® (injectable)", famille: "Antihistaminique H1", classe: "anxiolytiques",
     indications: ["Manifestations **mineures de l'anxiété** de l'adulte", "Prémédication avant anesthésie", "Prurit, urticaire", "Insomnie d'endormissement de l'enfant, en 2e intention"],
     intro: ["Dose la plus faible et durée la plus courte possibles."],
-    posologie: ["Anxiété, adulte : **50 mg/j** en 3 prises, la plus forte le soir ; maximum **100 mg/j**.", "Sujet âgé : **non recommandé** ; si nécessaire, maximum **50 mg/j**.", "Insuffisance rénale ou hépatique : réduire la dose."],
+    posologie: ["Anxiété, adulte : **50 mg/j** en 3 prises, la plus forte le soir ; maximum **100 mg/j**.", "Sujet âgé : **non recommandé** ; si nécessaire, maximum **50 mg/j**.", "Insuffisance hépatique, insuffisance rénale sévère : réduire la dose **de moitié**.", "Prémédication : **100 mg**. Prurit : **25 mg** au coucher, puis jusqu'à 25 mg 3 à 4 fois/j.", "Insomnie de l'enfant de plus de 6 ans : **1 mg/kg/j**, **2 semaines** au plus."],
     ij: {
       forme: ["Ampoule de **100 mg/2 mL** (Hydroxyzine Renaudin®). Réservée à l'**adulte**."],
       ind: ["Manifestations **mineures de l'anxiété**", "Prémédication avant anesthésie générale"],
@@ -1155,33 +1175,33 @@ const MOLS = {
     ei: ["**Somnolence**, sédation.", "**Effets anticholinergiques** : sécheresse buccale, constipation, rétention urinaire, troubles de l'accommodation, confusion.", "Allongement du QT, torsades de pointes.", "Réactions cutanées, parfois graves."],
     bilan: ["**ECG** et **kaliémie, magnésémie** : corriger toute hypokaliémie avant le traitement.", "Rechercher : cardiopathie, bradycardie, antécédent familial de mort subite, autres médicaments allongeant le QT."],
     surveillance: ["Signe d'**arythmie** (palpitations, syncope) : arrêt du traitement.", "Sédation, confusion, rétention urinaire, constipation."],
-    alertes: ["!!Contre-indiquée : QT long congénital ou acquis, ou facteur de risque de QT long (cardiopathie, bradycardie, hypokaliémie, hypomagnésémie, antécédent familial de mort subite)!!", "!!Contre-indiquée avec les médicaments allongeant le QT : citalopram, escitalopram, halopéridol, chlorpromazine, tiapride, pimozide, méthadone, amiodarone, sotalol, moxifloxacine…!!", "!!Contre-indiquée : glaucome à angle fermé, rétention urinaire d'origine urétroprostatique, porphyrie, allaitement!!", "!!Sujet âgé : non recommandée ; à éviter en cas de confusion ou de trouble cognitif!!"],
+    alertes: ["!!Contre-indiquée : QT long congénital ou acquis, ou facteur de risque de QT long (cardiopathie, bradycardie, hypokaliémie, hypomagnésémie, antécédent familial de mort subite)!!", "!!Contre-indiquée avec les médicaments allongeant le QT : citalopram, escitalopram, halopéridol, chlorpromazine, tiapride, pimozide, méthadone, amiodarone, sotalol, moxifloxacine…!!", "!!Contre-indiquée : glaucome à angle fermé, rétention urinaire d'origine urétroprostatique, porphyrie, insuffisance rénale terminale (DFG < 15 mL/min)!!", "!!Sujet âgé : non recommandée ; à éviter en cas de confusion ou de trouble cognitif!!"],
     savoir: ["N'est pas une benzodiazépine : contre-indications et risques différents, surtout **cardiaques**."],
     liens: ["s:qt"],
-    sources: ["Vidal : fiche DCI hydroxyzine 25 mg comprimé et page Hydroxyzine Renaudin®.", "Forme injectable : RCP Hydroxyzine Renaudin® 100 mg/2 mL, ANSM, 05/11/2021."]
+    sources: ["RCP Atarax® 25 mg (ANSM, 16/02/2026) et Hydroxyzine Renaudin® 100 mg/2 mL (ANSM, 05/11/2021), base de données publique des médicaments."]
   },
   buspirone: {
     nom: "Buspirone", marques: "Génériques (Buspirone Sandoz, Viatris)", famille: "Azapirone", classe: "anxiolytiques",
     indications: ["**Trouble anxieux généralisé**", "**Anxiété**"],
     intro: ["**5 mg × 3/j**."],
-    posologie: ["Paliers de **5 mg** tous les 2 à 3 jours.", "Dose usuelle : **15 à 20 mg/j** en 2 à 3 prises, maximum **60 mg/j**.", "Anxiété (hors TAG) : **6 semaines** au maximum.", "Prendre chaque jour à la même heure."],
+    posologie: ["Paliers de **5 mg** tous les 2 à 3 jours.", "Dose usuelle : **15 à 20 mg/j** en 2 à 3 prises, maximum **60 mg/j**.", "Anxiété (hors TAG) : **6 semaines** au maximum.", "Prendre chaque jour à la même heure.", "**Relais d'une benzodiazépine** : introduire la buspirone **15 jours avant** de commencer la décroissance ; elle ne prévient pas le sevrage.", "Insuffisance rénale légère à modérée : faible dose, 2 fois/j."],
     ei: ["**Vertiges**, céphalées, **somnolence**, sueurs, malaise (très fréquents).", "Nausées, douleurs abdominales, constipation ou diarrhée, sécheresse buccale.", "Insomnie, nervosité, irritabilité, trouble de l'attention, confusion.", "Tachycardie, douleur thoracique, tremblement, paresthésies, vision floue."],
     bilan: ["**Fonction rénale** et **hépatique**.", "Rechercher un antécédent d'**épilepsie**.", "Femme en âge de procréer : contraception efficace avant le traitement."],
     surveillance: ["Vertiges, sédation.", "Syndrome sérotoninergique (très rare)."],
-    alertes: ["!!Contre-indiquée : épilepsie, insuffisance hépatique sévère, insuffisance rénale sévère (clairance < 20 mL/min), intoxication par un dépresseur du SNC!!", "!!Millepertuis : association contre-indiquée!!", "!!Érythromycine et itraconazole par voie générale : associations déconseillées ; éviter le jus de pamplemousse!!"],
+    alertes: ["!!Contre-indiquée : épilepsie, insuffisance hépatique sévère, insuffisance rénale sévère (clairance < 20 mL/min), intoxication aiguë par l'alcool, un hypnotique, un analgésique ou un antipsychotique!!", "!!Millepertuis : association contre-indiquée!!", "!!Érythromycine et itraconazole par voie générale : associations déconseillées ; éviter le jus de pamplemousse!!", "!!IMAO : association déconseillée (hausse de la pression artérielle)!!"],
     savoir: ["Agoniste partiel **5-HT1A** : ni sédatif, ni myorelaxant, ni anticonvulsivant de par son mécanisme.", "N'agit pas sur les récepteurs aux benzodiazépines."],
-    sources: ["Vidal : fiche DCI buspirone 10 mg comprimé (16/02/2026)."]
+    sources: ["RCP Buspirone Sandoz® 10 mg, base de données publique des médicaments (ANSM, 02/09/2020)."]
   },
   zopiclone: {
     nom: "Zopiclone", marques: "Imovane®", famille: "Apparenté aux benzodiazépines", classe: "anxiolytiques",
     indications: ["Insomnie **occasionnelle**", "Insomnie **transitoire**"],
     intro: ["Prise **immédiatement avant le coucher**."],
-    posologie: ["Adulte : **7,5 mg/j**, maximum **7,5 mg/j**.", "À partir de 65 ans, ou insuffisance rénale : **3,75 à 7,5 mg/j**.", "Insuffisance hépatique : adapter la dose.", "Durée : **2 à 5 jours** (occasionnelle), **2 à 3 semaines** (transitoire), maximum **4 semaines**."],
+    posologie: ["Adulte : **7,5 mg/j**, maximum **7,5 mg/j**.", "Après 65 ans : **3,75 mg/j**, 7,5 mg seulement à titre exceptionnel.", "Insuffisance hépatique ou respiratoire modérée : **3,75 mg/j**. Insuffisance rénale : débuter à **3,75 mg/j**.", "Durée : **2 à 5 jours** (occasionnelle), **2 à 3 semaines** (transitoire), maximum **4 semaines**."],
     ei: ["**Goût amer** (dysgueusie), sécheresse buccale.", "**Somnolence**, baisse de vigilance.", "Asthénie, céphalées, vertiges, nausées, cauchemars, agitation (peu fréquents)."],
     bilan: BZ.bilan, surveillance: BZ.surv,
-    alertes: [BZ.ci, "!!Comportement complexe du sommeil (somnambulisme) : arrêt ; contre-indiquée en cas d'antécédent!!", BZ.sed, "!!Clozapine : dépression centrale majorée, association à évaluer au cas par cas!!", BZ.dep],
+    alertes: [BZ.ci, "!!Comportement complexe du sommeil (somnambulisme) : arrêt ; contre-indiquée en cas d'antécédent!!", BZ.sed, BZ.clz, BZ.dep, "!!Contre-indiquée aussi : allergie au blé (autre que la maladie cœliaque)!!"],
     savoir: ["**Rifampicine** : concentrations diminuées. Inhibiteurs puissants du CYP3A4 : concentrations augmentées.", "Réservée à l'adulte de plus de 18 ans."],
-    sources: ["Vidal : fiche DCI zopiclone 7,5 mg comprimé (28/04/2026)."]
+    sources: ["RCP Imovane® 7,5 mg, base de données publique des médicaments (ANSM, 30/10/2025)."]
   },
   zolpidem: {
     nom: "Zolpidem", marques: "Stilnox®", famille: "Apparenté aux benzodiazépines", classe: "anxiolytiques",
@@ -1190,20 +1210,20 @@ const MOLS = {
     posologie: ["Adulte : **10 mg/j**, maximum **10 mg/j**. Ne pas reprendre dans la même nuit.", "Sujet âgé ou fragilisé, insuffisance hépatique : **5 mg/j**.", "Durée : **2 à 5 jours** (occasionnelle), **2 à 3 semaines** (transitoire), maximum **4 semaines**."],
     ei: ["Céphalées, vertiges, fatigue, baisse de vigilance.", "**Hallucinations**, agitation, cauchemars, insomnie aggravée, dépression.", "**Amnésie antérograde**.", "Nausées, vomissements, diarrhée, douleurs abdominales."],
     bilan: BZ.bilan, surveillance: BZ.surv.concat(["Mésusage et **abus** : risque accru avec la dose, la durée et les antécédents psychiatriques ou addictifs."]),
-    alertes: [BZ.ci, "!!Comportements complexes du sommeil (somnambulisme, conduite, repas) avec amnésie : arrêt immédiat ; contre-indiqué en cas d'antécédent!!", BZ.sed, "!!Clozapine : dépression centrale majorée, association à évaluer au cas par cas!!", "!!Abus et dépendance, surtout au-delà de 4 semaines!!"],
+    alertes: [BZ.ci, "!!Comportements complexes du sommeil (somnambulisme, conduite, repas) avec amnésie : arrêt immédiat ; contre-indiqué en cas d'antécédent!!", BZ.sed, BZ.clz, "!!Abus et dépendance, surtout au-delà de 4 semaines!!", "!!Fluvoxamine, ciprofloxacine, millepertuis : associations déconseillées!!"],
     savoir: ["**Ordonnance sécurisée**, en toutes lettres, **28 jours** au maximum ; chevauchement interdit sauf mention expresse.", "Prévoir **8 heures** de sommeil ininterrompu avant toute activité demandant de la vigilance."],
     liens: ["u:catatonie"],
-    sources: ["Vidal : Stilnox® 10 mg (monographie, RCP du 08/02/2024) et fiche DCI zolpidem."]
+    sources: ["RCP Stilnox® 10 mg, base de données publique des médicaments (ANSM, 08/02/2024)."]
   },
   lormetazepam: {
     nom: "Lormétazépam", marques: "Noctamide®", famille: "Benzodiazépine hypnotique", classe: "anxiolytiques",
     indications: ["Insomnie **occasionnelle**", "Insomnie **transitoire**"],
     intro: ["Prise au **coucher**, à la dose minimale efficace."],
-    posologie: ["Adulte de moins de 60 ans : **1 à 2 mg/j**, maximum **2 mg/j**.", "À partir de 60 ans : **0,5 à 1 mg/j**.", "Insuffisance rénale ou hépatique : adapter la dose.", "Durée : **2 à 5 jours** (occasionnelle), **2 à 3 semaines** (transitoire), maximum **4 semaines**."],
+    posologie: ["Adulte : **0,5 à 1,5 mg** au coucher, jusqu'à **2 mg** dans des cas particuliers.", "Sujet âgé : la dose la plus faible.", "Insuffisance hépatique ou respiratoire : réduire la dose.", "Durée : quelques jours à **2 semaines**, maximum **4 semaines**, décroissance comprise."],
     ei: ["**Sédation**, vertiges, trouble de l'attention, ralentissement.", "**Amnésie**, anxiété, baisse de la libido.", "Nausées, vomissements, constipation, dysgueusie, sécheresse buccale.", "Tachycardie, troubles de la vision, sueurs, prurit."],
     bilan: BZ.bilan, surveillance: BZ.surv,
-    alertes: [BZ.ci, "!!Contre-indiqué aussi : BPCO sévère, intoxication aiguë par l'alcool ou un dépresseur du SNC!!", BZ.sed, BZ.clz, BZ.dep],
-    sources: ["Vidal : fiche DCI lormétazépam 1 mg et 2 mg comprimé."]
+    alertes: [BZ.ci, "!!Contre-indiqué aussi : grossesse, allaitement, BPCO sévère, intoxication aiguë par l'alcool ou un dépresseur du SNC!!", BZ.sed, BZ.clz, BZ.dep],
+    sources: ["RCP Lormétazépam Arrow® 1 mg, base de données publique des médicaments (ANSM, 12/07/2023)."]
   },
   daridorexant: {
     nom: "Daridorexant", marques: "Quviviq®", famille: "Antagoniste des récepteurs de l'orexine", classe: "anxiolytiques",
@@ -1218,14 +1238,14 @@ const MOLS = {
     sources: ["Vidal : fiche DCI daridorexant 25 mg comprimé (révision du 23/04/2026)."]
   },
   melatonine: {
-    nom: "Mélatonine LP", marques: "Circadin® LP 2 mg", famille: "Mélatonine", classe: "anxiolytiques",
-    indications: ["**Insomnie** d'endormissement à partir de **55 ans**"],
+    nom: "Mélatonine LP", marques: "Circadin® LP 2 mg et génériques", famille: "Régulateur du rythme veille-sommeil", classe: "anxiolytiques",
+    indications: ["**Insomnie primaire** avec sommeil de mauvaise qualité, à partir de **55 ans**, en monothérapie et à court terme"],
     intro: ["**2 mg**, **1 à 2 heures avant le coucher**, après le repas."],
-    posologie: ["**2 mg/j** en 1 prise ; avaler le comprimé **entier**.", "Durée : **13 semaines** au maximum."],
+    posologie: ["**2 mg/j** en 1 prise ; avaler le comprimé **entier**.", "Durée : **13 semaines** au maximum.", "**Insuffisance hépatique** : déconseillée. Insuffisance rénale : prudence."],
     ei: ["Effets **peu fréquents** : sueurs nocturnes, éruption, prurit, sécheresse cutanée, anomalie du bilan hépatique."],
-    alertes: ["!!Forme LP : ne pas écraser ni croquer!!", "!!Avant 55 ans : hors AMM pour cette forme dans l'insomnie!!"],
-    savoir: ["Participe à la régulation du **rythme circadien** et facilite l'endormissement."],
-    sources: ["Vidal : fiche DCI mélatonine 2 mg comprimé LP."]
+    alertes: ["!!Forme LP : ne pas écraser ni croquer!!", "!!Avant 55 ans : hors AMM pour cette forme dans l'insomnie!!", "!!Fluvoxamine : concentrations de mélatonine multipliées par 17, association à éviter!!"],
+    savoir: ["**N'est pas un hypnotique** : agoniste des récepteurs de la mélatonine, agit sur le **rythme veille-sommeil**. À ne pas attendre comme un sédatif.", "Participe à la régulation du **rythme circadien** et facilite l'endormissement."],
+    sources: ["RCP Mélatonine Arrow® LP 2 mg, base de données publique des médicaments (ANSM, 23/10/2023)."]
   },
   clonazepam: {
     nom: "Clonazépam", marques: "Rivotril®", famille: "Benzodiazépine antiépileptique", classe: "anxiolytiques",
@@ -1233,7 +1253,7 @@ const MOLS = {
     ij: {
       forme: ["Ampoule de **1 mg/1 mL**, à diluer, + ampoule de solvant de **1 mL** (Rivotril®)."],
       ind: ["Traitement d'urgence de l'**état de mal épileptique**, adulte et enfant"],
-      poso: ["Adulte et enfant dès 15 ans : **1 mg** (1 ampoule) en IV lente.", "Renouvelable en IV ou en IM, **4 à 6 fois par 24 h** (RCP) ; maximum **10 mg/j** (Vidal).", "Enfant de 1 à 15 ans : **0,25 à 0,5 mg** en IV très lente.", "Sujet âgé, insuffisance rénale ou hépatique : dose efficace la plus faible."],
+      poso: ["Adulte et enfant dès 15 ans : **1 mg** (1 ampoule) en IV lente.", "Renouvelable en IV ou en IM, **4 à 6 fois par 24 h** (RCP).", "Enfant de 1 à 15 ans : **0,25 à 0,5 mg** en IV très lente.", "Sujet âgé, insuffisance rénale ou hépatique : dose efficace la plus faible."],
       mode: ["**Diluer** l'ampoule avec son solvant, puis **IV lente** dans une veine de bon calibre.", "**IM** exceptionnellement, en relais de l'IV.", "Perfusion : **1 mg dans au moins 85 mL** (ex. 3 ampoules dans 250 mL) de NaCl 0,9 % ou de glucosé 5 % ou 10 %.", "Préférer verre, polyéthylène ou polypropylène ; avec du **PVC**, perfuser aussitôt, en moins de 4 heures (adsorption)."],
       prec: ["!!Surveillance continue de la respiration et de la pression artérielle!!", "!!Contre-indiqué chez le nouveau-né (alcool benzylique)!!"]
     },
@@ -1341,13 +1361,13 @@ const INJ = {
   },
   zuclopenthixol: {
     nom: "Zuclopenthixol", marques: "Clopixol® Action prolongée, Clopixol® Action semi-prolongée", famille: "1re génération", oral: "",
-    alertes: ["!!Symptômes extrapyramidaux fréquents, sédation!!", "!!Action semi-prolongée : cure courte, pic à 24 à 48 h!!", "!!ECG : allongement du QT possible!!"],
+    alertes: ["!!Symptômes extrapyramidaux fréquents, sédation!!", "!!Action semi-prolongée : cure courte, pic à 24 à 48 h!!", "!!ECG : allongement du QT possible!!", "!!Contre-indiqué : glaucome à angle fermé, rétention urinaire urétroprostatique, insuffisance hépatique ou rénale grave, trouble de la conscience ; association au citalopram, à l'escitalopram, à l'hydroxyzine, à la dompéridone!!"],
     indications: ["**Action prolongée (décanoate)** : entretien de la schizophrénie et des psychoses chroniques, surtout avec agitation ou agressivité", "**Action semi-prolongée (acétate)** : états psychotiques aigus et agitation, en début de traitement"],
-    intro: ["Action prolongée : **dose test de 100 mg**, puis 200 à 400 mg selon le RCP.", "Action semi-prolongée : effet de **2 à 3 jours**, relais par une forme orale ou par l'action prolongée."],
+    intro: ["Action prolongée : 1re dose de **100 mg**, puis **100 à 200 mg** (ou plus) après **1 semaine** ou plus tard.", "Action semi-prolongée : effet de **2 à 3 jours**, relais par une forme orale ou par l'action prolongée."],
     surveillance: ["Symptômes extrapyramidaux, sédation.", "ECG, prolactine.", "Poids, bilan métabolique.", "Point d'injection."],
     rythme: ["Action prolongée : **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **toutes les 2 à 3 jours**, cure courte de **6 jours maximum** (RCP)."],
-    posologie: ["Action prolongée : **200 à 400 mg** par injection, **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **50 à 150 mg** par injection, cure courte.", "Pas d'équivalence orale simple et fiable : adapter sur la clinique (RCP)."],
-    dosages: ["Action prolongée : **200 mg/mL**.", "Action semi-prolongée : **50 mg/mL**."],
+    posologie: ["Action prolongée : **200 à 400 mg** par injection, **toutes les 2 à 4 semaines**.", "Action semi-prolongée : **50 à 150 mg** par injection, cure courte.", "Relais du zuclopenthixol oral vers l'action prolongée, à titre indicatif : **5 à 8 fois la dose orale quotidienne**, toutes les 2 semaines ; oral à diminuer sur la 1re semaine."],
+    dosages: ["Action prolongée : **200 mg/mL**, IM profonde dans le fessier ; au-delà de **2 mL**, répartir en 2 sites.", "Action semi-prolongée : **50 mg/mL**."],
     oubli: ["!!Le RCP ne prévoit pas de conduite à tenir en cas d'oubli ou de retard d'injection!! (notice : « Sans objet »).", "Repères du RCP (action prolongée) : **200 à 400 mg toutes les 2 à 4 semaines** ; pic sérique **environ 1 semaine** après l'injection ; demi-vie de libération du dépôt estimée à **19 jours**."],
     sources: ["RCP et notice Clopixol® Action prolongée (ANSM, base de données publique des médicaments) : rubriques 4.2 et 5.2."],
     savoir: ["Intérêt dans les **psychoses avec agitation** ; sédation plus marquée que l'halopéridol."]
@@ -2515,7 +2535,7 @@ const IA = {
   enoxaparine:  { x: 1, t: "hbpm" },
   fondaparinux: { x: 1, t: "hbpm" },
   domperidone:  { x: 1, t: "dom", qt: 2, prl: 1 },
-  metoclopramide: { x: 1, t: "meto", prl: 1, sed: 1, conv: 1 },
+  metoclopramide: { x: 1, t: "meto", prl: 1, sed: 1, conv: 1, sero: 1 },
   ondansetron:  { x: 1, t: "onda", qt: 1, sero: 1, cst: 1 }
 };
 
@@ -2944,7 +2964,7 @@ const SMOLS = {
     ei: ["Rares aux doses usuelles : réactions cutanées, thrombopénie exceptionnelle."],
     surveillance: ["Dose totale quotidienne, toutes spécialités confondues.", "Bilan hépatique si usage prolongé avec facteur de risque."],
     savoir: ["Intoxication : la dose toxique est évaluée sur le nomogramme ; ne pas attendre les signes cliniques (retardés de 24 à 72 h)."],
-    sources: ["ANSM : dossier thématique Le paracétamol ; mesures de réduction du risque (2024, 2026).", "RCP Efferalgan® et spécialités à base de paracétamol (base de données publique des médicaments)."]
+    sources: ["ANSM : dossier thématique Le paracétamol ; mesures de réduction du risque (2024, 2026).", "RCP Efferalgan® et spécialités à base de paracétamol (base de données publique des médicaments).", "Relu sur la base de données publique des médicaments : RCP Doliprane® 1000 mg (ANSM, 25/08/2025)."]
   },
   ains: {
     nom: "AINS (ibuprofène, kétoprofène…)", marques: "Advil®, Nurofen®, Profénid®…", famille: "Anti-inflammatoire non stéroïdien", classe: "douleur",
@@ -2965,7 +2985,7 @@ const SMOLS = {
     surveillance: ["Lithémie si association avec le lithium.", "Créatinine chez le sujet à risque rénal.", "Signes d'hémorragie digestive."],
     savoir: ["Risque de complication infectieuse grave (varicelle, infection cutanée ou pulmonaire) : ne pas masquer une fièvre infectieuse."],
     liens: ["lithium", "sertraline"],
-    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : AINS + lithium, AINS + ISRS.", "ANSM 2013 : rappel des règles de bon usage des AINS.", "RCP des spécialités à base d'ibuprofène."]
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : AINS + lithium, AINS + ISRS.", "ANSM 2013 : rappel des règles de bon usage des AINS.", "RCP des spécialités à base d'ibuprofène.", "Relu sur la base de données publique des médicaments : RCP Ibuprofène Arrow® 400 mg (ANSM, 02/06/2026)."]
   },
   nefopam: {
     nom: "Néfopam", marques: "Acupan® (injectable, comprimé 30 mg)", famille: "Antalgique central non opioïde", classe: "douleur",
@@ -2985,7 +3005,7 @@ const SMOLS = {
     ei: ["Nausées, sueurs, vertiges, somnolence.", "Tachycardie, palpitations, sécheresse buccale, rétention urinaire.", "Convulsions, état confusionnel."],
     surveillance: ["Diurèse et globe vésical, transit.", "Fréquence cardiaque.", "Vigilance et confusion chez le sujet âgé."],
     savoir: ["N'est **ni un morphinique ni un antagoniste** : il ne prévient pas un sevrage en opioïdes.", "Non indiqué dans la douleur chronique."],
-    sources: ["RCP Acupan® solution injectable et Acupan® comprimé (ANSM, base de données publique des médicaments).", "ANSM, Thésaurus 2023 : néfopam dans les classes « médicaments atropiniques » et « médicaments sédatifs »."]
+    sources: ["RCP Acupan® solution injectable et Acupan® comprimé (ANSM, base de données publique des médicaments).", "ANSM, Thésaurus 2023 : néfopam dans les classes « médicaments atropiniques » et « médicaments sédatifs ».", "Relu sur la base de données publique des médicaments : RCP Acupan® injectable (ANSM, 31/03/2026) et Néfopam Biogaran® 30 mg (ANSM, 03/08/2026)."]
   },
   tramadol: {
     nom: "Tramadol", marques: "Contramal®, Topalgic®, Ixprim® et Zaldiar® (+ paracétamol)", famille: "Opioïde faible (palier 2), action sérotoninergique", classe: "douleur",
@@ -3004,12 +3024,12 @@ const SMOLS = {
     ],
     indications: ["Douleur modérée à intense, après échec ou insuffisance des antalgiques de palier 1"],
     posologie: ["Forme immédiate : **50 à 100 mg** toutes les 4 à 6 heures.", "**Maximum 400 mg/j**.", "Sujet âgé de plus de 75 ans, insuffisance rénale ou hépatique : espacer les prises (RCP).", "Définir dès le départ la **durée** et le **plan d'arrêt**."],
-    ci: ["IMAO irréversibles.", "Épilepsie non contrôlée.", "Intoxication aiguë par alcool, hypnotiques, analgésiques ou psychotropes."],
+    ci: ["IMAO, y compris linézolide et bleu de méthylène (14 jours).", "Épilepsie non contrôlée.", "Intoxication aiguë par alcool, hypnotiques, analgésiques ou psychotropes.", "Insuffisance respiratoire sévère, enfant de moins de 15 ans."],
     ei: ["Nausées, vomissements, vertiges, somnolence, constipation.", "Sueurs, sécheresse buccale.", "Hypoglycémie, hyponatrémie.", "Dépendance, syndrome de sevrage même après un traitement court."],
     surveillance: ["Signes de syndrome sérotoninergique : agitation, tremblements, myoclonies, sueurs, diarrhée, hyperthermie.", "Vigilance et fréquence respiratoire si sédatifs associés.", "Efficacité réelle sous fluoxétine ou paroxétine."],
     savoir: ["Sous fluoxétine ou paroxétine, préférer un autre antalgique (paracétamol, AINS hors lithium, morphine à faible dose)."],
     liens: ["s:serotoninergique", "fluoxetine", "paroxetine"],
-    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : tramadol.", "RCP Contramal® (ANSM, 2024).", "HAS 2022 : bon usage des médicaments opioïdes.", "MSD Manuals : syndrome sérotoninergique."]
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : tramadol.", "RCP Contramal® (ANSM, 2024).", "HAS 2022 : bon usage des médicaments opioïdes.", "MSD Manuals : syndrome sérotoninergique.", "Relu sur la base de données publique des médicaments : RCP Topalgic® 50 mg (ANSM, 09/04/2025)."]
   },
   codeine: {
     nom: "Codéine", marques: "Dafalgan codéiné®, Codoliprane® (+ paracétamol)", famille: "Opioïde faible (palier 2), prodrogue", classe: "douleur",
@@ -3025,12 +3045,12 @@ const SMOLS = {
     ],
     indications: ["Douleur modérée à intense, en association au paracétamol, chez l'adulte et l'adolescent de plus de 12 ans"],
     posologie: ["Selon la spécialité (codéine **20 à 30 mg** par comprimé associée au paracétamol) : **1 à 2 comprimés par prise**, intervalle d'au moins **6 heures**.", "Respecter la **dose maximale de paracétamol** de la spécialité (RCP)."],
-    ci: ["Enfant de moins de 12 ans.", "Allaitement.", "Métaboliseur ultrarapide connu du CYP2D6.", "Insuffisance respiratoire."],
+    ci: ["Enfant de moins de 12 ans.", "Allaitement.", "Métaboliseur ultrarapide connu du CYP2D6.", "Asthme et insuffisance respiratoire, quel qu'en soit le degré."],
     ei: ["Constipation, nausées, somnolence, vertiges.", "Dépendance."],
     surveillance: ["Efficacité antalgique (inefficacité sous inhibiteur du CYP2D6).", "Transit, vigilance."],
     savoir: ["Sous ISRS inhibiteur du CYP2D6, la codéine n'est pas un bon choix : préférer un autre antalgique."],
     liens: ["fluoxetine", "paroxetine"],
-    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : codéine.", "RCP des associations paracétamol-codéine.", "HAS 2022 : bon usage des médicaments opioïdes."]
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : codéine.", "RCP des associations paracétamol-codéine.", "HAS 2022 : bon usage des médicaments opioïdes.", "Relu sur la base de données publique des médicaments : RCP Dafalgan codéiné® (ANSM, 31/07/2026)."]
   },
   morphine: {
     nom: "Morphine et opioïdes forts", marques: "Actiskenan®, Oramorph® (immédiate), Skenan® LP, oxycodone (Oxynorm®, Oxycontin®)", famille: "Opioïde fort (palier 3)", classe: "douleur",
@@ -3046,13 +3066,13 @@ const SMOLS = {
       "Patient sous **méthadone ou buprénorphine** : ne pas arrêter le traitement de substitution ; avis addictologique pour l'antalgie."
     ],
     indications: ["Douleur intense, ou rebelle aux antalgiques de palier inférieur"],
-    posologie: ["Morphine orale immédiate : titration par **5 à 10 mg toutes les 4 heures**, interdoses si besoin, puis relais par une forme LP.", "Sujet âgé, insuffisance rénale : réduire les doses et espacer les prises.", "**Toujours** associer un laxatif osmotique."],
-    ci: ["Insuffisance respiratoire décompensée.", "Insuffisance hépatique sévère."],
+    posologie: ["Morphine orale immédiate : **10 à 20 mg toutes les 4 à 6 heures** (RCP), ajustés chaque jour, puis relais par une forme LP ; débuter plus bas si patient fragile.", "Sujet âgé : **2,5 à 5 mg** toutes les 4 à 6 heures par exemple (RCP). Insuffisance rénale : réduire les doses et espacer les prises.", "**Toujours** associer un laxatif osmotique."],
+    ci: ["Insuffisance respiratoire décompensée.", "Insuffisance hépatique sévère.", "Épilepsie non contrôlée, iléus paralytique, asthme ou BPCO sévère.", "Association aux IMAO, à la buprénorphine, à la naltrexone, au nalméfène."],
     ei: ["Constipation, nausées, vomissements, somnolence.", "Rétention urinaire, prurit, confusion.", "Dépression respiratoire, dépendance."],
     surveillance: ["Vigilance (échelle de sédation) et fréquence respiratoire, surtout les premières 24 heures et en association aux sédatifs.", "Transit.", "Efficacité (EVA, EN)."],
     savoir: ["Kit de **naloxone** à envisager à la sortie si risque de surdose (association aux sédatifs, antécédent d'addiction)."],
     liens: ["sm:constipation-clozapine"],
-    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : morphiniques + benzodiazépines.", "HAS 2022 : bon usage des médicaments opioïdes, prévention et prise en charge du trouble de l'usage et des surdoses.", "RCP des spécialités à base de morphine."]
+    sources: ["ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : morphiniques + benzodiazépines.", "HAS 2022 : bon usage des médicaments opioïdes, prévention et prise en charge du trouble de l'usage et des surdoses.", "RCP des spécialités à base de morphine.", "Relu sur la base de données publique des médicaments : RCP Actiskenan® 5 mg (ANSM, 14/05/2025)."]
   },
 
   /* ---- Constipation ---- */
@@ -3088,12 +3108,12 @@ const SMOLS = {
     alertes: ["!!Éliminer une occlusion avant tout laxatif!!", "!!Fécalome à forte dose : surveiller l'hydratation et l'ionogramme!!"],
     ipsy: ["Pas d'interaction avec les psychotropes : **laxatif de fond de choix** sous clozapine, opioïdes ou atropiniques."],
     indications: ["Constipation, notamment iatrogène", "Fécalome (Movicol®)"],
-    posologie: ["Forlax® 10 g : **1 à 2 sachets/j**.", "Movicol® : **1 à 3 sachets/j**.", "Fécalome (Movicol®) : **8 sachets/j** dans 1 litre d'eau, bus en 6 heures, **3 jours maximum** (RCP).", "Effet en **24 à 48 heures**."],
+    posologie: ["Forlax® 10 g : **1 à 2 sachets/j**.", "Movicol® : **1 à 2 sachets/j**, 1 sachet/j en général chez le sujet âgé.", "Fécalome (Movicol®) : **8 sachets/j**, soit **4 sachets dans 500 mL matin et soir**, pendant **1 à 3 jours** (RCP).", "Effet en **24 à 48 heures**."],
     ci: ["Occlusion ou perforation digestive, syndrome occlusif.", "Maladie inflammatoire colique sévère (MICI, colectasie).", "Douleurs abdominales de cause indéterminée."],
     ei: ["Diarrhée, ballonnements, douleurs abdominales."],
     surveillance: ["Fréquence et aspect des selles, hydratation."],
     savoir: ["Bon choix sur la durée : pas d'accoutumance, peu de ballonnements."],
-    sources: ["RCP Forlax® et Movicol® (base de données publique des médicaments).", "SPS (NHS) : Managing constipation in people taking clozapine."]
+    sources: ["RCP Forlax® et Movicol® (base de données publique des médicaments).", "SPS (NHS) : Managing constipation in people taking clozapine.", "Relu sur la base de données publique des médicaments : RCP Forlax® 10 g (ANSM, 20/02/2026) et Movicol® (ANSM, 15/10/2026)."]
   },
   lactulose: {
     nom: "Lactulose", marques: "Duphalac®", famille: "Laxatif osmotique", classe: "laxatifs",
@@ -3105,7 +3125,7 @@ const SMOLS = {
     ei: ["**Ballonnements**, flatulences, douleurs abdominales, diarrhée."],
     surveillance: ["Transit, ballonnements."],
     savoir: ["Moins bien toléré que le macrogol (ballonnements)."],
-    sources: ["RCP Duphalac®.", "SPS (NHS) : Managing constipation in people taking clozapine."]
+    sources: ["RCP Duphalac®.", "SPS (NHS) : Managing constipation in people taking clozapine.", "Relu sur la base de données publique des médicaments : RCP Duphalac® 10 g (ANSM, 03/02/2025)."]
   },
   stimulants: {
     nom: "Laxatifs stimulants", marques: "Bisacodyl (Dulcolax®), séné, picosulfate de sodium", famille: "Laxatif stimulant", classe: "laxatifs",
@@ -3123,7 +3143,7 @@ const SMOLS = {
     ei: ["Douleurs abdominales, crampes, diarrhée.", "Hypokaliémie en usage prolongé."],
     surveillance: ["Kaliémie si usage prolongé, surtout avec un traitement allongeant le QT."],
     savoir: ["En principe en cure courte (RCP) ; un usage plus long se discute dans la constipation iatrogène (clozapine, opioïdes)."],
-    sources: ["RCP Dulcolax® et des laxatifs stimulants.", "SPS (NHS) : Managing constipation in people taking clozapine."]
+    sources: ["RCP Dulcolax® et des laxatifs stimulants.", "SPS (NHS) : Managing constipation in people taking clozapine.", "Relu sur la base de données publique des médicaments : RCP Dulcolax® 5 mg (ANSM, 03/07/2026)."]
   },
   lest: {
     nom: "Laxatifs de lest (mucilages)", marques: "Ispaghul (Spagulax®), psyllium, son de blé, gomme de sterculia", famille: "Laxatif de lest", classe: "laxatifs",
@@ -3223,7 +3243,7 @@ const SMOLS = {
     surveillance: ["**NFS-plaquettes avant traitement**.", "Surveillance plaquettaire **systématique** seulement si contexte chirurgical ou traumatique récent (moins de 3 mois), exposition à l'héparine dans les 6 derniers mois ou comorbidité importante (ANSM 2011).", "Créatinine, signes hémorragiques."],
     savoir: ["En psychiatrie, l'injection SC quotidienne peut être mal acceptée : expliquer, et réévaluer l'indication à la levée de la contention."],
     liens: ["sm:contention-mtev", "sm:fondaparinux"],
-    sources: ["RCP Lovenox® (ANSM ; Vidal, RCP 2022).", "Afssaps 2011 : modification des recommandations sur la surveillance plaquettaire sous HBPM ; prévention et traitement de la MTEV en médecine.", "HAS, février 2017 : Isolement et contention en psychiatrie générale."]
+    sources: ["RCP Lovenox® (ANSM ; Vidal, RCP 2022).", "Afssaps 2011 : modification des recommandations sur la surveillance plaquettaire sous HBPM ; prévention et traitement de la MTEV en médecine.", "HAS, février 2017 : Isolement et contention en psychiatrie générale.", "Relu sur la base de données publique des médicaments : RCP Lovenox® 4 000 UI (ANSM, 04/08/2026)."]
   },
   fondaparinux: {
     nom: "Fondaparinux", marques: "Arixtra® 2,5 mg", famille: "Anti-Xa injectable (pentasaccharide)", classe: "thromboprophylaxie",
@@ -3286,7 +3306,7 @@ const SMOLS = {
     surveillance: ["Signes de sous-dosage et de surdosage, ajustement les premiers jours.", "Taux de clozapine ou d'olanzapine en parallèle."],
     savoir: ["Le sevrage tabagique est associé à une **amélioration** de l'anxiété, de la dépression et de la qualité de vie."],
     liens: ["sm:tabac-psy"],
-    sources: ["HAS, octobre 2014 : arrêt de la consommation de tabac, du dépistage individuel au maintien de l'abstinence en premier recours.", "RCP des substituts nicotiniques.", "NSW Health : clozapine, olanzapine and smoking cessation (TSN sans effet sur les taux).", "Taylor G et al., BMJ 2014 : arrêt du tabac et santé mentale (méta-analyse)."]
+    sources: ["HAS, octobre 2014 : arrêt de la consommation de tabac, du dépistage individuel au maintien de l'abstinence en premier recours.", "RCP des substituts nicotiniques.", "NSW Health : clozapine, olanzapine and smoking cessation (TSN sans effet sur les taux).", "Taylor G et al., BMJ 2014 : arrêt du tabac et santé mentale (méta-analyse).", "Relu sur la base de données publique des médicaments : RCP Nicopatchlib® 21 mg/24 h (ANSM, 11/07/2025)."]
   },
   varenicline: {
     nom: "Varénicline", marques: "Champix® et génériques", famille: "Agoniste partiel des récepteurs nicotiniques", classe: "tabac",
@@ -3306,7 +3326,7 @@ const SMOLS = {
     surveillance: ["Humeur, idées suicidaires, comportement.", "Tolérance digestive."],
     savoir: ["Indisponible plusieurs années (impureté nitrosamine), **Champix® est de nouveau disponible depuis janvier 2026**, avec des génériques remboursés."],
     liens: ["sm:tabac-psy", "sm:tsn"],
-    sources: ["RCP Champix® et génériques de varénicline (base de données publique des médicaments).", "ANSM, disponibilité des produits de santé : remise à disposition de Champix® (12/01/2026).", "HAS 2014 : arrêt de la consommation de tabac ; avis de la Commission de la transparence Champix® (2021, 2025)."]
+    sources: ["RCP Champix® et génériques de varénicline (base de données publique des médicaments).", "ANSM, disponibilité des produits de santé : remise à disposition de Champix® (12/01/2026).", "HAS 2014 : arrêt de la consommation de tabac ; avis de la Commission de la transparence Champix® (2021, 2025).", "Relu sur la base de données publique des médicaments : RCP Varénicline Arrow® (ANSM, 25/06/2025)."]
   },
   bupropion: {
     nom: "Bupropion", marques: "Zyban® LP 150 mg", famille: "Inhibiteur de la recapture de la dopamine et de la noradrénaline", classe: "tabac",
@@ -3328,7 +3348,7 @@ const SMOLS = {
     surveillance: ["Pression artérielle.", "Humeur, idées suicidaires, virage maniaque."],
     savoir: ["Rarement le meilleur choix en psychiatrie : nombreuses contre-indications et interactions ; préférer substituts nicotiniques puis varénicline."],
     liens: ["sm:tabac-psy", "s:serotoninergique"],
-    sources: ["RCP Zyban® LP (base de données publique des médicaments).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : bupropion + codéine, + tramadol.", "HAS 2014 : arrêt de la consommation de tabac."]
+    sources: ["RCP Zyban® LP (base de données publique des médicaments).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : bupropion + codéine, + tramadol.", "HAS 2014 : arrêt de la consommation de tabac.", "Relu sur la base de données publique des médicaments : RCP Zyban® LP 150 mg (ANSM, 12/08/2026)."]
   },
 
   /* ---- Antiémétiques ---- */
@@ -3351,7 +3371,7 @@ const SMOLS = {
     surveillance: ["ECG si doute, kaliémie et magnésémie.", "Durée de traitement."],
     savoir: ["Effets extrapyramidaux très rares (passe peu la barrière hémato-encéphalique), mais **risque cardiaque** au premier plan en psychiatrie."],
     liens: ["escitalopram", "amisulpride", "haloperidol"],
-    sources: ["RCP des spécialités à base de dompéridone (ANSM 2025-2026) ; arbitrage européen (EMA, 2014).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : torsadogènes, dompéridone.", "HAS : réévaluation des antiémétiques dompéridone, métoclopramide, métopimazine."]
+    sources: ["RCP des spécialités à base de dompéridone (ANSM 2025-2026) ; arbitrage européen (EMA, 2014).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : torsadogènes, dompéridone.", "HAS : réévaluation des antiémétiques dompéridone, métoclopramide, métopimazine.", "Relu sur la base de données publique des médicaments : RCP Dompéridone Arrow® 10 mg (ANSM, 25/03/2026)."]
   },
   metoclopramide: {
     nom: "Métoclopramide", marques: "Primpéran®, Prokinyl® LP, génériques", famille: "Neuroleptique antiémétique (antagoniste D2)", classe: "antiemetiques",
@@ -3374,7 +3394,7 @@ const SMOLS = {
     surveillance: ["Signes extrapyramidaux (dystonie : correcteur anticholinergique).", "Durée de traitement."],
     savoir: ["Chez le patient sous antipsychotique, chercher une alternative ou limiter à une prise unique."],
     liens: ["s:dystonie", "s:smn"],
-    sources: ["RCP Primpéran® (ANSM) ; arbitrage européen sur le métoclopramide (EMA, 2013).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : neuroleptiques antiémétiques.", "HAS : réévaluation des antiémétiques dompéridone, métoclopramide, métopimazine."]
+    sources: ["RCP Primpéran® (ANSM) ; arbitrage européen sur le métoclopramide (EMA, 2013).", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : neuroleptiques antiémétiques.", "HAS : réévaluation des antiémétiques dompéridone, métoclopramide, métopimazine.", "Relu sur la base de données publique des médicaments : RCP Métoclopramide Sandoz® 10 mg (ANSM, 27/10/2025)."]
   },
   ondansetron: {
     nom: "Ondansétron", marques: "Zophren® et génériques", famille: "Antagoniste des récepteurs 5-HT3", classe: "antiemetiques",
@@ -3396,7 +3416,7 @@ const SMOLS = {
     surveillance: ["ECG et kaliémie si facteur de risque de QT long.", "Transit."],
     savoir: ["Hors de ses indications, son usage chez le patient psychiatrique reste hors AMM."],
     liens: ["escitalopram", "s:serotoninergique"],
-    sources: ["RCP Zophren® et génériques d'ondansétron (ANSM).", "ANSM, lettres aux professionnels de santé 2012 et 2013 : allongement dose-dépendant du QT.", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : ondansétron."]
+    sources: ["RCP Zophren® et génériques d'ondansétron (ANSM).", "ANSM, lettres aux professionnels de santé 2012 et 2013 : allongement dose-dépendant du QT.", "ANSM, Thésaurus des interactions médicamenteuses (septembre 2023) : ondansétron.", "Relu sur la base de données publique des médicaments : RCP Zophren® 8 mg (ANSM, 28/08/2025)."]
   }
 };
 /* ---------- Données : bilans sanguins ----------
@@ -4289,7 +4309,7 @@ function homeCard(href, icon, nom, desc, tag) {
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
   { date: "2026-12-26", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout des traitements somatiques et des autres molécules citées : antipsychotiques sans fiche, correcteurs, addictologie, antalgiques, laxatifs, anticoagulants, sevrage tabagique, antiémétiques."] },
-  { date: "2026-12-26", titre: "Thérapeutiques : Correctif", type: "info", texte: ["Relecture de fiches sur la base de données publique des médicaments : halopéridol, halopéridol décanoate, clozapine, carbamazépine, duloxétine. Ajout de l'halopéridol et de l'olanzapine en IM d'urgence."] },
+  { date: "2026-12-26", titre: "Thérapeutiques : Correctif", type: "info", texte: ["Relecture des fiches traitements sur la base de données publique des médicaments (RCP officiels de l'ANSM) : posologies, contre-indications et durées corrigées. Ajout des formes injectables de l'halopéridol, de l'olanzapine et de la clomipramine. La mélatonine n'est plus classée parmi les hypnotiques."] },
   { date: "2026-12-26", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout des 16 anxiolytiques et hypnotiques : associations entre eux et avec les antidépresseurs, antipsychotiques et thymorégulateurs."] },
   { date: "2026-12-26", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Ajout de la classe Anxiolytiques et hypnotiques, avec indications, posologies et mode d'injection des formes injectables."] },
   { date: "2026-12-26", titre: "Urgences psy : Correctif", type: "info", texte: ["Catatonie et syndrome malin : le lorazépam injectable est désormais commercialisé en France, à l'hôpital."] },
@@ -5105,7 +5125,7 @@ function regleAnxio(a, b) {
 
   if (to === "cbz") {
     if (x === "clonazepam") return R(2,
-      ["Carbamazépine : **baisse des concentrations de clonazépam** et hausse du métabolite actif de la carbamazépine (Vidal)."],
+      ["Carbamazépine : **baisse des concentrations de clonazépam** et hausse du métabolite actif de la carbamazépine (RCP)."],
       ["Surveillance clinique étroite, **dosages plasmatiques**, adaptation de dose pendant l'association et après son arrêt."],
       ["Épilepsie, sur avis neurologique."]);
     if (["lorazepam", "oxazepam", "lormetazepam"].includes(x)) return R(1,
@@ -5126,11 +5146,11 @@ function regleAnxio(a, b) {
 
   if (to === "clz") {
     if (tx === "bzd") return R(2,
-      ["!!Risque accru de collapsus avec arrêt respiratoire ou cardiaque!! (Vidal, RCP)."].concat(x === "lorazepam" ? ["Lorazépam : sédation marquée, **hypersalivation** et ataxie décrites (RCP de la forme injectable)."] : []),
+      ["!!Risque accru de collapsus avec arrêt respiratoire ou cardiaque!! (RCP)."].concat(x === "lorazepam" ? ["Lorazépam : sédation marquée, **hypersalivation** et ataxie décrites (RCP de la forme injectable)."] : []),
       ["Pression artérielle, fréquence respiratoire, vigilance.", "!!Prudence maximale à l'instauration de la clozapine et avec les formes injectables!!"],
       ["Seulement si nécessaire : dose minimale, durée brève."]);
     if (tx === "zd") return R(2,
-      ["!!Dépression centrale majorée!! ; le Vidal signale un **risque de collapsus** pour les benzodiazépines et apparentés avec la clozapine."],
+      ["!!Risque accru de collapsus avec arrêt respiratoire ou cardiaque!! (RCP), dépression centrale majorée."],
       ["Pression artérielle, fréquence respiratoire, vigilance."],
       ["Seulement si nécessaire : dose minimale, durée brève."]);
     if (tx === "dari") return R(2, [DEP], [VIG], ["Dose de daridorexant à adapter si besoin (RCP)."]);
@@ -5225,6 +5245,7 @@ function regleX(a, b) {
   if ((p = duo(est("anta"), OPIO))) { add(4, "!!Contre-indication!! : antagoniste des opioïdes, **syndrome de sevrage** aigu et perte d'effet de l'opioïde (RCP).", ["Vérifier l'arrêt complet des opioïdes avant toute introduction de " + nm(p[0]) + "."]); return r; }
   if (OPIO(a) && OPIO(b)) {
     if ((p = duo(est("buprenorphine"), est("methadone")))) add(4, "!!Contre-indication!! (RCP de la méthadone) : la buprénorphine bloque les récepteurs et peut déclencher un **sevrage**.", [], ["Relais de l'une à l'autre : méthadone ≤ 30 mg/j, puis au moins **24 heures** d'intervalle et signes de sevrage (RCP de la buprénorphine)."]);
+    else if ((p = duo(est("buprenorphine"), est("morphine")))) add(4, "!!Contre-indication!! (RCP de la morphine) : la buprénorphine bloque les récepteurs, perte d'effet antalgique et risque de **sevrage**.", ["Antalgie d'un patient sous buprénorphine : avis spécialisé, ne pas arrêter la substitution sans avis."]);
     else if ((p = duo(est("buprenorphine"), OPIO))) add(3, "!!Déconseillé!! : diminution de l'effet antalgique par blocage des récepteurs, risque de **sevrage**.", ["Antalgie d'un patient sous buprénorphine : avis spécialisé, ne pas arrêter la substitution sans avis."]);
     else add(2, "Deux opioïdes : !!dépression respiratoire majorée!!, sans bénéfice à associer deux antalgiques opioïdes.", [VIG]);
   }
@@ -5265,7 +5286,7 @@ function regleX(a, b) {
     if ((p = duo(est("haloperidol"), flag("phe")))) add(4, "!!Contre-indication selon le RCP de l'halopéridol!! (phénothiazines : allongement du QT). Les RCP des phénothiazines la classent « déconseillée ».");
   }
   if ((p = duo(est("haloperidol"), est("methadone")))) add(4, "!!Contre-indication selon le RCP de l'halopéridol!! (allongement du QT). Le RCP de la méthadone déconseille l'association.");
-  if ((p = duo(est("meto"), APS))) add(3, "Deux antagonistes dopaminergiques : !!effets extrapyramidaux, dyskinésies tardives et syndrome malin!! additifs, à éviter.", ["Dystonie aiguë, rigidité, température."], ["Nausées sous antipsychotique : chercher une autre option, avec ECG."]);
+  if ((p = duo(est("meto"), APS))) add(2, "Deux antagonistes dopaminergiques : !!effets extrapyramidaux et syndrome malin!! additifs (RCP : à prendre en compte) ; à éviter si une autre option existe.", ["Dystonie aiguë, rigidité, température."], ["Nausées sous antipsychotique : chercher une autre option, avec ECG."]);
   if ((p = duo(est("meto"), est("dom")))) add(3, "Deux antagonistes dopaminergiques : association sans intérêt, hyperprolactinémie.");
   if ((p = duo(est("dom"), flag("prl")))) add(1, "**Hyperprolactinémie** additive.");
   if ((p = duo(est("apx"), est("li")))) add(2, "Risque de **neurotoxicité**, de syndrome malin ou d'intoxication au lithium.", ["Lithémie, examen neurologique, température, surtout au début."]);
@@ -5282,7 +5303,7 @@ function regleX(a, b) {
   if ((p = duo(est("ains"), est("li")))) add(3, "!!Déconseillé!! : **hausse de la lithémie**, risque d'intoxication.", ["Si inévitable : lithémie rapprochée pendant l'association et après l'arrêt de l'AINS, créatinine."], ["Préférer le **paracétamol**."]);
   if ((p = duo(est("ains", "hbpm"), SERO))) add(2, "**Risque hémorragique majoré** avec l'antidépresseur (effet sur l'agrégation plaquettaire).", ["Saignement digestif ou cutané ; IPP à discuter si AINS et autre facteur de risque."]);
   if ((p = duo(est("ains", "hbpm"), est("vpa")))) add(2, "Valproate : **thrombopénie** et troubles de l'hémostase possibles, saignement favorisé.", ["Plaquettes, TP."]);
-  if ((p = duo(est("hbpm"), est("ains")))) add(2, "**Risque hémorragique majoré** ; déconseillé à dose curative d'anticoagulant ou chez le sujet âgé.", ["Saignement, hémoglobine, fonction rénale."], ["Préférer le **paracétamol**."]);
+  if ((p = duo(est("hbpm"), est("ains")))) add(3, "!!Association déconseillée!! (RCP de l'énoxaparine) : **risque hémorragique majoré**.", ["Saignement, hémoglobine, fonction rénale."], ["Préférer le **paracétamol**."]);
   if (T(a) === "hbpm" && T(b) === "hbpm") add(3, "Deux anticoagulants : !!ne pas associer!!, risque hémorragique.");
   if ((p = duo(est("hbpm"), est("clz", "cbz")))) add(1, "Pas d'interaction directe.", ["Plaquettes à suivre avec la NFS déjà programmée."]);
 
@@ -5306,6 +5327,11 @@ function regleX(a, b) {
 
   /* --- Paracétamol --- */
   if ((p = duo(est("para"), est("tramadol", "codeine")))) add(1, "Association **validée** ; !!attention aux doublons de paracétamol!! dans les spécialités combinées.", ["Dose totale de paracétamol ≤ 3 g/j."]);
+
+  if (duo(est("naltrexone"), est("acamprosate"))) add(1, "La naltrexone **augmente les concentrations d'acamprosate** (RCP), association bien tolérée.");
+  if (duo(est("bb"), est("ains"))) add(1, "L'AINS peut **réduire l'effet antihypertenseur** du propranolol (RCP).", ["Pression artérielle."]);
+  if ((p = duo(est("meto"), est("fluoxetine", "paroxetine")))) add(2, "Inhibiteur puissant du CYP2D6 : **concentrations de métoclopramide augmentées** (RCP), effets extrapyramidaux.");
+  if ((p = duo(est("meto"), id => IA[id].t === "opio" || IA[id].t === "corr"))) add(1, "Effets opposés sur la **motricité digestive** (RCP).");
 
   if (!r.why.length) r.why.push("Pas d'interaction majeure attendue.");
   return r;
@@ -5608,6 +5634,9 @@ function ajuste(a, b, r) {
     olanzapine: [2, "concentrations d'olanzapine augmentées, dose initiale plus faible (RCP)."],
     clomipramine: [2, "concentrations de clomipramine augmentées : dosage, ECG."],
     haloperidol: [2, "concentrations d'halopéridol augmentées (RCP) : ECG, effets extrapyramidaux."],
+    alprazolam: [2, "concentrations d'alprazolam augmentées, réduire la dose (RCP)."],
+    diazepam: [2, "exposition au diazépam presque triplée, élimination très ralentie (RCP) : réduire la dose."],
+    quetiapine: [2, "concentrations de quétiapine augmentées (RCP) : dose plus faible, ECG."],
     methadone: [2, "concentrations de méthadone augmentées (RCP) : sédation, ECG, adaptation de dose."]
   };
   const flx = a === "fluvoxamine" ? b : b === "fluvoxamine" ? a : null;
