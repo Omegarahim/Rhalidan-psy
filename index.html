@@ -2437,7 +2437,23 @@ const IA = {
   lithium:      { t: "li", poids: 1 },
   valproate:    { t: "vpa", sed: 1, poids: 1, hep: 1, hema: 1 },
   lamotrigine:  { t: "ltg" },
-  carbamazepine:{ t: "cbz", sed: 1, hyponat: 1, hema: 1 }
+  carbamazepine:{ t: "cbz", sed: 1, hyponat: 1, hema: 1 },
+  diazepam:     { t: "bzd", sed: 1 },
+  clorazepate:  { t: "bzd", sed: 1 },
+  lorazepam:    { t: "bzd", sed: 1 },
+  oxazepam:     { t: "bzd", sed: 1 },
+  alprazolam:   { t: "bzd", sed: 1 },
+  bromazepam:   { t: "bzd", sed: 1 },
+  prazepam:     { t: "bzd", sed: 1 },
+  clobazam:     { t: "bzd", sed: 1 },
+  lormetazepam: { t: "bzd", sed: 1 },
+  clonazepam:   { t: "bzd", sed: 1 },
+  zopiclone:    { t: "zd", sed: 1 },
+  zolpidem:     { t: "zd", sed: 1 },
+  daridorexant: { t: "dari", sed: 1 },
+  melatonine:   { t: "mela", sed: 1 },
+  hydroxyzine:  { t: "hyd", qt: 2, sed: 1, ach: 1 },
+  buspirone:    { t: "busp", sero: 1 }
 };
 
 const NIV = [
@@ -4181,6 +4197,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-26", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout des 16 anxiolytiques et hypnotiques : associations entre eux et avec les antidépresseurs, antipsychotiques et thymorégulateurs."] },
   { date: "2026-12-26", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Ajout de la classe Anxiolytiques et hypnotiques, avec indications, posologies et mode d'injection des formes injectables."] },
   { date: "2026-12-26", titre: "Urgences psy : Correctif", type: "info", texte: ["Catatonie et syndrome malin : le lorazépam injectable est désormais commercialisé en France, à l'hôpital."] },
   { date: "2026-12-11", titre: "Formes injectables : Mise à jour", type: "info", texte: ["Ajout, sur chaque fiche de forme injectable, de la conduite à tenir en cas d'oubli ou d'injection non réalisée, d'après les RCP et l'ANSM."] },
@@ -4256,7 +4273,7 @@ const MAJ = {
   "#/therapeutiques/antipsychotiques/injectables/zuclopenthixol": "2026-12-11",
   "#/therapeutiques/antipsychotiques/injectables/pipotiazine": "2026-12-10",
   "#/switch": "2026-12-10",
-  "#/associations/controle": "2026-12-08",
+  "#/associations/controle": "2026-12-26",
   "#/therapeutiques/somatique": "2026-12-06",
   "#/therapeutiques/syndromes": "2026-12-05",
   "#/qtc": "2026-12-05",
@@ -4948,6 +4965,151 @@ function bindQtc() {
 /* ---------- Contrôle d'association : règles par paire ---------- */
 function R(n, why, surv, cadre) { return { n: n, why: why || [], surv: surv || [], cadre: cadre || [] }; }
 
+const ANXIO = ["bzd", "zd", "dari", "mela", "hyd", "busp"];
+
+/* Anxiolytiques et hypnotiques : entre eux, puis avec les autres classes */
+function regleAnxio(a, b) {
+  const T = id => IA[id].t;
+  const both = (x, y) => (x.includes(T(a)) && y.includes(T(b))) ? [a, b] : (x.includes(T(b)) && y.includes(T(a))) ? [b, a] : null;
+  const DEP = "!!Dépression du système nerveux central majorée!! : somnolence, dépression respiratoire, chutes, confusion.";
+  const VIG = "Vigilance, fréquence respiratoire, **chutes** ; conduite automobile.";
+  let p;
+
+  /* --- Entre eux --- */
+  if (both(["bzd", "zd"], ["bzd", "zd"])) {
+    const r = R(3,
+      ["!!Deux benzodiazépines ou apparentés : risque accru de dépendance!!, sans bénéfice démontré.", DEP],
+      [VIG, "Ne garder qu'une molécule ; calculer la **dose totale en équivalent diazépam**."],
+      ["Transitoire, lors d'un **relais** d'une benzodiazépine à une autre."]);
+    if (a === "clonazepam" || b === "clonazepam") r.cadre.push("Clonazépam prescrit pour une **épilepsie** : avis du neurologue avant toute association.");
+    return r;
+  }
+  if ((p = both(["busp"], ANXIO))) {
+    const r = R(1, ["Buspirone : peu sédative, sans dépendance ; dépression centrale possible en association."], ["Vertiges, somnolence."]);
+    if (p[1] === "diazepam") r.why.push("Diazépam : **augmentation des concentrations de buspirone** (Vidal : à prendre en compte).");
+    if (["bzd", "zd"].includes(T(p[1]))) r.cadre.push("Relais d'une benzodiazépine : la buspirone **ne prévient pas** le syndrome de sevrage, décroissance progressive.");
+    return r;
+  }
+  if ((p = both(["mela"], ANXIO))) {
+    const t = T(p[1]);
+    if (t === "zd") return R(2,
+      ["La mélatonine **augmente la sédation** des hypnotiques apparentés aux benzodiazépines (RCP) ; interaction démontrée avec le zolpidem."],
+      [VIG], ["Transitoire, lors de l'arrêt progressif de l'hypnotique."]);
+    return R(1,
+      [t === "bzd" ? "La mélatonine peut **augmenter la sédation** des benzodiazépines (RCP)." : "Effets sédatifs additifs possibles ; peu de données."],
+      ["Somnolence, chutes."]);
+  }
+  if ((p = both(["dari", "hyd"], ["bzd", "zd", "dari", "hyd"]))) {
+    const r = R(2, [DEP], [VIG, "Dose minimale, durée brève ; préférer une seule molécule sédative."]);
+    if (a === "daridorexant" || b === "daridorexant") r.why.push("Daridorexant : prudence avec les autres dépresseurs du système nerveux central, **adaptation de dose** à envisager (RCP).");
+    if (both(["dari"], ["zd"]) || a === "lormetazepam" && b === "daridorexant" || b === "lormetazepam" && a === "daridorexant") r.why.push("Deux hypnotiques : pas de bénéfice établi.");
+    return r;
+  }
+
+  /* --- Avec les autres classes --- */
+  p = ANXIO.includes(T(a)) ? [a, b] : [b, a];
+  const x = p[0], o = p[1], tx = T(x), to = T(o), bz = tx === "bzd" || tx === "zd";
+
+  if (to === "cbz") {
+    if (x === "clonazepam") return R(2,
+      ["Carbamazépine : **baisse des concentrations de clonazépam** et hausse du métabolite actif de la carbamazépine (Vidal)."],
+      ["Surveillance clinique étroite, **dosages plasmatiques**, adaptation de dose pendant l'association et après son arrêt."],
+      ["Épilepsie, sur avis neurologique."]);
+    if (["lorazepam", "oxazepam", "lormetazepam"].includes(x)) return R(1,
+      ["Élimination par glucuronoconjugaison : moins sensible à l'induction du CYP3A4 que les autres benzodiazépines."],
+      ["Sédation, ataxie, efficacité."]);
+    if (tx === "hyd") return R(1, ["Effets sédatifs additifs."], ["Somnolence, ataxie."]);
+    if (tx === "mela") return R(1, ["Induction du CYP1A2 : **baisse possible des concentrations de mélatonine** (RCP)."], ["Efficacité sur le sommeil."]);
+    if (tx === "dari") return R(2,
+      ["Inducteur du CYP3A4 : **baisse marquée de l'exposition au daridorexant**, efficacité réduite (RCP, données avec l'éfavirenz : ASC − 61 %)."],
+      ["Efficacité ; préférer un autre hypnotique si besoin."]);
+    if (tx === "busp") return R(2,
+      ["Induction enzymatique : **baisse attendue des concentrations de buspirone**, par analogie avec la rifampicine (Vidal : précaution d'emploi)."],
+      ["Efficacité, adaptation de dose, à revoir à l'arrêt de la carbamazépine.", "!!Buspirone contre-indiquée en cas d'épilepsie!!"]);
+    return R(2,
+      ["Carbamazépine, inducteur du CYP3A4 : **baisse possible des concentrations** et de l'efficacité (attendue par le mécanisme).", "Effets sédatifs additifs."],
+      ["Efficacité, sédation, ataxie.", "!!À l'arrêt de la carbamazépine : risque de surdosage!!, réduire la dose si besoin."]);
+  }
+
+  if (to === "clz") {
+    if (tx === "bzd") return R(2,
+      ["!!Risque accru de collapsus avec arrêt respiratoire ou cardiaque!! (Vidal, RCP)."].concat(x === "lorazepam" ? ["Lorazépam : sédation marquée, **hypersalivation** et ataxie décrites (RCP de la forme injectable)."] : []),
+      ["Pression artérielle, fréquence respiratoire, vigilance.", "!!Prudence maximale à l'instauration de la clozapine et avec les formes injectables!!"],
+      ["Seulement si nécessaire : dose minimale, durée brève."]);
+    if (tx === "zd") return R(2,
+      ["!!Dépression centrale majorée!! ; le Vidal signale un **risque de collapsus** pour les benzodiazépines et apparentés avec la clozapine."],
+      ["Pression artérielle, fréquence respiratoire, vigilance."],
+      ["Seulement si nécessaire : dose minimale, durée brève."]);
+    if (tx === "dari") return R(2, [DEP], [VIG], ["Dose de daridorexant à adapter si besoin (RCP)."]);
+    if (tx === "hyd") return R(2, ["Cumul **sédatif et anticholinergique** (!!constipation, iléus!!)."], ["Transit, vigilance, ECG."]);
+    if (tx === "busp") return R(1, ["Pas d'interaction décrite dans le Vidal."], ["!!Buspirone contre-indiquée en cas d'épilepsie!! ; la clozapine abaisse le seuil épileptogène."]);
+    return R(1, ["Effets sédatifs additifs possibles."], ["Somnolence."]);
+  }
+
+  if (to === "ap") {
+    if (bz) {
+      const r = R(1,
+        ["Association courante ; **sédation additive**."],
+        [VIG],
+        ["**Agitation**, anxiété ou insomnie au cours d'un épisode psychotique ou maniaque : durée brève, puis décroissance."]);
+      if (tx === "bzd" && o === "olanzapine") { r.n = 2; r.why.unshift("!!Olanzapine IM + benzodiazépine injectable : administration simultanée déconseillée!! (sédation excessive, dépression cardiorespiratoire, décès). Attendre **au moins 1 heure** après l'olanzapine IM (Vidal)."); }
+      if (x === "lorazepam" && o === "haloperidol") { r.n = 2; r.why.unshift("!!Apnée, coma, bradycardie, arrêt cardiaque et décès rapportés avec l'association!! (RCP du lorazépam injectable)."); r.surv.unshift("Forme injectable : surveillance rapprochée de la **respiration**, de la pression artérielle et du rythme cardiaque."); }
+      return r;
+    }
+    if (tx === "dari") return R(IA[o].sed ? 2 : 1, ["Sédation additive ; prudence avec les dépresseurs du système nerveux central (RCP)."], [VIG]);
+    if (tx === "hyd") return R(1, ["Sédation additive ; !!risque cardiaque de l'hydroxyzine!!."], ["ECG, kaliémie, vigilance."].concat(IA[o].ach ? ["Effets anticholinergiques cumulés."] : []));
+    if (tx === "busp") return R(1, ["Pas d'interaction décrite dans le Vidal."], ["Vertiges, somnolence, akathisie."]);
+    return R(1, ["Effets sédatifs additifs possibles."], ["Somnolence."]);
+  }
+
+  if (ADT.includes(to)) {
+    if (bz) {
+      const r = R(1,
+        ["Pas d'interaction majeure attendue ; **sédation additive**" + (IA[o].sed ? ", plus marquée avec cet antidépresseur." : ".")],
+        [VIG, "!!Risque suicidaire : ne jamais traiter un épisode dépressif par benzodiazépine seule!!"],
+        ["**Début de traitement antidépresseur** avec anxiété ou insomnie invalidante : dose minimale, durée brève, arrêt programmé."]);
+      if (x === "zolpidem" && ["sertraline", "fluoxetine", "venlafaxine"].includes(o)) r.why.push("Cas isolés d'**hallucinations visuelles** avec zolpidem + " + nomM(o).toLowerCase() + " (RCP).");
+      return r;
+    }
+    if (tx === "busp") {
+      if (SEROT.includes(to) || to === "tca") return R(2,
+        ["Deux médicaments sérotoninergiques : !!risque de syndrome sérotoninergique!! (Vidal : précaution d'emploi)."],
+        ["Surveillance en début de traitement et à chaque augmentation de dose : agitation, sueurs, tremblements, myoclonies, diarrhée, hyperthermie."]);
+      return R(1, ["Pas d'interaction majeure décrite dans le Vidal."], ["Vertiges, somnolence."]);
+    }
+    if (tx === "mela") {
+      if (to === "agom") return R(2,
+        ["Deux agonistes des **récepteurs de la mélatonine** : association redondante, sans bénéfice établi."],
+        ["Somnolence."], ["L'agomélatine agit déjà sur le rythme circadien : la mélatonine est le plus souvent inutile."]);
+      const r = R(1, ["Pas d'interaction majeure attendue."], ["Somnolence."]);
+      if (to === "tca") r.why.push("Effets centraux majorés décrits avec un autre tricyclique, l'**imipramine** (RCP).");
+      return r;
+    }
+    if (tx === "hyd") return R(IA[o].ach || IA[o].sed ? 2 : 1,
+      [IA[o].ach ? "Cumul **anticholinergique et sédatif**." : "Sédation additive."],
+      ["ECG si facteur de risque de QT long, vigilance."].concat(IA[o].ach ? ["Transit, rétention urinaire, confusion."] : []),
+      ["Anxiété en début de traitement antidépresseur, sur une durée brève."]);
+    return R(IA[o].sed ? 2 : 1,
+      ["Sédation additive possible ; prudence avec les dépresseurs du système nerveux central (RCP)."],
+      ["Somnolence.", "Humeur et **idées suicidaires** : aggravation rapportée avec les hypnotiques (RCP)."]);
+  }
+
+  /* lithium, valproate, lamotrigine */
+  if (to === "vpa" && x === "lorazepam") return R(2,
+    ["Le valproate inhibe la glucuronoconjugaison du lorazépam : **augmentation des concentrations**, somnolence (RCP)."],
+    [VIG, "Utiliser la dose minimale efficace de lorazépam."]);
+  if (tx === "busp") {
+    const r = R(1, ["Pas d'interaction décrite dans le Vidal."], []);
+    if (to === "li") r.surv.push("Syndrome sérotoninergique : vigilance (lithium et buspirone sont tous deux sérotoninergiques).");
+    else r.surv.push("!!Buspirone contre-indiquée en cas d'épilepsie!! : vérifier l'indication de l'anticonvulsivant.");
+    return r;
+  }
+  return R(1,
+    [IA[o].sed ? "**Sédation additive** ; pas d'autre interaction majeure attendue." : "Pas d'interaction majeure attendue."],
+    [bz || tx === "dari" ? VIG : "Somnolence."].concat(tx === "hyd" ? ["ECG et kaliémie si facteur de risque de QT long."] : []),
+    bz && x !== "clonazepam" && (to === "li" || to === "vpa") ? ["**Épisode maniaque** : agitation ou insomnie, sur une durée brève, en attendant l'effet du thymorégulateur."] : []);
+}
+
 function regleBase(a, b) {
   const ta = IA[a].t, tb = IA[b].t;
   /* renvoie [molécule qui vérifie le test, l'autre] ou null */
@@ -4957,6 +5119,8 @@ function regleBase(a, b) {
   const AD = typ(...ADT), SER = typ(...SEROT), ISRN = typ("isrs", "irsna");
   const AP = typ("ap"), CLZ = typ("clz"), LI = typ("li"), VPA = typ("vpa"), LTG = typ("ltg");
   let p;
+
+  if (one(typ(...ANXIO))) return regleAnxio(a, b);
 
   /* ----- Carbamazépine : inducteur enzymatique puissant ----- */
   if ((p = one(typ("cbz")))) {
@@ -5188,7 +5352,17 @@ function ajuste(a, b, r) {
   const up = n => { if (n > r.n) r.n = n; };
   const qa = IA[a].qt || 0, qb = IA[b].qt || 0;
   const esc = a === "escitalopram" ? b : b === "escitalopram" ? a : null;
-  if (esc) {
+  const hyd = a === "hydroxyzine" ? b : b === "hydroxyzine" ? a : null;
+  if (hyd) {
+    const q = IA[hyd].qt || 0;
+    if (q === 2) {
+      up(4); r.cadre = []; r.why.unshift("!!Contre-indication : hydroxyzine + " + nomM(hyd).toLowerCase() + "!!, risque de torsades de pointes (Vidal). Choisir un autre anxiolytique.");
+    } else if (q === 1) {
+      up(3); r.why.unshift("!!Allongement du QT!! : le RCP de l'hydroxyzine contre-indique l'association aux médicaments connus pour allonger le QT. " + nomM(hyd) + " ne figure pas nommément dans la liste du Vidal : à éviter ; si indispensable, ECG avant et après, kaliémie et magnésémie.");
+    } else if (q === 0.5) {
+      up(2); r.why.push("Olanzapine : effet QT faible, mais RCP de l'hydroxyzine restrictif : **ECG**.");
+    }
+  } else if (esc) {
     const q = IA[esc].qt || 0;
     if (q === 2 || esc === "clomipramine") {
       up(4); r.why.unshift("!!Contre-indication : escitalopram + médicament torsadogène ou tricyclique!! (RCP escitalopram ; Thésaurus ANSM : citalopram et escitalopram restent contre-indiqués avec tous les torsadogènes).");
@@ -5331,7 +5505,7 @@ function pageControle() {
     '<p id="cm-msg" class="cm-msg" hidden></p>' +
     '<div class="btns"><button id="cm-go" class="btn">Contrôler</button><button id="cm-reset" class="btn ghost">Effacer</button></div>' +
     '<div id="cm-out"></div>' +
-    '<p class="mention">' + fmt("!!Analyse indicative!!, limitée aux interactions et associations les plus pertinentes en psychiatrie, d'après les RCP, le Thésaurus ANSM des interactions médicamenteuses (dernière version 2023, informations reprises dans les RCP) et les recommandations HAS, CANMAT et CANMAT/ISBD. Ne tient compte ni des autres traitements du patient, ni de la dose, de l'âge, des fonctions rénale et hépatique. À vérifier dans le Vidal ou une base agréée.") + "</p>";
+    '<p class="mention">' + fmt("!!Analyse indicative!!, limitée aux interactions et associations les plus pertinentes en psychiatrie, d'après le Vidal, les RCP, le Thésaurus ANSM des interactions médicamenteuses (dernière version 2023, informations reprises dans les RCP) et les recommandations HAS, CANMAT et CANMAT/ISBD. Ne tient compte ni des autres traitements du patient, ni de la dose, de l'âge, des fonctions rénale et hépatique. À vérifier dans le Vidal ou une base agréée.") + "</p>";
 }
 
 function blocListe(titre, arr) { return arr.length ? '<h3 class="ph">' + titre + "</h3>" + pts(arr) : ""; }
