@@ -2141,14 +2141,14 @@ const MOLS = {
   thiamine: {
     nom: "Thiamine (vitamine B1)", marques: "Bévitine®, Benerva®", famille: "Vitamine", classe: "autres",
     indications: ["**Encéphalopathie de Gayet-Wernicke** : prévention et traitement", "Carence en vitamine B1 (béribéri), dont alcool et dénutrition"],
-    posologie: ["**Sevrage alcoolique**, per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).", "Sevrage alcoolique, si consommation **> 20 US/jour** : **250 mg IM matin et soir** de **J1 à J4**, puis relais per os : **250 mg matin et soir** de **J5 à J7**, puis **250 mg/j** de **J8 à J21** (protocole d'addictologie de Fontan 2). **Relais per os selon la clinique et la tolérance** (en pratique : injections douloureuses, souvent mal tolérées).", "Prévention par voie injectable, patient à risque, RCP : **100 mg, 1 à 3 fois/j, IM ou IV**, pendant **3 à 5 jours**. Le schéma IM de Fontan 2 (500 mg/j) est au-delà de la dose du RCP.", "Gayet-Wernicke, RCP : **300 à 1 000 mg/j IV** en 2 ou 3 prises, pendant **3 à 5 jours**. Pratique usuelle : **500 mg, 3 fois/j** (voir Urgences psy), au-delà de la dose du RCP.", "Relais per os, RCP : **250 à 500 mg/j**."],
+    posologie: ["**Sevrage alcoolique** (protocole d'addictologie de Fontan 2), per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).", "Sevrage alcoolique, si consommation **> 20 US/jour** : **250 mg IM matin et soir** de **J1 à J4**, puis relais per os : **250 mg matin et soir** de **J5 à J7**, puis **250 mg/j** de **J8 à J21** (protocole d'addictologie de Fontan 2). **Relais per os selon la clinique et la tolérance** (en pratique : injections douloureuses, souvent mal tolérées).", "Prévention par voie injectable, patient à risque, RCP : **100 mg, 1 à 3 fois/j, IM ou IV**, pendant **3 à 5 jours**. Le schéma IM de Fontan 2 (500 mg/j) est au-delà de la dose du RCP.", "Gayet-Wernicke, RCP : **300 à 1 000 mg/j IV** en 2 ou 3 prises, pendant **3 à 5 jours**. Pratique usuelle : **500 mg, 3 fois/j** (voir Urgences psy), au-delà de la dose du RCP.", "Relais per os, RCP : **250 à 500 mg/j**."],
     ei: ["Rares réactions **allergiques**, jusqu'au choc anaphylactique (voie injectable).", "Hypotension brève, douleur au point d'injection.", "Troubles digestifs (comprimés)."],
     bilan: ["Rechercher : **confusion, ataxie, troubles oculomoteurs** (triade souvent incomplète).", "Magnésémie, état nutritionnel."],
     surveillance: ["Conscience, marche, oculomotricité.", "Tolérance pendant l'injection."],
     alertes: ["!!Toujours avant un apport de glucose!!", "!!IV lente, sur plus de 10 minutes, moyens de réanimation disponibles!!", "!!Gayet-Wernicke suspecté : traiter sans attendre, par voie IV!!"],
     savoir: ["Sevrage alcoolique : systématique (voir Urgences psy)."],
     liens: ["u:sevrage-alcool"],
-    sources: ["RCP Bévitine® 100 mg/2 mL (ANSM, 13/06/2024) et Bévitine® 250 mg (ANSM, 12/01/2024), base de données publique des médicaments."]
+    sources: ["RCP Bévitine® 100 mg/2 mL (ANSM, 13/06/2024) et Bévitine® 250 mg (ANSM, 12/01/2024), base de données publique des médicaments.", "Protocole d'addictologie de Fontan 2 (sevrage alcoolique)."]
   },
   liothyronine: {
     nom: "Liothyronine (T3)", marques: "Thybon® 20 Henning (importé ; Cynomel® arrêté)", famille: "Hormone thyroïdienne", classe: "autres",
@@ -3180,7 +3180,8 @@ const URGS = {
           "**Évaluer** : heure du dernier verre, quantités, antécédents de sevrage compliqué (**crise convulsive**, **delirium tremens**), autres substances (benzodiazépines) ; alcoolémie, glycémie capillaire.",
           "**Bilan** : ionogramme, **kaliémie**, **magnésémie**, **phosphorémie**, créatinine, glycémie, NFS-plaquettes, bilan hépatique, TP, CPK ; ECG.",
           "**Thiamine (B1)** systématique, avant tout apport glucosé.",
-          "**Hydratation** per os ou IV selon l'état, correction de la kaliémie, de la magnésémie et de la phosphorémie.",
+          "**Vitamines B6 et PP** : pas en systématique. En pratique, **Nicobion®** (nicotinamide, vitamine PP) utilisable selon la pratique et la dotation du service.",
+          "**Hydratation per os** ; **hydratation IV non systématique**, réservée aux sevrages avancés ou graves. Correction de la kaliémie, de la magnésémie et de la phosphorémie.",
           "**Benzodiazépine** : schéma principal ci-dessous, ajusté au **score de Cushman** ; pas de prise si le patient est somnolent.",
           "Après le sevrage : projet addictologique (maintien de l'abstinence ou réduction), consultation spécialisée."
         ],
@@ -3192,9 +3193,10 @@ const URGS = {
               "**Décroissance** : si **aucun antécédent** de crise convulsive ou de delirium tremens et **bonne tolérance** du sevrage : **10 mg / 48 h** (une prise en moins tous les 2 jours).",
               "!!Si antécédent de crise convulsive ou de delirium tremens, ou mauvaise tolérance : décroissance de 10 mg / 72 h!!"
             ] },
-            { t: "Vitamine B1", items: [
+            { t: "Vitamine B1 : protocole d'addictologie de Fontan 2", items: [
               "**Thiamine (B1) per os** : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).",
-              "Si consommation **> 20 US/jour** : **250 mg IM matin et soir** de **J1 à J4**, puis relais per os : **250 mg matin et soir** de **J5 à J7**, puis **250 mg/j** de **J8 à J21** (protocole d'addictologie de Fontan 2). **Relais per os selon la clinique et la tolérance** (en pratique : injections douloureuses, souvent mal tolérées)."
+              "Si consommation **> 20 US/jour** : **250 mg IM matin et soir** de **J1 à J4**, puis relais per os : **250 mg matin et soir** de **J5 à J7**, puis **250 mg/j** de **J8 à J21**. **Relais per os selon la clinique et la tolérance** (en pratique : injections douloureuses, souvent mal tolérées).",
+              "Écart avec le RCP : en prévention, par voie injectable, il prévoit **100 mg, 1 à 3 fois/j**, pendant **3 à 5 jours**."
             ] }
           ]
         },
@@ -3230,7 +3232,8 @@ const URGS = {
       "DSM-5 : sevrage de l'alcool.",
       "ANAES-SFA 1999 : conférence de consensus sur les modalités du sevrage chez le patient alcoolodépendant.",
       "SFA 2015 : mésusage de l'alcool (dépistage, diagnostic et traitement).",
-      "SFMU 2021 ; VIDAL Recos : Sevrage alcoolique et Agitation."
+      "SFMU 2021 ; VIDAL Recos : Sevrage alcoolique et Agitation.",
+      "Protocole d'addictologie de Fontan 2 (diazépam, thiamine) ; RCP Bévitine® et Nicobion® 500 mg (base de données publique des médicaments)."
     ]
   },
 
@@ -5426,9 +5429,10 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
-  { date: "2026-12-26", titre: "Recherche : Mise à jour", type: "fonc", texte: ["Chaque résultat indique désormais son chemin d'accès dans les menus."] },
-  { date: "2026-12-26", titre: "Thérapeutiques : Menu Autres", type: "fonc", texte: ["Ajout d'un menu Autres où les traitements sont rangés par usage : gestion des effets secondaires, antidotes et urgences, potentialisation, stress post-traumatique, carences, paraphilies. Les correcteurs et le propranolol y sont déplacés."] },
-  { date: "2026-12-26", titre: "Thérapeutiques : Nouvelles fiches", type: "info", texte: ["Ajout de 24 fiches : lisdexamfétamine, atomoxétine, clotiazépam, traitements de la maladie d'Alzheimer, traitements des effets secondaires et antidotes."] },
+  { date: "2026-12-27", titre: "Recherche : Mise à jour", type: "fonc", texte: ["Chaque résultat indique désormais son chemin d'accès dans les menus."] },
+  { date: "2026-12-27", titre: "Thérapeutiques : Menu Autres", type: "fonc", texte: ["Ajout d'un menu Autres où les traitements sont rangés par usage : gestion des effets secondaires, antidotes et urgences, potentialisation, stress post-traumatique, carences, paraphilies. Les correcteurs et le propranolol y sont déplacés."] },
+  { date: "2026-12-27", titre: "Thérapeutiques : Nouvelles fiches", type: "info", texte: ["Ajout de 24 fiches : lisdexamfétamine, atomoxétine, clotiazépam, traitements de la maladie d'Alzheimer, traitements des effets secondaires et antidotes."] },
+  { date: "2026-12-27", titre: "Sevrage alcoolique : Mise à jour", type: "info", texte: ["Vitamine B1 selon le protocole d'addictologie de Fontan 2, place des vitamines B6 et PP et de l'hydratation IV."] },
   { date: "2026-12-26", titre: "Thérapeutiques : Nouvelles molécules", type: "info", texte: ["Ajout de 31 fiches : tricycliques, IMAO, eskétamine, autres antidépresseurs, antipsychotiques, hypnotiques, valpromide, méthylphénidate, disulfirame, naloxone et flupentixol LP. Molécules ajoutées au contrôle d'association, sauf la naloxone."] },
   { date: "2026-12-26", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Ajout de 19 fiches traitements, dont une nouvelle classe Addictologie, les antipsychotiques sédatifs et les correcteurs : chaque médicament du contrôle d'association a désormais sa fiche."] },
   { date: "2026-12-26", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout des traitements somatiques et des autres molécules citées : antipsychotiques sans fiche, correcteurs, addictologie, antalgiques, laxatifs, anticoagulants, sevrage tabagique, antiémétiques."] },
@@ -7909,18 +7913,18 @@ const SCORES = {
       if (niv === 0) cat.push("**Pas de benzodiazépine systématique** : réassurance, environnement calme, hydratation per os.", "Recoter le score **toutes les 4 heures**.");
       if (niv === 2) cat.push("**Diazépam (Valium®) 10 à 20 mg PO** (oxazépam si sujet âgé ou insuffisance hépatique).", "Recoter **1 à 2 heures** après : renouveler tant que le score reste **≥ 7**, **sauf somnolence**.");
       if (niv === 4) cat.push("!!Avis médical immédiat!! : **diazépam 10 à 20 mg PO**, recoter **toutes les heures** et renouveler jusqu'à sédation légère (patient calme et réveillable).", "Voie orale impossible ou delirium tremens : **diazépam IV titré** (10 mg IV lente toutes les 5 à 10 min) en **USC ou réanimation**, sous scope.");
-      cat.push("**Thiamine (vitamine B1)** per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** ; si consommation **> 20 US/jour**, les **4 premiers jours en IM** à la même dose, relais per os selon la clinique et la tolérance ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Hydratation** ; ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "Benzodiazépine pour **7 jours au plus**, décroissance rapide ; rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
+      cat.push("**Thiamine (vitamine B1)** per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** ; si consommation **> 20 US/jour**, les **4 premiers jours en IM** à la même dose, relais per os selon la clinique et la tolérance (protocole de Fontan 2, dose IM au-delà du RCP) ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Vitamines B6 et PP** : pas en systématique. En pratique, **Nicobion®** (nicotinamide, vitamine PP) utilisable selon la pratique et la dotation du service.", "**Hydratation per os** ; **IV** réservée aux sevrages avancés ou graves. Ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "Benzodiazépine pour **7 jours au plus**, décroissance rapide ; rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
       return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
     },
     poso: [
       { m: "Diazépam (Valium®)", d: "10 à 20 mg PO", n: "Selon le score, réévaluation à 1 ou 2 h ; pas de prise si somnolence." },
       { m: "Oxazépam (Séresta®)", d: "Jusqu'à 50 mg toutes les 4 à 6 h", n: "Sujet âgé, insuffisance hépatique ou respiratoire." },
       { m: "Diazépam IV (delirium tremens)", d: "10 mg IV lente, toutes les 5 à 10 min", n: "En milieu surveillé avec matériel de ventilation." },
-      { m: "Thiamine (vitamine B1)", d: "250 mg matin et soir PO pendant 7 jours, puis 250 mg/j pendant 14 jours", n: "21 jours au total. Si consommation > 20 US/jour : les 4 premiers jours en IM à la même dose, puis relais per os selon la clinique et la tolérance (injections douloureuses, souvent mal tolérées). 500 mg × 3/j IV si Gayet-Wernicke suspecté, puis relais per os." }
+      { m: "Thiamine (vitamine B1)", d: "250 mg matin et soir PO pendant 7 jours, puis 250 mg/j pendant 14 jours", n: "21 jours au total. Si consommation > 20 US/jour : les 4 premiers jours en IM à la même dose, puis relais per os selon la clinique et la tolérance (injections douloureuses, souvent mal tolérées). Protocole de Fontan 2, dose IM au-delà du RCP. 500 mg × 3/j IV si Gayet-Wernicke suspecté, puis relais per os." }
     ],
     liens: ["u:sevrage-alcool", "o:cam", "o:audit"],
     retenir: ["Seuils : **0 à 6** léger ; **7 à 14** modéré ; **≥ 15** sévère.", "Traitement **guidé par les symptômes** : le score se répète, il ne se fait pas une seule fois.", "!!Antécédent de delirium tremens ou de convulsions de sevrage : risque élevé de sevrage compliqué, quel que soit le score initial!!"],
-    sources: ["Cushman P et al. Alcohol Clin Exp Res 1985.", "ANAES-SFA 1999 : modalités du sevrage chez le patient alcoolodépendant.", "SFA 2015 : mésusage de l'alcool ; VIDAL Recos : Sevrage alcoolique."]
+    sources: ["Cushman P et al. Alcohol Clin Exp Res 1985.", "ANAES-SFA 1999 : modalités du sevrage chez le patient alcoolodépendant.", "SFA 2015 : mésusage de l'alcool ; VIDAL Recos : Sevrage alcoolique.", "Protocole d'addictologie de Fontan 2 (thiamine)."]
   },
 
   cows: {
