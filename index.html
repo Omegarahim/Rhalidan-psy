@@ -2141,7 +2141,7 @@ const MOLS = {
   thiamine: {
     nom: "Thiamine (vitamine B1)", marques: "Bévitine®, Benerva®", famille: "Vitamine", classe: "autres",
     indications: ["**Encéphalopathie de Gayet-Wernicke** : prévention et traitement", "Carence en vitamine B1 (béribéri), dont alcool et dénutrition"],
-    posologie: ["**Sevrage alcoolique**, per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).", "Prévention par voie injectable, patient à risque : **100 mg, 1 à 3 fois/j, IM ou IV**, pendant **3 à 5 jours**.", "Gayet-Wernicke, RCP : **300 à 1 000 mg/j IV** en 2 ou 3 prises, pendant **3 à 5 jours**. Pratique usuelle : **500 mg, 3 fois/j** (voir Urgences psy), au-delà de la dose du RCP.", "Relais per os, RCP : **250 à 500 mg/j**."],
+    posologie: ["**Sevrage alcoolique**, per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).", "Sevrage alcoolique, si consommation **> 20 US/jour** : voie **IM** pendant **4 jours** (injection douloureuse), protocole d'addictologie de Fontan 2 ; dose IM et relais selon ce protocole.", "Prévention par voie injectable, patient à risque : **100 mg, 1 à 3 fois/j, IM ou IV**, pendant **3 à 5 jours**.", "Gayet-Wernicke, RCP : **300 à 1 000 mg/j IV** en 2 ou 3 prises, pendant **3 à 5 jours**. Pratique usuelle : **500 mg, 3 fois/j** (voir Urgences psy), au-delà de la dose du RCP.", "Relais per os, RCP : **250 à 500 mg/j**."],
     ei: ["Rares réactions **allergiques**, jusqu'au choc anaphylactique (voie injectable).", "Hypotension brève, douleur au point d'injection.", "Troubles digestifs (comprimés)."],
     bilan: ["Rechercher : **confusion, ataxie, troubles oculomoteurs** (triade souvent incomplète).", "Magnésémie, état nutritionnel."],
     surveillance: ["Conscience, marche, oculomotricité.", "Tolérance pendant l'injection."],
@@ -3193,7 +3193,8 @@ const URGS = {
               "!!Si antécédent de crise convulsive ou de delirium tremens, ou mauvaise tolérance : décroissance de 10 mg / 72 h!!"
             ] },
             { t: "Vitamine B1", items: [
-              "**Thiamine (B1) per os** : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total)."
+              "**Thiamine (B1) per os** : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).",
+              "Si consommation **> 20 US/jour** : voie **IM** pendant **4 jours** (injection douloureuse), protocole d'addictologie de Fontan 2 ; dose IM et relais selon ce protocole."
             ] }
           ]
         },
@@ -7908,14 +7909,14 @@ const SCORES = {
       if (niv === 0) cat.push("**Pas de benzodiazépine systématique** : réassurance, environnement calme, hydratation per os.", "Recoter le score **toutes les 4 heures**.");
       if (niv === 2) cat.push("**Diazépam (Valium®) 10 à 20 mg PO** (oxazépam si sujet âgé ou insuffisance hépatique).", "Recoter **1 à 2 heures** après : renouveler tant que le score reste **≥ 7**, **sauf somnolence**.");
       if (niv === 4) cat.push("!!Avis médical immédiat!! : **diazépam 10 à 20 mg PO**, recoter **toutes les heures** et renouveler jusqu'à sédation légère (patient calme et réveillable).", "Voie orale impossible ou delirium tremens : **diazépam IV titré** (10 mg IV lente toutes les 5 à 10 min) en **USC ou réanimation**, sous scope.");
-      cat.push("**Thiamine (vitamine B1)** per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Hydratation** ; ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "Benzodiazépine pour **7 jours au plus**, décroissance rapide ; rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
+      cat.push("**Thiamine (vitamine B1)** per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** ; voie **IM** pendant **4 jours** si consommation **> 20 US/jour** ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Hydratation** ; ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "Benzodiazépine pour **7 jours au plus**, décroissance rapide ; rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
       return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
     },
     poso: [
       { m: "Diazépam (Valium®)", d: "10 à 20 mg PO", n: "Selon le score, réévaluation à 1 ou 2 h ; pas de prise si somnolence." },
       { m: "Oxazépam (Séresta®)", d: "Jusqu'à 50 mg toutes les 4 à 6 h", n: "Sujet âgé, insuffisance hépatique ou respiratoire." },
       { m: "Diazépam IV (delirium tremens)", d: "10 mg IV lente, toutes les 5 à 10 min", n: "En milieu surveillé avec matériel de ventilation." },
-      { m: "Thiamine (vitamine B1)", d: "250 mg matin et soir PO pendant 7 jours, puis 250 mg/j pendant 14 jours", n: "21 jours au total. 500 mg × 3/j IV si Gayet-Wernicke suspecté, puis relais per os." }
+      { m: "Thiamine (vitamine B1)", d: "250 mg matin et soir PO pendant 7 jours, puis 250 mg/j pendant 14 jours", n: "21 jours au total. Voie IM pendant 4 jours si consommation > 20 US/jour. 500 mg × 3/j IV si Gayet-Wernicke suspecté, puis relais per os." }
     ],
     liens: ["u:sevrage-alcool", "o:cam", "o:audit"],
     retenir: ["Seuils : **0 à 6** léger ; **7 à 14** modéré ; **≥ 15** sévère.", "Traitement **guidé par les symptômes** : le score se répète, il ne se fait pas une seule fois.", "!!Antécédent de delirium tremens ou de convulsions de sevrage : risque élevé de sevrage compliqué, quel que soit le score initial!!"],
