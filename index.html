@@ -3677,7 +3677,32 @@ const IA = {
   fondaparinux: { x: 1, t: "hbpm" },
   domperidone:  { x: 1, t: "dom", qt: 2, prl: 1 },
   metoclopramide: { x: 1, t: "meto", prl: 1, sed: 1, conv: 1, sero: 1 },
-  ondansetron:  { x: 1, t: "onda", qt: 1, sero: 1, cst: 1 }
+  ondansetron:  { x: 1, t: "onda", qt: 1, sero: 1, cst: 1 },
+  /* TDAH, troubles cognitifs, menu Autres : règles complémentaires dans regleAutres */
+  lisdexamfetamine: { x: 1, t: "amf", qt: 0.5, sero: 1 },
+  atomoxetine:  { x: 1, t: "atx", qt: 0.5, sero: 1, conv: 1 },
+  donepezil:    { x: 1, t: "ache", qt: 1 },
+  rivastigmine: { x: 1, t: "ache", qt: 1 },
+  galantamine:  { x: 1, t: "ache", qt: 1 },
+  memantine:    { x: 1, t: "mema" },
+  tetrabenazine: { x: 1, t: "tbz", qt: 1, sed: 1, hta: 1 },
+  metformine:   { x: 1, t: "metf" },
+  cabergoline:  { x: 1, t: "dopa", sed: 1, hta: 1 },
+  bromocriptine: { x: 1, t: "dopa", hta: 1 },
+  sildenafil:   { x: 1, t: "sild", hta: 1 },
+  doxazosine:   { x: 1, t: "doxa", hta: 1 },
+  cyproheptadine: { x: 1, t: "cyph", sed: 1, ach: 1, poids: 1, hema: 1 },
+  liothyronine: { x: 1, t: "t3" },
+  triptoreline: { x: 1, t: "gnrh", qt: 0.5, poids: 1 },
+  cyproterone:  { x: 1, t: "cypa", hep: 1 },
+  levocarnitine: { x: 1, t: "carn" },
+  dantrolene:   { x: 1, t: "dant", hep: 1 },
+  flumazenil:   { x: 1, t: "flum" },
+  naloxone:     { x: 1, t: "nalo" },
+  acetylcysteine: { x: 1, t: "nac" },
+  bicarbonate:  { x: 1, t: "bic" },
+  magnesium:    { x: 1, t: "mag" },
+  thiamine:     { x: 1, t: "b1" }
 };
 
 /* Molécules citées dans l'application sans fiche de molécule propre : nom, marques, lien éventuel */
@@ -5432,6 +5457,7 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-27", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout de 24 traitements : lisdexamfétamine (Xurta®), atomoxétine, traitements de la maladie d'Alzheimer, traitements du menu Autres et antidotes, dont la naloxone."] },
   { date: "2026-12-27", titre: "Recherche : Mise à jour", type: "fonc", texte: ["Chaque résultat indique désormais son chemin d'accès dans les menus."] },
   { date: "2026-12-27", titre: "Thérapeutiques : Menu Autres", type: "fonc", texte: ["Ajout d'un menu Autres où les traitements sont rangés par usage : gestion des effets secondaires, antidotes et urgences, potentialisation, stress post-traumatique, carences, paraphilies. Les correcteurs et le propranolol y sont déplacés."] },
   { date: "2026-12-27", titre: "Thérapeutiques : Nouvelles fiches", type: "info", texte: ["Ajout de 24 fiches : lisdexamfétamine, atomoxétine, clotiazépam, traitements de la maladie d'Alzheimer, traitements des effets secondaires et antidotes."] },
@@ -6597,7 +6623,7 @@ function regleX(a, b) {
   if (duo(est("loxapine"), est("fluvoxamine", "propranolol"))) add(2, "Inhibition du CYP1A2 : **concentrations de loxapine augmentées**, à éviter si possible (RCP).");
 
   /* --- Bêtabloquant --- */
-  if ((p = duo(est("bb"), flag("hta")))) add(p[1] === "clozapine" ? 2 : 1, "**Hypotension** et bradycardie additives.", ["Pression artérielle couché puis debout, fréquence cardiaque."]);
+  if ((p = duo(est("bb"), flag("hta")))) add(p[1] === "clozapine" ? 2 : 1, (["sild", "doxa", "dopa", "tbz"].includes(T(p[1])) ? "**Hypotension** additive." : "**Hypotension** et bradycardie additives."), ["Pression artérielle couché puis debout, fréquence cardiaque."]);
   if ((p = duo(est("bb"), APS)) && p[1] !== "clozapine") add(1, null, ["Asthme, bradycardie, bloc : !!propranolol contre-indiqué!!."], ["**Akathisie** sous antipsychotique, hors AMM."]);
   if ((p = duo(est("bb"), id => IA[id].qt === 2))) add(2, "Bradycardisant : **risque de torsades de pointes** majoré avec un médicament torsadogène.", ["ECG, fréquence cardiaque, kaliémie."]);
   if ((p = duo(est("bb"), est("fluoxetine", "paroxetine", "duloxetine", "bupropion", "fluvoxamine")))) add(p[1] === "fluvoxamine" ? 2 : 1, "Inhibition enzymatique : **concentrations de propranolol augmentées**.", ["Fréquence cardiaque, pression artérielle."]);
@@ -6636,8 +6662,149 @@ function regleX(a, b) {
   if ((p = duo(est("meto"), est("fluoxetine", "paroxetine")))) add(2, "Inhibiteur puissant du CYP2D6 : **concentrations de métoclopramide augmentées** (RCP), effets extrapyramidaux.");
   if ((p = duo(est("meto"), id => IA[id].t === "opio" || IA[id].t === "corr"))) add(1, "Effets opposés sur la **motricité digestive** (RCP).");
 
+  regleAutres({ r: r, add: add, duo: duo, est: est, flag: flag, nm: nm, T: T, APS: APS, OPIO: OPIO, BZ: BZ, AE: AE, SERO: SERO, TCA: TCA, ADX: ADX });
+
   if (!r.why.length) r.why.push("Pas d'interaction majeure attendue.");
   return r;
+}
+
+/* TDAH, troubles cognitifs, menu Autres (sources : rubriques 4.3 à 4.5 des RCP) */
+function regleAutres(o) {
+  const { r, add, duo, est, flag, nm, T, APS, OPIO, BZ, AE, SERO, TCA, ADX } = o;
+  const AMF = est("amf"), ATX = est("atx"), ACHE = est("ache"), MEMA = est("mema"), TBZ = est("tbz"), DOPA = est("dopa");
+  const QT1 = id => (IA[id].qt || 0) >= 1;
+  const D6F = est("fluoxetine", "paroxetine", "bupropion");
+  const PA = "Pression artérielle, fréquence cardiaque.", ORTHO = "Pression artérielle couché puis debout.";
+  let p;
+
+  /* --- IMAO : contre-indications des RCP --- */
+  if ((p = duo(est("amf", "atx", "tbz"), est("imao", "imaoa")))) {
+    r.why.length = 0; r.surv.length = 0; r.cadre.length = 0;
+    add(4, "!!Contre-indication!! (RCP) : IMAO + " + nm(p[0]) + (ATX(p[0]) ? "." : ", **crise hypertensive**."), ["Délai : **2 semaines** après l'arrêt de l'IMAO" + (ATX(p[0]) ? ", et 2 semaines entre l'arrêt de l'atomoxétine et l'IMAO." : ".")]);
+    return;
+  }
+
+  /* --- Lisdexamfétamine --- */
+  if ((p = duo(AMF, est("mph")))) add(3, "Deux psychostimulants : !!redondance!!, effets cardiovasculaires et psychiques additifs ; prudence avec tout autre sympathomimétique (RCP).", [PA], ["Relais de l'un à l'autre, sans chevauchement."]);
+  if ((p = duo(AMF, APS))) {
+    add(2, "Effets **opposés** sur la dopamine" + (est("haloperidol", "chlorpromazine")(p[1]) ? " : " + nm(p[1]) + " peut **inhiber l'effet stimulant** (RCP)." : "."), ["Symptômes psychotiques ou maniaques, tics."], ["!!La lisdexamfétamine peut aggraver une psychose!! : avis spécialisé."]);
+  }
+  if ((p = duo(AMF, est("li")))) add(1, "Le lithium peut **inhiber l'effet stimulant** (RCP).");
+  if ((p = duo(AMF, est("li", "vpa", "ltg", "cbz")))) add(1, null, ["!!Trouble bipolaire : risque d'épisode maniaque ou mixte!!, humeur à surveiller."]);
+  if ((p = duo(AMF, AE))) add(1, "Peut **abaisser le seuil épileptogène** en cas d'antécédent de convulsions (RCP) : vérifier l'indication de l'anticonvulsivant.");
+  if ((p = duo(AMF, OPIO))) add(1, "L'**effet antalgique** de l'opioïde peut être augmenté (RCP).");
+  if ((p = duo(AMF, est("bb", "doxa")))) add(1, "Peut **diminuer l'effet antihypertenseur** (RCP).", [PA]);
+  if ((p = duo(AMF, est("bic")))) add(2, "**Urines alcalines** : élimination de l'amfétamine ralentie, demi-vie allongée (RCP).", [PA, "Agitation, insomnie."]);
+  if ((p = duo(est("amf", "atx"), est("irsna", "bupropion", "esk")))) add(2, "**Hausse de la pression artérielle** et de la fréquence cardiaque.", [PA]);
+
+  /* --- Atomoxétine --- */
+  if ((p = duo(ATX, est("amf", "mph")))) add(2, "Effets **cardiovasculaires additifs** possibles : pression artérielle et fréquence cardiaque.", [PA]);
+  if ((p = duo(ATX, D6F))) add(2, "**" + nomM(p[1]) + "**, inhibiteur puissant du CYP2D6 : **exposition à l'atomoxétine très augmentée**" + (p[1] === "bupropion" ? "." : " (multipliée par 6 à 8)."), ["Titration plus lente, dose finale plus basse ; réévaluer à l'ajout et à l'arrêt."]);
+  if ((p = duo(ATX, est("irsna", "tca", "mirta")))) add(2, "Effets **noradrénergiques** additifs (RCP).", [PA]);
+  if ((p = duo(ATX, APS))) add(2, "Prudence (RCP) : **QT** et **seuil épileptogène**.", ["ECG si facteur de risque, convulsions, symptômes psychotiques."]);
+  if ((p = duo(ATX, est("li")))) add(2, "Le RCP de l'atomoxétine cite le lithium parmi les médicaments à risque d'**allongement du QT**.", ["ECG, humeur (virage)."]);
+  if ((p = duo(ATX, SERO)) && !IA[p[1]].conv) add(2, "**Seuil épileptogène** : prudence avec les antidépresseurs (RCP).", ["Antécédent de convulsions."]);
+  if ((p = duo(ATX, AE))) add(1, "Prudence en cas d'**épilepsie** : vérifier l'indication de l'anticonvulsivant.");
+  if ((p = duo(ATX, est("bzd")))) add(1, null, ["À l'arrêt de la benzodiazépine : risque de **convulsions de sevrage** (RCP)."]);
+  if ((p = duo(ATX, est("bb", "doxa")))) add(1, "Peut **diminuer l'effet antihypertenseur** (RCP).", [PA]);
+
+  /* --- Anticholinestérasiques --- */
+  if ((p = duo(ACHE, ACHE))) add(3, "Deux anticholinestérasiques : !!ne pas associer!! (RCP), effets cholinergiques cumulés.", [], ["Relais de l'un à l'autre, sans chevauchement."]);
+  if ((p = duo(ACHE, flag("ach")))) add(est("corr", "tca", "anth", "hyd", "cyph")(p[1]) || IA[p[1]].phe ? 3 : 2, "Effet **anticholinergique** de " + nm(p[1]) + " : effets **opposés**, perte de bénéfice cognitif.", ["Confusion, transit, rétention urinaire.", "Arrêt brutal de l'anticholinergique : effets cholinergiques majorés."], ["Chercher d'abord une option **sans effet anticholinergique**."]);
+  if ((p = duo(ACHE, est("bb")))) add(2, "**Bradycardie et syncope** : effets additifs avec un bêtabloquant (RCP).", ["Fréquence cardiaque, ECG, chutes."]);
+  if ((p = duo(ACHE, id => IA[id].qt === 1 && !ACHE(id)))) add(2, "Deux médicaments pouvant **allonger le QT** : prudence (RCP).", ["ECG, kaliémie."]);
+  if ((p = duo(ACHE, APS))) add(1, "Symptômes **extrapyramidaux** possibles.", ["Rigidité, chutes, déglutition."]);
+  if ((p = duo(est("donepezil"), D6F))) add(2, "Inhibition du CYP2D6 : **concentrations de donépézil** possiblement augmentées.", ["Tolérance digestive, fréquence cardiaque."]);
+  if ((p = duo(est("galantamine"), D6F))) add(2, "Inhibition du CYP2D6 : **concentrations de galantamine augmentées**" + (p[1] === "paroxetine" ? " d'environ 40 %" : "") + ".", ["Nausées, vomissements ; réduire la dose si besoin."]);
+  if ((p = duo(est("donepezil"), est("cbz")))) add(2, "Induction enzymatique : **baisse des concentrations de donépézil** (RCP).", ["Efficacité ; réajuster à l'arrêt de la carbamazépine."]);
+  if ((p = duo(est("rivastigmine"), est("meto")))) add(3, "!!À éviter!! : la notice de la rivastigmine demande de ne pas l'associer au métoclopramide.", ["Symptômes extrapyramidaux."]);
+  if ((p = duo(ACHE, MEMA))) add(1, "Pas d'interaction notable (RCP).", ["Réévaluer régulièrement le bénéfice."]);
+
+  /* --- Mémantine --- */
+  if ((p = duo(MEMA, est("esk")))) add(3, "!!À éviter!! : le RCP de la mémantine déconseille les autres antagonistes NMDA, dont la **kétamine** (risque de psychose) ; même prudence avec l'eskétamine.");
+  if ((p = duo(MEMA, APS))) add(1, "L'effet du neuroleptique peut être **diminué** (RCP).", ["Efficacité de l'antipsychotique."]);
+  if ((p = duo(MEMA, flag("ach")))) add(2, "L'effet **anticholinergique** de " + nm(p[1]) + " peut être augmenté (RCP).", ["Confusion, transit, rétention urinaire."]);
+  if ((p = duo(MEMA, est("bacl", "dant")))) add(2, "L'effet de " + nm(p[1]) + " peut être **modifié** : adapter la dose (RCP).");
+  if ((p = duo(MEMA, DOPA))) add(1, "L'effet **dopaminergique** peut être augmenté (RCP).", ["Hallucinations, confusion."]);
+  if ((p = duo(MEMA, est("tsn")))) add(1, "Même transport rénal : **concentrations de mémantine** possiblement augmentées par la nicotine (RCP).");
+  if ((p = duo(MEMA, est("bic")))) add(2, "**Urines alcalines** : élimination de la mémantine nettement ralentie (RCP).", ["Vertiges, confusion, somnolence."]);
+  if ((p = duo(MEMA, id => AE(id) || !!IA[id].conv))) add(AE(p[1]) ? 1 : 2, "Mémantine : prudence en cas d'**épilepsie** ou d'antécédent de convulsions (RCP)" + (AE(p[1]) ? " : vérifier l'indication de l'anticonvulsivant." : ", et " + nm(p[1]) + " abaisse le seuil épileptogène."));
+
+  /* --- Tétrabénazine --- */
+  if ((p = duo(TBZ, APS))) add(3, "!!Association déconseillée!! (RCP) : effets **extrapyramidaux** et **syndrome malin** majorés.", ["Rigidité, akathisie, déglutition, température."], ["Dyskinésies tardives : avis neurologique, réévaluer d'abord l'antipsychotique."]);
+  if ((p = duo(TBZ, est("meto")))) add(3, "!!Association déconseillée!! (RCP) : effets **extrapyramidaux** et **syndrome malin** majorés.");
+  if ((p = duo(TBZ, id => OPIO(id) || est("zd", "dari")(id)))) add(3, "!!Association déconseillée!! (RCP) : **sédation majorée** avec un " + (OPIO(p[1]) ? "opioïde." : "hypnotique."));
+  if ((p = duo(TBZ, DOPA))) add(3, "!!Association déconseillée!! (RCP) : **antagonisme réciproque**.");
+  if ((p = duo(TBZ, D6F))) add(2, "**" + nomM(p[1]) + "**, inhibiteur puissant du CYP2D6 : **concentrations de tétrabénazine augmentées**.", ["Réduire la dose de tétrabénazine."]);
+  if ((p = duo(TBZ, ADX))) add(1, null, ["!!Dépression non traitée ou mal contrôlée : tétrabénazine contre-indiquée!! ; humeur, idées suicidaires."]);
+  if ((p = duo(TBZ, est("bb", "doxa")))) add(2, "**Hypotension orthostatique** (RCP : précaution d'emploi).", [ORTHO]);
+  if ((p = duo(TBZ, id => IA[id].qt === 1 && !ACHE(id)))) add(2, "Deux médicaments pouvant **allonger le QT** (RCP).", ["ECG, kaliémie."]);
+
+  /* --- Agonistes dopaminergiques --- */
+  if ((p = duo(est("cabergoline"), id => APS(id) || id === "metoclopramide"))) {
+    if (p[1] === "clozapine") add(2, "Clozapine : **seul antipsychotique non contre-indiqué** avec la cabergoline (RCP), mais effets opposés.", ["Symptômes psychotiques, pression artérielle."]);
+    else add(4, "!!Contre-indication!! (RCP) : cabergoline + " + nm(p[1]) + ", **effets opposés** sur la dopamine et " + (APS(p[1]) ? "risque d'aggravation psychotique." : "perte d'effet."), p[1] === "aripiprazole" ? ["Hyperprolactinémie : l'aripiprazole seul est l'une des options, sans cabergoline."] : APS(p[1]) ? ["Hyperprolactinémie : réduire la dose, changer d'antipsychotique ou ajouter l'**aripiprazole**."] : ["Choisir un autre antiémétique."]);
+  }
+  if ((p = duo(est("bromocriptine"), APS))) {
+    if (p[1] === "clozapine") add(2, "**Effets opposés** sur la dopamine ; clozapine non déconseillée par le RCP (patient parkinsonien).", ["Symptômes psychotiques, pression artérielle."]);
+    else add(3, "!!Association déconseillée!! (RCP) : **effets opposés** sur la dopamine, risque d'aggravation psychotique.", [], ["**Syndrome malin** : antipsychotique !!arrêté!!, bromocriptine en réanimation (voir Urgences psy)."]);
+  }
+  if ((p = duo(est("bromocriptine"), est("meto")))) add(4, "!!Contre-indication!! (RCP) : bromocriptine + métoclopramide, effets opposés sur la dopamine.");
+  if ((p = duo(DOPA, est("dom")))) add(2, "**Effets opposés** attendus sur la dopamine et la prolactine.");
+  if ((p = duo(DOPA, DOPA))) add(3, "Deux agonistes dopaminergiques dérivés de l'ergot : !!redondance!!.", ["Pression artérielle, symptômes psychotiques."]);
+  if ((p = duo(DOPA, est("amf", "mph")))) add(3, "!!Association déconseillée!! (RCP) avec les **sympathomimétiques indirects** : vasoconstriction, poussée hypertensive.", [PA]);
+  if ((p = duo(DOPA, est("corr")))) add(2, "Précaution d'emploi (RCP) avec les **antiparkinsoniens anticholinergiques**.", ["Confusion, hallucinations."]);
+  if ((p = duo(DOPA, id => ADX(id) || est("li", "vpa", "ltg", "cbz")(id)))) add(1, null, ["Humeur (virage), **symptômes psychotiques**, contrôle des impulsions."]);
+
+  /* --- Hypotenseurs --- */
+  if ((p = duo(est("sild"), est("doxa")))) add(2, "!!Hypotension symptomatique!! (RCP) : sildénafil + alphabloquant.", ["Débuter le sildénafil à **25 mg**, patient stabilisé sous alphabloquant ; au moins **6 heures** d'intervalle."]);
+  else if ((p = duo(est("doxa"), id => !!IA[id].hta && !est("bb", "tbz")(id)))) add(2, "Hypotension **orthostatique additive** : la doxazosine renforce les autres hypotenseurs (RCP).", [ORTHO, "Chutes, surtout au début."]);
+  else if ((p = duo(est("sild", "dopa"), id => !!IA[id].hta && !est("bb", "tbz")(id)))) add(1, "Hypotension **additive** possible.", [ORTHO]);
+  if ((p = duo(est("sild"), est("cbz")))) add(1, "Inducteur enzymatique : **baisse d'efficacité du sildénafil** possible.");
+  if ((p = duo(est("sild"), id => SERO(id) || APS(id)))) add(1, null, null, ["**Troubles de l'érection** sous psychotrope, après avoir réévalué la dose ou la molécule."]);
+  if ((p = duo(est("doxa"), est("isrs", "irsna")))) add(1, null, [ORTHO], ["**Cauchemars** du stress post-traumatique, hors AMM."]);
+
+  /* --- Metformine --- */
+  if ((p = duo(est("metf"), est("ains")))) add(2, "AINS : **altération possible de la fonction rénale**, risque d'acidose lactique (RCP).", ["Créatinine et DFG."]);
+  if ((p = duo(est("metf"), est("amf", "mph")))) add(2, "**Sympathomimétique** : hausse possible de la glycémie (RCP, précaution d'emploi).", ["Glycémie."]);
+  if ((p = duo(est("metf"), est("carn")))) add(2, "Lévocarnitine : **hypoglycémie** possible avec un antidiabétique oral (RCP).", ["Glycémie."]);
+  if ((p = duo(est("metf"), est("dsf", "aca", "nalmefene", "naltrexone", "bacl")))) add(2, "!!Metformine contre-indiquée en cas d'alcoolisme!! (acidose lactique) : vérifier la consommation d'alcool.");
+  if ((p = duo(est("metf"), id => APS(id) && !!IA[id].poids))) add(1, null, ["Poids, DFG, vitamine B12."], ["**Prise de poids sous antipsychotique**, hors AMM, après les mesures hygiéno-diététiques."]);
+  if ((p = duo(est("metf"), est("gnrh")))) add(1, null, ["Glycémie (triptoréline)."]);
+
+  /* --- Cyproheptadine --- */
+  const CADRE_SERO = ["**Syndrome sérotoninergique** : sérotoninergique !!arrêté!!, sur avis du centre antipoison (voir Urgences psy)."];
+  if ((p = duo(est("cyph"), est("isrs", "irsna", "vortio")))) add(2, "Cyproheptadine, **antisérotoninergique** : peut diminuer l'effet de l'antidépresseur" + (est("isrs")(p[1]) ? " (RCP)." : ", comme avec les ISRS."), ["Retour des symptômes dépressifs."], CADRE_SERO);
+  else if ((p = duo(est("cyph"), flag("sero")))) add(1, null, null, CADRE_SERO);
+  if ((p = duo(est("cyph"), est("clz")))) add(2, "!!Cyproheptadine contre-indiquée en cas d'antécédent d'agranulocytose!!.", ["NFS si fièvre ou angine."]);
+
+  /* --- Hormones --- */
+  if ((p = duo(est("t3", "cypa"), est("cbz")))) add(2, "Induction enzymatique : **baisse d'efficacité** de " + (T(p[0]) === "t3" ? "la liothyronine" : "la cyprotérone") + " (RCP).", [T(p[0]) === "t3" ? "TSH pendant l'association et après l'arrêt." : "Efficacité ; adapter la dose pendant et après l'association."]);
+  if ((p = duo(est("t3"), ADX))) add(1, null, ["TSH, fréquence cardiaque, ECG, humeur (virage)."], ["**Dépression résistante** : potentialisation de l'antidépresseur, 2e intention, hors AMM."]);
+  if ((p = duo(est("t3"), est("li")))) add(1, null, ["**TSH** : le lithium peut entraîner une hypothyroïdie."]);
+  if ((p = duo(est("t3"), est("amf", "mph", "atx")))) add(1, "**Tachycardie** possible avec chacun des deux.", [PA]);
+  if ((p = duo(est("gnrh"), id => APS(id) || id === "methadone"))) add(2, "Le RCP de la triptoréline demande la prudence avec les **antipsychotiques** et la **méthadone** : allongement du QT.", ["ECG, kaliémie."]);
+  if ((p = duo(est("gnrh"), est("cypa")))) add(1, "Association **prévue par le RCP** de la triptoréline au début du traitement.", ["Humeur, bilan hépatique."], ["Limiter les effets de la **hausse transitoire de testostérone** à l'instauration."]);
+  if ((p = duo(est("gnrh", "cypa"), ADX))) add(1, null, ["**Humeur**, idées suicidaires" + (T(p[0]) === "cypa" ? " ; !!cyprotérone contre-indiquée en cas de dépression chronique sévère!!." : " (dépression parfois sévère).")]);
+  if ((p = duo(est("cypa"), est("hbpm")))) add(2, "!!Cyprotérone contre-indiquée en cas d'antécédent thromboembolique!! : vérifier l'indication de l'anticoagulant.");
+
+  /* --- Antidotes et urgences --- */
+  if ((p = duo(est("flum"), BZ))) add(2, "**Antidote** : le flumazénil annule l'effet de " + nm(p[1]) + " ; !!sevrage aigu et convulsions!! en cas de prise chronique.", ["Conscience, respiration, scope ; **resédation** possible."], ["**Intoxication** avec retentissement respiratoire, en soins intensifs."]);
+  if ((p = duo(est("flum"), id => TCA(id) || id === "mianserine"))) add(4, "!!Contre-indication!! en cas d'intoxication associant benzodiazépine et antidépresseur tricyclique ou tétracyclique : **convulsions, arythmies** (RCP).");
+  else if ((p = duo(est("flum"), flag("conv")))) add(2, "**Convulsions** : " + nm(p[1]) + " abaisse le seuil épileptogène.", ["Rechercher une co-ingestion, ECG."]);
+  if ((p = duo(est("flum"), AE))) add(2, "**Épilepsie** : risque de convulsions ; !!flumazénil contre-indiqué si la benzodiazépine traite un état de mal!!.");
+  if ((p = duo(est("flum"), id => OPIO(id) || T(id) === "dari"))) add(1, "Le flumazénil **n'agit pas** sur " + nm(p[1]) + ".");
+  if ((p = duo(est("nalo"), OPIO))) add(2, "**Antidote** : la naloxone annule l'effet de " + nm(p[1]) + " ; !!sevrage aigu!! chez le patient dépendant.", ["Appeler le **15 ou le 112** ; la dépression respiratoire peut réapparaître."], ["**Surdosage aux opioïdes** ; kit à remettre au patient à risque."]);
+  if ((p = duo(est("nac"), est("para")))) add(1, "**Antidote** de l'intoxication au paracétamol ; paracétamol !!arrêté!!.", ["Paracétamolémie, bilan hépatique, TP."], ["**Intoxication aiguë** : le plus tôt possible, idéalement dans les 8 à 10 heures."]);
+  if ((p = duo(est("bic"), TCA))) add(1, "Traitement de l'**intoxication aux tricycliques** ; tricyclique !!arrêté!!.", ["ECG répétés (QRS), **kaliémie**, pH."], ["QRS ≥ 120 ms, arythmie ventriculaire ou hypotension (voir Urgences psy)."]);
+  else if ((p = duo(est("bic"), QT1))) add(2, "Le bicarbonate expose à une **hypokaliémie**, qui favorise les torsades de pointes.", ["**Kaliémie**, ECG."]);
+  if ((p = duo(est("bic"), est("li")))) add(2, "**Apport de sodium** : variation possible de la lithémie.", ["Lithémie, natrémie."]);
+  if ((p = duo(est("mag"), QT1))) add(1, "Pas d'interaction ; traitement des **torsades de pointes**, médicament allongeant le QT !!arrêté!!.", ["Scope, kaliémie, magnésémie."], ["**Torsades de pointes** (voir Allongement du QT)."]);
+  if ((p = duo(est("dant"), APS))) add(3, "!!Syndrome malin : arrêter l'antipsychotique!!. Le dantrolène ne permet pas de le poursuivre.", ["Température, CPK, kaliémie, bilan hépatique."], ["**Syndrome malin** sévère, en réanimation, hors AMM."]);
+  if ((p = duo(est("dant"), id => BZ(id) || OPIO(id)))) add(2, "Dantrolène : faiblesse musculaire et **dépression respiratoire** possibles.", ["Fréquence respiratoire, scope."]);
+  if ((p = duo(est("carn"), est("vpa")))) add(1, "Pas d'interaction signalée dans le RCP.", ["**Ammoniémie**, conscience, bilan hépatique."], ["**Encéphalopathie hyperammoniémique** au valproate, hors AMM, avis spécialisé : arrêter ou réduire le valproate."]);
+  if ((p = duo(est("b1"), est("bzd")))) add(1, "Pas d'interaction (RCP).", null, ["**Sevrage alcoolique** : association habituelle (voir Urgences psy)."]);
+  if ((p = duo(est("nac", "b1"), () => true)) && !r.why.length) add(1, "Aucune interaction signalée dans le RCP " + (T(p[0]) === "nac" ? "de l'acétylcystéine" : "de la thiamine") + ".");
 }
 
 function regleBase(a, b) {
@@ -6893,7 +7060,7 @@ function ajuste(a, b, r) {
     const q = IA[dom].qt;
     if (q === 2) { up(4); r.why.unshift("!!Contre-indication : dompéridone + " + nomM(dom).toLowerCase() + "!!, risque de torsades de pointes (RCP)."); }
     else if (q === 1) { up(3); r.why.unshift("!!Allongement du QT!! : la dompéridone est contre-indiquée avec les médicaments allongeant le QT ; à éviter."); }
-    else { up(2); r.why.push("Olanzapine : effet QT faible ; **ECG** avant la dompéridone."); }
+    else { up(2); r.why.push(nomM(dom) + " : effet QT faible ; **ECG** avant la dompéridone."); }
   } else if (hyd) {
     const q = IA[hyd].qt || 0;
     if (q === 2) {
@@ -6901,7 +7068,7 @@ function ajuste(a, b, r) {
     } else if (q === 1) {
       up(3); r.why.unshift("!!Allongement du QT!! : le RCP de l'hydroxyzine contre-indique l'association aux médicaments connus pour allonger le QT. " + nomM(hyd) + " : à éviter ; si indispensable, ECG avant et après, kaliémie et magnésémie.");
     } else if (q === 0.5) {
-      up(2); r.why.push("Olanzapine : effet QT faible, mais RCP de l'hydroxyzine restrictif : **ECG**.");
+      up(2); r.why.push(nomM(hyd) + " : effet QT faible, mais RCP de l'hydroxyzine restrictif : **ECG**.");
     }
   } else if (esc) {
     const q = IA[esc].qt || 0;
@@ -6910,7 +7077,7 @@ function ajuste(a, b, r) {
     } else if (q === 1) {
       up(3); r.why.unshift("!!Allongement du QT!! : le RCP " + dESC + " contre-indique l'association aux médicaments allongeant le QT. À éviter ; si indispensable : ECG avant et après, dose minimale, kaliémie et magnésémie.");
     } else if (q === 0.5) {
-      up(2); r.why.push("Olanzapine : effet QT faible, mais RCP " + dESC + " restrictif : **ECG**.");
+      up(2); r.why.push(nomM(esc) + " : effet QT faible, mais RCP " + dESC + " restrictif : **ECG**.");
     } else if (esc === "aripiprazole") {
       r.why.push("Aripiprazole sans effet QT notable : antipsychotique le plus sûr à associer ici.");
     }
