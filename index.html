@@ -134,6 +134,9 @@ ol.maj-l li p{margin:4px 0 0}
 .row .t{flex:1;min-width:0}
 .row .n{display:block;font-weight:600;font-size:17px}
 .row .d{display:block;font-size:14px}
+.row .chemin{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.grp-note{margin:8px 0;font-size:14px;color:var(--muted)}
+.grp[id]{scroll-margin-top:72px}
 .row svg{width:18px;height:18px;stroke:var(--g);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tag{
   font-size:12px;font-weight:600;color:var(--g);border:1px solid var(--g2);
@@ -543,11 +546,11 @@ html[data-ts="0"] :is(#app,#drawer-body) :is(input,select,textarea){font-size:ma
 /* Couleur propre à chaque rubrique (pictogrammes) */
 .ic-pill{--c:#34C759}.ic-urg{--c:#FF3B30}.ic-book{--c:#FF9500}.ic-dict{--c:#AF52DE}.ic-tools{--c:#5856D6}
 .ic-combo{--c:#007AFF}.ic-swap{--c:#30B0C7}.ic-scale{--c:#FF2D55}.ic-ecg{--c:#E0383E}.ic-check{--c:#34C759}
-.ic-soma{--c:#FF9500}.ic-drop{--c:#D1293D}.ic-alert{--c:#FFB300}.ic-news{--c:#8E8E93}.ic-home{--c:#8E8E93}
+.ic-soma{--c:#FF9500}.ic-autres{--c:#5856D6}.ic-drop{--c:#D1293D}.ic-alert{--c:#FFB300}.ic-news{--c:#8E8E93}.ic-home{--c:#8E8E93}
 [data-theme="dark"] .ic-pill{--c:#4FD1C5}[data-theme="dark"] .ic-urg{--c:#FC8181}[data-theme="dark"] .ic-book{--c:#B794F4}
 [data-theme="dark"] .ic-dict{--c:#F6AD55}[data-theme="dark"] .ic-tools{--c:#90CDF4}[data-theme="dark"] .ic-combo{--c:#63B3ED}
 [data-theme="dark"] .ic-swap{--c:#A0AEC0}[data-theme="dark"] .ic-scale{--c:#F687B3}[data-theme="dark"] .ic-ecg{--c:#FC8181}
-[data-theme="dark"] .ic-drop{--c:#FEB2B2}[data-theme="dark"] .ic-check{--c:#68D391}[data-theme="dark"] .ic-soma{--c:#F6AD55}[data-theme="dark"] .ic-alert{--c:#F6E05E}
+[data-theme="dark"] .ic-autres{--c:#B794F4}[data-theme="dark"] .ic-drop{--c:#FEB2B2}[data-theme="dark"] .ic-check{--c:#68D391}[data-theme="dark"] .ic-soma{--c:#F6AD55}[data-theme="dark"] .ic-alert{--c:#F6E05E}
 [data-theme="dark"] .ic-news,[data-theme="dark"] .ic-home{--c:#A0AEC0}
 
 /* Titres : sans empattements, plus affirmés */
@@ -696,7 +699,7 @@ const CLASSES = [
   {
     id: "antipsychotiques", nom: "Antipsychotiques",
     resume: "2e génération, clozapine, 1re génération, formes injectables",
-    injectables: true,
+    injectables: true, autres: "effets",
     retenir: [
       "Délai d'action : **2 à 6 semaines**. Résistance = échec de **2 antipsychotiques** à dose efficace pendant **6 semaines** chacun, puis **clozapine**.",
       "Privilégier la **monothérapie** à la dose minimale efficace.",
@@ -711,8 +714,7 @@ const CLASSES = [
       { nom: "2e génération", mols: ["risperidone", "olanzapine", "aripiprazole", "quetiapine", "amisulpride"] },
       { nom: "Schizophrénie résistante", mols: ["clozapine"] },
       { nom: "1re génération", mols: ["haloperidol", "loxapine", "zuclopenthixol_po", "flupentixol", "pimozide", "tiapride", "sulpiride"] },
-      { nom: "Antipsychotiques sédatifs", mols: ["cyamemazine", "levomepromazine", "chlorpromazine", "propericiazine", "pipamperone", "droperidol"] },
-      { nom: "Traitement des effets extrapyramidaux", mols: ["tropatepine", "trihexyphenidyle", "biperidene", "propranolol"] }
+      { nom: "Antipsychotiques sédatifs", mols: ["cyamemazine", "levomepromazine", "chlorpromazine", "propericiazine", "pipamperone", "droperidol"] }
     ]
   },
   {
@@ -748,7 +750,7 @@ const CLASSES = [
       "!!Épisode dépressif caractérisé : jamais de benzodiazépine seule (risque suicidaire)!!"
     ],
     groupes: [
-      { nom: "Benzodiazépines anxiolytiques", mols: ["diazepam", "clorazepate", "lorazepam", "oxazepam", "alprazolam", "bromazepam", "prazepam", "clobazam", "loflazepate"] },
+      { nom: "Benzodiazépines anxiolytiques", mols: ["diazepam", "clorazepate", "lorazepam", "oxazepam", "alprazolam", "bromazepam", "prazepam", "clobazam", "loflazepate", "clotiazepam"] },
       { nom: "Anxiolytiques non benzodiazépiniques", mols: ["hydroxyzine", "buspirone", "pregabaline", "etifoxine"] },
       { nom: "Antipsychotiques à usage anxiolytique ou sédatif", mols: ["cyamemazine", "levomepromazine", "sulpiride"] },
       { nom: "Hypnotiques", mols: ["zopiclone", "zolpidem", "lormetazepam", "loprazolam", "estazolam", "nitrazepam", "daridorexant"] },
@@ -777,19 +779,103 @@ const CLASSES = [
     ]
   },
   {
-    id: "tdah", nom: "Psychostimulants (TDAH)",
-    resume: "Méthylphénidate",
+    id: "tdah", nom: "Psychostimulants et TDAH",
+    resume: "Méthylphénidate, lisdexamfétamine, atomoxétine",
     retenir: [
       "Toujours dans une **prise en charge globale** : psychoéducation, mesures éducatives et psychothérapie.",
       "Avant de débuter : **pression artérielle, fréquence cardiaque, poids, taille**, antécédents cardiaques familiaux.",
       "Contrôle à chaque changement de dose, puis tous les **6 mois**.",
-      "!!Contre-indiqué en cas de symptômes psychotiques, de manie ou de cardiopathie sévère!!"
+      "Ordre habituel : **méthylphénidate**, puis **lisdexamfétamine** si la réponse est insuffisante ; **atomoxétine** en accès compassionnel.",
+      "!!Psychostimulants : prudence ou contre-indication en cas de symptômes psychotiques, de manie ou de cardiopathie sévère!!"
     ],
     groupes: [
-      { nom: "Psychostimulant", mols: ["methylphenidate"] }
+      { nom: "Psychostimulants", mols: ["methylphenidate", "lisdexamfetamine"] },
+      { nom: "Non stimulant (accès compassionnel)", mols: ["atomoxetine"] }
+    ]
+  },
+  {
+    id: "cognition", nom: "Maladie d'Alzheimer",
+    resume: "Donépézil, rivastigmine, galantamine, mémantine",
+    retenir: [
+      "Traitements **symptomatiques**. **Non remboursés**.",
+      "Formes légères à modérément sévères : **donépézil, rivastigmine ou galantamine**. Formes modérées à sévères : **mémantine**.",
+      "Augmentation par paliers d'au moins **2 à 4 semaines** (mémantine : 1 semaine).",
+      "Prescription initiale **annuelle** réservée à certains spécialistes, dont les psychiatres.",
+      "Avant un inhibiteur de la cholinestérase : **ECG**, poids, fréquence cardiaque.",
+      "!!Inhibiteurs de la cholinestérase : bradycardie, syncope, allongement du QT!!",
+      "!!Éviter les anticholinergiques associés : effets opposés et confusion!!"
+    ],
+    groupes: [
+      { nom: "Inhibiteurs de la cholinestérase", mols: ["donepezil", "rivastigmine", "galantamine"] },
+      { nom: "Antagoniste NMDA", mols: ["memantine"] }
     ]
   }
 ];
+
+/* ---------- Données : menu « Autres » (traitements rangés par usage, pas par classe) ---------- */
+/* theme : id, nom, resume, groupes [{ nom, synd | urg (fiche liée), note, items: [[id, rôle]] }]
+   id : molécule de MOLS, ou "sm:…" pour une fiche somatique. Une molécule peut figurer dans plusieurs groupes. */
+const AUTRES = [
+  {
+    id: "effets", nom: "Gestion des effets secondaires",
+    resume: "Dystonie, syndrome parkinsonien, akathisie, dyskinésies, prolactine, poids, transit",
+    groupes: [
+      { nom: "Dystonie aiguë", synd: "dystonie", items: [["tropatepine", "10 mg IM, 1re intention"], ["diazepam", "Alternative"]] },
+      { nom: "Syndrome parkinsonien", synd: "parkinsonisme", note: "D'abord réduire la dose ou changer d'antipsychotique.", items: [["tropatepine", "Correcteur, si persistance"], ["trihexyphenidyle", "Correcteur, si persistance"], ["biperidene", "Correcteur, si persistance"]] },
+      { nom: "Akathisie", synd: "akathisie", note: "D'abord réduire la dose ou changer d'antipsychotique.", items: [["propranolol", "Hors AMM"], ["mirtazapine", "15 mg le soir, hors AMM"], ["diazepam", "Courte durée"], ["clonazepam", "Courte durée"]] },
+      { nom: "Dyskinésies tardives", synd: "dyskinesies", note: "D'abord arrêter les correcteurs anticholinergiques.", items: [["clozapine", "Remplacer l'antipsychotique en cause"], ["quetiapine", "Remplacer l'antipsychotique en cause"], ["tetrabenazine", "Hors AMM, avis neurologique"]] },
+      { nom: "Hyperprolactinémie", synd: "prolactine", note: "D'abord réduire la dose ou changer d'antipsychotique.", items: [["aripiprazole", "Ajout de 2,5 à 5 mg/j"], ["cabergoline", "Avis endocrinologique ; contre-indiquée avec les antipsychotiques sauf clozapine"]] },
+      { nom: "Troubles de l'érection", synd: "prolactine", items: [["sildenafil", "Après avoir revu le traitement en cause"]] },
+      { nom: "Prise de poids", synd: "metabolique", note: "Avec les mesures hygiéno-diététiques.", items: [["aripiprazole", "Ajout, sous clozapine"], ["metformine", "Hors AMM"]] },
+      { nom: "Constipation", synd: "hypomotilite", items: [["sm:constipation-clozapine", "Conduite à tenir"], ["sm:macrogol", "Osmotique"], ["sm:lactulose", "Osmotique"], ["sm:stimulants", "Stimulant"], ["sm:rectaux", "Voie rectale"]] },
+      { nom: "Nausées", items: [["sm:ondansetron", "Attention au QT"], ["sm:metoclopramide", "À éviter avec un antipsychotique"], ["sm:domperidone", "Contre-indiquée avec les médicaments allongeant le QT"]] },
+      { nom: "Hyperammoniémie sous valproate", synd: "hyperammoniemie", note: "D'abord arrêter ou réduire le valproate.", items: [["levocarnitine", "Hors AMM, avis spécialisé"]] }
+    ]
+  },
+  {
+    id: "antidotes", nom: "Antidotes et urgences",
+    resume: "Syndrome malin, syndrome sérotoninergique, intoxications, torsades de pointes",
+    groupes: [
+      { nom: "Syndrome malin des neuroleptiques", urg: "smn", items: [["lorazepam", "1re ligne"], ["diazepam", "Si voie orale impossible, IV"], ["dantrolene", "Forme sévère, réanimation"], ["bromocriptine", "Forme sévère, réanimation"]] },
+      { nom: "Syndrome sérotoninergique", urg: "serotoninergique", items: [["diazepam", "Agitation, myoclonies"], ["cyproheptadine", "Si persistance, avis du centre antipoison"]] },
+      { nom: "Intoxication aux tricycliques", urg: "tricycliques", items: [["bicarbonate", "QRS ≥ 120 ms, arythmie ou hypotension"]] },
+      { nom: "Intoxication aux benzodiazépines", items: [["flumazenil", "Jamais si tricyclique associé"]] },
+      { nom: "Surdosage aux opioïdes", items: [["naloxone", "Antidote"]] },
+      { nom: "Intoxication au paracétamol", items: [["acetylcysteine", "Antidote"]] },
+      { nom: "Torsades de pointes", synd: "qt", items: [["magnesium", "2 g IV, en urgence"]] }
+    ]
+  },
+  {
+    id: "potentialisation", nom: "Potentialisation de l'antidépresseur",
+    resume: "Lithium, quétiapine, aripiprazole, hormone thyroïdienne",
+    groupes: [
+      { nom: "Dépression résistante", asso: true, items: [["lithium", "Potentialisation"], ["quetiapine", "LP 150 à 300 mg le soir, AMM en adjuvant"], ["aripiprazole", "2 à 10 mg/j"], ["liothyronine", "2e intention, hors AMM"]] }
+    ]
+  },
+  {
+    id: "psychotrauma", nom: "Stress post-traumatique",
+    resume: "Cauchemars traumatiques",
+    groupes: [
+      { nom: "Cauchemars traumatiques", note: "La psychothérapie centrée sur le traumatisme reste le traitement de fond.", items: [["doxazosine", "Hors AMM, remplace la prazosine"]] }
+    ]
+  },
+  {
+    id: "carences", nom: "Carences vitaminiques",
+    resume: "Vitamine B1, encéphalopathie de Gayet-Wernicke",
+    groupes: [
+      { nom: "Alcool et dénutrition", urg: "sevrage-alcool", items: [["thiamine", "Avant tout apport de glucose"]] }
+    ]
+  },
+  {
+    id: "paraphilies", nom: "Paraphilies",
+    resume: "Réduction des pulsions sexuelles",
+    groupes: [
+      { nom: "Réduction de la testostérone", note: "Toujours avec une psychothérapie.", items: [["triptoreline", "Injection toutes les 12 semaines"], ["cyproterone", "Voie orale"]] }
+    ]
+  }
+];
+const autreTheme = id => AUTRES.find(t => t.id === id);
+const autreGroupes = f => AUTRES.reduce((l, t) => l.concat(t.groupes.filter(g => f(g)).map(g => ({ t: t, g: g }))), []);
 
 /* ---------- Mentions communes aux benzodiazépines et apparentés (Vidal) ---------- */
 const BZ = {
@@ -1458,7 +1544,7 @@ const MOLS = {
     sources: ["RCP Sulpiride Teva® 200 mg (ANSM, 20/10/2026) et Dogmatil® 50 mg (ANSM, 21/08/2025), base de données publique des médicaments."]
   },
   tropatepine: {
-    nom: "Tropatépine", marques: "Lepticur®", famille: "Correcteur anticholinergique", classe: "antipsychotiques",
+    nom: "Tropatépine", marques: "Lepticur®", famille: "Correcteur anticholinergique", classe: "autres",
     indications: ["**Syndrome parkinsonien induit par les neuroleptiques**"],
     intro: ["Seulement si symptômes extrapyramidaux **avérés**, pas en systématique."],
     posologie: ["**20 à 30 mg/j** en moyenne (2 à 3 comprimés à 10 mg).", "À adapter à l'ancienneté et à l'intensité des troubles."],
@@ -1477,7 +1563,7 @@ const MOLS = {
     sources: ["RCP Lepticur® 10 mg comprimé (ANSM, 08/10/2026) et Lepticur® 10 mg/2 mL injectable (ANSM, 05/11/2021), base de données publique des médicaments."]
   },
   trihexyphenidyle: {
-    nom: "Trihexyphénidyle", marques: "Artane®, Parkinane® LP", famille: "Correcteur anticholinergique", classe: "antipsychotiques",
+    nom: "Trihexyphénidyle", marques: "Artane®, Parkinane® LP", famille: "Correcteur anticholinergique", classe: "autres",
     indications: ["**Syndrome parkinsonien induit par les neuroleptiques**", "Maladie de Parkinson"],
     intro: ["Seulement si symptômes extrapyramidaux **avérés**, pas en systématique."],
     posologie: ["Syndrome extrapyramidal, adulte : **4 à 15 mg/j** en 2 à 3 prises.", "Maladie de Parkinson : **4 à 10 mg/j**.", "Sujet âgé : **10 mg/j** au plus, en 2 prises."],
@@ -1489,7 +1575,7 @@ const MOLS = {
     sources: ["RCP Artane® 5 mg, base de données publique des médicaments (ANSM, 13/08/2025)."]
   },
   propranolol: {
-    nom: "Propranolol", marques: "Avlocardyl®, génériques", famille: "Bêtabloquant non cardiosélectif", classe: "antipsychotiques",
+    nom: "Propranolol", marques: "Avlocardyl®, génériques", famille: "Bêtabloquant non cardiosélectif", classe: "autres",
     indications: ["En psychiatrie : **akathisie** sous antipsychotique, **hors AMM**", "AMM : HTA, angor, troubles du rythme, migraine, **tremblement essentiel**, hyperthyroïdie, hypertension portale"],
     intro: ["Akathisie (hors AMM) : **10 à 20 mg, 2 à 3 fois/j**.", "Tremblement essentiel : **40 mg, 2 à 3 fois/j**."],
     posologie: ["Akathisie (hors AMM) : **20 à 80 mg/j**.", "Tremblement essentiel : **120 à 240 mg/j**. Migraine : **80 à 160 mg/j**.", "Insuffisance hépatique sévère : débuter à **20 mg, 3 fois/j** au plus.", "Arrêt **progressif sur 7 à 14 jours**."],
@@ -1813,8 +1899,307 @@ const MOLS = {
     liens: ["u:agitation", "s:qt"],
     sources: ["RCP Dropéridol Aguettant® 5 mg/2 mL, base de données publique des médicaments (ANSM, 05/02/2020)."]
   },
+  /* ---- Compléments : anxiolytique, TDAH, maladie d'Alzheimer, puis menu « Autres » (voir AUTRES) ---- */
+  clotiazepam: {
+    nom: "Clotiazépam", marques: "Vératran®", famille: "Benzodiazépine anxiolytique (demi-vie courte)", classe: "anxiolytiques",
+    indications: ["**Anxiété** sévère ou invalidante", "Prévention et traitement du **delirium tremens** et du sevrage alcoolique"],
+    intro: ["Débuter à la **dose efficace la plus faible**."],
+    posologie: ["**10 à 30 mg/j**.", BZ.age, BZ.duree, "Sevrage alcoolique : **8 à 10 jours** environ."],
+    ei: BZ.ei,
+    bilan: BZ.bilan,
+    surveillance: BZ.surv,
+    alertes: [BZ.ci, "!!Contre-indiqué aussi : glaucome aigu à angle fermé, enfant de moins de 6 ans!!", BZ.sed, BZ.clz, BZ.dep],
+    savoir: ["Demi-vie : **4 heures** environ."],
+    sources: ["RCP Vératran® 10 mg, base de données publique des médicaments (ANSM, 07/10/2025).", "Mentions communes aux benzodiazépines : RCP des autres molécules de la classe."]
+  },
+  lisdexamfetamine: {
+    nom: "Lisdexamfétamine", marques: "Xurta®", famille: "Psychostimulant amphétaminique", classe: "tdah",
+    indications: ["**TDAH dès 6 ans**, si la réponse au **méthylphénidate** est jugée insuffisante", "**TDAH de l'adulte**, si les symptômes étaient présents dans l'enfance"],
+    intro: ["**30 mg le matin** (20 mg si une dose plus faible est souhaitée).", "Paliers de **10 à 20 mg**, environ une fois par **semaine**."],
+    posologie: ["Maximum **70 mg/j**, en une prise le matin.", "Insuffisance rénale sévère : maximum **50 mg/j**.", "Au-delà de **12 mois** : réévaluer au moins une fois par an."],
+    ei: ["**Baisse de l'appétit, perte de poids**, **insomnie**, **céphalées**, très fréquentes.", "Sécheresse buccale (adulte), douleurs abdominales (enfant).", "Tachycardie, irritabilité, anxiété, tics, agressivité.", "Bruxisme, sueurs, troubles de l'érection (adulte)."],
+    bilan: ["**Pression artérielle, fréquence cardiaque**, poids, taille.", "Rechercher : cardiopathie, mort subite familiale, **trouble psychotique ou bipolaire**, tics, **antécédent d'addiction**."],
+    surveillance: ["Pression artérielle et fréquence cardiaque.", "Poids, appétit ; croissance chez l'enfant.", "Symptômes psychotiques ou maniaques, agressivité.", "**Mésusage** et détournement."],
+    alertes: ["!!Contre-indiquée : maladie cardiovasculaire symptomatique, artériosclérose avancée, HTA modérée à sévère, hyperthyroïdie, glaucome, phéochromocytome, états d'agitation!!", "!!Contre-indiquée avec les IMAO et dans les 14 jours suivant leur arrêt (crise hypertensive)!!", "!!Abus, mésusage, dépendance!!", "!!Peut aggraver une psychose ou déclencher un épisode maniaque ou mixte!!"],
+    savoir: ["**Stupéfiant** : ordonnance sécurisée, **28 jours** au plus ; prescription initiale annuelle par un neurologue, un pédiatre ou un psychiatre.", "ISRS, IRSNa : rares cas de **syndrome sérotoninergique**.", "Halopéridol, chlorpromazine, lithium : peuvent diminuer son effet."],
+    liens: ["methylphenidate"],
+    sources: ["RCP Xurta® 40 mg, base de données publique des médicaments (ANSM, 03/11/2026)."]
+  },
+  atomoxetine: {
+    nom: "Atomoxétine", marques: "Atomoxetin Stada®, Atomoxetin Zentiva® (importées ; Strattera® arrêté)", famille: "Inhibiteur de la recapture de la noradrénaline (non stimulant)", classe: "tdah",
+    indications: ["**TDAH** de l'enfant et de l'adolescent, **après échec des traitements autorisés**", "**TDAH de l'adulte**", "En **accès compassionnel** seulement (ANSM)"],
+    intro: ["Jusqu'à 70 kg : **0,5 mg/kg/j** pendant au moins **7 jours**.", "Plus de 70 kg : **40 mg/j** pendant au moins **7 jours**."],
+    posologie: ["Jusqu'à 70 kg : entretien **1,2 mg/kg/j**.", "Plus de 70 kg : entretien **80 mg/j**, maximum **100 mg/j**.", "Une prise le **matin**, ou deux prises si la tolérance ou la réponse est insuffisante.", "Insuffisance hépatique : dose réduite **de moitié** si modérée, au **quart** si sévère."],
+    ei: ["**Baisse de l'appétit**, **nausées**, vomissements, douleurs abdominales.", "Céphalées, somnolence (enfant), insomnie et sécheresse buccale (adulte).", "Tachycardie, hausse de la pression artérielle.", "Rétention urinaire, baisse de la libido, troubles de l'érection (adulte)."],
+    bilan: ["**Pression artérielle, fréquence cardiaque**, poids, taille.", "Rechercher : cardiopathie, QT long familial, épilepsie, hépatopathie, **idées suicidaires**."],
+    surveillance: ["Pression artérielle, fréquence cardiaque.", "Poids et croissance.", "**Idées suicidaires**, agressivité, symptômes psychotiques ou maniaques.", "Ictère : arrêt définitif."],
+    alertes: ["!!Contre-indiquée avec les IMAO : 2 semaines d'intervalle dans les deux sens!!", "!!Contre-indiquée : glaucome à angle fermé ; accès compassionnel exclu si phéochromocytome ou maladie cardiovasculaire ou cérébrovasculaire sévère!!", "!!Idées et comportements suicidaires : surveillance!!", "!!Atteinte hépatique : arrêt sans reprise en cas d'ictère!!"],
+    savoir: ["**Fluoxétine, paroxétine** (inhibiteurs du CYP2D6) : exposition multipliée par **6 à 8**, titration plus lente.", "N'est pas un stupéfiant.", "**Strattera®** : fabrication arrêtée, plus d'initiation depuis le 27/02/2026 sauf stock hospitalier couvrant tout le traitement ; demande sur **e-Saturne** pour les spécialités importées."],
+    liens: ["methylphenidate"],
+    sources: ["ANSM, accès dérogatoire Strattera® (page mise à jour le 23/06/2026).", "RCP Strattera® 18 mg (ANSM, 28/06/2010) : version ancienne, vérifier le RCP joint à l'accès compassionnel."]
+  },
+  donepezil: {
+    nom: "Donépézil", marques: "Aricept®, génériques", famille: "Inhibiteur de l'acétylcholinestérase", classe: "cognition",
+    indications: ["**Maladie d'Alzheimer légère à modérément sévère**, traitement symptomatique"],
+    intro: ["**5 mg/j** le soir au coucher, pendant au moins **1 mois**."],
+    posologie: ["Puis **10 mg/j** si besoin (maximum).", "Prise le **matin** possible en cas de troubles du sommeil.", "Insuffisance hépatique légère à modérée : augmentation prudente."],
+    ei: ["**Diarrhée, nausées, céphalées**, très fréquentes.", "Crampes, fatigue, insomnie, **cauchemars**.", "**Syncope**, vertiges, chutes.", "Hallucinations, agitation, agressivité."],
+    bilan: ["**ECG** : bradycardie, trouble de la conduction, QT.", "Poids.", "Rechercher : asthme, BPCO, ulcère, convulsions, traitements **anticholinergiques** ou bradycardisants."],
+    surveillance: ["Fréquence cardiaque, syncopes, chutes.", "Poids, tolérance digestive.", "Réévaluer régulièrement le bénéfice."],
+    alertes: ["!!Bradycardie, syncope, allongement du QT et torsades de pointes!!", "!!Contre-indiqué : allergie au donépézil ou aux dérivés de la pipéridine!!", "!!Anticholinergiques (correcteurs, tricycliques, phénothiazines) : effets opposés, association illogique!!"],
+    savoir: ["**Fluoxétine** (CYP2D6) : peut augmenter les concentrations ; **carbamazépine** : peut les diminuer.", "Très rares cas de syndrome malin, symptômes extrapyramidaux possibles.", "Prescription initiale **annuelle** réservée à certains spécialistes, dont les psychiatres. **Non remboursé**."],
+    liens: ["s:qt"],
+    sources: ["RCP Donépézil Zentiva® 10 mg, base de données publique des médicaments (ANSM, 27/12/2022)."]
+  },
+  rivastigmine: {
+    nom: "Rivastigmine", marques: "Exelon®, génériques (gélule, patch)", famille: "Inhibiteur de la cholinestérase", classe: "cognition",
+    indications: ["**Maladie d'Alzheimer légère à modérément sévère**", "**Démence de la maladie de Parkinson**, légère à modérée (gélule)"],
+    intro: ["Gélule : **1,5 mg, 2 fois/j**, pendant les repas.", "Patch : **4,6 mg/24 h**, pendant au moins **4 semaines**."],
+    posologie: ["Gélule : paliers de **2 semaines** au moins, **3 à 6 mg, 2 fois/j** (maximum **12 mg/j**).", "Patch : puis **9,5 mg/24 h** ; 13,3 mg/24 h après 6 mois chez certains patients.", "Relais gélule vers patch : **4,6 mg/24 h** jusqu'à 6 mg/j per os ; **9,5 mg/24 h** pour 12 mg/j, ou 9 mg/j si dose stable et bien tolérée. Premier patch le **lendemain** de la dernière prise.", "Gélule interrompue plus de **3 jours** : reprendre à **1,5 mg, 2 fois/j**."],
+    ei: ["**Nausées, vomissements, diarrhée**, anorexie, vertiges (moins avec le patch).", "**Perte de poids**.", "Confusion, agitation, cauchemars, somnolence.", "Démence de la maladie de Parkinson : **tremblements**, chutes.", "Patch : réactions cutanées au site d'application."],
+    bilan: ["**Poids**, ECG (bradycardie, conduction, QT).", "Rechercher : ulcère, asthme, BPCO, rétention urinaire, convulsions."],
+    surveillance: ["**Poids**, vomissements.", "Fréquence cardiaque, syncopes.", "Peau sous le patch ; **retirer l'ancien patch** avant d'en poser un nouveau."],
+    alertes: ["!!Contre-indiquée : allergie aux carbamates, antécédent de dermatite allergique de contact avec le patch!!", "!!Vomissements sévères : rares ruptures de l'œsophage!!", "!!Bradycardie, QT : prudence avec bêtabloquants et torsadogènes!!", "!!Moins de 50 kg : plus d'effets indésirables!!"],
+    savoir: ["Patch : changer de site chaque jour, ni cuisse ni abdomen.", "Prescription initiale **annuelle** réservée à certains spécialistes, dont les psychiatres. **Non remboursée**."],
+    liens: ["s:qt"],
+    sources: ["RCP Rivastigmine Viatris® 1,5 mg gélule (ANSM, 15/04/2025) et 4,6 mg/24 h dispositif transdermique (ANSM, 17/03/2025), base de données publique des médicaments."]
+  },
+  galantamine: {
+    nom: "Galantamine", marques: "Génériques LP", famille: "Inhibiteur de l'acétylcholinestérase", classe: "cognition",
+    indications: ["**Maladie d'Alzheimer légère à modérément sévère**, traitement symptomatique"],
+    intro: ["**8 mg/j** le matin, au repas, pendant **4 semaines**."],
+    posologie: ["Puis **16 mg/j** pendant au moins **4 semaines**.", "**24 mg/j** possible ; revenir à 16 mg sans bénéfice ou si intolérance.", "Insuffisance hépatique modérée : 8 mg **un jour sur deux** pendant 1 semaine, puis 8 mg/j ; maximum **16 mg/j**."],
+    ei: ["**Nausées, vomissements**, très fréquents.", "Perte de poids, baisse de l'appétit.", "**Bradycardie, syncope**, vertiges, chutes.", "Hallucinations, dépression, somnolence."],
+    bilan: ["Poids, **ECG**, fonctions rénale et hépatique.", "Rechercher : ulcère, asthme, BPCO, convulsions, rétention urinaire."],
+    surveillance: ["**Poids**.", "Fréquence cardiaque, syncopes, chutes.", "**Peau** : arrêt dès la première éruption."],
+    alertes: ["!!Contre-indiquée : insuffisance hépatique sévère, clairance de la créatinine < 9 mL/min!!", "!!Réactions cutanées graves (Stevens-Johnson) : arrêt immédiat!!", "!!Bradycardie, QT : prudence avec bêtabloquants et torsadogènes!!", "!!Troubles cognitifs légers : mortalité plus élevée que sous placebo dans les essais!!"],
+    savoir: ["**Paroxétine** (CYP2D6) : concentrations augmentées d'environ 40 %, réduire la dose si besoin.", "Prescription initiale **annuelle** réservée à certains spécialistes, dont les psychiatres. **Non remboursée**."],
+    liens: ["s:qt"],
+    sources: ["RCP Galantamine Biogaran® LP 8 mg (ANSM, 07/07/2026) et Galantamine Arrow® LP 8 mg (ANSM, 21/04/2022), base de données publique des médicaments."]
+  },
+  memantine: {
+    nom: "Mémantine", marques: "Ebixa®, génériques", famille: "Antagoniste des récepteurs NMDA", classe: "cognition",
+    indications: ["**Maladie d'Alzheimer modérée à sévère**"],
+    intro: ["**5 mg/j** la 1re semaine, puis **+ 5 mg par semaine**."],
+    posologie: ["**20 mg/j** à partir de la 4e semaine (maximum), en une prise à heure fixe.", "Clairance de 30 à 49 mL/min : **10 mg/j**, puis 20 mg/j si bien toléré après 7 jours.", "Clairance de 5 à 29 mL/min : **10 mg/j**."],
+    ei: ["Vertiges, troubles de l'équilibre, **somnolence**.", "Céphalées, **constipation**.", "Hypertension, dyspnée."],
+    bilan: ["**Fonction rénale**, pression artérielle.", "Rechercher : **épilepsie**, infarctus récent, insuffisance cardiaque."],
+    surveillance: ["Fonction rénale, pression artérielle.", "Équilibre, chutes."],
+    alertes: ["!!Ne pas associer à l'amantadine, à la kétamine ou au dextrométhorphane (psychose)!!", "!!Prudence en cas d'épilepsie ou d'antécédent de convulsions!!", "!!Non recommandée en cas d'insuffisance hépatique sévère!!"],
+    savoir: ["Peut diminuer l'effet des **neuroleptiques** et augmenter celui des **anticholinergiques** et des dopaminergiques.", "Prescription initiale **annuelle** réservée à certains spécialistes. **Non remboursée**."],
+    sources: ["RCP Mémantine HCS® 10 mg, base de données publique des médicaments (ANSM, 14/09/2022)."]
+  },
+  tetrabenazine: {
+    nom: "Tétrabénazine", marques: "Xenazine®", famille: "Déplétif en monoamines (inhibiteur du VMAT2)", classe: "autres",
+    indications: ["En psychiatrie : **dyskinésies tardives**, **hors AMM**, sur avis neurologique", "AMM : mouvements anormaux de la **maladie de Huntington**, hémiballisme"],
+    intro: ["Huntington (AMM) : **12,5 mg/j** la 1re semaine, puis **25 mg/j** en 2 prises la 2e semaine.", "Sujet âgé : débuter à **12,5 mg, 2 à 3 fois/j**."],
+    posologie: ["Huntington (AMM) : **25 mg, 2 à 3 fois/j**, paliers d'une semaine ; maximum **200 mg/j**.", "Dyskinésies tardives : pas de posologie dans le RCP, dose fixée par le neurologue.", "Interruption de plus de **5 jours** : reprendre la titration."],
+    ei: ["**Dépression**, **sédation**, somnolence, très fréquentes.", "Tremblements, **syndrome parkinsonien**, bradykinésie.", "Anxiété, agitation, insomnie, confusion.", "Nausées, vomissements, constipation."],
+    bilan: ["**Humeur et idées suicidaires**.", "**ECG** avant l'instauration, bilan hépatique.", "Contraception efficace."],
+    surveillance: ["**Humeur, idées suicidaires**, à chaque palier.", "**ECG** en fin de titration.", "Syndrome parkinsonien, akathisie, déglutition, pression artérielle couché puis debout."],
+    alertes: ["!!Contre-indiquée : crise suicidaire, dépression non traitée ou mal contrôlée!!", "!!Contre-indiquée : syndrome parkinsonien, insuffisance hépatique, allaitement, IMAO (2 semaines), réserpine!!", "!!Neuroleptiques : association déconseillée (RCP)!!", "!!Allongement du QT, syndrome malin des neuroleptiques possible!!"],
+    savoir: ["**Fluoxétine, paroxétine** (CYP2D6) : concentrations augmentées, réduire la dose.", "Contraception à poursuivre après l'arrêt : 3 mois chez l'homme, 6 mois chez la femme.", "Le RCP cite aussi la dyskinésie tardive parmi les risques du traitement."],
+    liens: ["s:dyskinesies", "s:qt"],
+    sources: ["RCP Xenazine® 25 mg, base de données publique des médicaments (ANSM, 14/11/2025).", "Usage dans les dyskinésies tardives : voir la fiche Dyskinésies tardives."]
+  },
+  metformine: {
+    nom: "Metformine", marques: "Glucophage®, génériques", famille: "Antidiabétique (biguanide)", classe: "autres",
+    indications: ["En psychiatrie : **prise de poids sous antipsychotique**, **hors AMM**, après les mesures hygiéno-diététiques", "AMM : **diabète de type 2**, dès 10 ans"],
+    intro: ["Diabète (AMM) : **500 ou 850 mg, 2 à 3 fois/j**, pendant ou en fin de repas."],
+    posologie: ["Diabète (AMM) : adaptation après **10 à 15 jours**, maximum **3 g/j** en 3 prises.", "DFG de 45 à 59 mL/min : maximum **2 g/j**. DFG de 30 à 44 : maximum **1 g/j**.", "Prise de poids sous antipsychotique : pas de posologie dans le RCP."],
+    ei: ["**Nausées, diarrhée**, douleurs abdominales, perte d'appétit, très fréquentes au début.", "Troubles du goût.", "**Baisse de la vitamine B12**."],
+    bilan: ["**DFG**, glycémie ou HbA1c, bilan hépatique.", "Rechercher : **alcoolisme**, insuffisance cardiaque ou respiratoire."],
+    surveillance: ["**DFG au moins une fois par an**, tous les 3 à 6 mois si sujet âgé ou à risque.", "Vitamine B12, surtout si anémie ou neuropathie.", "Poids."],
+    alertes: ["!!Acidose lactique : rare mais grave ; arrêt en cas de déshydratation, d'infection sévère ou de choc!!", "!!Contre-indiquée : DFG < 30 mL/min, insuffisance hépatique, alcoolisme, insuffisance cardiaque décompensée, insuffisance respiratoire!!", "!!Produit de contraste iodé ou chirurgie : arrêt, reprise 48 heures après si la fonction rénale est stable!!"],
+    savoir: ["AINS, IEC, ARA2, diurétiques : surveiller la fonction rénale.", "Efficacité **modeste** sur le poids sous antipsychotique (voir Syndrome métabolique)."],
+    liens: ["s:metabolique", "olanzapine", "clozapine"],
+    sources: ["RCP Metformine Sandoz® 500 mg, base de données publique des médicaments (ANSM, 09/03/2026).", "Usage sous antipsychotique : voir la fiche Syndrome métabolique."]
+  },
+  cabergoline: {
+    nom: "Cabergoline", marques: "Dostinex®, génériques", famille: "Agoniste dopaminergique", classe: "autres",
+    indications: ["**Hyperprolactinémie** idiopathique ou liée à un adénome hypophysaire", "Inhibition de la lactation pour raison médicale"],
+    intro: ["Hyperprolactinémie : **0,5 mg une fois par semaine** pendant **4 semaines**, sur **avis endocrinologique**."],
+    posologie: ["Paliers de **0,5 mg** au maximum toutes les **4 semaines**, selon la prolactinémie.", "Dose habituelle : **1 mg/semaine** au plus (0,25 à 2 mg).", "Au-delà de 1 mg : répartir en 2 prises ou plus.", "Prise au repas, de préférence le **soir**."],
+    ei: ["Céphalées, vertiges, **nausées**, douleurs abdominales, fatigue, très fréquents.", "**Valvulopathie**, péricardite (traitement long).", "Somnolence, dépression, hypotension orthostatique."],
+    bilan: ["**Échocardiographie** avant un traitement long.", "**Antécédent psychotique ou bipolaire**, pression artérielle, test de grossesse."],
+    surveillance: ["Échocardiographie à **3 à 6 mois**, puis tous les **6 à 12 mois**.", "**Symptômes psychotiques**, troubles du contrôle des impulsions (jeu, achats, hypersexualité).", "Prolactinémie, pression artérielle au début."],
+    alertes: ["!!Contre-indiquée avec tous les antipsychotiques, sauf la clozapine, et avec les neuroleptiques antiémétiques (RCP)!!", "!!Hyperprolactinémie sous antipsychotique : réduire la dose, changer de molécule ou ajouter l'aripiprazole d'abord!!", "!!Prudence en cas d'antécédent de trouble mental grave : aggravation psychotique!!", "!!Contre-indiquée : antécédent de fibrose pulmonaire, péricardique ou rétropéritonéale, valvulopathie!!"],
+    savoir: ["Déconseillée avec les macrolides (sauf spiramycine), l'alcool et la tétrabénazine."],
+    liens: ["s:prolactine", "aripiprazole"],
+    sources: ["RCP Dostinex® 0,5 mg, base de données publique des médicaments (ANSM, 21/09/2022)."]
+  },
+  sildenafil: {
+    nom: "Sildénafil", marques: "Viagra®, génériques", famille: "Inhibiteur de la PDE5", classe: "autres",
+    indications: ["**Troubles de l'érection** de l'homme adulte, y compris sous psychotrope"],
+    intro: ["**50 mg** environ **1 heure** avant l'activité sexuelle.", "**25 mg** si insuffisance rénale sévère, insuffisance hépatique, inhibiteur du CYP3A4 ou alphabloquant."],
+    posologie: ["**25 à 100 mg** selon l'efficacité et la tolérance, **une fois par jour** au plus.", "Une stimulation sexuelle reste nécessaire."],
+    ei: ["**Céphalées**, très fréquentes.", "Bouffées de chaleur, congestion nasale, dyspepsie, nausées.", "Vertiges, vision trouble ou colorée."],
+    bilan: ["**État cardiovasculaire**, pression artérielle.", "Prise de **dérivés nitrés**, y compris de **poppers**."],
+    surveillance: ["Efficacité, pression artérielle.", "Érection de plus de **4 heures** : urgence.", "Baisse brutale de la vision : arrêt et avis urgent."],
+    alertes: ["!!Contre-indiqué avec les dérivés nitrés, les poppers (nitrite d'amyle) et le riociguat!!", "!!Contre-indiqué si l'activité sexuelle est déconseillée (insuffisance cardiaque grave, angor instable), si infarctus ou AVC récent, hypotension < 90/50 mmHg, insuffisance hépatique sévère, antécédent de NOIAN!!", "!!Alphabloquants (doxazosine) : hypotension!!"],
+    savoir: ["Avant de prescrire : réduire la dose ou changer le psychotrope en cause, doser la **prolactine** sous antipsychotique.", "**Non remboursé**."],
+    liens: ["s:prolactine"],
+    sources: ["RCP Sildénafil Viatris® 50 mg, base de données publique des médicaments (ANSM, 21/08/2026)."]
+  },
+  levocarnitine: {
+    nom: "Lévocarnitine", marques: "Lévocarnil®", famille: "L-carnitine", classe: "autres",
+    indications: ["En psychiatrie : **encéphalopathie hyperammoniémique au valproate**, **hors AMM**, sur avis spécialisé", "AMM : déficits en carnitine, aciduries organiques, déficits de la bêta-oxydation"],
+    posologie: ["IV lente ou IM (AMM) : **25 à 75 mg/kg/j**.", "Per os, adulte (AMM) : **50 à 75 mg/kg/j**, en 2 à 4 prises.", "Hyperammoniémie au valproate : pas de posologie dans le RCP, avis du **centre antipoison**."],
+    ei: ["Nausées, vomissements, diarrhée, douleurs abdominales.", "Odeur corporelle anormale.", "Crampes, réactions allergiques."],
+    bilan: ["**Ammoniémie**, bilan hépatique, valproatémie.", "Fonction rénale."],
+    surveillance: ["**Ammoniémie, conscience**.", "Glycémie si traitement antidiabétique ; INR sous antivitamine K."],
+    alertes: ["!!Arrêter ou réduire le valproate : la carnitine ne le remplace pas!!", "!!Antivitamine K : hausse de l'INR!!", "!!Diabète traité : hypoglycémie!!", "!!Insuffisance rénale sévère : éviter les fortes doses prolongées!!"],
+    savoir: ["**Prescription hospitalière**."],
+    liens: ["s:hyperammoniemie", "valproate"],
+    sources: ["RCP Lévocarnil® 1 g/5 mL injectable et 100 mg/mL buvable, base de données publique des médicaments (ANSM, 15/07/2026).", "Usage sous valproate : voir la fiche Encéphalopathie hyperammoniémique."]
+  },
+  dantrolene: {
+    nom: "Dantrolène", marques: "Dantrium® intraveineux", famille: "Myorelaxant direct", classe: "autres",
+    indications: ["En psychiatrie : **syndrome malin des neuroleptiques** sévère, **hors AMM**, en réanimation", "AMM (IV) : hyperthermie maligne peranesthésique"],
+    posologie: ["Syndrome malin : **1 à 2,5 mg/kg IV**, renouvelable, jusqu'à **10 mg/kg/j** (voir Urgences psy).", "Hyperthermie maligne (AMM) : au moins **2,5 mg/kg IV rapide**, à répéter ; **10 mg/kg** suffisent le plus souvent.", "Flacon de 20 mg à dissoudre dans **60 mL** d'eau pour préparations injectables ; **filtrer** chaque flacon ; à utiliser dans les **6 heures**."],
+    ei: ["**Atteinte hépatique**, parfois mortelle.", "Faiblesse musculaire, dépression respiratoire.", "Insuffisance cardiaque, bradycardie, tachycardie.", "Hyperkaliémie, réaction au point d'injection."],
+    bilan: ["Bilan hépatique, **kaliémie**, CPK, fonction rénale."],
+    surveillance: ["Température, CPK, kaliémie, bilan hépatique.", "Respiration, scope, point d'injection."],
+    alertes: ["!!Réservé à la réanimation!!", "!!Voie IV stricte : nécrose en cas d'extravasation (pH 9,5)!!", "!!Vérapamil, diltiazem : ne pas associer (insuffisance cardiaque)!!", "!!Hépatotoxicité dépendante de la dose et de la durée!!"],
+    savoir: ["Chaque flacon contient **3 g de mannitol**."],
+    liens: ["u:smn", "s:smn"],
+    sources: ["RCP Dantrium® intraveineux, base de données publique des médicaments (ANSM, 18/10/2023).", "Doses dans le syndrome malin : voir Urgences psy, Syndrome malin."]
+  },
+  bromocriptine: {
+    nom: "Bromocriptine", marques: "Parlodel®", famille: "Agoniste dopaminergique", classe: "autres",
+    indications: ["En psychiatrie : **syndrome malin des neuroleptiques** sévère, **hors AMM**, en réanimation", "AMM : hyperprolactinémie, prolactinome, maladie de Parkinson"],
+    posologie: ["Syndrome malin : **2,5 mg, 2 à 3 fois/j** per os ou par sonde, jusqu'à **30 à 45 mg/j** (voir Urgences psy).", "Hyperprolactinémie (AMM) : ½ comprimé le 1er jour, 1 comprimé le 2e, puis **5 mg/j** au milieu des repas.", "Arrêt **progressif**."],
+    ei: ["**Nausées**, vomissements, constipation.", "Céphalées, vertiges, somnolence.", "**Hypotension**.", "**Confusion, hallucinations**, agitation."],
+    bilan: ["Pression artérielle, antécédents coronariens et psychiatriques.", "Échocardiographie si traitement long."],
+    surveillance: ["Pression artérielle.", "**Symptômes psychotiques**, contrôle des impulsions.", "Température et CPK dans le syndrome malin."],
+    alertes: ["!!Contre-indiquée (RCP) : troubles psychiques sévères, antécédents psychiatriques : usage en réanimation, bénéfice jugé supérieur au risque!!", "!!Contre-indiquée : insuffisance coronaire, artériopathie, HTA du post-partum, valvulopathie si traitement long!!", "!!Contre-indiquée avec métoclopramide, alizapride et métopimazine!!", "!!Arrêt brutal : syndrome malin possible!!"],
+    savoir: ["Déconseillée avec les macrolides (sauf spiramycine) et les sympathomimétiques."],
+    liens: ["u:smn", "s:smn"],
+    sources: ["RCP Parlodel® 2,5 mg, base de données publique des médicaments (ANSM, 23/03/2026).", "Doses dans le syndrome malin : voir Urgences psy, Syndrome malin."]
+  },
+  cyproheptadine: {
+    nom: "Cyproheptadine", marques: "Périactine®", famille: "Antihistaminique H1 et antisérotoninergique", classe: "autres",
+    indications: ["En psychiatrie : **syndrome sérotoninergique** persistant, **hors AMM**, sur avis du **centre antipoison**", "AMM : rhinite, conjonctivite, urticaire allergiques"],
+    posologie: ["Syndrome sérotoninergique : **12 mg** per os ou par sonde, puis **2 mg toutes les 2 heures** si besoin ; entretien **8 mg toutes les 6 heures** (voir Urgences psy).", "Allergie (AMM, adulte) : **12 mg/j** en général, maximum **20 mg/j**."],
+    ei: ["**Sédation**, somnolence, vertiges.", "Effets **anticholinergiques** : bouche sèche, constipation, rétention urinaire.", "Augmentation de l'appétit, prise de poids.", "Confusion, hallucinations, agitation."],
+    bilan: ["Rechercher : glaucome, trouble prostatique, antécédent d'agranulocytose."],
+    surveillance: ["Température, tonus, clonus, conscience.", "Transit, diurèse.", "Fièvre ou angine sous traitement : **NFS**."],
+    alertes: ["!!Contre-indiquée : glaucome à angle fermé, rétention urinaire urétroprostatique, antécédent d'agranulocytose, moins de 6 ans!!", "!!Ne remplace pas l'arrêt des sérotoninergiques ni la réanimation des formes graves!!", "!!Alcool et autres sédatifs : sédation majorée!!"],
+    savoir: ["Voie orale seulement. Comprimé à **4 mg**.", "Peut **diminuer l'effet des ISRS** en traitement prolongé."],
+    liens: ["u:serotoninergique", "s:serotoninergique"],
+    sources: ["RCP Périactine® 4 mg, base de données publique des médicaments (ANSM, 15/07/2024).", "Doses dans le syndrome sérotoninergique : voir Urgences psy, Syndrome sérotoninergique."]
+  },
+  flumazenil: {
+    nom: "Flumazénil", marques: "Génériques (injectable)", famille: "Antagoniste des benzodiazépines", classe: "autres",
+    indications: ["**Intoxication aux benzodiazépines** avec retentissement respiratoire, en soins intensifs", "Levée de la sédation par benzodiazépine en anesthésie", "Diagnostic d'un coma inexpliqué, en soins intensifs"],
+    posologie: ["Soins intensifs, adulte : **0,3 mg IV**, puis **0,1 mg toutes les 60 secondes**, maximum **2 mg**.", "Si la somnolence revient : perfusion de **0,1 à 0,4 mg/h**."],
+    ei: ["**Nausées, vomissements**.", "Anxiété, palpitations, attaque de panique après injection rapide.", "**Convulsions**, symptômes de sevrage."],
+    bilan: ["**ECG** : rechercher une intoxication aux **tricycliques** (QRS élargi).", "Rechercher : **épilepsie**, prise chronique de benzodiazépines, co-ingestion."],
+    surveillance: ["Conscience, respiration, saturation, scope.", "**Resédation** : demi-vie de **40 à 80 minutes**, plus courte que celle de la plupart des benzodiazépines."],
+    alertes: ["!!Contre-indiqué si intoxication associée aux tricycliques ou tétracycliques : convulsions, arythmies!!", "!!Contre-indiqué si la benzodiazépine traite un état de mal épileptique ou une hypertension intracrânienne!!", "!!Prise chronique de benzodiazépines : sevrage aigu, convulsions!!", "!!Surveillance en soins intensifs : l'effet s'épuise avant celui de la benzodiazépine!!"],
+    savoir: ["N'agit que sur les benzodiazépines et apparentés, pas sur les opioïdes ni l'alcool."],
+    liens: ["s:sevrage-bzd"],
+    sources: ["RCP Flumazénil Hikma® 0,1 mg/mL, base de données publique des médicaments (ANSM, 05/08/2025)."]
+  },
+  acetylcysteine: {
+    nom: "N-acétylcystéine (IV)", marques: "Hidonac®", famille: "Antidote du paracétamol", classe: "autres",
+    indications: ["**Intoxication aiguë par le paracétamol**"],
+    intro: ["Le plus tôt possible, idéalement dans les **8 à 10 heures** suivant l'ingestion."],
+    posologie: ["**300 mg/kg en 21 heures**, 3 perfusions sans interruption :", "1. **150 mg/kg en 1 heure**, dans 200 mL.", "2. **50 mg/kg en 4 heures**, dans 500 mL.", "3. **100 mg/kg en 16 heures**, dans 1 litre.", "Soluté : **glucosé à 5 %** de préférence. Obésité : calcul plafonné à **110 kg**."],
+    ei: ["**Réactions anaphylactoïdes** : rougeur, urticaire, bronchospasme, hypotension.", "Nausées, vomissements.", "Allongement du temps de Quick."],
+    bilan: ["**Paracétamolémie**, bilan hépatique, TP, créatinine.", "Poids, antécédent d'asthme ou d'atopie."],
+    surveillance: ["**Surveillance étroite la 1re heure** : réactions 15 à 60 minutes après le début.", "Bilan hépatique, TP.", "**Évaluation psychiatrique** et du risque suicidaire."],
+    alertes: ["!!Hospitalier : avis du centre antipoison!!", "!!Asthme : surveillance renforcée, arrêt immédiat en cas de bronchospasme!!", "!!Moins de 40 kg : risque de surcharge hydrique et d'hyponatrémie, adapter les volumes!!"],
+    savoir: ["Le temps de Quick peut s'allonger **sans atteinte hépatique**.", "Environ **750 mg de sodium** par flacon."],
+    liens: ["sm:paracetamol"],
+    sources: ["RCP Hidonac® 5 g/25 mL, base de données publique des médicaments (ANSM, 22/08/2019)."]
+  },
+  bicarbonate: {
+    nom: "Bicarbonate de sodium 8,4 %", marques: "Bicarbonate de sodium Renaudin® (molaire)", famille: "Alcalinisant, apport de sodium", classe: "autres",
+    indications: ["**Intoxication aux tricycliques** et autres stabilisants de membrane : QRS ≥ 120 ms, arythmie ventriculaire ou hypotension (voir Urgences psy)", "AMM : acidose métabolique"],
+    posologie: ["Intoxication : **100 à 250 mL IV en 10 à 20 minutes**, à renouveler selon le QRS (voir Urgences psy).", "Le RCP ne fixe pas de dose : selon l'état du patient et l'équilibre acido-basique."],
+    ei: ["**Hypokaliémie**.", "Alcalose métabolique.", "Surcharge sodée.", "Nécrose cutanée en cas d'extravasation."],
+    bilan: ["**ECG**, gaz du sang, ionogramme."],
+    surveillance: ["**ECG répétés** (QRS), scope.", "**Kaliémie**, natrémie, pH."],
+    alertes: ["!!Contre-indiqué : alcalose métabolique, acidose respiratoire!!", "!!Hypokaliémie : associer un apport de potassium!!", "!!Solution hypertonique : voie veineuse sûre, nécrose en cas d'extravasation!!"],
+    savoir: ["Solution **molaire** : 1 mmol/mL. Incompatible avec de nombreux médicaments sur la même voie."],
+    liens: ["u:tricycliques", "s:stabilisant"],
+    sources: ["RCP Bicarbonate de sodium Renaudin® 8,4 %, base de données publique des médicaments (ANSM, 26/05/2026).", "Doses dans l'intoxication : voir Urgences psy, Intoxication aux tricycliques."]
+  },
+  magnesium: {
+    nom: "Sulfate de magnésium (IV)", marques: "Sulfate de magnésium Lavoisier® 15 %", famille: "Électrolyte", classe: "autres",
+    indications: ["**Torsades de pointes**", "Hypokaliémie aiguë avec hypomagnésémie", "Éclampsie"],
+    posologie: ["Torsades de pointes : **2 g IV lente**, puis perfusion de **3 à 20 mg/min**.", "Hypokaliémie avec hypomagnésémie : **6 à 8 g par 24 heures**.", "Vitesse maximale : **150 mg/min**."],
+    ei: ["Sensation de chaleur, douleur au point d'injection.", "Hypermagnésémie si injection rapide ou insuffisance rénale."],
+    bilan: ["**ECG**, kaliémie, magnésémie, **fonction rénale**."],
+    surveillance: ["Scope, pression artérielle, magnésémie.", "**Kaliémie** à corriger en parallèle."],
+    alertes: ["!!Contre-indiqué : clairance de la créatinine < 30 mL/min!!", "!!Injection trop rapide : hypermagnésémie potentiellement mortelle!!", "!!Arrêter tous les médicaments allongeant le QT!!"],
+    savoir: ["Ne pas mélanger à un sel de calcium."],
+    liens: ["s:qt"],
+    sources: ["RCP Sulfate de magnésium Lavoisier® 15 %, base de données publique des médicaments (ANSM, 07/05/2018)."]
+  },
+  thiamine: {
+    nom: "Thiamine (vitamine B1)", marques: "Bévitine®, Benerva®", famille: "Vitamine", classe: "autres",
+    indications: ["**Encéphalopathie de Gayet-Wernicke** : prévention et traitement", "Carence en vitamine B1 (béribéri), dont alcool et dénutrition"],
+    posologie: ["**Sevrage alcoolique** (protocole d'addictologie de Fontan 2), per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).", "Sevrage alcoolique, si consommation **> 20 US/jour** : **250 mg IM matin et soir** de **J1 à J4**, puis relais per os : **250 mg matin et soir** de **J5 à J7**, puis **250 mg/j** de **J8 à J21** (protocole d'addictologie de Fontan 2). **Relais per os selon la clinique et la tolérance** (en pratique : injections douloureuses, souvent mal tolérées).", "Prévention par voie injectable, patient à risque, RCP : **100 mg, 1 à 3 fois/j, IM ou IV**, pendant **3 à 5 jours**. Le schéma IM de Fontan 2 (500 mg/j) est au-delà de la dose du RCP.", "Gayet-Wernicke, RCP : **300 à 1 000 mg/j IV** en 2 ou 3 prises, pendant **3 à 5 jours**. Pratique usuelle : **500 mg, 3 fois/j** (voir Urgences psy), au-delà de la dose du RCP.", "Relais per os, RCP : **250 à 500 mg/j**."],
+    ei: ["Rares réactions **allergiques**, jusqu'au choc anaphylactique (voie injectable).", "Hypotension brève, douleur au point d'injection.", "Troubles digestifs (comprimés)."],
+    bilan: ["Rechercher : **confusion, ataxie, troubles oculomoteurs** (triade souvent incomplète).", "Magnésémie, état nutritionnel."],
+    surveillance: ["Conscience, marche, oculomotricité.", "Tolérance pendant l'injection."],
+    alertes: ["!!Toujours avant un apport de glucose!!", "!!IV lente, sur plus de 10 minutes, moyens de réanimation disponibles!!", "!!Gayet-Wernicke suspecté : traiter sans attendre, par voie IV!!"],
+    savoir: ["Sevrage alcoolique : systématique (voir Urgences psy)."],
+    liens: ["u:sevrage-alcool"],
+    sources: ["RCP Bévitine® 100 mg/2 mL (ANSM, 13/06/2024) et Bévitine® 250 mg (ANSM, 12/01/2024), base de données publique des médicaments.", "Protocole d'addictologie de Fontan 2 (sevrage alcoolique)."]
+  },
+  liothyronine: {
+    nom: "Liothyronine (T3)", marques: "Thybon® 20 Henning (importé ; Cynomel® arrêté)", famille: "Hormone thyroïdienne", classe: "autres",
+    indications: ["En psychiatrie : **potentialisation de l'antidépresseur**, 2e intention, **hors AMM**, y compris sans hypothyroïdie", "AMM : hypothyroïdie (substitution rapide ou transitoire), freination de la TSH"],
+    posologie: ["Potentialisation : **25 à 50 µg/j** (voir Associations thérapeutiques).", "Prise le **matin à jeun**.", "Comprimés à **20 µg** (Thybon®) et non plus 25 µg (Cynomel®) : adapter la prescription."],
+    ei: ["Signes de surdosage : **tachycardie, palpitations**, tremblements, insomnie, nervosité, sueurs, perte de poids, diarrhée.", "Troubles du rythme, angor."],
+    bilan: ["**TSH**, **ECG**, fréquence cardiaque.", "Rechercher : **coronaropathie**, trouble du rythme, HTA, ostéoporose, grossesse."],
+    surveillance: ["**TSH** 6 à 8 semaines après chaque changement.", "Fréquence cardiaque, humeur (virage)."],
+    alertes: ["!!Contre-indiquée : hyperthyroïdie non traitée, insuffisance surrénale non traitée, grossesse!!", "!!À exclure ou traiter avant : cardiopathie décompensée, coronaropathie, trouble du rythme!!", "!!Risque d'erreur de dose entre Thybon® 20 µg et T3 25 µg (non sécable)!!"],
+    savoir: ["**Cynomel®** : arrêt de commercialisation le **31/10/2025**, remplacé par **Thybon® 20 Henning**. **T3 25 µg** réservée aux patients intolérants à Thybon®.", "**Carbamazépine** : peut diminuer l'effet."],
+    sources: ["RCP Cynomel® 0,025 mg, base de données publique des médicaments (ANSM, 20/12/2024).", "ANSM : lettre Eurodep Pharma aux professionnels (25/03/2026). Ordre des pharmaciens : spécialités disponibles après l'arrêt de Cynomel®.", "Dose en potentialisation : voir Associations thérapeutiques, dépression résistante."]
+  },
+  doxazosine: {
+    nom: "Doxazosine", marques: "Zoxan® LP, génériques LP", famille: "Alphabloquant", classe: "autres",
+    indications: ["En psychiatrie : **cauchemars du trouble de stress post-traumatique**, **hors AMM**, en 2e ligne après la psychothérapie", "AMM : symptômes de l'hypertrophie bénigne de la prostate"],
+    intro: ["Forme LP : **4 mg/j**, au coucher pour les cauchemars (comprimé non sécable)."],
+    posologie: ["Forme LP : maximum **8 mg/j** (RCP).", "Avaler entier, sans croquer ni écraser."],
+    ei: ["**Hypotension orthostatique**, vertiges, surtout au début.", "Céphalées, somnolence, fatigue.", "Palpitations, tachycardie.", "Œdèmes, rhinite, incontinence urinaire."],
+    bilan: ["**Pression artérielle couché puis debout**.", "Rechercher : cardiopathie, antihypertenseurs associés, insuffisance hépatique."],
+    surveillance: ["Pression artérielle au début et après chaque augmentation.", "Fréquence des cauchemars, chutes."],
+    alertes: ["!!Contre-indiquée : hypotension ou antécédent d'hypotension orthostatique, antécédent d'occlusion ou de rétrécissement digestif (LP)!!", "!!Sildénafil et apparentés : 6 heures d'intervalle au moins, hypotension!!", "!!Antipsychotiques hypotenseurs et autres antihypertenseurs : effet cumulé!!", "!!Non recommandée en cas d'insuffisance hépatique sévère!!"],
+    savoir: ["Remplace en pratique la **prazosine** : Alpress® LP est arrêté depuis le **01/09/2025** ; **Hypovase®** (prazosine) reste possible en **accès compassionnel**, sur prescription d'un psychiatre.", "**Niveau de preuve faible** : petites études, essais contrôlés aux résultats mitigés.", "Chirurgie de la cataracte : prévenir le chirurgien (iris flasque)."],
+    sources: ["RCP Doxazosine Substipharm® LP 4 mg (ANSM, 13/01/2023) et Alpress® LP 2,5 mg, base de données publique des médicaments.", "Sipahimalani G. et al., L'Encéphale 2026;52(4):423-432 : cauchemars traumatiques, doxazosine et prazosine.", "ANSM, accès dérogatoire Hypovase® (page mise à jour le 01/12/2025)."]
+  },
+  triptoreline: {
+    nom: "Triptoréline", marques: "Salvacyl® LP 11,25 mg", famille: "Analogue de la GnRH", classe: "autres",
+    indications: ["**Déviances sexuelles sévères** de l'homme adulte : réduction majeure et réversible de la testostérone, **avec une psychothérapie**"],
+    intro: ["Instaurée et contrôlée par un **psychiatre**.", "Hausse **transitoire** de la testostérone au début : un antiandrogène peut être associé."],
+    posologie: ["**11,25 mg IM toutes les 12 semaines**."],
+    ei: ["**Bouffées de chaleur**, sueurs, asthénie.", "**Baisse de la libido, troubles de l'érection**.", "Douleurs dorsales, paresthésies des jambes.", "Prise de poids, HTA, **dépression**, changements d'humeur."],
+    bilan: ["**Ostéodensitométrie**.", "**ECG**, glycémie, lipides, NFS.", "**Humeur**."],
+    surveillance: ["**Humeur** et idées suicidaires.", "Densité osseuse, poids, pression artérielle, glycémie, NFS.", "QT avec les antipsychotiques et la méthadone."],
+    alertes: ["!!Contre-indiquée : ostéoporose grave!!", "!!Dépression, parfois sévère!!", "!!Allongement du QT : prudence avec les antipsychotiques et la méthadone!!", "!!Arrêt : sensibilité à la testostérone parfois augmentée!!"],
+    savoir: ["Prescription **réservée aux psychiatres**. Injection intravasculaire à éviter strictement."],
+    liens: ["s:qt"],
+    sources: ["RCP Salvacyl® LP 11,25 mg, base de données publique des médicaments (ANSM, 22/09/2026)."]
+  },
+  cyproterone: {
+    nom: "Cyprotérone", marques: "Androcur® 100 mg, génériques", famille: "Antiandrogène progestatif", classe: "autres",
+    indications: ["**Paraphilies** : réduction des pulsions sexuelles, **avec une psychothérapie**, si les autres traitements sont inappropriés", "Cancer de la prostate"],
+    intro: ["**100 mg/j**. Décision **pluridisciplinaire**."],
+    posologie: ["Jusqu'à **200**, voire **300 mg/j** (maximum), sur une courte période.", "Puis **dose minimale efficace**, parfois **50 mg/j**.", "Changement de dose et arrêt **progressifs**."],
+    ei: ["Baisse de la libido, impuissance, **gynécomastie**, infertilité réversible.", "Fatigue, variation de poids, bouffées de chaleur.", "**Humeur dépressive**, agitation.", "Anémie."],
+    bilan: ["**IRM cérébrale** en début de traitement (méningiome).", "**Bilan hépatique**, NFS, glycémie.", "Antécédent thromboembolique, **dépression**."],
+    surveillance: ["**IRM** au plus tard à **5 ans**, puis tous les **2 ans**.", "Bilan hépatique devant tout symptôme, NFS.", "**Humeur**."],
+    alertes: ["!!Méningiome : risque lié à la dose cumulée ; contre-indiquée si méningiome actuel ou ancien!!", "!!Hépatotoxicité, cas mortels à partir de 100 mg/j : arrêt en cas d'ictère ou de hausse des transaminases!!", "!!Contre-indiquée : maladie hépatique sévère, antécédent thromboembolique, dépression chronique sévère, drépanocytose, tuberculose, adolescent en croissance!!"],
+    savoir: ["**Attestation d'information annuelle** cosignée, exigée pour la délivrance.", "**Carbamazépine** : peut diminuer l'effet. L'alcool aussi."],
+    sources: ["RCP Acétate de cyprotérone Arrow® 100 mg, base de données publique des médicaments (ANSM, 23/01/2023)."]
+  },
   biperidene: {
-    nom: "Bipéridène", marques: "Akineton® LP", famille: "Correcteur anticholinergique", classe: "antipsychotiques",
+    nom: "Bipéridène", marques: "Akineton® LP", famille: "Correcteur anticholinergique", classe: "autres",
     indications: ["**Syndrome parkinsonien induit par les neuroleptiques**", "Maladie de Parkinson"],
     intro: ["Seulement si symptômes extrapyramidaux **avérés**, pas en systématique."],
     posologie: ["**4 à 8 mg/j** (1 à 2 comprimés LP), en 1 prise **le matin**, en dehors des repas."],
@@ -2422,7 +2807,7 @@ const SYNDS = {
     clinique: ["**Femme** : **aménorrhée** ou spanioménorrhée, **galactorrhée**, infertilité, baisse de libido, sécheresse vaginale, mastodynie.", "**Homme** : **troubles de l'érection**, **baisse de la libido**, troubles de l'éjaculation, **gynécomastie**, galactorrhée (rare), infertilité.", "Au long cours : **ostéoporose** (hypogonadisme), possible augmentation du risque de cancer du sein discutée.", "Prolactine normale : environ **< 25 ng/mL** chez la femme, **< 20 ng/mL** chez l'homme (selon le laboratoire)."],
     diff: ["**Grossesse**, hypothyroïdie, insuffisance rénale, **prolactinome**, autre tumeur de la région hypophysaire, stress du prélèvement, macroprolactinémie."],
     surveillance: ["Interroger sur cycle, galactorrhée, libido, érection **avant** puis sous traitement.", "**Prolactinémie** si symptômes (ou avant traitement selon le contexte), à distance d'un stress, idéalement le matin.", "Toujours un **test de grossesse** devant une aménorrhée.", "TSH, créatinine.", "**IRM hypophysaire** si prolactine très élevée (> 100 à 200 ng/mL) inexpliquée, si élévation sous molécule épargnant la prolactine ou si céphalées, troubles visuels."],
-    ttt: ["Asymptomatique et modérée : surveillance.", "Symptomatique : **réduire la dose** ou **changer** pour une molécule épargnant la prolactine (**aripiprazole**, quétiapine, clozapine).", "**Ajout d'aripiprazole 2,5 à 5 mg/j** si le changement n'est pas souhaitable ; prolactine de contrôle à 1 à 3 mois.", "**Agoniste dopaminergique** (cabergoline) seulement sur avis endocrinologique : !!risque d'aggravation psychotique!!", "Ostéodensitométrie si hypogonadisme prolongé ; contraception à aborder (retour possible de la fertilité après le changement)."],
+    ttt: ["Asymptomatique et modérée : surveillance.", "Symptomatique : **réduire la dose** ou **changer** pour une molécule épargnant la prolactine (**aripiprazole**, quétiapine, clozapine).", "**Ajout d'aripiprazole 2,5 à 5 mg/j** si le changement n'est pas souhaitable ; prolactine de contrôle à 1 à 3 mois.", "**Agoniste dopaminergique** (cabergoline) seulement sur avis endocrinologique : !!contre-indiqué avec les antipsychotiques sauf la clozapine (RCP), risque d'aggravation psychotique!!", "Ostéodensitométrie si hypogonadisme prolongé ; contraception à aborder (retour possible de la fertilité après le changement)."],
     liens: ["amisulpride", "risperidone", "paliperidone_1m", "haloperidol", "aripiprazole"]
   },
   hyponatremie: {
@@ -2795,7 +3180,8 @@ const URGS = {
           "**Évaluer** : heure du dernier verre, quantités, antécédents de sevrage compliqué (**crise convulsive**, **delirium tremens**), autres substances (benzodiazépines) ; alcoolémie, glycémie capillaire.",
           "**Bilan** : ionogramme, **kaliémie**, **magnésémie**, **phosphorémie**, créatinine, glycémie, NFS-plaquettes, bilan hépatique, TP, CPK ; ECG.",
           "**Thiamine (B1)** systématique, avant tout apport glucosé.",
-          "**Hydratation** per os ou IV selon l'état, correction de la kaliémie, de la magnésémie et de la phosphorémie.",
+          "**Vitamines B6 et PP** : pas en systématique. En pratique, **Nicobion®** (nicotinamide, vitamine PP) utilisable selon la pratique et la dotation du service.",
+          "**Hydratation per os** ; **hydratation IV non systématique**, réservée aux sevrages avancés ou graves. Correction de la kaliémie, de la magnésémie et de la phosphorémie.",
           "**Benzodiazépine** : schéma principal ci-dessous, ajusté au **score de Cushman** ; pas de prise si le patient est somnolent.",
           "Après le sevrage : projet addictologique (maintien de l'abstinence ou réduction), consultation spécialisée."
         ],
@@ -2805,10 +3191,15 @@ const URGS = {
             { t: "Protocole intra-hospitalier de Fontan 2", items: [
               "**Diazépam (Valium®)** : **1 mg/kg/jour** en moyenne, en pratique **10 mg 5 à 6 fois par jour**, + **si besoin** en fonction du **Cushman**.",
               "**Décroissance** : si **aucun antécédent** de crise convulsive ou de delirium tremens et **bonne tolérance** du sevrage : **10 mg / 48 h** (une prise en moins tous les 2 jours).",
-              "!!Si antécédent de crise convulsive ou de delirium tremens, ou mauvaise tolérance : décroissance de 10 mg / 72 h!!"
+              "!!Si antécédent de crise convulsive ou de delirium tremens, ou mauvaise tolérance : décroissance de 10 mg / 72 h!!",
+              "**Avantage** : diminue nettement le risque de complications du sevrage, avec une **surveillance hospitalière stricte la première semaine** et un début du protocole **le jour de l'arrivée** du patient.",
+              "**Inconvénient** : protocole de sevrage **long**.",
+              "« Ceinture et bretelles ! » (Pr C. O.)"
             ] },
-            { t: "Vitamine B1", items: [
-              "**Thiamine (B1) per os** : **250 mg matin et soir** pendant **5 à 7 jours**, puis **250 mg/j** pendant **2 semaines**."
+            { t: "Vitamine B1 : protocole d'addictologie de Fontan 2", items: [
+              "**Thiamine (B1) per os** : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).",
+              "Si consommation **> 20 US/jour** : **250 mg IM matin et soir** de **J1 à J4**, puis relais per os : **250 mg matin et soir** de **J5 à J7**, puis **250 mg/j** de **J8 à J21**. **Relais per os selon la clinique et la tolérance** (en pratique : injections douloureuses, souvent mal tolérées).",
+              "Écart avec le RCP : en prévention, par voie injectable, il prévoit **100 mg, 1 à 3 fois/j**, pendant **3 à 5 jours**."
             ] }
           ]
         },
@@ -2844,7 +3235,8 @@ const URGS = {
       "DSM-5 : sevrage de l'alcool.",
       "ANAES-SFA 1999 : conférence de consensus sur les modalités du sevrage chez le patient alcoolodépendant.",
       "SFA 2015 : mésusage de l'alcool (dépistage, diagnostic et traitement).",
-      "SFMU 2021 ; VIDAL Recos : Sevrage alcoolique et Agitation."
+      "SFMU 2021 ; VIDAL Recos : Sevrage alcoolique et Agitation.",
+      "Protocole d'addictologie de Fontan 2 (diazépam, thiamine) ; RCP Bévitine® et Nicobion® 500 mg (base de données publique des médicaments)."
     ]
   },
 
@@ -3218,6 +3610,7 @@ const IA = {
   milnacipran:  { t: "irsna", sero: 1, hyponat: 1 },
   valpromide:   { t: "vpa", sed: 1, poids: 1, hep: 1, hema: 1 },
   loflazepate:  { t: "bzd", sed: 1 },
+  clotiazepam:  { t: "bzd", sed: 1 },
   nitrazepam:   { t: "bzd", sed: 1 },
   loprazolam:   { t: "bzd", sed: 1 },
   estazolam:    { t: "bzd", sed: 1 },
@@ -4983,9 +5376,10 @@ const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const pts = arr => '<ul class="pts">' + arr.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ul>";
 const classe = id => CLASSES.find(c => c.id === id);
 
-function rowLink(href, nom, desc, tag) {
+function rowLink(href, nom, desc, tag, chemins) {
   return '<li><a class="row" href="' + href + '"><span class="t"><span class="n">' + nom + newBadge(href) + '</span>' +
-    (desc ? '<span class="d">' + desc + '</span>' : "") + "</span>" +
+    (desc ? '<span class="d">' + desc + '</span>' : "") +
+    (chemins || []).map(c => '<span class="chemin">' + c + "</span>").join("") + "</span>" +
     (tag ? '<span class="tag">' + tag + "</span>" : "") + CHEV + "</a></li>";
 }
 
@@ -5021,6 +5415,7 @@ const ICONS = {
   alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
   urg: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2.5 12h2M19.5 12h2"/>',
   tools: '<path d="M3.5 7.5h17v12h-17z"/><path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3"/><path d="M3.5 12.5h17"/><path d="M10.5 12.5v2h3v-2"/>',
+  autres: '<path d="M4 4.5h6.5V11H4zM13.5 4.5H20V11h-6.5zM4 14h6.5v6.5H4z"/><path d="M16.8 14v6.5M13.5 17.2H20"/>',
   soma: '<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-1"/><circle cx="21" cy="13" r="2"/>',
   drop: '<path d="M12 3.2c3.4 4.3 6 7.6 6 10.9a6 6 0 0 1-12 0c0-3.3 2.6-6.6 6-10.9z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.4 2.6"/>',
   scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M2.5 14 5 7l2.5 7a2.6 2.6 0 0 1-5 0z"/><path d="M16.5 14 19 7l2.5 7a2.6 2.6 0 0 1-5 0z"/>'
@@ -5037,6 +5432,10 @@ function homeCard(href, icon, nom, desc, tag) {
 /* À CHAQUE MISE À JOUR ou correctif de l'appli : ajouter une ligne EN HAUT, format « Rubrique : Mise à jour » (ou Correctif), une phrase.
    { date: "AAAA-MM-JJ", titre: "…", type: "fonc" | "info" | "ui", texte: ["phrase"] } — **gras vert** et !!gras rouge!! acceptés */
 const MAJS = [
+  { date: "2026-12-27", titre: "Recherche : Mise à jour", type: "fonc", texte: ["Chaque résultat indique désormais son chemin d'accès dans les menus."] },
+  { date: "2026-12-27", titre: "Thérapeutiques : Menu Autres", type: "fonc", texte: ["Ajout d'un menu Autres où les traitements sont rangés par usage : gestion des effets secondaires, antidotes et urgences, potentialisation, stress post-traumatique, carences, paraphilies. Les correcteurs et le propranolol y sont déplacés."] },
+  { date: "2026-12-27", titre: "Thérapeutiques : Nouvelles fiches", type: "info", texte: ["Ajout de 24 fiches : lisdexamfétamine, atomoxétine, clotiazépam, traitements de la maladie d'Alzheimer, traitements des effets secondaires et antidotes."] },
+  { date: "2026-12-27", titre: "Sevrage alcoolique : Mise à jour", type: "info", texte: ["Vitamine B1 selon le protocole d'addictologie de Fontan 2, place des vitamines B6 et PP et de l'hydratation IV."] },
   { date: "2026-12-26", titre: "Thérapeutiques : Nouvelles molécules", type: "info", texte: ["Ajout de 31 fiches : tricycliques, IMAO, eskétamine, autres antidépresseurs, antipsychotiques, hypnotiques, valpromide, méthylphénidate, disulfirame, naloxone et flupentixol LP. Molécules ajoutées au contrôle d'association, sauf la naloxone."] },
   { date: "2026-12-26", titre: "Thérapeutiques : Mise à jour", type: "info", texte: ["Ajout de 19 fiches traitements, dont une nouvelle classe Addictologie, les antipsychotiques sédatifs et les correcteurs : chaque médicament du contrôle d'association a désormais sa fiche."] },
   { date: "2026-12-26", titre: "Contrôle d'association : Mise à jour", type: "fonc", texte: ["Ajout des traitements somatiques et des autres molécules citées : antipsychotiques sans fiche, correcteurs, addictologie, antalgiques, laxatifs, anticoagulants, sevrage tabagique, antiémétiques."] },
@@ -5064,12 +5463,49 @@ const Store = {
   set(k, v) { try { localStorage.setItem("psy-" + k, JSON.stringify(v)); } catch (e) {} }
 };
 
+/* Fiches déplacées des antipsychotiques vers « Autres » : favoris, récents et notes suivent */
+["favoris", "recents", "notes"].forEach(k => {
+  const v = Store.get(k, null), dep = h => h.replace(/^#\/therapeutiques\/antipsychotiques\/(tropatepine|trihexyphenidyle|biperidene|propranolol)$/, "#/therapeutiques/autres/$1");
+  if (Array.isArray(v)) { if (v.some(h => dep(h) !== h)) Store.set(k, v.map(dep).filter((h, i, l) => l.indexOf(h) === i)); }
+  else if (v && Object.keys(v).some(h => dep(h) !== h)) Store.set(k, Object.keys(v).reduce((o, h) => (o[dep(h)] = v[h], o), {}));
+});
+
 /* ---------- Badge « Nouveau » ----------
    À CHAQUE MODIFICATION d'une fiche ou d'une rubrique : ajouter ou mettre à jour sa ligne ici,
    avec son adresse exacte (#/…) et la date du jour. Le badge s'affiche NOUVEAU_J jours,
    sur le lien de la fiche et sur les liens des rubriques qui la contiennent. */
 const NOUVEAU_J = 14;
 const MAJ = {
+  "#/therapeutiques/anxiolytiques/clotiazepam": "2026-12-26",
+  "#/therapeutiques/tdah/lisdexamfetamine": "2026-12-26",
+  "#/therapeutiques/tdah/atomoxetine": "2026-12-26",
+  "#/therapeutiques/cognition/donepezil": "2026-12-26",
+  "#/therapeutiques/cognition/rivastigmine": "2026-12-26",
+  "#/therapeutiques/cognition/galantamine": "2026-12-26",
+  "#/therapeutiques/cognition/memantine": "2026-12-26",
+  "#/therapeutiques/autres/tetrabenazine": "2026-12-26",
+  "#/therapeutiques/autres/metformine": "2026-12-26",
+  "#/therapeutiques/autres/cabergoline": "2026-12-26",
+  "#/therapeutiques/autres/sildenafil": "2026-12-26",
+  "#/therapeutiques/autres/levocarnitine": "2026-12-26",
+  "#/therapeutiques/autres/dantrolene": "2026-12-26",
+  "#/therapeutiques/autres/bromocriptine": "2026-12-26",
+  "#/therapeutiques/autres/cyproheptadine": "2026-12-26",
+  "#/therapeutiques/autres/flumazenil": "2026-12-26",
+  "#/therapeutiques/autres/acetylcysteine": "2026-12-26",
+  "#/therapeutiques/autres/bicarbonate": "2026-12-26",
+  "#/therapeutiques/autres/magnesium": "2026-12-26",
+  "#/therapeutiques/autres/thiamine": "2026-12-26",
+  "#/therapeutiques/autres/liothyronine": "2026-12-26",
+  "#/therapeutiques/autres/doxazosine": "2026-12-26",
+  "#/therapeutiques/autres/triptoreline": "2026-12-26",
+  "#/therapeutiques/autres/cyproterone": "2026-12-26",
+  "#/therapeutiques/autres/effets": "2026-12-26",
+  "#/therapeutiques/autres/antidotes": "2026-12-26",
+  "#/therapeutiques/autres/potentialisation": "2026-12-26",
+  "#/therapeutiques/autres/psychotrauma": "2026-12-26",
+  "#/therapeutiques/autres/carences": "2026-12-26",
+  "#/therapeutiques/autres/paraphilies": "2026-12-26",
   "#/therapeutiques/antidepresseurs/amitriptyline": "2026-12-26",
   "#/therapeutiques/antidepresseurs/imipramine": "2026-12-26",
   "#/therapeutiques/antidepresseurs/dosulepine": "2026-12-26",
@@ -5087,7 +5523,7 @@ const MAJ = {
   "#/therapeutiques/antipsychotiques/flupentixol": "2026-12-26",
   "#/therapeutiques/antipsychotiques/propericiazine": "2026-12-26",
   "#/therapeutiques/antipsychotiques/droperidol": "2026-12-26",
-  "#/therapeutiques/antipsychotiques/biperidene": "2026-12-26",
+  "#/therapeutiques/autres/biperidene": "2026-12-26",
   "#/therapeutiques/thymoregulateurs/valpromide": "2026-12-26",
   "#/therapeutiques/anxiolytiques/etifoxine": "2026-12-26",
   "#/therapeutiques/anxiolytiques/loflazepate": "2026-12-26",
@@ -5110,9 +5546,9 @@ const MAJ = {
   "#/therapeutiques/antipsychotiques/zuclopenthixol_po": "2026-12-26",
   "#/therapeutiques/antipsychotiques/tiapride": "2026-12-26",
   "#/therapeutiques/antipsychotiques/sulpiride": "2026-12-26",
-  "#/therapeutiques/antipsychotiques/tropatepine": "2026-12-26",
-  "#/therapeutiques/antipsychotiques/trihexyphenidyle": "2026-12-26",
-  "#/therapeutiques/antipsychotiques/propranolol": "2026-12-26",
+  "#/therapeutiques/autres/tropatepine": "2026-12-26",
+  "#/therapeutiques/autres/trihexyphenidyle": "2026-12-26",
+  "#/therapeutiques/autres/propranolol": "2026-12-26",
   "#/therapeutiques/anxiolytiques/pregabaline": "2026-12-26",
   "#/therapeutiques/addictologie/methadone": "2026-12-26",
   "#/therapeutiques/addictologie/buprenorphine": "2026-12-26",
@@ -5194,6 +5630,7 @@ function ficheMeta(parts) {
   if (a === "therapeutiques" && b === "syndromes" && SYNDS[c] && !d) return m("#/therapeutiques/syndromes/" + c, SYNDS[c].nom, "Syndrome");
   if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) return m("#/therapeutiques/antipsychotiques/injectables/" + d, INJ[d].nom, "Injectable");
   if (a === "therapeutiques" && b === "somatique" && soma(c) && SMOLS[d] && SMOLS[d].classe === c) return m("#/therapeutiques/somatique/" + c + "/" + d, SMOLS[d].nom, "Somatique");
+  if (a === "therapeutiques" && b === "autres" && MOLS[c] && MOLS[c].classe === "autres" && !d) return m("#/therapeutiques/autres/" + c, MOLS[c].nom, "Autres");
   if (a === "therapeutiques" && classe(b) && MOLS[c] && !d) return m("#/therapeutiques/" + b + "/" + c, MOLS[c].nom, classe(b).nom);
   if (a === "urgences" && URGS[b]) return m("#/urgences/" + b, URGS[b].nom, "Urgence");
   if (a === "memo" && MEMOS[b]) return m("#/memo/" + b, MEMOS[b].nom, "Fiche mémo");
@@ -5404,10 +5841,11 @@ drawer.addEventListener("click", e => { if (e.target.closest("a")) closeDrawer()
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 function pageTherapeutiques() {
-  return '<p class="lead">Deux rubriques : les traitements psychiatriques, et les traitements somatiques courants en psychiatrie avec leurs interactions.</p>' +
+  return '<p class="lead">Trois rubriques : les traitements psychiatriques par classe, les traitements somatiques courants avec leurs interactions, et les autres traitements rangés par usage.</p>' +
     '<ul class="cards">' +
-    homeCard("#/therapeutiques/psychiatrique", "pill", "Psychiatrique", "Antidépresseurs, antipsychotiques, thymorégulateurs, anxiolytiques et hypnotiques, addictologie, TDAH, rappels des syndromes") +
+    homeCard("#/therapeutiques/psychiatrique", "pill", "Psychiatrique", "Antidépresseurs, antipsychotiques, thymorégulateurs, anxiolytiques et hypnotiques, addictologie, TDAH, maladie d'Alzheimer, rappels des syndromes") +
     homeCard("#/therapeutiques/somatique", "soma", "Somatique", "Douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques : interactions avec les traitements psy") +
+    homeCard("#/therapeutiques/autres", "autres", "Autres", "Traitements rangés par usage : gestion des effets secondaires, antidotes, potentialisation, carences") +
     "</ul>" + '<p class="mention">' + MENTION + "</p>";
 }
 
@@ -5418,6 +5856,23 @@ function pagePsy() {
   '<ul class="cards synd-card">' +
   homeCard("#/therapeutiques/syndromes", "alert", "Rappels des différents syndromes", "Syndromes induits par les traitements : molécules en cause, diagnostic, surveillance, prise en charge") +
   "</ul>";
+}
+
+/* Menu « Autres » : thèmes, puis traitements rangés par situation */
+const autreItem = ([id, role]) => id.startsWith("sm:")
+  ? rowLink("#/therapeutiques/somatique/" + SMOLS[id.slice(3)].classe + "/" + id.slice(3), SMOLS[id.slice(3)].nom, role, "Somatique")
+  : rowLink("#/therapeutiques/" + MOLS[id].classe + "/" + id, MOLS[id].nom, MOLS[id].marques + "<br>" + role);
+function pageAutres() {
+  return '<p class="lead" style="margin:4px 0 22px">Traitements rangés par <b class="k">usage</b>, quand ils ne sont pas prescrits pour leur classe principale.</p>' +
+    listBlock(AUTRES.map(t => rowLink("#/therapeutiques/autres/" + t.id, t.nom, t.resume))) + '<p class="mention">' + MENTION + "</p>";
+}
+function pageAutreTheme(t) {
+  return t.groupes.map(g => '<h2 class="grp" id="a-' + slug(g.nom) + '">' + g.nom + "</h2>" +
+    (g.note ? '<p class="grp-note">' + g.note + "</p>" : "") +
+    listBlock(g.items.map(autreItem).concat(
+      g.synd ? [linkRow("s:" + g.synd)] : [], g.urg ? [linkRow("u:" + g.urg)] : [],
+      g.asso ? [rowLink("#/associations/therapeutiques/dep-resistante", "Dépression résistante", "Associations thérapeutiques", "Asso")] : []))).join("") +
+    '<p class="mention">' + MENTION + "</p>";
 }
 
 /* Thérapeutiques somatiques */
@@ -5476,6 +5931,8 @@ const urgLien = sid => {
 };
 function pageSynd(id) {
   const p = SYNDS[id];
+  const ttt = autreGroupes(g => g.synd === id).reduce((l, x) => l.concat(x.g.items), []).filter((x, i, l) => l.findIndex(y => y[0] === x[0]) === i);
+  const liens = (p.liens || []).filter(l => !ttt.some(x => x[0] === l));
   return '<div class="fiche-head"><h2>' + p.nom + '</h2><span class="famille">' + p.tag + "</span></div>" +
     '<div class="retenir causes"><h2 class="sec">Classes en cause</h2>' + pts(p.classes) +
     '<h2 class="sec">Principaux traitements concernés</h2>' + pts(p.mols) + "</div>" +
@@ -5484,8 +5941,9 @@ function pageSynd(id) {
     section("Diagnostics différentiels", p.diff) +
     section("Surveillance", p.surveillance) +
     section("Prise en charge et traitements", p.ttt) +
+    (ttt.length ? '<h2 class="sec">Fiches des traitements</h2>' + listBlock(ttt.map(autreItem)) : "") +
     urgLien(id) +
-    (p.liens && p.liens.length ? '<h2 class="sec">Fiches liées</h2>' + listBlock(p.liens.map(linkRow)) : "") +
+    (liens.length ? '<h2 class="sec">Fiches liées</h2>' + listBlock(liens.map(linkRow)) : "") +
     '<p class="mention">' + MENTION + "</p>";
 }
 
@@ -5501,6 +5959,10 @@ function pageClasse(c) {
       return rowLink("#/therapeutiques/" + c.id + "/" + id, m.nom, m.marques);
     }));
   });
+  if (c.autres) {
+    const t = autreTheme(c.autres);
+    h += '<h2 class="grp">Effets secondaires</h2>' + listBlock([rowLink("#/therapeutiques/autres/" + t.id, t.nom, t.resume, "Autres")]);
+  }
   if (c.injectables) {
     h += '<h2 class="grp">Formes injectables</h2>' + listBlock([
       rowLink("#/therapeutiques/" + c.id + "/injectables", "Formes injectables", "Action prolongée : indication, introduction, rythme, posologie, dosages", "Sous-menu")
@@ -6594,13 +7056,15 @@ function bindAsso(cadreId) {
 /* Molécules proposées : celles des classes thérapeutiques ayant un profil d'interaction (IA) */
 function molsControle() {
   const out = [];
-  CLASSES.filter(c => !c.bientot && c.groupes).forEach(c => c.groupes.forEach(g => g.mols.forEach(id => {
+  const ajout = (id, grp) => {
     if (MOLS[id] && IA[id] && !out.some(x => x.id === id)) {
       const m = MOLS[id];
-      out.push({ id: id, nom: m.nom, marque: m.marques.split(",")[0].trim(), grp: c.nom + " · " + g.nom,
+      out.push({ id: id, nom: m.nom, marque: m.marques.split(",")[0].trim(), grp: grp,
         mots: norm(m.nom + " " + m.marques).split(/[^a-z0-9]+/).filter(Boolean) });
     }
-  })));
+  };
+  CLASSES.filter(c => !c.bientot && c.groupes).forEach(c => c.groupes.forEach(g => g.mols.forEach(id => ajout(id, c.nom + " · " + g.nom))));
+  AUTRES.forEach(t => t.groupes.forEach(g => g.items.forEach(x => ajout(x[0], "Autres · " + t.nom))));
   const plus = (id, grp) => { const m = cmInfo(id); out.push({ id: id, nom: m.nom, marque: m.marques.split(",")[0].trim(), grp: grp, mots: norm(m.nom + " " + m.marques).split(/[^a-z0-9]+/).filter(Boolean) }); };
   Object.keys(CMX).forEach(id => plus(id, CMX[id].grp));
   Object.keys(SMOLS).filter(id => IA[id]).forEach(id => plus(id, "Somatique · " + SOMA_GRP[SMOLS[id].classe]));
@@ -7173,6 +7637,40 @@ function bindSwitch(cl, pair) {
 }
 
 /* ---------- Recherche ---------- */
+/* Chemin(s) d'accès d'une page dans les menus, d'après son adresse : une ligne par emplacement, classe principale d'abord */
+function cheminsDe(href) {
+  const [a, b, c, d] = href.replace(/^#\/?/, "").split("/");
+  const T = "Thérapeutiques", P = "Psychiatrique", ch = (...l) => [l.filter(Boolean).join(" › ")];
+  const grp = (G, id) => (G.find(g => (g.ids || []).includes(id)) || {}).nom;
+  const usages = id => autreGroupes(g => g.items.some(x => x[0] === id)).map(x => ch(T, "Autres", x.t.nom, x.g.nom)[0]);
+  if (a === "therapeutiques") {
+    if (!b) return ch("Accueil");
+    if (b === "autres" && !c) return ch(T);
+    if (b === "autres" && autreTheme(c)) return d ? ch(T, "Autres", autreTheme(c).nom) : ch(T, "Autres");
+    if (b === "somatique") {
+      if (!c) return ch(T);
+      if (!d) return ch(T, "Somatique");
+      return ch(T, "Somatique", soma(c).nom, grp(soma(c).groupes, d)).concat(usages("sm:" + d));
+    }
+    if (b === "syndromes") return ch(T, P, "Rappels des différents syndromes", grp(SYND_GROUPES, c));
+    if (c === "injectables") return ch(T, P, classe(b).nom, "Formes injectables", grp(INJ_GROUPES, d));
+    if (MOLS[c]) return CLASSES.slice().sort((x, y) => (y.id === b) - (x.id === b)).reduce((l, k) =>
+      l.concat((k.groupes || []).filter(g => g.mols.includes(c)).map(g => ch(T, P, k.nom, g.nom)[0])), []).concat(usages(c));
+    return ch(T, P);
+  }
+  if (a === "outils" && b) return ch("Boîte à outils", grp(OUT_GROUPES, b));
+  if (a === "bilans" && b) return ch("Bilans sanguins", grp(BILAN_GROUPES, b));
+  if (a === "urgences" && b) return ch("Urgences psy", grp(URG_GROUPES, b));
+  if (a === "memo" && b) return ch("Fiches mémo", grp(MEMO_GROUPES, b));
+  if (a === "semio" && b) return ch("Sémiologie Ψ", semioCadre(b).nom);
+  if (a === "associations" && c) return ch("Associations médicamenteuses", "Associations thérapeutiques", assoCadre(c).nom);
+  return ch("Accueil");
+}
+const NB_CHEMINS = 3;
+const trouve = (href, nom, desc, tag) => {
+  const l = cheminsDe(href), n = l.length - NB_CHEMINS;
+  return rowLink(href, nom, desc, tag, n > 0 ? l.slice(0, NB_CHEMINS).concat("+ " + n + " autre" + (n > 1 ? "s" : "") + " emplacement" + (n > 1 ? "s" : "")) : l);
+};
 function bindSearch() {
   const q = $("#q"), res = $("#results"), menu = $("#menu");
   q.addEventListener("input", () => {
@@ -7183,62 +7681,69 @@ function bindSearch() {
     if (!t) { res.innerHTML = ""; menu.hidden = false; return; }
     menu.hidden = true;
     const rows = [];
-    if (norm("calcul qt corrige qtc ecg bazett fridericia").includes(t) || /^qt/.test(t)) rows.push(rowLink("#/qtc", "Calcul QT corrigé", "QTc : Bazett, Fridericia, Framingham, Hodges", "Outil"));
-    if (norm("boite a outils scores echelles calculateur").includes(t)) rows.push(rowLink("#/outils", "Boîte à outils", "Scores avec cotation automatique", "Outil"));
+    if (norm("calcul qt corrige qtc ecg bazett fridericia").includes(t) || /^qt/.test(t)) rows.push(trouve("#/qtc", "Calcul QT corrigé", "QTc : Bazett, Fridericia, Framingham, Hodges", "Outil"));
+    if (norm("boite a outils scores echelles calculateur").includes(t)) rows.push(trouve("#/outils", "Boîte à outils", "Scores avec cotation automatique", "Outil"));
     Object.keys(SCORES).forEach(id => {
       const p = SCORES[id];
-      if (norm(p.nom + " " + p.long + " " + p.resume + " " + p.court).includes(t)) rows.push(rowLink("#/outils/" + id, p.nom, p.resume, "Score"));
+      if (norm(p.nom + " " + p.long + " " + p.resume + " " + p.court).includes(t)) rows.push(trouve("#/outils/" + id, p.nom, p.resume, "Score"));
     });
-    if (norm("switch therapeutique relais changement de traitement").includes(t) || /^swi/.test(t)) rows.push(rowLink("#/switch", "Switch thérapeutique", "Relais entre deux molécules d'une même classe", "Outil"));
+    if (norm("switch therapeutique relais changement de traitement").includes(t) || /^swi/.test(t)) rows.push(trouve("#/switch", "Switch thérapeutique", "Relais entre deux molécules d'une même classe", "Outil"));
     Object.keys(MOLS).forEach(id => {
       const m = MOLS[id];
       if (norm(m.nom + " " + m.marques + " " + m.famille).includes(t))
-        rows.push(rowLink("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille));
+        rows.push(trouve("#/therapeutiques/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille));
+    });
+    if ("autres traitements".includes(t)) rows.push(trouve("#/therapeutiques/autres", "Autres traitements", "Rangés par usage : effets secondaires, antidotes, potentialisation, carences"));
+    AUTRES.forEach(th => {
+      if (norm(th.nom + " " + th.resume).includes(t)) rows.push(trouve("#/therapeutiques/autres/" + th.id, th.nom, th.resume));
+      th.groupes.forEach(g => {
+        if (norm(g.nom).includes(t)) rows.push(trouve("#/therapeutiques/autres/" + th.id + "/" + slug(g.nom), g.nom + " : traitements", g.items.map(x => (MOLS[x[0]] || SMOLS[x[0].slice(3)]).nom).join(", ")));
+      });
     });
     if (norm("therapeutiques somatiques somatique douleur antalgique laxatif constipation thromboprophylaxie hbpm anticoagulant tabac antiemetique").includes(t))
-      rows.push(rowLink("#/therapeutiques/somatique", "Thérapeutiques somatiques", "Douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques", "Somatique"));
+      rows.push(trouve("#/therapeutiques/somatique", "Thérapeutiques somatiques", "Douleur, laxatifs, thromboprophylaxie, tabac, antiémétiques", "Somatique"));
     SOMA_CLASSES.forEach(c => {
-      if (norm(c.nom + " " + c.resume).includes(t)) rows.push(rowLink("#/therapeutiques/somatique/" + c.id, c.nom, c.resume, "Somatique"));
+      if (norm(c.nom + " " + c.resume).includes(t)) rows.push(trouve("#/therapeutiques/somatique/" + c.id, c.nom, c.resume, "Somatique"));
     });
     Object.keys(SMOLS).forEach(id => {
       const m = SMOLS[id];
       if (norm(m.nom + " " + m.marques + " " + m.famille).includes(t))
-        rows.push(rowLink("#/therapeutiques/somatique/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille, "Somatique"));
+        rows.push(trouve("#/therapeutiques/somatique/" + m.classe + "/" + id, m.nom, m.marques + " · " + m.famille, "Somatique"));
     });
     Object.keys(INJ).forEach(id => {
       const m = INJ[id];
       if (norm(m.nom + " " + m.marques + " " + m.famille + " injectable injection lp retard action prolongee").includes(t))
-        rows.push(rowLink("#/therapeutiques/antipsychotiques/injectables/" + id, m.nom, m.marques + " · injectable", "Injectable"));
+        rows.push(trouve("#/therapeutiques/antipsychotiques/injectables/" + id, m.nom, m.marques + " · injectable", "Injectable"));
     });
-    if (norm("bilans sanguins bilan biologique biologie prise de sang surveillance").includes(t)) rows.push(rowLink("#/bilans", "Bilans sanguins", "Bilans diagnostics et bilans des traitements", "Bilan"));
+    if (norm("bilans sanguins bilan biologique biologie prise de sang surveillance").includes(t)) rows.push(trouve("#/bilans", "Bilans sanguins", "Bilans diagnostics et bilans des traitements", "Bilan"));
     Object.keys(BILANS).forEach(id => {
       const p = BILANS[id];
-      if (norm(p.nom + " " + p.resume + " bilan").includes(t)) rows.push(rowLink("#/bilans/" + id, bilanNom(id, true), p.resume, "Bilan"));
+      if (norm(p.nom + " " + p.resume + " bilan").includes(t)) rows.push(trouve("#/bilans/" + id, bilanNom(id, true), p.resume, "Bilan"));
     });
-    if (norm("urgences psy urgence").includes(t)) rows.push(rowLink("#/urgences", "Urgences psy", "Conduites à tenir en urgence", "Urgence"));
+    if (norm("urgences psy urgence").includes(t)) rows.push(trouve("#/urgences", "Urgences psy", "Conduites à tenir en urgence", "Urgence"));
     Object.keys(URGS).forEach(id => {
       const p = URGS[id];
       if (norm(p.nom + " " + p.resume).includes(t))
-        rows.push(rowLink("#/urgences/" + id, p.nom, p.resume, "Urgence"));
+        rows.push(trouve("#/urgences/" + id, p.nom, p.resume, "Urgence"));
     });
     Object.keys(SYNDS).forEach(id => {
       const p = SYNDS[id];
       if (norm(p.nom + " " + p.tag + " " + p.resume).includes(t))
-        rows.push(rowLink("#/therapeutiques/syndromes/" + id, p.nom, p.resume, "Syndrome"));
+        rows.push(trouve("#/therapeutiques/syndromes/" + id, p.nom, p.resume, "Syndrome"));
     });
     Object.keys(MEMOS).forEach(id => {
       const p = MEMOS[id];
       if (norm(p.nom + " " + p.tag).includes(t))
-        rows.push(rowLink("#/memo/" + id, p.nom, p.tag, "Mémo"));
+        rows.push(trouve("#/memo/" + id, p.nom, p.tag, "Mémo"));
     });
     SEMIO.forEach(c => c.termes.forEach(x => {
       if (norm(x[0]).includes(t))
-        rows.push(rowLink("#/semio/" + c.id + "/" + slug(x[0]), x[0], c.nom, "Sémio"));
+        rows.push(trouve("#/semio/" + c.id + "/" + slug(x[0]), x[0], "", "Sémio"));
     }));
     ASSO.forEach(c => {
-      if (norm(c.nom).includes(t)) rows.push(rowLink("#/associations/therapeutiques/" + c.id, c.nom, "Associations thérapeutiques", "Asso"));
+      if (norm(c.nom).includes(t)) rows.push(trouve("#/associations/therapeutiques/" + c.id, c.nom, "", "Asso"));
       else c.groupes.forEach(g => g.items.forEach(it => {
-        if (norm(it.t).includes(t)) rows.push(rowLink("#/associations/therapeutiques/" + c.id, it.t, c.nom, "Asso"));
+        if (norm(it.t).includes(t)) rows.push(trouve("#/associations/therapeutiques/" + c.id, it.t, "", "Asso"));
       }));
     });
     res.innerHTML = rows.length ? '<ul class="list">' + rows.join("") + "</ul>" : '<p class="empty">Aucun résultat.</p>';
@@ -7411,18 +7916,18 @@ const SCORES = {
       if (niv === 0) cat.push("**Pas de benzodiazépine systématique** : réassurance, environnement calme, hydratation per os.", "Recoter le score **toutes les 4 heures**.");
       if (niv === 2) cat.push("**Diazépam (Valium®) 10 à 20 mg PO** (oxazépam si sujet âgé ou insuffisance hépatique).", "Recoter **1 à 2 heures** après : renouveler tant que le score reste **≥ 7**, **sauf somnolence**.");
       if (niv === 4) cat.push("!!Avis médical immédiat!! : **diazépam 10 à 20 mg PO**, recoter **toutes les heures** et renouveler jusqu'à sédation légère (patient calme et réveillable).", "Voie orale impossible ou delirium tremens : **diazépam IV titré** (10 mg IV lente toutes les 5 à 10 min) en **USC ou réanimation**, sous scope.");
-      cat.push("**Thiamine (vitamine B1)** : **500 mg/j** ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Hydratation** ; ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "Benzodiazépine pour **7 jours au plus**, décroissance rapide ; rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
+      cat.push("**Thiamine (vitamine B1)** per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** ; si consommation **> 20 US/jour**, les **4 premiers jours en IM** à la même dose, relais per os selon la clinique et la tolérance (protocole de Fontan 2, dose IM au-delà du RCP) ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Vitamines B6 et PP** : pas en systématique. En pratique, **Nicobion®** (nicotinamide, vitamine PP) utilisable selon la pratique et la dotation du service.", "**Hydratation per os** ; **IV** réservée aux sevrages avancés ou graves. Ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "**Durée et décroissance de la benzodiazépine** : voir le **protocole de Fontan 2** (fiche Sevrage alcoolique, Urgences psy).", "Rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
       return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
     },
     poso: [
       { m: "Diazépam (Valium®)", d: "10 à 20 mg PO", n: "Selon le score, réévaluation à 1 ou 2 h ; pas de prise si somnolence." },
       { m: "Oxazépam (Séresta®)", d: "Jusqu'à 50 mg toutes les 4 à 6 h", n: "Sujet âgé, insuffisance hépatique ou respiratoire." },
       { m: "Diazépam IV (delirium tremens)", d: "10 mg IV lente, toutes les 5 à 10 min", n: "En milieu surveillé avec matériel de ventilation." },
-      { m: "Thiamine (vitamine B1)", d: "500 mg/j pendant 5 jours", n: "500 mg × 3/j IV si Gayet-Wernicke suspecté, puis relais per os." }
+      { m: "Thiamine (vitamine B1)", d: "250 mg matin et soir PO pendant 7 jours, puis 250 mg/j pendant 14 jours", n: "21 jours au total. Si consommation > 20 US/jour : les 4 premiers jours en IM à la même dose, puis relais per os selon la clinique et la tolérance (injections douloureuses, souvent mal tolérées). Protocole de Fontan 2, dose IM au-delà du RCP. 500 mg × 3/j IV si Gayet-Wernicke suspecté, puis relais per os." }
     ],
     liens: ["u:sevrage-alcool", "o:cam", "o:audit"],
     retenir: ["Seuils : **0 à 6** léger ; **7 à 14** modéré ; **≥ 15** sévère.", "Traitement **guidé par les symptômes** : le score se répète, il ne se fait pas une seule fois.", "!!Antécédent de delirium tremens ou de convulsions de sevrage : risque élevé de sevrage compliqué, quel que soit le score initial!!"],
-    sources: ["Cushman P et al. Alcohol Clin Exp Res 1985.", "ANAES-SFA 1999 : modalités du sevrage chez le patient alcoolodépendant.", "SFA 2015 : mésusage de l'alcool ; VIDAL Recos : Sevrage alcoolique."]
+    sources: ["Cushman P et al. Alcohol Clin Exp Res 1985.", "ANAES-SFA 1999 : modalités du sevrage chez le patient alcoolodépendant.", "SFA 2015 : mésusage de l'alcool ; VIDAL Recos : Sevrage alcoolique.", "Protocole d'addictologie de Fontan 2 (thiamine)."]
   },
 
   cows: {
@@ -7906,6 +8411,16 @@ function route() {
   else if (a === "therapeutiques" && b === "syndromes" && SYNDS[c]) { html = pageSynd(c); title = SYNDS[c].nom; parent = "#/therapeutiques/syndromes"; }
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && !d) { html = pageInjList(); title = "Formes injectables"; parent = "#/therapeutiques/antipsychotiques"; }
   else if (a === "therapeutiques" && b === "antipsychotiques" && c === "injectables" && INJ[d]) { html = pageInj(d); title = INJ[d].nom; parent = "#/therapeutiques/antipsychotiques/injectables"; }
+  else if (a === "therapeutiques" && b === "autres" && !c) { html = pageAutres(); title = "Autres"; parent = "#/therapeutiques"; }
+  else if (a === "therapeutiques" && b === "autres" && autreTheme(c)) {
+    html = pageAutreTheme(autreTheme(c)); title = autreTheme(c).nom; parent = "#/therapeutiques/autres";
+    after = () => { const el = d && document.getElementById("a-" + d); if (el) el.scrollIntoView(); };
+  }
+  else if (a === "therapeutiques" && b === "autres" && MOLS[c] && MOLS[c].classe === "autres") {
+    const x = autreGroupes(g => g.items.some(y => y[0] === c))[0];
+    html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/autres/" + x.t.id + "/" + slug(x.g.nom);
+  }
+  else if (a === "therapeutiques" && classe(b) && MOLS[c] && MOLS[c].classe === "autres") { location.replace("#/therapeutiques/autres/" + c); return; }
   else if (a === "therapeutiques" && classe(b) && !c) { const cl = classe(b); html = pageClasse(cl); title = cl.nom; parent = "#/therapeutiques/psychiatrique"; }
   else if (a === "therapeutiques" && classe(b) && MOLS[c]) { html = pageFiche(c); title = MOLS[c].nom; parent = "#/therapeutiques/" + b; }
   else if (a === "urgences" && !b) { html = pageUrgList(); title = "Urgences psy"; parent = "#/"; }
