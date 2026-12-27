@@ -3191,7 +3191,10 @@ const URGS = {
             { t: "Protocole intra-hospitalier de Fontan 2", items: [
               "**Diazépam (Valium®)** : **1 mg/kg/jour** en moyenne, en pratique **10 mg 5 à 6 fois par jour**, + **si besoin** en fonction du **Cushman**.",
               "**Décroissance** : si **aucun antécédent** de crise convulsive ou de delirium tremens et **bonne tolérance** du sevrage : **10 mg / 48 h** (une prise en moins tous les 2 jours).",
-              "!!Si antécédent de crise convulsive ou de delirium tremens, ou mauvaise tolérance : décroissance de 10 mg / 72 h!!"
+              "!!Si antécédent de crise convulsive ou de delirium tremens, ou mauvaise tolérance : décroissance de 10 mg / 72 h!!",
+              "**Avantage** : diminue nettement le risque de complications du sevrage, avec une **surveillance hospitalière stricte la première semaine** et un début du protocole **le jour de l'arrivée** du patient.",
+              "**Inconvénient** : protocole de sevrage **long**.",
+              "« Ceinture et bretelles ! » (Pr C. O.)"
             ] },
             { t: "Vitamine B1 : protocole d'addictologie de Fontan 2", items: [
               "**Thiamine (B1) per os** : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** (**21 jours** au total).",
@@ -7913,7 +7916,7 @@ const SCORES = {
       if (niv === 0) cat.push("**Pas de benzodiazépine systématique** : réassurance, environnement calme, hydratation per os.", "Recoter le score **toutes les 4 heures**.");
       if (niv === 2) cat.push("**Diazépam (Valium®) 10 à 20 mg PO** (oxazépam si sujet âgé ou insuffisance hépatique).", "Recoter **1 à 2 heures** après : renouveler tant que le score reste **≥ 7**, **sauf somnolence**.");
       if (niv === 4) cat.push("!!Avis médical immédiat!! : **diazépam 10 à 20 mg PO**, recoter **toutes les heures** et renouveler jusqu'à sédation légère (patient calme et réveillable).", "Voie orale impossible ou delirium tremens : **diazépam IV titré** (10 mg IV lente toutes les 5 à 10 min) en **USC ou réanimation**, sous scope.");
-      cat.push("**Thiamine (vitamine B1)** per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** ; si consommation **> 20 US/jour**, les **4 premiers jours en IM** à la même dose, relais per os selon la clinique et la tolérance (protocole de Fontan 2, dose IM au-delà du RCP) ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Vitamines B6 et PP** : pas en systématique. En pratique, **Nicobion®** (nicotinamide, vitamine PP) utilisable selon la pratique et la dotation du service.", "**Hydratation per os** ; **IV** réservée aux sevrages avancés ou graves. Ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "Benzodiazépine pour **7 jours au plus**, décroissance rapide ; rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
+      cat.push("**Thiamine (vitamine B1)** per os : **250 mg matin et soir** pendant **7 jours**, puis **250 mg/j** pendant **14 jours** ; si consommation **> 20 US/jour**, les **4 premiers jours en IM** à la même dose, relais per os selon la clinique et la tolérance (protocole de Fontan 2, dose IM au-delà du RCP) ; **500 mg × 3/j IV** si Gayet-Wernicke suspecté. !!Avant tout soluté glucosé!!", "**Vitamines B6 et PP** : pas en systématique. En pratique, **Nicobion®** (nicotinamide, vitamine PP) utilisable selon la pratique et la dotation du service.", "**Hydratation per os** ; **IV** réservée aux sevrages avancés ou graves. Ionogramme avec **kaliémie, magnésémie, phosphorémie** (corriger), glycémie.", "**Durée et décroissance de la benzodiazépine** : voir le **protocole de Fontan 2** (fiche Sevrage alcoolique, Urgences psy).", "Rechercher une **confusion** (CAM) et des **signes de Gayet-Wernicke** (ataxie, troubles oculomoteurs).");
       return { niv: niv, lab: lab, sub: sub, al: al, cat: cat };
     },
     poso: [
